@@ -8,6 +8,7 @@ import {
 } from '../audio/midiInput';
 import { PROVIDER_PRESETS, getProviderPreset, providerSetupIssue } from '../agent/providerPresets';
 import { testRoomPath } from '../core/testRoom';
+import {checkConnection} from '../agent/checkConnection';
 import type { ProviderConfig } from '../agent/types';
 import {
   ACCENTS,
@@ -100,6 +101,14 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
   const preset = getProviderPreset(draft.provider) ?? PROVIDER_PRESETS[0];
   const isMock = preset.protocol === 'mock';
   const outputSupported = isOutputSelectionSupported();
+  const probe=useRef<AbortController|null>(null),[probeText,setProbeText]=useState(''),[probing,setProbing]=useState(false);
+  useEffect(()=>{setProbeText('');setProbing(false);return()=>{probe.current?.abort();probe.current=null;};},[draft.provider,draft.model,draft.baseUrl,draft.apiKey,draft.proxyUrl]);
+  const testModel=async()=>{
+    const c=new AbortController();probe.current=c;setProbing(true);setProbeText('');
+    try{await checkConnection(draft,locale,c.signal);if(!c.signal.aborted)setProbeText(t('chat.checkOk'));}
+    catch(e){if(!c.signal.aborted)setProbeText(e instanceof Error?e.message:t('chat.service'));}
+    finally{if(!c.signal.aborted)setProbing(false);}
+  };
 
   useEffect(() => subscribeMidiManager(setMidiState), []);
 
@@ -114,6 +123,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
       ...draft,
       provider: nextPreset.id,
       apiKey: nextPreset.id === draft.provider ? draft.apiKey : '',
+      proxyUrl: nextPreset.id === draft.provider ? draft.proxyUrl : '',
       baseUrl: nextPreset.baseUrl,
       model: nextPreset.model,
     });
@@ -775,6 +785,8 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
                     </label>
                     <p className="muted small">{t('settings.apiKeyHint')}</p>
                     <p className="muted small">{t('settings.proxyHint')}</p>
+                    <button className="btn btn-ghost btn-sm" disabled={probing||!!providerSetupIssue(draft)} onClick={()=>void testModel()}>{t(probing?'ai.thinking':'chat.check')}</button>
+                    {probeText&&<p role="status">{probeText}</p>}
                   </section>
                 )}
               </>

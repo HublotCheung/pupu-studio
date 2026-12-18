@@ -21,5 +21,5 @@ export function createProvider(config: ProviderConfig): ChatProvider {
   if (preset.protocol === 'gemini') {
     return new GeminiProvider({ baseUrl, apiKey, model });
   }
-  return new OpenAICompatibleProvider({ baseUrl, apiKey, model });
+  return new OpenAICompatibleProvider({ baseUrl, apiKey, model,provider:preset.id });
 }

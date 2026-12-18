@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-tern",
+  "name": "Coast / Tern Calls",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/tern",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Tern Calls · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "tern",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.1,
+      "peakDb": -5.71,
+      "checksum": "88ec00eb6c6e7d4a2832d0d111a6bd94f47c06e47b82aa81d3ccb35ad4ea43f2",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/tern"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Tern Calls · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "tern",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.1879818594104308,
+      "peakDb": -5.71,
+      "checksum": "a6e263f904ca130b207ddcbfcc0ec644f2cec9e4ab2089acb553b34ce28cbc5a",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/tern"
+    }
+  ]
+}

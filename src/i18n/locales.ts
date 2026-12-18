@@ -1,6 +1,9 @@
+import {chatWords} from './conversation';
 export type Locale = 'zh-CN' | 'zh-TW' | 'en';
 
 export const zhCN = {
+  'diff.track.soloOn':'独奏「{track}」','diff.track.soloOff':'取消独奏「{track}」',
+  ...chatWords(0),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音乐制作工作室',
 
@@ -330,7 +333,7 @@ export const zhCN = {
   'diff.clip.added': '在「{track}」添加片段（{assetId}）',
   'diff.clip.addedMidi': '在「{track}」添加 MIDI 片段（{notes} 个音符）',
   'diff.clip.removed': '在「{track}」移除片段',
-  'diff.notes.updated': '「{track}」音符数变化：{count}',
+  'diff.notes.updated': '「{track}」片段更新为 {count} 个音符',
   'diff.effect.added': '在「{target}」添加效果器 {device}',
   'diff.section.added': '添加段落「{name}」',
   'diff.asset.pack': '使用素材包 {packId}',
@@ -581,6 +584,8 @@ export const zhCN = {
 export type TranslationKey = keyof typeof zhCN;
 
 export const zhTW: Record<TranslationKey, string> = {
+  'diff.track.soloOn':'獨奏「{track}」','diff.track.soloOff':'取消獨奏「{track}」',
+  ...chatWords(1),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音樂製作工作室',
 
@@ -910,7 +915,7 @@ export const zhTW: Record<TranslationKey, string> = {
   'diff.clip.added': '在「{track}」新增片段（{assetId}）',
   'diff.clip.addedMidi': '在「{track}」新增 MIDI 片段（{notes} 個音符）',
   'diff.clip.removed': '在「{track}」移除片段',
-  'diff.notes.updated': '「{track}」音符數變化：{count}',
+  'diff.notes.updated': '「{track}」片段更新為 {count} 個音符',
   'diff.effect.added': '在「{target}」新增效果器 {device}',
   'diff.section.added': '新增段落「{name}」',
   'diff.asset.pack': '使用素材包 {packId}',
@@ -1159,6 +1164,8 @@ export const zhTW: Record<TranslationKey, string> = {
 };
 
 export const en: Record<TranslationKey, string> = {
+  'diff.track.soloOn':'Solo “{track}”','diff.track.soloOff':'Unsolo “{track}”',
+  ...chatWords(2),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI Music Production Studio',
 
@@ -1488,7 +1495,7 @@ export const en: Record<TranslationKey, string> = {
   'diff.clip.added': 'Add clip on "{track}" ({assetId})',
   'diff.clip.addedMidi': 'Add MIDI clip on "{track}" ({notes} notes)',
   'diff.clip.removed': 'Remove clip on "{track}"',
-  'diff.notes.updated': '"{track}" note count change: {count}',
+  'diff.notes.updated': 'Updated clip on "{track}": {count} notes',
   'diff.effect.added': 'Add {device} on "{target}"',
   'diff.section.added': 'Add section "{name}"',
   'diff.asset.pack': 'Use asset pack {packId}',

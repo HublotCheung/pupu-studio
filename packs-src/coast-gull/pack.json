@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-gull",
+  "name": "Coast / Gull Calls",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/gull",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Gull Calls · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "gull",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.7,
+      "peakDb": -5.71,
+      "checksum": "5d9f765c092b3b7bbd762229cb94cec353466e04bf6baa8f4263ad10ad4bfa33",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/gull"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Gull Calls · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "gull",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.8360090702947847,
+      "peakDb": -5.71,
+      "checksum": "4a801e7990ff89cf436675b4d0e21c7b3f58fd57834f6452f6f242f7b9000794",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/gull"
+    }
+  ]
+}

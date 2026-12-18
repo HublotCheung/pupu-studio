@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-shorebreak",
+  "name": "Coast / Shore Break",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/shorebreak",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Shore Break · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "shorebreak",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 3.8,
+      "peakDb": -0.82,
+      "checksum": "e8f65f7041db6749b44d30e07e5df537272fb5f162e9f14d03e5aff3cd2b4a02",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/shorebreak"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Shore Break · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "shorebreak",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 4.1039909297052155,
+      "peakDb": -0.87,
+      "checksum": "3b6af612c51948ffd5492c5cec8b4c02de8545a8a8d9e48a686f7f491ad9ee7d",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/shorebreak"
+    }
+  ]
+}

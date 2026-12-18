@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-beach-ball",
+  "name": "Coast / Beach Ball",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/beach-ball",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Beach Ball · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "beach-ball",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.0499773242630386,
+      "peakDb": -5.44,
+      "checksum": "5923fe32ea09d5ed79d74e764eb79537d3efb2102dd53d7e11652bdfc8a1993b",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/beach-ball"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Beach Ball · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "beach-ball",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.1340136054421768,
+      "peakDb": -5.44,
+      "checksum": "4a557a20132e5b23e128c0b757d5409c4936a1c1ac1d0e227b1e35cb5a928de2",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/beach-ball"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-rigging",
+  "name": "Coast / Rigging Ticks",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/rigging",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Rigging Ticks · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "rigging",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.2499773242630385,
+      "peakDb": -0.82,
+      "checksum": "dcbfb5ac8033e8ab315843d5d5cf9575260cfe74770dfd9fce3849d6f54a6698",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/rigging"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Rigging Ticks · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "rigging",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.3500226757369616,
+      "peakDb": -0.82,
+      "checksum": "835017a9a8a590904f50aadd24ab2162f699afec9d288a96345741170ae04acb",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/rigging"
+    }
+  ]
+}

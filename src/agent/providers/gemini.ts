@@ -1,5 +1,7 @@
 /* Hublot_Cheung */
 import type { AgentMessage, ChatProvider, ChatRequest, ChatResponse, ToolCall } from '../types';
+import {invalid,media,post,userText} from '../wire';
+import {reasoning} from '../capabilities';
 
 export interface GeminiConfig {
   baseUrl: string;
@@ -23,8 +25,9 @@ export function toGeminiContents(messages: AgentMessage[]): GeminiContent[] {
 
   for (const message of messages) {
     if (message.role === 'user') {
-      push('user', [{ text: message.content }]);
+      push('user', [{ text: userText(message) },...media(message).map(a=>({inlineData:{mimeType:a.mime,data:a.data}}))]);
     } else if (message.role === 'assistant') {
+      if(message.replay?.blocks){push('model',message.replay.blocks);continue;}
       const parts: Record<string, unknown>[] = [];
       if (message.content.trim()) parts.push({ text: message.content });
       if (message.toolCalls && message.toolCalls.length > 0) {
@@ -67,10 +70,7 @@ export class GeminiProvider implements ChatProvider {
     const base = this.config.baseUrl.replace(/\/+$/, '');
     if (!base) throw new Error('Base URL is empty');
     if (!this.config.model.trim()) throw new Error('Model name is empty');
-    const keyParam = this.config.apiKey.trim()
-      ? `?key=${encodeURIComponent(this.config.apiKey.trim())}`
-      : '';
-    const url = `${base}/models/${encodeURIComponent(this.config.model.trim())}:generateContent${keyParam}`;
+    const url = `${base}/models/${encodeURIComponent(this.config.model.trim().replace(/^models\//,''))}:generateContent`;
     const body = {
       systemInstruction: { parts: [{ text: req.system }] },
       contents: toGeminiContents(req.messages),
@@ -79,27 +79,18 @@ export class GeminiProvider implements ChatProvider {
           functionDeclarations: req.tools.map((tool) => ({
             name: tool.name,
             description: tool.description,
-            parameters: tool.parameters,
+            parametersJsonSchema: tool.parameters,
           })),
         },
       ],
-      generationConfig: { temperature: 0.7 },
+      generationConfig: reasoning({provider:'gemini',model:this.config.model},req.depth),
     };
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: req.signal,
-    });
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      throw new Error(`Gemini request failed (${res.status}): ${text.slice(0, 300)}`);
-    }
-    const data = (await res.json()) as {
+    const data = (await post(url,{'Content-Type':'application/json',...(this.config.apiKey?{'x-goog-api-key':this.config.apiKey}:{})},body,req)) as {
       candidates?: {
         content?: {
           parts?: {
             text?: string;
+            thought?:boolean;
             functionCall?: { name?: string; args?: Record<string, unknown> };
           }[];
         };
@@ -109,7 +100,7 @@ export class GeminiProvider implements ChatProvider {
     let text = '';
     const toolCalls: ToolCall[] = [];
     for (const part of parts) {
-      if (typeof part.text === 'string') text += part.text;
+      if (!part.thought && typeof part.text === 'string') text += part.text;
       if (part.functionCall?.name) {
         toolCalls.push({
           id: `gemini_${toolCalls.length}`,
@@ -118,6 +109,7 @@ export class GeminiProvider implements ChatProvider {
         });
       }
     }
-    return { text: text.trim() ? text : undefined, toolCalls };
+    if(!text.trim()&&!toolCalls.length)invalid(req.locale);
+    return { text: text.trim() ? text : undefined, toolCalls,replay:{blocks:parts} };
   }
 }

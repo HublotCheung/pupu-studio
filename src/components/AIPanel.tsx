@@ -4,8 +4,12 @@ import { useI18n } from '../i18n/useI18n';
 import { useAgentStore } from '../store/useAgentStore';
 import { useAppStore } from '../store/useAppStore';
 import { DiffList } from './DiffList';
-import { providerSetupIssue } from '../agent/providerPresets';
+import { PROVIDER_PRESETS,providerSetupIssue } from '../agent/providerPresets';
 import { sessionProvider } from '../core/testRoom';
+import { MODEL_CHOICES,capabilities,type Depth } from '../agent/capabilities';
+import {ACCEPT,MAX_FILES,attachment,supported} from '../agent/attachments';
+import type {Attachment,ProviderConfig} from '../agent/types';
+import {VoiceInput} from './VoiceInput';
 
 export function AIPanel() {
   const { t } = useI18n();
@@ -16,7 +20,13 @@ export function AIPanel() {
   const discard = useAgentStore((s) => s.discard);
   const clear = useAgentStore((s) => s.clear);
   const cancel = useAgentStore((s) => s.cancel);
-  const providerConfig = sessionProvider(useAppStore((s) => s.providerConfig));
+  const personal=useAppStore(s=>s.providerConfig),providerConfig = sessionProvider(personal);
+  const setConfig=useAppStore(s=>s.setProviderConfig),remove=useAgentStore(s=>s.remove);
+  const profiles=useRef(new Map<string,ProviderConfig>());
+  const caps=capabilities(providerConfig);
+  const [depth,setDepth]=useState<Depth>('auto'),[files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
+  const [reading,setReading]=useState(false);
+  const fileRef=useRef<HTMLInputElement>(null),skillRef=useRef<HTMLInputElement>(null),textRef=useRef<HTMLTextAreaElement>(null);
   const setModal = useAppStore((s) => s.setModal);
   const showToast = useAppStore((s) => s.showToast);
   const [input, setInput] = useState('');
@@ -29,10 +39,21 @@ export function AIPanel() {
 
   const issue = providerSetupIssue(providerConfig);
   const submit = (text = input.trim()) => {
-    if (!text || busy) return;
-    setInput(issue ? text : '');
-    void send({ prompt: text });
+    if ((!text && !files.length) || busy||reading) return;
+    if(files.some(a=>!supported(a,caps))){showToast(t('chat.unsupported'),'error');return;}
+    void send({ prompt:text||t('chat.attachPrompt'),attachments:files,depth:caps.depths.includes(depth)?depth:'auto',editId:edit });
+    if(!issue){setInput('');setFiles(files.filter(a=>a.kind==='skill'));setEdit('');}
   };
+  async function addFiles(items:File[],skill=false){
+    if(!items.length||reading)return;
+    if(items.length+files.length>MAX_FILES){showToast(t('chat.size'),'error');return;}
+    setReading(true);try{
+      const added=await Promise.all(items.map(item=>attachment(item,skill)));
+      if(added.some(a=>!supported(a,caps)))throw Error('chat.unsupported');
+      setFiles(old=>[...old,...added].slice(0,MAX_FILES));
+    }catch(e){const key=e instanceof Error&&e.message.startsWith('chat.')?e.message:'chat.fileError';showToast(t(key),'error');}
+    finally{setReading(false);}
+  }
 
   const quickPrompts = [t('ai.quick1'), t('ai.quick2'), t('ai.quick3'), t('ai.quick4')];
 
@@ -97,6 +118,8 @@ export function AIPanel() {
           <div key={message.id} className={`ai-msg ${message.role} ${message.isError ? 'error' : ''}`}>
             <div className="ai-bubble">
               <div className="ai-msg-content">{message.content}</div>
+              {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.kind} · {a.name}</span>)}</div>}
+              {!!message.toolLog?.length && <details><summary>{t('chat.toolLog')} · {message.toolLog.length}</summary><ul>{message.toolLog.map((s,i)=><li key={i}>{s}</li>)}</ul></details>}
               {message.diff && message.diff.length > 0 && (
                 <div className={`ai-diff-card status-${message.status ?? 'pending'}`}>
                   <div className="ai-diff-head">
@@ -110,7 +133,7 @@ export function AIPanel() {
                         className="btn btn-primary btn-xs"
                         onClick={() => {
                           apply(message.id);
-                          showToast(t('ai.applied'), 'success');
+                          if(useAgentStore.getState().messages.find(m=>m.id===message.id)?.status==='applied')showToast(t('ai.applied'), 'success');
                         }}
                       >
                         {t('ai.apply')}
@@ -134,6 +157,12 @@ export function AIPanel() {
                   )}
                 </div>
               )}
+              <div className="message-tools">
+                <button onClick={async()=>{try{await navigator.clipboard.writeText(message.content);showToast(t('chat.copied'),'success');}catch{showToast(t('chat.copyFail'),'error');}}}>{t('chat.copy')}</button>
+                {message.role==='user'&&<><button disabled={busy} onClick={()=>{setEdit(message.id);setInput(message.content);setFiles(message.attachments??[]);textRef.current?.focus();}}>{t('chat.edit')}</button>
+                  <button disabled={busy} onClick={()=>{if(window.confirm(t('chat.confirm'))){remove(message.id,true);setEdit('');setInput(message.content);setFiles(message.attachments??[]);}}}>{t('chat.withdraw')}</button></>}
+                <button disabled={busy} onClick={()=>{remove(message.id);if(edit===message.id)setEdit('');}}>{t('chat.delete')}</button>
+              </div>
             </div>
           </div>
         ))}
@@ -147,11 +176,14 @@ export function AIPanel() {
         )}
       </div>
 
-      <div className="ai-input-area">
+      <div className="studio-composer">
+        {edit&&<div className="edit-banner">{t('chat.branch')} <button className="chat-chip" onClick={()=>{setEdit('');setInput('');setFiles([]);}}>{t('common.cancel')}</button></div>}
+        {!!files.length&&<div className="message-files">{files.map((a,i)=><button className="chat-chip" key={i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{a.kind} · {a.name} ×</button>)}</div>}
         <textarea
+          ref={textRef}
           className="ai-input"
           rows={2}
-          placeholder={t('ai.placeholder')}
+          placeholder={t('chat.hint')}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
@@ -161,13 +193,26 @@ export function AIPanel() {
             }
           }}
         />
-        <div className="ai-input-actions">
+        <div className="composer-models">
+          <label>{t('chat.provider')}<select aria-label={t('chat.provider')} disabled={busy||providerConfig!==personal} value={providerConfig.provider} onChange={e=>{
+            profiles.current.set(personal.provider,personal);const p=PROVIDER_PRESETS.find(p=>p.id===e.target.value)!;
+            setConfig(profiles.current.get(p.id)??{provider:p.id,baseUrl:p.baseUrl,apiKey:'',model:p.model,proxyUrl:''});setDepth('auto');
+          }}>{PROVIDER_PRESETS.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+          <label>{t('chat.depth')}<select aria-label={t('chat.depth')} value={caps.depths.includes(depth)?depth:'auto'} disabled={busy||caps.depths.length===1} onChange={e=>setDepth(e.target.value as Depth)}>{caps.depths.map(d=><option key={d} value={d}>{t('chat.'+d)}</option>)}</select></label>
+          {providerConfig.provider!=='mock'&&<label className="model-id">{t('chat.model')}<input list="studio-model-ids" aria-label={t('chat.model')} disabled={busy||providerConfig!==personal} value={providerConfig.model} onChange={e=>setConfig({...personal,model:e.target.value})}/><datalist id="studio-model-ids">{[...new Set([...(MODEL_CHOICES[personal.provider]??[]),PROVIDER_PRESETS.find(p=>p.id===personal.provider)?.model].filter(Boolean))].map(m=><option key={m} value={m}/>)}</datalist></label>}
+        </div>
+        <div className="composer-tools">
+          <input ref={fileRef} hidden type="file" multiple accept={ACCEPT} onChange={e=>{void addFiles(Array.from(e.target.files??[]));e.target.value='';}}/>
+          <input ref={skillRef} hidden type="file" accept=".md,.txt,.skill,.zip" onChange={e=>{void addFiles(Array.from(e.target.files??[]),true);e.target.value='';}}/>
+          <button className="chat-chip" disabled={busy||reading} onClick={()=>fileRef.current?.click()}>＋ {t('chat.files')}</button>
+          <button className="chat-chip" disabled={busy||reading} onClick={()=>skillRef.current?.click()}>◇ {t('chat.skills')}</button>
+          <VoiceInput disabled={busy||reading} canAudio={caps.media.includes('audio')} onFile={f=>void addFiles([f])} onText={txt=>setInput(s=>[s,txt].filter(Boolean).join(' '))} onError={()=>showToast(t('chat.voiceError'),'error')}/>
           {busy ? (
             <button className="btn btn-ghost btn-sm" onClick={cancel}>
               {t('common.cancel')}
             </button>
           ) : (
-            <button className="btn btn-primary btn-sm" onClick={() => submit()} disabled={!input.trim()}>
+            <button className="btn btn-primary btn-sm" onClick={() => submit()} disabled={reading||(!input.trim()&&!files.length)}>
               {t('ai.send')}
             </button>
           )}

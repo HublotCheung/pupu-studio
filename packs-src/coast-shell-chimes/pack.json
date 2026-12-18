@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-shell-chimes",
+  "name": "Coast / Shell Chimes",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/shell-chimes",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Shell Chimes · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "shell-chimes",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -3.0,
+      "checksum": "30d63f8e58f0e29a8d96eaca2ca7427baa710e45688a94a9335579a55685ab02",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/shell-chimes"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Shell Chimes · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "shell-chimes",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.7279818594104308,
+      "peakDb": -3.18,
+      "checksum": "86271b9b48517353b5c1316e58cb3052339490e3d904e3d910fa110032a50dcc",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/shell-chimes"
+    }
+  ]
+}

@@ -276,6 +276,7 @@ async function readCatalog(): Promise<RegistrySnapshot> {
         const manifest = parsePackManifest(await fetchJson(entry.manifestUrl));
         manifests.push(manifest);
         const jsonItems = manifest.items.filter((item) => jsonTypes.has(item.type));
+        if(!jsonItems.length)return;
         const { definitions } = await fetchJson(assetUrl(manifest.id, 'definitions.json')) as { definitions: Record<string, unknown> };
         for (const item of jsonItems) jsonContents.set(fullAssetId(manifest.id, item.id), definitions[item.id]);
       } catch (err) {

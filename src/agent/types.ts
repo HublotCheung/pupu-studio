@@ -1,5 +1,7 @@
 /* Hublot_Cheung */
 import type { Locale } from '../i18n';
+import type { Depth, MediaKind } from './capabilities';
+export interface Attachment { name:string; kind:MediaKind|'text'|'skill'|'midi'; mime:string; data:string }
 
 export interface ToolSpec {
   name: string;
@@ -19,6 +21,8 @@ export interface AgentMessage {
   toolCallId?: string;
   toolName?: string;
   toolCalls?: ToolCall[];
+  attachments?: Attachment[];
+  replay?: {blocks?:Record<string,unknown>[];reasoning?:string};
 }
 
 export interface ChatRequest {
@@ -27,9 +31,11 @@ export interface ChatRequest {
   tools: ToolSpec[];
   signal?: AbortSignal;
   locale: Locale;
+  depth?: Depth;
 }
 
 export interface ChatResponse {
+  replay?: AgentMessage['replay'];
   text?: string;
   toolCalls: ToolCall[];
 }

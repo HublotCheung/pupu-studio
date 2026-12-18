@@ -4,6 +4,7 @@ import { buildArrangement } from '../core/generators';
 import { makeId } from '../core/id';
 import { PROJECT_VERSION, type Project } from '../core/schema';
 import { createDemoProject, createLofiProject, createEmptyProject, createStyleTemplate, STYLE_TEMPLATES } from '../core/templates';
+import {createDaybreak} from '../core/daybreak';
 import type { TemplateDef } from '../packs/manifest';
 import { getRegistry } from '../packs/registry';
 import { useI18n } from '../i18n/useI18n';
@@ -100,6 +101,9 @@ export function TemplatesModal() {
               </button>
             </div>
             <div className="template-card">
+              <h3>Daybreak Arcade</h3><p className="muted small">124 BPM · D</p>
+              <button className="btn btn-primary btn-sm" onClick={() => applyTemplate(createDaybreak)}>{t('templates.use')}</button>
+            </div><div className="template-card">
               <h3>Lo-fi Demo</h3><p className="muted small">90 BPM · C minor</p>
               <button className="btn btn-primary btn-sm" onClick={() => applyTemplate(createLofiProject)}>{t('templates.use')}</button>
             </div>

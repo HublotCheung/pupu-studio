@@ -54,7 +54,7 @@ export const TOOL_SPECS: ToolSpec[] = [
   },
   {
     name: 'add_track',
-    description: 'Add a new track with an instrument device and preset.',
+    description: 'Create a uniquely named empty track, or return its existing ID. A full arrangement already has Drums, Keys, Bass and Lead; update those tracks instead.',
     parameters: {
       type: 'object',
       properties: {
@@ -467,6 +467,8 @@ export function executeTool(
           'synth.fm': 'builtin:fm-keys',
           'sampler.multi': 'builtin:sampler-keys',
         };
+        const existing=project.tracks.find(t=>t.name.trim().toLowerCase()===args.name.trim().toLowerCase());
+        if(existing)return {project,result:ok(`Track "${existing.name}" exists. Use ${existing.id} for edits.`,{meta:{trackId:existing.id}})};
         project = addTrack(project, {
           name: args.name,
           kind: args.kind,
@@ -664,6 +666,7 @@ export function executeTool(
                 bars: args.bars,
                 bpm: result.bpm,
                 assets: assetNames.join(', '),
+                tracks:project.tracks.map(t=>`${t.name}: ${t.id}`).join('; '),
               },
             },
           ),
@@ -1087,7 +1090,8 @@ export function summarizeProject(project: Project): string {
       mute: t.mute,
       solo: t.solo,
       inserts: t.inserts.map((fx) => fx.device),
-      clips: t.clips.map((c) =>
+      clipCount:t.clips.length,
+      clips: t.clips.slice(0,4).map((c) =>
         c.kind === 'midi'
           ? { id: c.id, kind: c.kind, startBeat: c.startBeat, lengthBeats: c.lengthBeats, notes: c.notes.length }
           : { id: c.id, kind: c.kind, startBeat: c.startBeat, lengthBeats: c.lengthBeats, assetId: c.assetId },

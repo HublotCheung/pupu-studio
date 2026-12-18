@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-glass-buoy",
+  "name": "Coast / Glass Buoys",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/glass-buoy",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Glass Buoys · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "glass-buoy",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.1,
+      "peakDb": -3.14,
+      "checksum": "bdfe8474f0c80c2b5fec7ac360ee7631f025a84756de7a05825203f781e3bf6a",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/glass-buoy"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Glass Buoys · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "glass-buoy",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.2679818594104306,
+      "peakDb": -3.14,
+      "checksum": "450602f90efbbc9eb470838d6d41397a3ed038ec0c3cefbc9b959d18a31a6134",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/glass-buoy"
+    }
+  ]
+}

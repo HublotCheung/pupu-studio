@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-paddle",
+  "name": "Coast / Paddle Splash",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/paddle",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Paddle Splash · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "paddle",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.1499773242630384,
+      "peakDb": -1.63,
+      "checksum": "61332d5917c57296e5c5792949e4da0927fe7973d1b610ee1f562aeeb10f601b",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/paddle"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Paddle Splash · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "paddle",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.2419954648526077,
+      "peakDb": -1.61,
+      "checksum": "a57ba1d34dc5f58d85c2e5eca3331732abc3aebe21facde843f7818f38c96d57",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/paddle"
+    }
+  ]
+}

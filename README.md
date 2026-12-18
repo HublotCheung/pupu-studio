@@ -4,11 +4,11 @@
 
 Arrange a track, edit its notes, and mix it in your browser. Connect your own model to the AI Producer and review its proposed changes before they touch your project. Available in English, Simplified Chinese and Traditional Chinese.
 
-**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Press **Play** to hear **Daybreak Arcade**, the new opening track: 112 bars of upbeat house in D major at 124 BPM (3:37). Nine editable tracks draw on six packs, from sampled electric piano and hand percussion to FM bells, drum breaks and transition effects. Existing sessions reopen as saved. Both Daybreak Arcade and the original Lo-fi Demo are available under **Templates**.
+**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Press **Play** for **Saltwater Postcard**: 80 bars in G major at 114 BPM (2:48), with syncopated congas, steel pan, electric piano and a flute response over a sunny beach groove. Twelve instrument parts, a drum loop lane and twenty original coastal foley packs make up the editable session. Saved projects still open first. Find this track, Daybreak Arcade and the Lo-fi Demo under **Templates**.
 
 ## Inside a session
 
-[Listen to the opening track (MP3)](docs/audio/daybreak-arcade.mp3) · [Compare glass, metal and paper in the running studio](docs/screenshots/studio-finishes.png)
+[Listen to Saltwater Postcard (MP3)](docs/audio/saltwater-postcard.mp3) · [Previous track: Daybreak Arcade](docs/audio/daybreak-arcade.mp3)
 
 [![The eight-bar Lo-fi Demo playing on four tracks. The right panel shows proposed changes from the offline example.](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
 
@@ -59,10 +59,10 @@ Arrange a track, edit its notes, and mix it in your browser. Connect your own mo
 
 ### Asset packs & asset factory
 - Unified `pack.json` / `catalog.json` schema (Zod), checksums, loudness/peak metadata, cover SVG, preview audio, attribution mark enforcement
-- **8 packs, 1,285 assets**:
+- **28 packs, 1,325 assets**:
   - `starter-core` (built-in, 165 assets): 60 one-shots, 12 SFX, 20 loops, 6 IRs, 4 drum kits, 1 multi-sample instrument, 16 MIDI, 30 presets, 12 FX chains, 4 templates
   - 7 downloadable themed packs (160 assets each): `lofi-essentials`, `house-essentials`, `trap-essentials`, `synthwave-essentials`, `cinematic-essentials`, `world-essentials`, `sfx-transitions`
-  - Totals: 186 one-shots, 48 loops, 40 SFX, 20 IRs, 18 drum kits, 22 multi-sample instruments (zones + velocity layers), 247 pack presets, 96 FX chains, 548 MIDI patterns, 60 templates
+  - 20 new coastal foley packs, each with two synthesized takes. Wave breaks, footsteps, birds, shell chimes and harbour bells are sequenced in the opening track. Their `Owned` license and authorship are recorded in each pack.
 - Asset Library UI: pack list with covers, install/uninstall with Cache Storage, search/type filters, audition, one-click use
 - Local Pack import: `.zip` or local folder containing `pack.json` (validated, stored in IndexedDB, marked as local; example: `public/examples/example-local-pack.zip`)
 - Asset factory (`scripts/asset-factory/`): pure TypeScript DSP renders original WAV assets, authored by Pupu Studio and released under CC0-1.0
@@ -70,6 +70,11 @@ Arrange a track, edit its notes, and mix it in your browser. Connect your own mo
 - In-app "Licenses & Credits" page with per-pack license, author, source and item-level tables
 
 ### AI Producer & multi-vendor providers
+- Choose a provider, select or enter a model ID, and set supported reasoning depth in the composer. Unknown deployments use the provider default. The app preserves signed tool responses within a turn and previews edits before applying them.
+- Attach text, Markdown, CSV, JSON, lyrics, MIDI summaries, or a skill (`SKILL.md`, ZIP or `.skill` containing one SKILL.md). Skill instructions remain attached until removed; scripts are never executed. Adapted models accept images, Claude/Gemini also accept PDFs, and Gemini accepts audio or microphone recordings. Other models can use browser dictation where available. Up to four files, 4 MB each; text limit 24,000 characters per file.
+- Copy, edit and resend, withdraw or delete messages. Editing from an earlier turn replaces later conversation; withdrawing affects this local chat, not the provider's records or edits already applied to a project.
+- Troubleshooting: **Settings → AI Model → Test model and tools** runs a two-request check without editing your project. Try the [example beach-arranger skill](docs/skills/beach-arranger/SKILL.md) using **Skill** in the composer.
+- [See a four-track house arrangement produced and applied with a local Qwen3 model](docs/screenshots/ai-arrangement.png).
 - Opening the studio without a configured model brings up **Configure model** or **Explore the studio**. **Got it, don’t remind me again** is remembered locally; it never enables an unconfigured request. You can play or edit the demo immediately.
 - Extensible provider layer with 14 presets:
   - OpenAI-compatible protocol: OpenAI, DeepSeek, Qwen (通义千问), Kimi (Moonshot), Zhipu GLM, Doubao (Volcengine Ark), MiniMax, xAI Grok, Mistral, Ollama (local), custom OpenAI-compatible
@@ -168,7 +173,7 @@ Then set **API proxy URL** in Settings to `http://localhost:8787/api/proxy` (sup
 ```
 pupu-studio/
 ├─ docs/                      # Development prompt handbook
-├─ packs-src/                 # Asset pack sources (8 packs, 1,285 assets)
+├─ packs-src/                 # Asset pack sources, including the 20 coastal foley packs
 ├─ public/                    # 404 fallback, example local pack (packs generated at build time)
 ├─ server/                    # Optional zero-dependency API-key proxy + static server
 ├─ scripts/                   # Asset factory, pack-build, pack-lint, example pack, watermark, deploy
@@ -203,7 +208,7 @@ pupu-studio/
 npm test
 ```
 
-The test suite covers the demo arrangement, sample references, offline rendering boundaries, project edits and undo, generators, presets, audio/MIDI, provider setup, reminder suppression, material preferences, offline agent previews, localization and validation for all eight packs.
+The test suite covers the demo arrangements, sample references, offline rendering, project edits, real-provider protocol fixtures, model-specific controls, localization and pack validation. Use `python3 scripts/beach-sound-library.py` to regenerate the coastal foley.
 
 ## Copyright & license
 

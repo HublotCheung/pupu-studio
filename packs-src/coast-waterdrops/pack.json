@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-waterdrops",
+  "name": "Coast / Dripping Paddle",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/waterdrops",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Dripping Paddle · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "waterdrops",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.7,
+      "peakDb": -2.74,
+      "checksum": "1cc6fff6917b80e652ce1c85081407aa8521ef6309f44acc4c90b874c4fc4583",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/waterdrops"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Dripping Paddle · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "waterdrops",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.8360090702947847,
+      "peakDb": -2.85,
+      "checksum": "041112ff0a83c517e335c89749e65f483526f3f21da5639d4a1c4cd40e8a842b",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/waterdrops"
+    }
+  ]
+}

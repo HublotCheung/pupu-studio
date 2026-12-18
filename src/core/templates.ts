@@ -4,7 +4,7 @@ import { buildArrangement, type StyleId } from './generators';
 import type { Project, Track } from './schema';
 import { PROJECT_VERSION } from './schema';
 import { createMidiClip } from './project';
-export { createDaybreak as createDemoProject } from './daybreak';
+export { createBeach as createDemoProject } from './beach';
 
 function blankTrack(
   name: string,

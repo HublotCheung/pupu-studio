@@ -1,5 +1,7 @@
 /* Hublot_Cheung */
 import type { AgentMessage, ChatProvider, ChatRequest, ChatResponse, ToolCall } from '../types';
+import {endpoint,invalid,media,post,userText} from '../wire';
+import {reasoning} from '../capabilities';
 
 export interface AnthropicConfig {
   baseUrl: string;
@@ -36,9 +38,10 @@ export function toAnthropicMessages(messages: AgentMessage[]): AnthropicMessage[
   for (const message of messages) {
     if (message.role === 'user') {
       flushToolResults();
-      push('user', [{ type: 'text', text: message.content }]);
+      push('user', [{ type: 'text', text: userText(message) },...media(message).map(a=>({type:a.kind==='pdf'?'document':'image',source:{type:'base64',media_type:a.mime,data:a.data}}))]);
     } else if (message.role === 'assistant') {
       flushToolResults();
+      if(message.replay?.blocks){push('assistant',message.replay.blocks);continue;}
       const blocks: unknown[] = [];
       if (message.content.trim()) blocks.push({ type: 'text', text: message.content });
       if (message.toolCalls && message.toolCalls.length > 0) {
@@ -77,16 +80,18 @@ export class AnthropicProvider implements ChatProvider {
     const base = this.config.baseUrl.replace(/\/+$/, '');
     if (!base) throw new Error('Base URL is empty');
     if (!this.config.model.trim()) throw new Error('Model name is empty');
-    const url = `${base}/v1/messages`;
+    const url = endpoint(base,'/v1/messages');
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'anthropic-version': '2023-06-01',
     };
     if (this.config.apiKey.trim()) headers['x-api-key'] = this.config.apiKey.trim();
+    if(this.config.apiKey.trim() && typeof window!=='undefined')headers['anthropic-dangerous-direct-browser-access']='true';
 
     const body = {
       model: this.config.model.trim(),
       max_tokens: 2048,
+      ...reasoning({provider:'anthropic',model:this.config.model},req.depth),
       system: req.system,
       messages: toAnthropicMessages(req.messages),
       tools: req.tools.map((tool) => ({
@@ -96,17 +101,7 @@ export class AnthropicProvider implements ChatProvider {
       })),
     };
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(body),
-      signal: req.signal,
-    });
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      throw new Error(`Claude request failed (${res.status}): ${text.slice(0, 300)}`);
-    }
-    const data = (await res.json()) as {
+    const data = (await post(url,headers,body,req)) as {
       content?: { type?: string; text?: string; id?: string; name?: string; input?: Record<string, unknown> }[];
     };
     let text = '';
@@ -122,6 +117,7 @@ export class AnthropicProvider implements ChatProvider {
         });
       }
     }
-    return { text: text.trim() ? text : undefined, toolCalls };
+    if(!text.trim()&&!toolCalls.length)invalid(req.locale);
+    return { text: text.trim() ? text : undefined, toolCalls,replay:{blocks:data.content} };
   }
 }

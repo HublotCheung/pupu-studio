@@ -4,11 +4,11 @@
 
 在浏览器里编排一首曲子、编辑音符、调整混音。接入自己的大模型后，还可以让 AI 制作人提出修改，先预览差异，再决定是否应用。界面支持简体中文、繁體中文和 English。
 
-**[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 首次进入按播放，即可试听原创开场曲 **《晴日街机 / Daybreak Arcade》**：D 大调，124 BPM，112 小节，约 3 分 37 秒。九条可编辑音轨调用六个素材包，从采样电钢与手打击乐，逐步加入 FM 铃音、切片鼓循环和转场音效。已有工程优先恢复；新曲与下图的经典 Lo-fi 示例均可从「模板」打开。
+**[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 首次进入按播放，即可试听原创海滩曲 **《盐风明信片 / Saltwater Postcard》**：G 大调、114 BPM、80 小节，约 2 分 48 秒。康加鼓的切分节奏衬着钢鼓和电钢，长笛在后半段应答。工程含 12 个乐器声部、鼓循环及 20 个原创海岸拟音包。已有工程优先恢复；新曲、《晴日街机》和经典 Lo-fi 均在「模板」中。
 
 ## 跟着一个工程看制作过程
 
-[试听《晴日街机》完整 MP3](docs/audio/daybreak-arcade.mp3) · [对比工作室实际界面的玻璃、金属与纸面](docs/screenshots/studio-finishes.png)
+[试听《盐风明信片》完整 MP3](docs/audio/saltwater-postcard.mp3) · [上一首：《晴日街机》](docs/audio/daybreak-arcade.mp3)
 
 [![八小节 Lo-fi 工程正在播放，四条音轨与段落对齐，右侧显示离线示例提出的编曲修改](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
 
@@ -59,10 +59,10 @@
 
 ### 素材包与素材工厂
 - 统一的 `pack.json` / `catalog.json` 规范（Zod 校验）、校验和、响度/峰值元数据、SVG 封面、试听预览与署名标识检查
-- **8 个素材包、1285 个资产**：
+- **28 个素材包、1325 个资产**：
   - `starter-core`（内置，165 个资产）：60 个 one-shots、12 个 SFX、20 个 loops、6 个 IR、4 个鼓组、1 个多采样乐器、16 个 MIDI、30 个预设、12 条效果链、4 个模板
   - 7 个可下载主题包（每个 160 个资产）：`lofi-essentials`、`house-essentials`、`trap-essentials`、`synthwave-essentials`、`cinematic-essentials`、`world-essentials`、`sfx-transitions`
-  - 合计：186 个 one-shots、48 个 loops、40 个 SFX、20 个 IR、18 个鼓组、22 个带键区/力度层的多采样乐器、247 个素材包预设、96 条效果链、548 个 MIDI、60 个模板
+  - 20 个海岸拟音包，每包两个原创合成版本。浪涌、沙滩脚步、海鸟、贝壳风铃和港口钟声等均在默认工程中实际使用。各包单独记录 `Owned` 许可与作者。
 - 素材库界面：带封面的 Pack 列表、安装/卸载与 Cache Storage 缓存、搜索/类型筛选、试听、一键使用
 - 本地 Pack 导入：支持包含 `pack.json` 的 `.zip` 或本地目录（校验后存入 IndexedDB 并标记为本地；示例：`public/examples/example-local-pack.zip`）
 - 素材工厂（`scripts/asset-factory/`）：纯 TypeScript DSP 生成自有版权 WAV 素材，作者 Pupu Studio，以 CC0-1.0 发布
@@ -70,6 +70,11 @@
 - 应用内「许可与致谢」页：按 Pack 展示许可证、作者、来源与逐项资产清单
 
 ### AI 制作人与多厂商模型
+- 直接在输入区选服务商、选择或填写模型 ID，并设置模型支持的思考档位。未知部署沿用厂商默认值。连续编曲工具调用保留厂商所需的回传内容，预览工程修改后再应用。
+- 支持文本、Markdown、CSV、JSON、歌词、MIDI 音符摘要，以及技能说明（`SKILL.md` 或含单个 SKILL.md 的 ZIP / `.skill` 包）。技能附在后续请求，直到手动移除，不执行包内脚本。适配的视觉模型可收图片；Claude、Gemini 可收 PDF；Gemini 支持音频文件和录音。其他模型可在浏览器支持时使用听写。每次最多 4 个文件，每个不超过 4 MB，文本每份最多 24,000 字符。
+- 消息可复制、编辑重发、撤回或删除。从较早消息重发会替换后续对话；撤回仅影响本地会话，不会删除服务商记录或回滚已应用的工程修改。
+- 排查连接：在「设置 → AI 模型」点击「测试模型与工具调用」。它发送两轮小请求，不会改工程。可从会话「技能」加载[海岸编曲示例技能](docs/skills/beach-arranger/SKILL.md)。
+- [查看实测截图：本地 Qwen3 通过会话工具生成并应用四轨 House 编曲](docs/screenshots/ai-arrangement.png)。
 - 未配置模型时，打开工作室即弹窗，可直接「配置模型」，也可先试听和手动编辑。「已知晓，不再提醒」保存在本机，只关闭弹窗，不跳过创作请求的配置检查。
 - 可扩展 Provider 适配层，内置 14 个厂商预设：
   - OpenAI 兼容协议：OpenAI、DeepSeek、通义千问 Qwen、Kimi（Moonshot）、智谱 GLM、豆包（火山方舟）、MiniMax、xAI Grok、Mistral、Ollama（本地）、自定义 OpenAI 兼容
@@ -168,7 +173,7 @@ node server/proxy.mjs
 ```
 pupu-studio/
 ├─ docs/                      # 开发提示词手册
-├─ packs-src/                 # 素材包源文件（8 个 Pack、1285 个资产）
+├─ packs-src/                 # 素材包源文件，含 20 个海岸拟音包
 ├─ public/                    # 404 回退页、本地 Pack 示例（packs 在构建时生成）
 ├─ server/                    # 可选零依赖 API Key 代理 + 静态服务器
 ├─ scripts/                   # 素材工厂、pack-build、pack-lint、示例包、水印、部署
@@ -203,7 +208,7 @@ pupu-studio/
 npm test
 ```
 
-测试覆盖示范曲段落与素材引用、长曲离线渲染的片段边界、工程编辑与撤销、生成器与预设、音频及 MIDI、模型配置、关闭提醒后的拦截、材质偏好、离线示例、三语词典及全部 8 个素材包的校验。
+测试覆盖示范曲段落与素材引用、长曲渲染、工程修改、模型原生协议与思考参数、三语词典和全部素材包。运行 `python3 scripts/beach-sound-library.py` 可重新生成海岸拟音系列。
 
 ## 版权与许可
 

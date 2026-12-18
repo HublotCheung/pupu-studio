@@ -534,7 +534,7 @@ export function computeDiff(before: Project, after: Project): DiffEntry[] {
       }
       continue;
     }
-    if (prev.instrument.preset !== track.instrument.preset || prev.instrument.device !== track.instrument.device) {
+    if (JSON.stringify(prev.instrument) !== JSON.stringify(track.instrument)) {
       entries.push({
         kind: 'track',
         key: 'preset',
@@ -551,6 +551,7 @@ export function computeDiff(before: Project, after: Project): DiffEntry[] {
     if (prev.mute !== track.mute) {
       entries.push({ kind: 'track', key: track.mute ? 'muted' : 'unmuted', params: { track: track.name } });
     }
+    if(prev.solo!==track.solo)entries.push({kind:'track',key:track.solo?'soloOn':'soloOff',params:{track:track.name}});
     if (prev.pan !== track.pan) {
       entries.push({
         kind: 'track',
@@ -581,11 +582,11 @@ export function computeDiff(before: Project, after: Project): DiffEntry[] {
         continue;
       }
       if (clip.kind === 'midi' && prevClip.kind === 'midi') {
-        if (clip.notes.length !== prevClip.notes.length) {
+        if (JSON.stringify(clip.notes) !== JSON.stringify(prevClip.notes)) {
           entries.push({
             kind: 'notes',
             key: 'updated',
-            params: { track: track.name, count: clip.notes.length - prevClip.notes.length },
+            params: { track: track.name, count: clip.notes.length },
           });
         }
       }

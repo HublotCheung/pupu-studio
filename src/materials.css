@@ -30,7 +30,8 @@
   --glass-footer: var(--surface-2);
 }
 :root[data-material='metal'] {
-  --finish-grain: var(--metal-lines), linear-gradient(103deg, #4f606c46, #fff6 16%, #68788540 36%, #f2f9ff60 49%, #929fa82d 56%, #4f5c6b49 78%, #ffffff42);
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009 .68' numOctaves='2' seed='17'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.36'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M0 0h1600v1000H0z'/%3E%3C/svg%3E") center / 100vw 100vh fixed no-repeat;
+  --finish-grain: var(--brush), linear-gradient(104deg,#47536028,transparent 20%,#ffffff48 38%,#61717e30 61%,transparent 84%) center / 100vw 100vh fixed no-repeat;
   --finish-rim: inset 0 1px 0 #ffffffad, inset 0 -1px 0 #34465468;
 }
 :root[data-material='paper'] {
@@ -120,6 +121,27 @@ html[data-material='glass'] .model-reminder::backdrop { backdrop-filter: blur(5p
 .reminder-choice { display: flex; align-items: center; gap: 7px; color: var(--text-2); cursor: pointer; }
 .reminder-choice input { accent-color: var(--accent); }
 .model-reminder .settings-actions-row { margin-top: 20px; justify-content: flex-end; }
+:root[data-material] { --muted:color-mix(in srgb,var(--text) 92%,var(--surface)); --muted-2:color-mix(in srgb,var(--text) 89%,var(--surface)); }
+:root:is([data-theme='dark'],[data-theme='midnight'])[data-material='paper'] { --glass-panel:var(--surface); --finish-grain:linear-gradient(#0a09084d,#0a09084d),var(--paper-fibers),var(--paper-grain); }
+:root:is([data-theme='dark'],[data-theme='midnight'])[data-material='glass'] { --glass-panel:color-mix(in srgb,var(--surface) 74%,transparent); --finish-grain:var(--frost),linear-gradient(138deg,#ffffff16,transparent 44%); }
+.studio-composer { border-top:1px solid var(--border-strong); padding:10px; display:grid; gap:8px; background:var(--surface); color:var(--text); flex:none; }
+.studio-composer .ai-input { width:100%;resize:vertical;min-height:51px;max-height:120px; }
+.studio-composer ::placeholder { color:var(--muted);opacity:1; }
+.composer-models { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5px 8px; }
+.composer-models label { display:grid;gap:2px;font-size:10px;font-weight:650;color:var(--muted); }
+.composer-models select,.composer-models input { min-width:0;width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong);border-radius:6px;padding:3px 5px;font:inherit;font-size:12px; }
+.composer-models .model-id { grid-column:1/-1; display:flex;align-items:center;gap:7px;white-space:nowrap; }
+.composer-tools,.message-tools,.message-files { display:flex;align-items:center;gap:4px;flex-wrap:wrap; }
+.composer-tools>.btn:last-child { margin-inline-start:auto; }
+.message-tools { margin-top:6px; }
+.chat-chip,.message-tools button { appearance:none;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:4px 6px;font:inherit;font-size:11px;cursor:pointer; }
+.chat-chip:disabled,.message-tools button:disabled { opacity:.6;cursor:default; }
+.message-files { margin:3px 0;overflow-wrap:anywhere;font-size:11px; }
+.message-files span { background:var(--surface);padding:2px 5px;border-radius:5px;color:var(--text); }
+.edit-banner { font-size:12px;color:var(--text); }
+[data-material] .ai-msg.user .ai-bubble { color:var(--text);background:color-mix(in srgb,var(--accent) 15%,var(--surface));border:1px solid var(--border); }
+[data-material] .btn-primary { background:color-mix(in srgb,var(--accent) 70%,#10141d);color:white; }
+[data-material] .ai-msg.error .ai-bubble { color:var(--text);background:var(--surface);border-inline-start:3px solid var(--danger); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root[data-material='glass'] { --glass-panel: var(--bg-soft); --glass-strong: var(--surface); }
 }

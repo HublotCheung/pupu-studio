@@ -4,16 +4,21 @@ import { cloneProject, computeDiff, type DiffEntry } from '../core/project';
 import type { Project } from '../core/schema';
 import { buildSystemPrompt } from './prompts';
 import { executeTool, TOOL_SPECS } from './tools';
-import type { AgentMessage, ChatProvider } from './types';
+import type { AgentMessage, Attachment, ChatProvider } from './types';
+import type { Depth } from './capabilities';
+import {translate} from '../i18n';
 
 export interface RunnerHistoryMessage {
   role: 'user' | 'assistant';
   content: string;
+  attachments?:Attachment[];
 }
 
 export interface RunnerInput {
   project: Project;
   userText: string;
+  attachments?: Attachment[];
+  depth?: Depth;
   history: RunnerHistoryMessage[];
   provider: ChatProvider;
   locale: Locale;
@@ -36,11 +41,14 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
   const messages: AgentMessage[] = history.map((message) => ({
     role: message.role,
     content: message.content,
+    attachments: message.attachments,
   }));
-  messages.push({ role: 'user', content: userText });
+  messages.push({ role: 'user', content: userText, attachments:input.attachments });
 
   let finalText = '';
-  for (let round = 0; round < MAX_ROUNDS; round += 1) {
+  let finished=false;
+  let toolCount=0;
+  turn: for (let round = 0; round < MAX_ROUNDS; round += 1) {
     const system = buildSystemPrompt(locale, draft);
     const response = await provider.chat({
       system,
@@ -48,15 +56,19 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
       tools: TOOL_SPECS,
       signal,
       locale,
+      depth: input.depth,
     });
 
+    if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
     if (response.toolCalls.length > 0) {
       messages.push({
         role: 'assistant',
         content: response.text ?? '',
         toolCalls: response.toolCalls,
+        replay: response.replay,
       });
       for (const toolCall of response.toolCalls) {
+        if(++toolCount>15)break turn;
         const { project: nextProject, result } = executeTool(toolCall.name, toolCall.arguments, draft);
         draft = nextProject;
         toolLog.push(result.summary);
@@ -72,12 +84,12 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
     }
 
     finalText = response.text ?? '';
+    finished=true;
     break;
   }
 
   const diff = computeDiff(project, draft);
-  if (!finalText.trim()) {
-    finalText = diff.length > 0 ? `Applied ${diff.length} change(s).` : 'No changes.';
-  }
+  if(!finished)finalText=translate(locale,'chat.limit');
+  else if (!finalText.trim())finalText=translate(locale,diff.length?'chat.preview':'chat.noChanges');
   return { finalText, draft, diff, toolLog };
 }

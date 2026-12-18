@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 /** Encode an AudioBuffer to a PCM WAV Blob (16-bit or 24-bit). */
 export function encodeWav(buffer: AudioBuffer, bitDepth: 16 | 24 = 16): Blob {
   const numChannels = buffer.numberOfChannels;

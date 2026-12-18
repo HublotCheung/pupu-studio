@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { Locale } from '../i18n';
 import type { Project } from '../core/schema';
 import { summarizeProject } from './tools';

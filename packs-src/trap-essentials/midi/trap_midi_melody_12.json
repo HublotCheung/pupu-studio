@@ -1,0 +1,82 @@
+{
+  "id": "trap_midi_melody_12",
+  "name": "Trap Melody 12",
+  "bars": 2,
+  "bpm": 140,
+  "key": "Fm",
+  "notes": [
+    {
+      "pitch": 84,
+      "startBeat": 0.75,
+      "durationBeats": 0.65,
+      "velocity": 0.71
+    },
+    {
+      "pitch": 84,
+      "startBeat": 1.5,
+      "durationBeats": 0.35,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 84,
+      "startBeat": 2,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 84,
+      "startBeat": 2.75,
+      "durationBeats": 0.65,
+      "velocity": 0.83
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.75,
+      "durationBeats": 0.65,
+      "velocity": 0.78
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4,
+      "durationBeats": 0.35,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 77,
+      "startBeat": 4.75,
+      "durationBeats": 0.65,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5.5,
+      "durationBeats": 0.65,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 77,
+      "startBeat": 6,
+      "durationBeats": 0.65,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6.75,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 77,
+      "startBeat": 7.25,
+      "durationBeats": 0.35,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 73,
+      "startBeat": 7.75,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

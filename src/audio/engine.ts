@@ -1,7 +1,9 @@
+/* Hublot_Cheung */
 import * as Tone from 'tone';
+import { resolvePreset } from '../core/presets';
 import type { Project, Track } from '../core/schema';
-import { beatsToSeconds, secondsToBeats } from '../core/theory';
-import { getAssetById } from '../packs/registry';
+import { beatsToSeconds, midiToFreq, secondsToBeats } from '../core/theory';
+import { getAssetById, getRegistry } from '../packs/registry';
 import {
   buildEffectChain,
   collectAssetIds,
@@ -11,6 +13,7 @@ import {
   type InstrumentNode,
 } from './devices';
 import { ensureProjectBuffers } from './loader';
+import { stretchAudioBuffer } from './stretch';
 
 interface AudioClipPlayback {
   trackId: string;
@@ -20,17 +23,22 @@ interface AudioClipPlayback {
   offsetBeat: number;
   lengthBeats: number;
   loop: boolean;
+  timeScale: number;
+}
+
+interface TrackParamTargets {
+  panVol: Tone.PanVol;
+  sendGains: Map<string, Tone.Gain>;
 }
 
 interface BuiltGraph {
   instruments: Map<string, InstrumentNode>;
   audioClips: AudioClipPlayback[];
+  trackParams: Map<string, TrackParamTargets>;
   dispose: () => void;
 }
 
-interface BuildResult {
-  graph: BuiltGraph;
-}
+let masterMeter: Tone.Meter | null = null;
 
 function isTrackAudible(track: Track, anySolo: boolean): boolean {
   if (track.mute) return false;
@@ -38,10 +46,15 @@ function isTrackAudible(track: Track, anySolo: boolean): boolean {
   return true;
 }
 
-function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
+function buildGraph(
+  project: Project,
+  ctx: DeviceContext,
+  options: { metering?: boolean } = {},
+): BuiltGraph {
   const disposables: (() => void)[] = [];
   const instruments = new Map<string, InstrumentNode>();
   const audioClips: AudioClipPlayback[] = [];
+  const trackParams = new Map<string, TrackParamTargets>();
 
   const masterGain = new Tone.Gain(project.master.volume);
   const masterChain = buildEffectChain(project.master.inserts, ctx);
@@ -54,6 +67,20 @@ function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
     () => masterChain.dispose(),
     () => masterGain.dispose(),
   );
+
+  if (options.metering) {
+    const meter = new Tone.Meter();
+    limiter.connect(meter);
+    masterMeter = meter;
+    disposables.push(() => {
+      try {
+        meter.dispose();
+      } catch {
+        // ignore
+      }
+      if (masterMeter === meter) masterMeter = null;
+    });
+  }
 
   // Buses (send/return)
   const busInputs = new Map<string, Tone.Gain>();
@@ -72,6 +99,7 @@ function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
   }
 
   const anySolo = project.tracks.some((t) => t.solo);
+  const rawContext = Tone.getContext().rawContext as BaseAudioContext;
 
   for (const track of project.tracks) {
     if (!isTrackAudible(track, anySolo)) continue;
@@ -87,14 +115,17 @@ function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
     disposables.push(() => panVol.dispose(), () => insertChain.dispose(), () => trackInput.dispose());
 
     // sends
+    const sendGains = new Map<string, Tone.Gain>();
     for (const send of track.sends) {
       const busInput = busInputs.get(send.busId);
       if (!busInput) continue;
       const sendGain = new Tone.Gain(send.level);
       panVol.connect(sendGain);
       sendGain.connect(busInput);
+      sendGains.set(send.busId, sendGain);
       disposables.push(() => sendGain.dispose());
     }
+    trackParams.set(track.id, { panVol, sendGains });
 
     const instrument = createInstrumentForTrack(track, ctx);
     instrument.output.connect(trackInput);
@@ -106,17 +137,26 @@ function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
       if (clip.kind !== 'audio') continue;
       const buffer = ctx.buffers.get(clip.assetId);
       if (!buffer) continue;
-      const player = new Tone.Player(new Tone.ToneAudioBuffer(buffer));
+      const meta = getAssetById(clip.assetId)?.item;
+      const assetBpm = meta?.type === 'loop' ? meta.bpm : undefined;
+      const pitchRate = Math.pow(2, clip.pitchSemitones / 12);
+      const timelineDuration = assetBpm ? buffer.duration * (assetBpm / project.bpm) : buffer.duration;
+      const targetBufferDuration = timelineDuration * pitchRate;
+      let playBuffer = buffer;
+      if (Math.abs(targetBufferDuration - buffer.duration) > 0.002) {
+        playBuffer = stretchAudioBuffer(buffer, targetBufferDuration, rawContext);
+      }
+      const timeScale = playBuffer.duration / timelineDuration;
+
+      const player = new Tone.Player(new Tone.ToneAudioBuffer(playBuffer));
       player.loop = clip.loop;
       player.fadeIn = beatsToSeconds(clip.fadeInBeats, project.bpm);
       player.fadeOut = beatsToSeconds(clip.fadeOutBeats, project.bpm);
       player.volume.value = Tone.gainToDb(Math.max(0.0001, clip.gain));
-      const meta = getAssetById(clip.assetId)?.item;
-      const bpmRatio = meta?.bpm && meta.type === 'loop' ? project.bpm / meta.bpm : 1;
-      player.playbackRate = Math.pow(2, clip.pitchSemitones / 12) * bpmRatio;
+      player.playbackRate = pitchRate;
       if (clip.loop) {
         player.loopStart = 0;
-        player.loopEnd = buffer.duration;
+        player.loopEnd = playBuffer.duration;
       }
       player.connect(trackInput);
       audioClips.push({
@@ -127,6 +167,7 @@ function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
         offsetBeat: clip.offsetBeat,
         lengthBeats: clip.lengthBeats,
         loop: clip.loop,
+        timeScale,
       });
       disposables.push(() => player.dispose());
     }
@@ -135,6 +176,7 @@ function buildGraph(project: Project, ctx: DeviceContext): BuiltGraph {
   return {
     instruments,
     audioClips,
+    trackParams,
     dispose() {
       for (const dispose of disposables.reverse()) {
         try {
@@ -151,6 +193,58 @@ interface ScheduleOptions {
   loop: boolean;
   metronome: boolean;
   metronomeTarget?: Tone.ToneAudioNode;
+}
+
+interface AutomationParamLike {
+  setValueAtTime(value: number, time: number): unknown;
+  linearRampToValueAtTime(value: number, endTime: number): unknown;
+}
+
+function scheduleAutomation(
+  project: Project,
+  graph: BuiltGraph,
+  transport: ReturnType<typeof Tone.getTransport>,
+): void {
+  for (const lane of project.automation) {
+    const target = graph.trackParams.get(lane.target.trackId);
+    if (!target || lane.points.length === 0) continue;
+    let param: AutomationParamLike | undefined;
+    let mapValue: (value: number) => number = (v) => v;
+    if (lane.target.param === 'volume') {
+      param = target.panVol.volume as unknown as AutomationParamLike;
+      mapValue = (value) => Tone.gainToDb(Math.max(0.0001, value));
+    } else if (lane.target.param === 'pan') {
+      param = target.panVol.pan as unknown as AutomationParamLike;
+      mapValue = (value) => value * 2 - 1;
+    } else if (lane.target.param.startsWith('send:')) {
+      const busId = lane.target.param.slice('send:'.length);
+      const sendGain = target.sendGains.get(busId);
+      if (!sendGain) continue;
+      param = sendGain.gain as unknown as AutomationParamLike;
+      mapValue = (value) => value;
+    }
+    if (!param) continue;
+    const activeParam = param;
+    const points = [...lane.points].sort((a, b) => a.beat - b.beat);
+    transport.schedule((scheduledTime) => {
+      activeParam.setValueAtTime(mapValue(points[0].value), scheduledTime);
+    }, 0);
+    for (let i = 0; i < points.length; i += 1) {
+      const point = points[i];
+      const next = points[i + 1];
+      const time = beatsToSeconds(point.beat, project.bpm);
+      transport.schedule((scheduledTime) => {
+        activeParam.setValueAtTime(mapValue(point.value), scheduledTime);
+        if (next) {
+          const nextTime = beatsToSeconds(next.beat, project.bpm);
+          activeParam.linearRampToValueAtTime(
+            mapValue(next.value),
+            scheduledTime + Math.max(0.01, nextTime - time),
+          );
+        }
+      }, time);
+    }
+  }
 }
 
 function scheduleProject(
@@ -181,8 +275,8 @@ function scheduleProject(
 
   for (const playback of graph.audioClips) {
     const time = beatsToSeconds(playback.startBeat, bpm);
-    const offset = beatsToSeconds(playback.offsetBeat, bpm);
-    const duration = beatsToSeconds(playback.lengthBeats, bpm);
+    const offset = beatsToSeconds(playback.offsetBeat, bpm) * playback.timeScale;
+    const duration = beatsToSeconds(playback.lengthBeats, bpm) * playback.timeScale;
     transport.schedule((scheduledTime) => {
       try {
         if (playback.loop) {
@@ -195,6 +289,8 @@ function scheduleProject(
       }
     }, time);
   }
+
+  scheduleAutomation(project, graph, transport);
 
   if (options.metronome) {
     const click = new Tone.Synth({
@@ -244,7 +340,7 @@ export async function startPlayback(
   stopPlayback();
   const assetIds = collectAssetIds(project);
   const buffers = await ensureProjectBuffers(assetIds);
-  const ctx = createDeviceContext(buffers);
+  const ctx = createDeviceContext(buffers, project.bpm);
 
   const transport = Tone.getTransport();
   transport.stop();
@@ -252,7 +348,7 @@ export async function startPlayback(
   transport.seconds = 0;
   transport.bpm.value = project.bpm;
 
-  const graph = buildGraph(project, ctx);
+  const graph = buildGraph(project, ctx, { metering: true });
   scheduleProject(project, graph, transport, {
     loop: options.loop,
     metronome: options.metronome,
@@ -300,6 +396,16 @@ export function getPlaybackBeats(project: Project): number {
   }
 }
 
+export function getMasterLevelDb(): number {
+  if (!masterMeter) return -Infinity;
+  try {
+    const value = masterMeter.getValue();
+    return typeof value === 'number' ? value : value[0] ?? -Infinity;
+  } catch {
+    return -Infinity;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Offline rendering
 // ---------------------------------------------------------------------------
@@ -310,14 +416,14 @@ export async function renderProject(
 ): Promise<AudioBuffer> {
   const assetIds = collectAssetIds(project);
   const buffers = await ensureProjectBuffers(assetIds);
-  const ctx = createDeviceContext(buffers);
+  const ctx = createDeviceContext(buffers, project.bpm);
   const totalSeconds = beatsToSeconds(project.lengthBeats, project.bpm);
   const tailSeconds = 2;
   const duration = totalSeconds + tailSeconds;
 
   const toneBuffer = await Tone.Offline(
     ({ transport }) => {
-      const graph = buildGraph(project, ctx);
+      const graph = buildGraph(project, ctx, { metering: false });
       scheduleProject(project, graph, transport, { loop: false, metronome: false });
       transport.bpm.value = project.bpm;
       transport.loop = false;
@@ -331,4 +437,80 @@ export async function renderProject(
   const audioBuffer = toneBuffer.get();
   if (!audioBuffer) throw new Error('Offline render produced no audio buffer');
   return audioBuffer;
+}
+
+export interface RenderedStem {
+  trackId: string;
+  name: string;
+  buffer: AudioBuffer;
+}
+
+export async function renderTrackStems(project: Project): Promise<RenderedStem[]> {
+  const stems: RenderedStem[] = [];
+  for (const track of project.tracks) {
+    const stemProject: Project = {
+      ...project,
+      tracks: [track],
+      buses: [],
+      automation: project.automation.filter((lane) => lane.target.trackId === track.id),
+      master: { volume: project.master.volume, inserts: [] },
+    };
+    const buffer = await renderProject(stemProject);
+    stems.push({ trackId: track.id, name: track.name, buffer });
+  }
+  return stems;
+}
+
+// ---------------------------------------------------------------------------
+// Live MIDI keyboard input preview
+// ---------------------------------------------------------------------------
+
+let liveSynth: Tone.PolySynth | null = null;
+let liveTrackId: string | null = null;
+
+export async function liveNoteOn(
+  project: Project,
+  trackId: string | null,
+  midi: number,
+  velocity: number,
+): Promise<void> {
+  await Tone.start();
+  const track = project.tracks.find((t) => t.id === trackId) ?? project.tracks[0];
+  if (!liveSynth || liveTrackId !== track?.id) {
+    liveSynth?.dispose();
+    const preset = resolvePreset(track?.instrument.preset, getRegistry()?.presets ?? []);
+    const params = preset?.params ?? {};
+    const synth = new Tone.PolySynth(Tone.MonoSynth, {
+      oscillator: { type: 'sawtooth' },
+      filter: {
+        type: 'lowpass',
+        frequency: Number(params.cutoff ?? 2600),
+        Q: Number(params.resonance ?? 1.2),
+      },
+      envelope: {
+        attack: Number(params.attack ?? 0.01),
+        decay: Number(params.decay ?? 0.25),
+        sustain: Number(params.sustain ?? 0.55),
+        release: Number(params.release ?? 0.4),
+      },
+    });
+    synth.volume.value = -6;
+    synth.toDestination();
+    liveSynth = synth;
+    liveTrackId = track?.id ?? null;
+  }
+  try {
+    liveSynth.triggerAttack(midiToFreq(midi), Tone.now(), Math.max(0.05, Math.min(1, velocity)));
+  } catch {
+    // ignore duplicate attacks
+  }
+}
+
+export function liveNoteOff(midi: number): void {
+  if (!liveSynth) return;
+  try {
+    liveSynth.triggerRelease(midiToFreq(midi), Tone.now());
+  } catch {
+    // ignore
+  }
 }

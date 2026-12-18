@@ -158,17 +158,38 @@ export function durationSec(audio: AudioData): number {
   return audio.channels[0].length / audio.sampleRate;
 }
 
-/** Write a 16-bit PCM WAV file. */
+export const WATERMARK = 'Hublot_Cheung';
+
+/** Write a 16-bit PCM WAV file with a LIST/INFO comment watermark chunk. */
 export function writeWav(filePath: string, audio: AudioData): void {
   const numChannels = audio.channels.length;
   const sampleRate = audio.sampleRate;
   const length = audio.channels[0].length;
   const blockAlign = numChannels * 2;
   const dataSize = length * blockAlign;
-  const buffer = Buffer.alloc(44 + dataSize);
+
+  const commentText = Buffer.from(`${WATERMARK}\0`, 'utf8');
+  const commentPad = commentText.length % 2 === 0 ? 0 : 1;
+  const infoBody = Buffer.concat([
+    Buffer.from('INFO', 'ascii'),
+    Buffer.from('ICMT', 'ascii'),
+    Buffer.alloc(4),
+    commentText,
+    Buffer.alloc(commentPad),
+  ]);
+  infoBody.writeUInt32LE(commentText.length, 8);
+  const listChunk = Buffer.concat([
+    Buffer.from('LIST', 'ascii'),
+    Buffer.alloc(4),
+    infoBody,
+  ]);
+  listChunk.writeUInt32LE(infoBody.length, 4);
+
+  const totalSize = 12 + 24 + listChunk.length + 8 + dataSize;
+  const buffer = Buffer.alloc(totalSize);
 
   buffer.write('RIFF', 0);
-  buffer.writeUInt32LE(36 + dataSize, 4);
+  buffer.writeUInt32LE(totalSize - 8, 4);
   buffer.write('WAVE', 8);
   buffer.write('fmt ', 12);
   buffer.writeUInt32LE(16, 16);
@@ -178,10 +199,13 @@ export function writeWav(filePath: string, audio: AudioData): void {
   buffer.writeUInt32LE(sampleRate * blockAlign, 28);
   buffer.writeUInt16LE(blockAlign, 32);
   buffer.writeUInt16LE(16, 34);
-  buffer.write('data', 36);
-  buffer.writeUInt32LE(dataSize, 40);
+  let offset = 36;
+  listChunk.copy(buffer, offset);
+  offset += listChunk.length;
+  buffer.write('data', offset);
+  buffer.writeUInt32LE(dataSize, offset + 4);
+  offset += 8;
 
-  let offset = 44;
   for (let i = 0; i < length; i += 1) {
     for (let ch = 0; ch < numChannels; ch += 1) {
       const sample = Math.max(-1, Math.min(1, audio.channels[ch][i]));

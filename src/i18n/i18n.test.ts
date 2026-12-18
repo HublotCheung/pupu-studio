@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { describe, expect, it } from 'vitest';
 import { DICTIONARIES, LOCALES, translate } from './index';
 

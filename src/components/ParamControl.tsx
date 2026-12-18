@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { ParamSpec } from '../core/devices';
 import type { ParamValue } from '../core/schema';
 import { useI18n } from '../i18n/useI18n';

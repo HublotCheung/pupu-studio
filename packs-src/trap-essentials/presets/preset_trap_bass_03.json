@@ -1,0 +1,27 @@
+{
+  "id": "preset_trap_bass_03",
+  "name": "Trap Bass 03",
+  "device": "synth.subtractive",
+  "category": "bass",
+  "tags": [
+    "trap",
+    "bass",
+    "bass"
+  ],
+  "params": {
+    "osc1": "square",
+    "osc2": "sine",
+    "detune": 6,
+    "cutoff": 1500,
+    "resonance": 1.55,
+    "attack": 0.01,
+    "decay": 0.36,
+    "sustain": 0.65,
+    "release": 0.45,
+    "envAmount": 1760,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

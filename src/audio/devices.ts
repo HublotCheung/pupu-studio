@@ -1,25 +1,30 @@
+/* Hublot_Cheung */
 import * as Tone from 'tone';
 import { defaultParams, mergeParams } from '../core/devices';
 import { resolvePreset, type Preset } from '../core/presets';
 import type { EffectSlot, ParamValue, Track } from '../core/schema';
 import { midiToFreq, noteNameToMidi } from '../core/theory';
-import type { DrumKitDef, FxChainDef } from '../packs/manifest';
-import { getDrumKit, getFxChain, getRegistry } from '../packs/registry';
+import type { DrumKitDef, FxChainDef, InstrumentDef } from '../packs/manifest';
+import { getDrumKit, getFxChain, getInstrumentDef, getRegistry } from '../packs/registry';
 
 export interface DeviceContext {
   buffers: Map<string, AudioBuffer>;
+  bpm: number;
   resolvePreset: (id: string | undefined) => Preset | undefined;
   resolveKit: (id: string | undefined) => DrumKitDef | undefined;
   resolveChain: (id: string | undefined) => FxChainDef | undefined;
+  resolveInstrument: (id: string | undefined) => InstrumentDef | undefined;
 }
 
-export function createDeviceContext(buffers: Map<string, AudioBuffer>): DeviceContext {
+export function createDeviceContext(buffers: Map<string, AudioBuffer>, bpm = 120): DeviceContext {
   const packPresets = getRegistry()?.presets ?? [];
   return {
     buffers,
+    bpm,
     resolvePreset: (id) => resolvePreset(id, packPresets),
     resolveKit: (id) => (id && !id.startsWith('builtin:') ? getDrumKit(id) : undefined),
     resolveChain: (id) => (id ? getFxChain(id) : undefined),
+    resolveInstrument: (id) => (id ? getInstrumentDef(id) : undefined),
   };
 }
 
@@ -249,6 +254,77 @@ function createFmSynth(params: Record<string, ParamValue>): InstrumentNode {
 
 function createMultiSampler(params: Record<string, ParamValue>, ctx: DeviceContext): InstrumentNode {
   const output = new Tone.Gain(Number(params.volume ?? 0.9));
+  const instrumentId = String(params.instrumentId ?? '');
+  const instrument = ctx.resolveInstrument(instrumentId);
+  const zones =
+    instrument?.zones && instrument.zones.length > 0
+      ? instrument.zones
+      : instrument
+        ? [
+            {
+              sampleAssetId: instrument.sampleAssetId,
+              rootNote: instrument.rootNote,
+              lowNote: 0,
+              highNote: 127,
+              velocityLow: 0,
+              velocityHigh: 127,
+            },
+          ]
+        : [];
+
+  if (zones.length > 0) {
+    const zonePools = zones
+      .map((zone) => {
+        const zoneBuffer = ctx.buffers.get(zone.sampleAssetId);
+        if (!zoneBuffer) return null;
+        const players: Tone.Player[] = [];
+        for (let i = 0; i < 2; i += 1) {
+          const player = new Tone.Player(new Tone.ToneAudioBuffer(zoneBuffer));
+          player.connect(output);
+          players.push(player);
+        }
+        return { zone, players, index: 0 };
+      })
+      .filter((pool): pool is NonNullable<typeof pool> => pool !== null);
+
+    if (zonePools.length > 0) {
+      return {
+        output,
+        trigger(pitch, velocity, time, durationSec) {
+          const midi = pitchToMidi(pitch);
+          const vel = Math.round(Math.max(0, Math.min(1, velocity)) * 127);
+          let pool =
+            zonePools.find(
+              (candidate) =>
+                midi >= candidate.zone.lowNote &&
+                midi <= candidate.zone.highNote &&
+                vel >= candidate.zone.velocityLow &&
+                vel <= candidate.zone.velocityHigh,
+            ) ?? zonePools.find((candidate) => midi >= candidate.zone.lowNote && midi <= candidate.zone.highNote);
+          if (!pool) {
+            pool = zonePools.reduce((best, current) =>
+              Math.abs(current.zone.rootNote - midi) < Math.abs(best.zone.rootNote - midi) ? current : best,
+            );
+          }
+          const rate = Math.pow(2, (midi - pool.zone.rootNote) / 12);
+          const player = pool.players[pool.index % pool.players.length];
+          pool.index += 1;
+          try {
+            player.playbackRate = Math.max(0.25, Math.min(4, rate));
+            player.volume.value = Tone.gainToDb(Math.max(0.05, Math.min(1, velocity)));
+            player.start(time, 0, Math.max(0.05, durationSec + 0.4));
+          } catch {
+            // ignore scheduling conflicts
+          }
+        },
+        dispose() {
+          zonePools.forEach((pool) => pool.players.forEach((p) => p.dispose()));
+          output.dispose();
+        },
+      };
+    }
+  }
+
   const sampleId = String(params.sampleAssetId ?? '');
   const buffer = sampleId ? ctx.buffers.get(sampleId) : undefined;
   const rootNote = Number(params.rootNote ?? 60);
@@ -494,6 +570,69 @@ export function createEffectNode(slot: EffectSlot, ctx: DeviceContext): EffectNo
       });
       return wrapWetEffect(node);
     }
+    case 'fx.gate': {
+      const node = new Tone.Gate({
+        threshold: Number(params.threshold ?? -35),
+        smoothing: Number(params.smoothing ?? 0.1),
+      });
+      return wrapWetEffect(node);
+    }
+    case 'fx.flanger': {
+      const node = new Tone.Chorus({
+        frequency: Number(params.frequency ?? 0.8),
+        delayTime: Number(params.delayTime ?? 2.5),
+        depth: Number(params.depth ?? 0.6),
+        feedback: Number(params.feedback ?? 0.3),
+        wet: Number(params.wet ?? 0.5),
+      }).start();
+      return wrapWetEffect(node);
+    }
+    case 'fx.autofilter': {
+      const node = new Tone.AutoFilter({
+        frequency: Number(params.frequency ?? 1.5),
+        baseFrequency: Number(params.baseFrequency ?? 300),
+        octaves: Number(params.octaves ?? 2.5),
+        depth: Number(params.depth ?? 0.6),
+        wet: Number(params.wet ?? 0.7),
+      }).start();
+      return wrapWetEffect(node);
+    }
+    case 'fx.sidechain': {
+      const depth = Math.max(0, Math.min(1, Number(params.depth ?? 0.65)));
+      const sync = String(params.sync ?? 'beat');
+      const cyclesPerBeat = sync === 'half' ? 0.5 : sync === 'double' ? 2 : 1;
+      const input = new Tone.Gain(1);
+      const gain = new Tone.Gain(1);
+      const output = new Tone.Gain(1);
+      input.connect(gain);
+      gain.connect(output);
+      const lfo = new Tone.LFO({
+        frequency: (ctx.bpm / 60) * cyclesPerBeat,
+        min: 1 - depth,
+        max: 1,
+        type: 'sine',
+      });
+      lfo.connect(gain.gain);
+      lfo.start();
+      return {
+        input,
+        output,
+        dispose() {
+          lfo.dispose();
+          gain.dispose();
+          input.dispose();
+          output.dispose();
+        },
+      };
+    }
+    case 'fx.analyzer':
+    case 'fx.loudness':
+    case 'fx.tuner': {
+      // Analysis-oriented devices are transparent pass-through inserts; metering is
+      // shown on the master channel strip.
+      const node = new Tone.Gain(1);
+      return wrapWetEffect(node);
+    }
     default: {
       const node = new Tone.Gain(1);
       return wrapWetEffect(node);
@@ -575,6 +714,15 @@ export function collectAssetIds(project: {
       }
     }
     if (device === 'sampler.multi') {
+      const instrumentId = String(params.instrumentId ?? '');
+      if (instrumentId) {
+        const instrument = getInstrumentDef(instrumentId);
+        if (instrument?.zones) {
+          instrument.zones.forEach((zone) => ids.add(zone.sampleAssetId));
+        } else if (instrument) {
+          ids.add(instrument.sampleAssetId);
+        }
+      }
       const sampleId = String(params.sampleAssetId ?? '');
       if (sampleId) ids.add(sampleId);
     }

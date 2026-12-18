@@ -28,9 +28,13 @@ export function lintPackDir(dir: string): LintResult {
     result.errors.push('Missing pack.json');
     return result;
   }
+  const rawText = readFileSync(manifestPath, 'utf8');
+  if (!rawText.includes('Hublot_Cheung')) {
+    result.errors.push('pack.json is missing the Hublot_Cheung watermark');
+  }
   let raw: unknown;
   try {
-    raw = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    raw = JSON.parse(rawText);
   } catch (err) {
     result.errors.push(`pack.json is not valid JSON: ${(err as Error).message}`);
     return result;
@@ -53,9 +57,13 @@ export function lintPackDir(dir: string): LintResult {
   }
   if (!existsSync(join(dir, 'LICENSE.txt'))) {
     result.errors.push('Missing LICENSE.txt');
+  } else if (!readFileSync(join(dir, 'LICENSE.txt'), 'utf8').includes('Hublot_Cheung')) {
+    result.errors.push('LICENSE.txt is missing the Hublot_Cheung watermark');
   }
   if (!existsSync(join(dir, 'CREDITS.md'))) {
     result.warnings.push('Missing CREDITS.md');
+  } else if (!readFileSync(join(dir, 'CREDITS.md'), 'utf8').includes('Hublot_Cheung')) {
+    result.errors.push('CREDITS.md is missing the Hublot_Cheung watermark');
   }
 
   const seenIds = new Set<string>();
@@ -83,9 +91,13 @@ export function lintPackDir(dir: string): LintResult {
       continue;
     }
     const expected = item.checksum.startsWith('sha256:') ? item.checksum.slice(7) : item.checksum;
-    const actual = sha256(filePath);
+    const fileBuffer = readFileSync(filePath);
+    const actual = createHash('sha256').update(fileBuffer).digest('hex');
     if (expected !== actual) {
       result.errors.push(`${label}: checksum mismatch`);
+    }
+    if (!fileBuffer.includes(Buffer.from('Hublot_Cheung'))) {
+      result.errors.push(`${label}: file is missing the Hublot_Cheung watermark`);
     }
 
     if (AUDIO_ITEM_TYPES.includes(item.type)) {

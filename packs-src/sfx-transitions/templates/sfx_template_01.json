@@ -1,0 +1,10 @@
+{
+  "id": "sfx_template_01",
+  "name": "SFX Template 01",
+  "style": "cinematic",
+  "bars": 8,
+  "seed": 1400,
+  "bpm": 120,
+  "key": "C",
+  "watermark": "Hublot_Cheung"
+}

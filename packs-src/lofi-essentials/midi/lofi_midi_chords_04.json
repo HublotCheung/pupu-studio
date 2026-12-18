@@ -1,0 +1,106 @@
+{
+  "id": "lofi_midi_chords_04",
+  "name": "Lo-fi Chords 04",
+  "bars": 4,
+  "bpm": 88,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 67,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 70,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 74,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 77,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 60,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 63,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 67,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 70,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 65,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 68,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 72,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 75,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 68,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 72,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 75,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 79,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.66
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

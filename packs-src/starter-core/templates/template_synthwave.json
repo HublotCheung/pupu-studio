@@ -3,5 +3,6 @@
   "name": "Synthwave Starter (16 bars)",
   "style": "synthwave",
   "bars": 16,
-  "seed": 42
+  "seed": 42,
+  "watermark": "Hublot_Cheung"
 }

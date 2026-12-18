@@ -1,0 +1,27 @@
+{
+  "id": "preset_lofi_pluck_02",
+  "name": "Lo-fi Pluck 02",
+  "device": "synth.subtractive",
+  "category": "pluck",
+  "tags": [
+    "lofi",
+    "pluck",
+    "pluck"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "triangle",
+    "detune": 6,
+    "cutoff": 2700,
+    "resonance": 1.6,
+    "attack": 0.003,
+    "decay": 0.18000000000000002,
+    "sustain": 0.1,
+    "release": 0.31,
+    "envAmount": 2200,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

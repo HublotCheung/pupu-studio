@@ -1,0 +1,82 @@
+{
+  "id": "synthwave_midi_chords_08",
+  "name": "Synthwave Chords 08",
+  "bars": 4,
+  "bpm": 110,
+  "key": "Dm",
+  "notes": [
+    {
+      "pitch": 69,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 72,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 76,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 62,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 65,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 69,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 70,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 74,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 77,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 67,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 70,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    },
+    {
+      "pitch": 74,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.6900000000000001
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

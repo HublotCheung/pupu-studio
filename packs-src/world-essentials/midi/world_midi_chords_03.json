@@ -1,0 +1,82 @@
+{
+  "id": "world_midi_chords_03",
+  "name": "World Chords 03",
+  "bars": 4,
+  "bpm": 100,
+  "key": "G",
+  "notes": [
+    {
+      "pitch": 76,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 79,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 83,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 74,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 78,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 81,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 67,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 71,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 74,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 72,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 76,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 79,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { DICTIONARIES, LOCALES, type Locale, type TranslationKey } from './locales';
 
 export { DICTIONARIES, LOCALES };

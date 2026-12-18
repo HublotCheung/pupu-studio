@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { useState } from 'react';
 import type { ProviderConfig } from '../agent/types';
 import { LOCALES } from '../i18n';
@@ -86,6 +87,28 @@ export function SettingsModal() {
                 </div>
               </label>
             </div>
+          </section>
+
+          <section className="settings-section">
+            <h3>{t('settings.shortcuts')}</h3>
+            <ul className="shortcut-list">
+              <li>
+                <kbd>Space</kbd>
+                <span>{t('settings.shortcutSpace')}</span>
+              </li>
+              <li>
+                <kbd>Ctrl/⌘ + Z</kbd>
+                <span>{t('settings.shortcutUndo')}</span>
+              </li>
+              <li>
+                <kbd>Shift + Ctrl/⌘ + Z</kbd>
+                <span>{t('settings.shortcutRedo')}</span>
+              </li>
+              <li>
+                <kbd>Ctrl/⌘ + K</kbd>
+                <span>{t('settings.shortcutPalette')}</span>
+              </li>
+            </ul>
           </section>
 
           {draft.provider === 'openai-compatible' && (

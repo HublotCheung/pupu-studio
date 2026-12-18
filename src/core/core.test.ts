@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { describe, expect, it } from 'vitest';
 import {
   beatsToSeconds,
@@ -12,6 +13,9 @@ import {
   secondsToBeats,
 } from './theory';
 import {
+  addAutomationLane,
+  addAutomationPoint,
+  addBus,
   addClip,
   addNote,
   addTrack,
@@ -22,10 +26,14 @@ import {
   createMidiClip,
   duplicateClip,
   moveClip,
+  removeBus,
   removeClip,
   replaceArrangement,
+  setTrackSend,
   splitClip,
   trimClip,
+  updateAutomationPoint,
+  updateBus,
   updateProjectMeta,
 } from './project';
 import { createDemoProject, createEmptyProject, createStyleTemplate } from './templates';
@@ -145,6 +153,33 @@ describe('project operations', () => {
     copy.name = 'Changed';
     expect(demo.name).not.toBe('Changed');
     expect(ProjectSchema.safeParse(demo).success).toBe(true);
+  });
+
+  it('supports buses, sends and automation lanes', () => {
+    let project = createEmptyProject();
+    project = addBus(project, 'Reverb Bus');
+    const bus = project.buses[0];
+    expect(bus.name).toBe('Reverb Bus');
+    const trackId = project.tracks[1].id;
+    project = setTrackSend(project, trackId, bus.id, 0.5);
+    expect(project.tracks[1].sends[0].level).toBe(0.5);
+    project = updateBus(project, bus.id, { volume: 0.6 });
+    expect(project.buses[0].volume).toBe(0.6);
+
+    project = addAutomationLane(project, trackId, 'volume');
+    const lane = project.automation[0];
+    expect(lane.target).toEqual({ trackId, param: 'volume' });
+    project = addAutomationPoint(project, lane.id, 0, 0.2);
+    project = addAutomationPoint(project, lane.id, 4, 0.9);
+    expect(project.automation[0].points.length).toBe(2);
+    project = updateAutomationPoint(project, lane.id, 0, 2, 0.5);
+    expect(project.automation[0].points.map((p) => p.beat)).toEqual([2, 4]);
+    expect(ProjectSchema.safeParse(project).success).toBe(true);
+
+    project = addAutomationLane(project, trackId, `send:${bus.id}`);
+    project = removeBus(project, bus.id);
+    expect(project.tracks[1].sends.length).toBe(0);
+    expect(project.automation.some((l) => l.target.param.startsWith('send:'))).toBe(false);
   });
 });
 

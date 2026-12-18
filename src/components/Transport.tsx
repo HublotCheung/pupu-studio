@@ -1,3 +1,7 @@
+/* Hublot_Cheung */
+import { useEffect, useRef, useState } from 'react';
+import { liveNoteOff, liveNoteOn } from '../audio/engine';
+import { startWebMidi, type WebMidiSession } from '../audio/webMidi';
 import { updateProjectMeta } from '../core/project';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
@@ -19,6 +23,42 @@ export function Transport({
   const metronome = useAppStore((s) => s.metronome);
   const setMetronome = useAppStore((s) => s.setMetronome);
   const positionBeats = useAppStore((s) => s.positionBeats);
+  const showToast = useAppStore((s) => s.showToast);
+  const [midiOn, setMidiOn] = useState(false);
+  const midiSessionRef = useRef<WebMidiSession | null>(null);
+
+  useEffect(() => {
+    return () => {
+      midiSessionRef.current?.stop();
+    };
+  }, []);
+
+  const handleMidiToggle = async () => {
+    if (midiOn) {
+      midiSessionRef.current?.stop();
+      midiSessionRef.current = null;
+      setMidiOn(false);
+      return;
+    }
+    try {
+      const session = await startWebMidi((midi, velocity, on) => {
+        const state = useProjectStore.getState();
+        if (on) void liveNoteOn(state.project, state.selectedTrackId, midi, velocity);
+        else liveNoteOff(midi);
+      });
+      midiSessionRef.current = session;
+      setMidiOn(true);
+      if (session.inputCount === 0) showToast(t('transport.midiNone'), 'info');
+      else showToast(t('transport.midiActive', { count: session.inputCount }), 'success');
+    } catch (err) {
+      console.error('Web MIDI error', err);
+      const unsupported = err instanceof Error && err.message.includes('not supported');
+      showToast(
+        unsupported ? t('transport.midiUnsupported') : t('transport.midiNone'),
+        'error',
+      );
+    }
+  };
 
   const bar = Math.floor(positionBeats / 4) + 1;
   const beat = Math.floor(positionBeats % 4) + 1;
@@ -53,7 +93,9 @@ export function Transport({
             onChange={(e) => {
               const value = Number(e.target.value);
               if (Number.isFinite(value)) {
-                mutate((p) => updateProjectMeta(p, { bpm: Math.min(240, Math.max(40, Math.round(value))) }));
+                mutate((p) =>
+                  updateProjectMeta(p, { bpm: Math.min(240, Math.max(40, Math.round(value))) }),
+                );
               }
             }}
           />
@@ -72,6 +114,13 @@ export function Transport({
           title={t('transport.metronome')}
         >
           ♩ {t('transport.metronome')}
+        </button>
+        <button
+          className={`toggle-btn ${midiOn ? 'active' : ''}`}
+          onClick={() => void handleMidiToggle()}
+          title={t('transport.midiIn')}
+        >
+          🎹 {t('transport.midiIn')}
         </button>
       </div>
 

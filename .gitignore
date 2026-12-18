@@ -1,3 +1,4 @@
+# Hublot_Cheung
 node_modules
 dist
 .env
@@ -6,3 +7,4 @@ dist
 *.local
 coverage
 .trae/attachments
+/public/packs

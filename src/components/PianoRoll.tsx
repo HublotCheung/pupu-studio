@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { useMemo, useState } from 'react';
 import { makeId } from '../core/id';
 import { addNote, removeNote } from '../core/project';

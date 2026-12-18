@@ -1,7 +1,10 @@
+/* Hublot_Cheung */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// GitHub Pages project site is served from /pupu-studio/.
 export default defineConfig({
+  base: '/pupu-studio/',
   plugins: [react()],
   server: { port: 5173 },
   build: { target: 'es2022' },

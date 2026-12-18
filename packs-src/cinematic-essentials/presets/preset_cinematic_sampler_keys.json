@@ -1,0 +1,22 @@
+{
+  "id": "preset_cinematic_sampler_keys",
+  "name": "Cinematic Sampled Keys",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "cinematic",
+    "sampler",
+    "sampler",
+    "keys"
+  ],
+  "params": {
+    "instrumentId": "cinematic-essentials:inst_cinematic_keys",
+    "sampleAssetId": "cinematic-essentials:cinematic_keys_c4",
+    "rootNote": 60,
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

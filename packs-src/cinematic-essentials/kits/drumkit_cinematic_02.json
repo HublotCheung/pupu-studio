@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_cinematic_02",
+  "name": "Cinematic Kit 02",
+  "pads": {
+    "kick": "cinematic_kick_01",
+    "snare": "cinematic_snare_01",
+    "clap": "cinematic_clap_01",
+    "hat": "cinematic_hat_01",
+    "openhat": "cinematic_openhat_01",
+    "perc": "cinematic_perc_01",
+    "tom": "cinematic_tom_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

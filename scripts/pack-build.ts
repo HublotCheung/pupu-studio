@@ -1,11 +1,14 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+/* Hublot_Cheung */
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lintPackDir } from './pack-utils.ts';
 import { CatalogSchema } from '../src/packs/manifest.ts';
+import { WATERMARK } from './asset-factory/dsp.ts';
 
 const ROOT = process.cwd();
 const PACKS_SRC = join(ROOT, 'packs-src');
 const PUBLIC_PACKS = join(ROOT, 'public', 'packs');
+const NOTICE = `${WATERMARK} — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。`;
 
 function computeDirSize(dir: string): number {
   let total = 0;
@@ -66,21 +69,27 @@ for (const dir of packDirs) {
     tags: manifest.tags,
     assetCount: manifest.items.length,
     sizeBytes,
-    manifestUrl: `/packs/${manifest.id}/pack.json`,
+    manifestUrl: `packs/${manifest.id}/pack.json`,
   });
   console.log(
     `[pack:build] published ${manifest.id} v${manifest.version}: ${manifest.items.length} assets, ${(sizeBytes / 1024 / 1024).toFixed(2)} MB`,
   );
 }
 
+catalogPacks.sort((a, b) => Number(b.builtIn) - Number(a.builtIn) || a.id.localeCompare(b.id));
+
 const catalog = CatalogSchema.parse({
   schemaVersion: 1,
   updatedAt: new Date().toISOString(),
   packs: catalogPacks,
 });
-writeFileSync(join(PUBLIC_PACKS, 'catalog.json'), JSON.stringify(catalog, null, 2), 'utf8');
+const catalogWithWatermark = {
+  ...catalog,
+  watermark: WATERMARK,
+  notice: NOTICE,
+};
+writeFileSync(join(PUBLIC_PACKS, 'catalog.json'), JSON.stringify(catalogWithWatermark, null, 2), 'utf8');
 
-void readFileSync;
 console.log(
-  `[pack:build] catalog.json written: ${catalogPacks.length} packs, ${totalAssets} assets, ${(totalBytes / 1024 / 1024).toFixed(2)} MB total.`,
+  `[pack:build] catalog.json written: ${catalogPacks.length} packs, ${totalAssets} assets, ${(totalBytes / 1024 / 1024).toFixed(2)} MB total. Watermark: ${WATERMARK}`,
 );

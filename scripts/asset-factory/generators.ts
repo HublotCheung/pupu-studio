@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import {
   SR,
   applyDecay,
@@ -510,6 +511,29 @@ export function renderBassLoop(
   softClip(audio.channels[0], 1.2);
   fadeEdges(audio, 4);
   normalizePeak(audio, -1.5);
+  return audio;
+}
+
+export function makePadSample(midi = 60, seed = 900, bright = 0.5): AudioData {
+  const duration = 1.6;
+  const audio = makeAudio(duration, 1);
+  const data = audio.channels[0];
+  const freq = midiToFreq(midi);
+  const rng = createRng(seed);
+  addTone(data, freq, 'saw', 0.34);
+  addTone(data, freq * 1.004, 'saw', 0.28);
+  addTone(data, freq * 0.5, 'sine', 0.24);
+  addTone(data, freq * 2, 'triangle', 0.1 + bright * 0.12);
+  const filtered = svfFilter(data, 900 + bright * 2600, 'lowpass', 0.8);
+  for (let i = 0; i < data.length; i += 1) {
+    const t = i / SR;
+    const attack = Math.min(1, t / 0.08);
+    const release = Math.min(1, (duration - t) / 0.25);
+    const wobble = 0.88 + 0.12 * Math.sin(2 * Math.PI * (0.6 + rng() * 0.02) * t);
+    data[i] = filtered[i] * attack * Math.max(0, release) * wobble;
+  }
+  fadeEdges(audio, 10);
+  normalizePeak(audio, -2);
   return audio;
 }
 

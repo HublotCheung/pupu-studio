@@ -3,5 +3,6 @@
   "name": "Lo-fi Starter (16 bars)",
   "style": "lofi",
   "bars": 16,
-  "seed": 42
+  "seed": 42,
+  "watermark": "Hublot_Cheung"
 }

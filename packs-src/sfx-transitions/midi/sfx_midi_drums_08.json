@@ -1,0 +1,184 @@
+{
+  "id": "sfx_midi_drums_08",
+  "name": "SFX Drums 08",
+  "bars": 2,
+  "bpm": 120,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": "kick",
+      "startBeat": 0,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 2,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 1,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 3,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 0,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 0.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 1,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 1.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 2,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 2.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 3,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 3.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 3.25,
+      "durationBeats": 0.25,
+      "velocity": 0.55
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 3.5,
+      "durationBeats": 0.25,
+      "velocity": 0.55
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 3.75,
+      "durationBeats": 0.25,
+      "velocity": 0.55
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 4,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 6,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 5,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 7,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 4,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 5,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 5.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 6,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 6.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 7,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 7.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 7.25,
+      "durationBeats": 0.25,
+      "velocity": 0.55
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 7.5,
+      "durationBeats": 0.25,
+      "velocity": 0.55
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 7.75,
+      "durationBeats": 0.25,
+      "velocity": 0.55
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

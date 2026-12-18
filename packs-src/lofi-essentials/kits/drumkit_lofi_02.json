@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_lofi_02",
+  "name": "Lo-fi Kit 02",
+  "pads": {
+    "kick": "lofi_kick_01",
+    "snare": "lofi_snare_01",
+    "clap": "lofi_clap_01",
+    "hat": "lofi_hat_01",
+    "openhat": "lofi_openhat_01",
+    "perc": "lofi_perc_01",
+    "tom": "lofi_tom_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

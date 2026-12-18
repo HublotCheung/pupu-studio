@@ -1,0 +1,17 @@
+{
+  "id": "preset_cinematic_fx_filter",
+  "name": "Cinematic Warm Filter",
+  "device": "fx.filter",
+  "category": "fx",
+  "tags": [
+    "cinematic",
+    "fx",
+    "filter"
+  ],
+  "params": {
+    "type": "lowpass",
+    "cutoff": 3200,
+    "resonance": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { useCallback } from 'react';
 import { translate, type Locale } from './index';
 import { useAppStore } from '../store/useAppStore';

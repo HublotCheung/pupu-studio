@@ -1,0 +1,27 @@
+{
+  "id": "preset_synthwave_bass_02",
+  "name": "Synthwave Bass 02",
+  "device": "synth.subtractive",
+  "category": "bass",
+  "tags": [
+    "synthwave",
+    "bass",
+    "bass"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "sine",
+    "detune": 6,
+    "cutoff": 1240,
+    "resonance": 1.3,
+    "attack": 0.01,
+    "decay": 0.32,
+    "sustain": 0.6,
+    "release": 0.4,
+    "envAmount": 1340,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

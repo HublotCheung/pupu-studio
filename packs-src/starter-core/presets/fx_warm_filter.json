@@ -11,5 +11,6 @@
     "type": "lowpass",
     "cutoff": 3200,
     "resonance": 0.8
-  }
+  },
+  "watermark": "Hublot_Cheung"
 }

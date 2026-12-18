@@ -1,0 +1,2963 @@
+{
+  "schemaVersion": 1,
+  "id": "house-essentials",
+  "name": "House Essentials",
+  "version": "1.0.0",
+  "description": "Four-on-the-floor house drums, offbeat bass and chord loops, SFX, sampled instruments, presets, FX chains and MIDI.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://house-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "house",
+    "dance",
+    "groove",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "sizeBytes": 4757045,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "house_kick_01",
+      "type": "one-shot",
+      "name": "House Kick",
+      "path": "samples/house_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "house",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -11.96,
+      "checksum": "sha256:b5e673bc791765c0aa2ca4b0053b33d4c8cbeee2d20dd705919d1c798ec9869a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_kick_01"
+    },
+    {
+      "id": "house_snare_01",
+      "type": "one-shot",
+      "name": "House Snare",
+      "path": "samples/house_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "house",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -17.28,
+      "checksum": "sha256:bf15d32ea6f511dc0b7bf471868ece03194851682f52da1cea92141f6f6c0138",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_snare_01"
+    },
+    {
+      "id": "house_clap_01",
+      "type": "one-shot",
+      "name": "House Clap",
+      "path": "samples/house_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "house",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -20.14,
+      "checksum": "sha256:cdf50032694beea9802bc3a21e04613c44e534861db145b16d8db71e12aeae1b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_clap_01"
+    },
+    {
+      "id": "house_hat_01",
+      "type": "one-shot",
+      "name": "House Closed Hat",
+      "path": "samples/house_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "house",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -12.12,
+      "checksum": "sha256:267fff27bd23c5fd6a5169acbfe1ba6791b07c50f5adb7b6e162f643b91e9c57",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_hat_01"
+    },
+    {
+      "id": "house_openhat_01",
+      "type": "one-shot",
+      "name": "House Open Hat",
+      "path": "samples/house_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "house",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.13,
+      "checksum": "sha256:172d11f904d35f14c88359fa7c0a77b4e2c10cbf92ae2993140cb41817de41f5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_openhat_01"
+    },
+    {
+      "id": "house_perc_01",
+      "type": "one-shot",
+      "name": "House Perc",
+      "path": "samples/house_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "house",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.32,
+      "checksum": "sha256:a1964e0d4f6f0449c62a3b32cec2154071c7184f2f8d72a753f42e0100a82fe8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_perc_01"
+    },
+    {
+      "id": "house_tom_01",
+      "type": "one-shot",
+      "name": "House Tom",
+      "path": "samples/house_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "house",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.98,
+      "checksum": "sha256:adc3982653bbf416a799d118b56395cb9fde1679a68db89cd9eaddcfe8eded84",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_tom_01"
+    },
+    {
+      "id": "house_bass_01",
+      "type": "one-shot",
+      "name": "House Bass Hit",
+      "path": "samples/house_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "house",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.25,
+      "checksum": "sha256:e475eb11d75dff20186540ef1b447fd62cdbdb090c2a28917c2862be95a8c516",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_bass_01"
+    },
+    {
+      "id": "house_loop_drums_01",
+      "type": "loop",
+      "name": "House Drums Loop 01",
+      "path": "loops/house_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "house",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1,
+      "loudnessLufs": -15.07,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:a3b89bedf7d723669549d75af1757c03a3db7e7264309d522bf5a521a01a687c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_loop_drums_01"
+    },
+    {
+      "id": "house_loop_drums_02",
+      "type": "loop",
+      "name": "House Drums Loop 02",
+      "path": "loops/house_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "house",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1,
+      "loudnessLufs": -14.18,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:04a7559f89ce03b6d4c2fb98ae09e01c3ed235aa1dc1750a1d24422fcb9a3ba3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_loop_drums_02"
+    },
+    {
+      "id": "house_loop_chords_01",
+      "type": "loop",
+      "name": "House Chords Loop",
+      "path": "loops/house_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "house",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 3.871,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.11,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:9507202be125cce6175d917aebe56999d078329dc35a5ad8344beef838b1d45c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_loop_chords_01"
+    },
+    {
+      "id": "house_loop_bass_01",
+      "type": "loop",
+      "name": "House Bass Loop",
+      "path": "loops/house_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "house",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1.5,
+      "loudnessLufs": -16.1,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:5bd00fe3c2587dfc7653867dd0cec75c3f6e5219bcb003b4f259e0bc7c926aea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_loop_bass_01"
+    },
+    {
+      "id": "house_sfx_riser_01",
+      "type": "sfx",
+      "name": "House Riser",
+      "path": "sfx/house_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "house",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -17.01,
+      "checksum": "sha256:a905cc1f459b9c57e64f928e9e88b4fb1813b0b72a4157c5299be0404991a8c1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_sfx_riser_01"
+    },
+    {
+      "id": "house_sfx_impact_01",
+      "type": "sfx",
+      "name": "House Impact",
+      "path": "sfx/house_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "house",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.69,
+      "checksum": "sha256:9eba74f8436534eaaf6efe622180763f05ac4aec3a17e8d1b971c97dfe4c496b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_sfx_impact_01"
+    },
+    {
+      "id": "house_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "House Downlifter",
+      "path": "sfx/house_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "house",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.76,
+      "checksum": "sha256:a709c444b78616b50968c30a2c06f52896891c54a63d274b1e9da7a1136daadb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_sfx_downlifter_01"
+    },
+    {
+      "id": "house_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "House Whoosh",
+      "path": "sfx/house_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "house",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -17.17,
+      "checksum": "sha256:e8b0afb5361a90eb5abfc96ac2af4b852d48c44e0e3c2871d0bb14395724dc08",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_sfx_whoosh_01"
+    },
+    {
+      "id": "house_ir_room_01",
+      "type": "ir",
+      "name": "House Room IR",
+      "path": "ir/house_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "house",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -22.69,
+      "checksum": "sha256:280f283728bf39f58e572284d33410ec7249d786fb3a20e2338687b572ddbe4d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_ir_room_01"
+    },
+    {
+      "id": "house_ir_hall_01",
+      "type": "ir",
+      "name": "House Hall IR",
+      "path": "ir/house_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "house",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -23.17,
+      "checksum": "sha256:1ffe7fc0fd621864896d3ce177d458a265b435714f2ecd682a22fa72f263da8f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_ir_hall_01"
+    },
+    {
+      "id": "house_keys_c3",
+      "type": "one-shot",
+      "name": "House Keys C3",
+      "path": "samples/house_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_keys_c3"
+    },
+    {
+      "id": "house_keys_c4",
+      "type": "one-shot",
+      "name": "House Keys C4",
+      "path": "samples/house_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_keys_c4"
+    },
+    {
+      "id": "house_keys_c5",
+      "type": "one-shot",
+      "name": "House Keys C5",
+      "path": "samples/house_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_keys_c5"
+    },
+    {
+      "id": "house_pad_c3_soft",
+      "type": "one-shot",
+      "name": "House Pad C3 Soft",
+      "path": "samples/house_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.22,
+      "checksum": "sha256:7ca2fd853770de0e67f50844b87a672607626b909b6e21aa14222cf7ac817836",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_pad_c3_soft"
+    },
+    {
+      "id": "house_pad_c3_loud",
+      "type": "one-shot",
+      "name": "House Pad C3 Loud",
+      "path": "samples/house_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.49,
+      "checksum": "sha256:da6119e8a84d4aede77fcb6147b1a90e8546075427c699cdecc4498287bdfa2b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_pad_c3_loud"
+    },
+    {
+      "id": "house_pad_c4_soft",
+      "type": "one-shot",
+      "name": "House Pad C4 Soft",
+      "path": "samples/house_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.54,
+      "checksum": "sha256:6d9088f9ea86cb109e07119dadd2bbe0cc2cd47f6f71cff2df8f3e4f4e193bdb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_pad_c4_soft"
+    },
+    {
+      "id": "house_pad_c4_loud",
+      "type": "one-shot",
+      "name": "House Pad C4 Loud",
+      "path": "samples/house_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "house",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.03,
+      "checksum": "sha256:731d01c3fc0f97e0fd9f39657897959767b705c6915c312c010ce2736d594de9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_pad_c4_loud"
+    },
+    {
+      "id": "drumkit_house_01",
+      "type": "drum-kit",
+      "name": "House Kit 01",
+      "path": "kits/drumkit_house_01.json",
+      "category": "kit",
+      "tags": [
+        "house",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:4e79ac7295807c49b5f1eb6d50f0c1ced72c0fa4c746f8153844103c0af536be",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/drumkit_house_01"
+    },
+    {
+      "id": "drumkit_house_02",
+      "type": "drum-kit",
+      "name": "House Kit 02",
+      "path": "kits/drumkit_house_02.json",
+      "category": "kit",
+      "tags": [
+        "house",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:33be230ff874ebf263efa09ff34fc86d841b0c39474403a0f7b2e29e269aab7a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/drumkit_house_02"
+    },
+    {
+      "id": "inst_house_keys",
+      "type": "instrument",
+      "name": "House Electric Keys (3 zones)",
+      "path": "instruments/inst_house_keys.json",
+      "category": "keys",
+      "tags": [
+        "house",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:8824298a3ed164a35cbba926596ed3c8d4356147d304808a6eaf2dbee537ada2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/inst_house_keys"
+    },
+    {
+      "id": "inst_house_pad",
+      "type": "instrument",
+      "name": "House Pad (zones + velocity layers)",
+      "path": "instruments/inst_house_pad.json",
+      "category": "pad",
+      "tags": [
+        "house",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:b68f40b34b5ea0c5222314613cb18d512d9d7c36ea48a2cb3f20b7131538d9ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/inst_house_pad"
+    },
+    {
+      "id": "preset_house_bass_01",
+      "type": "preset",
+      "name": "House Bass 01",
+      "path": "presets/preset_house_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "house",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3cd71423dfefe1305511fae532145f753c88da02a6b01389ada29b1d9cf93883",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_bass_01"
+    },
+    {
+      "id": "preset_house_bass_02",
+      "type": "preset",
+      "name": "House Bass 02",
+      "path": "presets/preset_house_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "house",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:26c2b19300236530c5d87d0551ed8c1e36a22a7af53d324c6272016d59c4d534",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_bass_02"
+    },
+    {
+      "id": "preset_house_bass_03",
+      "type": "preset",
+      "name": "House Bass 03",
+      "path": "presets/preset_house_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "house",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:404e45f1cd3b64646695ce4ac9d23dd651f7948952bb0fe90638e9da9beb8fc6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_bass_03"
+    },
+    {
+      "id": "preset_house_bass_04",
+      "type": "preset",
+      "name": "House Bass 04",
+      "path": "presets/preset_house_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "house",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:d71876e35721aac8328b7f439406dafdeba2761b5db1c79ba835645f04aa2a4e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_bass_04"
+    },
+    {
+      "id": "preset_house_keys_01",
+      "type": "preset",
+      "name": "House Keys 01",
+      "path": "presets/preset_house_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "house",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ce5a7a3b76f87a3038a42940f9f7a7db34e051d744bc8e8856d0f86ced7ef32e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_keys_01"
+    },
+    {
+      "id": "preset_house_keys_02",
+      "type": "preset",
+      "name": "House Keys 02",
+      "path": "presets/preset_house_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "house",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:7661256afc789f2afff1c30e17e311f9ee075c7ac3b8f8caa3a47874e3a66587",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_keys_02"
+    },
+    {
+      "id": "preset_house_keys_03",
+      "type": "preset",
+      "name": "House Keys 03",
+      "path": "presets/preset_house_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "house",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:cdf3f38e70378b681f53463eab894d83a252ad5c3392eb33d7ea2ec4dcb294be",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_keys_03"
+    },
+    {
+      "id": "preset_house_keys_04",
+      "type": "preset",
+      "name": "House Keys 04",
+      "path": "presets/preset_house_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "house",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:42d256b0fb4f6268b507fa171f17817410ed340c52f635441f3cd91ea0bbd9e6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_keys_04"
+    },
+    {
+      "id": "preset_house_fm_01",
+      "type": "preset",
+      "name": "House FM 01",
+      "path": "presets/preset_house_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "house",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:74ff82c1a1ac513f45ad925f0097e2a3f2857dfc681a37ed3c1bf4f1f0a322dd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fm_01"
+    },
+    {
+      "id": "preset_house_fm_02",
+      "type": "preset",
+      "name": "House FM 02",
+      "path": "presets/preset_house_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "house",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:5b48593fd1f55dbb0ee78d28dde429e73a2f95e7a7b82440d9c1e5c0a8e6e77c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fm_02"
+    },
+    {
+      "id": "preset_house_fm_03",
+      "type": "preset",
+      "name": "House FM 03",
+      "path": "presets/preset_house_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "house",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:981ced5fc0fed91e32c3b05e883015ddd6b63edf1e5639f98006ec8087be34f2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fm_03"
+    },
+    {
+      "id": "preset_house_fm_04",
+      "type": "preset",
+      "name": "House FM 04",
+      "path": "presets/preset_house_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "house",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:db8df9b414340332f329227029d5b194ea77e4f586b51ac9486a3e82ddd6cd52",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fm_04"
+    },
+    {
+      "id": "preset_house_fm_05",
+      "type": "preset",
+      "name": "House FM 05",
+      "path": "presets/preset_house_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "house",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:11a8c3fecbd157505f891e71a3dd9529bd7ca2dc874786700ccd32b47e763b34",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fm_05"
+    },
+    {
+      "id": "preset_house_fm_06",
+      "type": "preset",
+      "name": "House FM 06",
+      "path": "presets/preset_house_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "house",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:61cfa908cc6a5c0ff0f89731f343591f16c295fa058218dea90cc04ccc2385ea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fm_06"
+    },
+    {
+      "id": "preset_house_pad_01",
+      "type": "preset",
+      "name": "House Pad 01",
+      "path": "presets/preset_house_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "house",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:7d79462967898e0ec4b24f85b6311b0c3c9c83ac80e97d90525f0cda8c66db52",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_pad_01"
+    },
+    {
+      "id": "preset_house_lead_01",
+      "type": "preset",
+      "name": "House Lead 01",
+      "path": "presets/preset_house_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "house",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b7be95a144c397c6a3f705dd8db2960c3affb21b7181a76ecb04825558d25321",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_lead_01"
+    },
+    {
+      "id": "preset_house_pad_02",
+      "type": "preset",
+      "name": "House Pad 02",
+      "path": "presets/preset_house_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "house",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:4a88bc12b96e4f7e736c4a3f4d2e6b790fe1ff0fdfee696c2124ad69029b740f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_pad_02"
+    },
+    {
+      "id": "preset_house_lead_02",
+      "type": "preset",
+      "name": "House Lead 02",
+      "path": "presets/preset_house_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "house",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c7205d12c1fc58130596ad6371aa16d439b9efc43b24d44a8bd41ae0b37075a7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_lead_02"
+    },
+    {
+      "id": "preset_house_pluck_01",
+      "type": "preset",
+      "name": "House Pluck 01",
+      "path": "presets/preset_house_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "house",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:5c5e080d7856cfb0cbd21a7b828e86ffd05815da9897f6f1a3bf452ca1aadd95",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_pluck_01"
+    },
+    {
+      "id": "preset_house_pluck_02",
+      "type": "preset",
+      "name": "House Pluck 02",
+      "path": "presets/preset_house_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "house",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c4a61a3745336899ebc8587a3d2d12e793cd435afffcf1f686f0aa54224668af",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_pluck_02"
+    },
+    {
+      "id": "preset_house_pluck_03",
+      "type": "preset",
+      "name": "House Pluck 03",
+      "path": "presets/preset_house_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "house",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:a2790c7def9ac415f0831396ab3f961ee21f7e749e65121c441501857088aa7a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_pluck_03"
+    },
+    {
+      "id": "preset_house_pluck_04",
+      "type": "preset",
+      "name": "House Pluck 04",
+      "path": "presets/preset_house_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "house",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:d1e0ce922ee11b10b5ddbad7a13837e520b8a260fc2ee3897adc3c1fbc06d38b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_pluck_04"
+    },
+    {
+      "id": "preset_house_drums_01",
+      "type": "preset",
+      "name": "House Drum Kit 01",
+      "path": "presets/preset_house_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "house",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:6d5207a3e10484318914eaf019fedb81685bd5afe436b31e4d80be48d4d2ea4a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_drums_01"
+    },
+    {
+      "id": "preset_house_drums_02",
+      "type": "preset",
+      "name": "House Drum Kit 02",
+      "path": "presets/preset_house_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "house",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:d1cf37a002a32fbf42cb7951dc2051ad6cdd0732315e918a6842389015e33880",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_drums_02"
+    },
+    {
+      "id": "preset_house_drums_03",
+      "type": "preset",
+      "name": "House Drum Kit 03",
+      "path": "presets/preset_house_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "house",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:8efe041315cbba88c6de533a1493a5003d10a31bcf58fd5a0e1536fd6581651a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_drums_03"
+    },
+    {
+      "id": "preset_house_drums_04",
+      "type": "preset",
+      "name": "House Drum Kit 04",
+      "path": "presets/preset_house_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "house",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:990bdcffdec0fb1373731c6b4728ae1b392aaef53dd379e1b0b839bc13070bc1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_drums_04"
+    },
+    {
+      "id": "preset_house_sampler_keys",
+      "type": "preset",
+      "name": "House Sampled Keys",
+      "path": "presets/preset_house_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "house",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:a4aefb64fc9431505aa362de2387bc427af815d340ac8f9ff989c3bd47a6b18c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_sampler_keys"
+    },
+    {
+      "id": "preset_house_sampler_pad",
+      "type": "preset",
+      "name": "House Sampled Pad",
+      "path": "presets/preset_house_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "house",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:213d3130994bd4286c1f463b9528102387086129c640d3feeef530279f6e242e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_sampler_pad"
+    },
+    {
+      "id": "preset_house_fx_filter",
+      "type": "preset",
+      "name": "House Warm Filter",
+      "path": "presets/preset_house_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "house",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:e65a49127787e6b1fadcddd699712d42d3af3b827c15e726bf24ec481b84b30e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fx_filter"
+    },
+    {
+      "id": "preset_house_fx_reverb",
+      "type": "preset",
+      "name": "House Plate Reverb",
+      "path": "presets/preset_house_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "house",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:29fd9b8d0eef84153a43ca321c6c434476fc7b7f4c4dbb525d11a7f6d82dc816",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/preset_house_fx_reverb"
+    },
+    {
+      "id": "chain_house_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "House Lo-fi Channel Strip",
+      "path": "chains/chain_house_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:fc4937dbc327e62f657e5368bba95d6063adf26225e3828cb2fedd0ea8222182",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_01_lofi_strip"
+    },
+    {
+      "id": "chain_house_02_vocal",
+      "type": "fx-chain",
+      "name": "House Vocal Chain",
+      "path": "chains/chain_house_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:990c92c4452b1691bc5aa6579755be53ffff75b119bb23b53a01d582a7c4a7f2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_02_vocal"
+    },
+    {
+      "id": "chain_house_03_edm_drop",
+      "type": "fx-chain",
+      "name": "House EDM Drop Chain",
+      "path": "chains/chain_house_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:e42623f540e7d4e4dc2ae94beeffd5dfb522b6ae51203e3a2caa109fa96b231c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_03_edm_drop"
+    },
+    {
+      "id": "chain_house_04_master_warm",
+      "type": "fx-chain",
+      "name": "House Warm Master Chain",
+      "path": "chains/chain_house_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "house",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:2402d079c86c5daed6e578b30befd55fe5fb1086bb6cc49cbf587703739a520d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_04_master_warm"
+    },
+    {
+      "id": "chain_house_05_master_streaming",
+      "type": "fx-chain",
+      "name": "House Streaming Master Chain",
+      "path": "chains/chain_house_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "house",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:940d52975791c3e7b5018dacb3d1cdca49e154dff50a73c2a7de731299795535",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_05_master_streaming"
+    },
+    {
+      "id": "chain_house_06_house_bus",
+      "type": "fx-chain",
+      "name": "House House Bus Glue",
+      "path": "chains/chain_house_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "house",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:44788011aac15e7e69c8bff8c0bef0e0517e364c37f956e77ff96a83e39862fe",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_06_house_bus"
+    },
+    {
+      "id": "chain_house_07_808",
+      "type": "fx-chain",
+      "name": "House 808 Bass Chain",
+      "path": "chains/chain_house_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:d8a79e458c082421e21d6f040092395421a59414b7e8d904e61d7d5bbfc97beb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_07_808"
+    },
+    {
+      "id": "chain_house_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "House Synthwave Pad Chain",
+      "path": "chains/chain_house_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:6d006fa93cea0e6dc41f45408fd8d5ec27df5269089b62edea8d80171acece55",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_08_synthwave_pad"
+    },
+    {
+      "id": "chain_house_09_drum_punch",
+      "type": "fx-chain",
+      "name": "House Drum Punch Chain",
+      "path": "chains/chain_house_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:ba596edc6b04889b77ac0fa3c599b56c6942e9adc5de6e39609376d6b0ea7d99",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_09_drum_punch"
+    },
+    {
+      "id": "chain_house_10_ambient_space",
+      "type": "fx-chain",
+      "name": "House Ambient Space",
+      "path": "chains/chain_house_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:e1bdc1dc490936c59a90925e236888fa55b7ffd5d73020bb5627e2bd60453372",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_10_ambient_space"
+    },
+    {
+      "id": "chain_house_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "House Tape Wobble",
+      "path": "chains/chain_house_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:c518ea9e8019c39ededba87b413aa571bac443f77ba679e0648e4d139a463e39",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_11_tape_wobble"
+    },
+    {
+      "id": "chain_house_12_radio",
+      "type": "fx-chain",
+      "name": "House Radio Lo-fi",
+      "path": "chains/chain_house_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "house",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:fbf616d7be7c942f7bf96147cf55b057313035e94a928500e9f1e55931196353",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/chain_house_12_radio"
+    },
+    {
+      "id": "house_midi_chords_01",
+      "type": "midi",
+      "name": "House Chords 01",
+      "path": "midi/house_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:1e0b7255e2628c4b678998610b2abefaf101048b6cc40e5448583b63a73397a9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_01"
+    },
+    {
+      "id": "house_midi_chords_02",
+      "type": "midi",
+      "name": "House Chords 02",
+      "path": "midi/house_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:199037f8567b81e227a794a1d45bbc3f4fd5504e4f3bee2f40d2176ea86a094a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_02"
+    },
+    {
+      "id": "house_midi_chords_03",
+      "type": "midi",
+      "name": "House Chords 03",
+      "path": "midi/house_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:ba1e9bf17769c1f2e75dac50c1cbfe092324cf872f6a7dacbdff8f88e534d90a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_03"
+    },
+    {
+      "id": "house_midi_chords_04",
+      "type": "midi",
+      "name": "House Chords 04",
+      "path": "midi/house_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:d5ce3915c74f7683c2864bf2a4a7dd3f37e1a1cbbed33719fba679f374c07709",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_04"
+    },
+    {
+      "id": "house_midi_chords_05",
+      "type": "midi",
+      "name": "House Chords 05",
+      "path": "midi/house_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:ec452df368ee69ca4f285ecb341af4240144f04bb4761b10d2dc595fcc3e3689",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_05"
+    },
+    {
+      "id": "house_midi_chords_06",
+      "type": "midi",
+      "name": "House Chords 06",
+      "path": "midi/house_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:57cf6146e940e11e224f64732c1adc092b60075b1eb9cb61ea13a975c5ece66b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_06"
+    },
+    {
+      "id": "house_midi_chords_07",
+      "type": "midi",
+      "name": "House Chords 07",
+      "path": "midi/house_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:f05a255cf40510c9dea15a19022f1c06d78aafce09052a000c5391e89897f49f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_07"
+    },
+    {
+      "id": "house_midi_chords_08",
+      "type": "midi",
+      "name": "House Chords 08",
+      "path": "midi/house_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:2541883ce1c7f22c817ba5bd59f2e6d83ff5eff873814e55f9c05f78e423885f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_08"
+    },
+    {
+      "id": "house_midi_chords_09",
+      "type": "midi",
+      "name": "House Chords 09",
+      "path": "midi/house_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:0a615d5ff39c65c1d98cee7b0c83b4ea6f074ae74e53154b472df170ec26bda8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_09"
+    },
+    {
+      "id": "house_midi_chords_10",
+      "type": "midi",
+      "name": "House Chords 10",
+      "path": "midi/house_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:526e0ef379ba3247c3e7b53254acca5f7493757f16d8a915e55e41484fc4d7c1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_10"
+    },
+    {
+      "id": "house_midi_chords_11",
+      "type": "midi",
+      "name": "House Chords 11",
+      "path": "midi/house_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:3016c196b7da53bdc5f116015cb4c8884e27a620744cde3f76b78ee0160fad75",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_11"
+    },
+    {
+      "id": "house_midi_chords_12",
+      "type": "midi",
+      "name": "House Chords 12",
+      "path": "midi/house_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:b6bfbbe2915fd096c4a0a8e6201fc3527b4ad6cbad2b4f233c3f3bcb698353ec",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_12"
+    },
+    {
+      "id": "house_midi_chords_13",
+      "type": "midi",
+      "name": "House Chords 13",
+      "path": "midi/house_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:6d59f7dce486724d382331e7d2e63ce817b7819e05eee51accabd69571ba8965",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_13"
+    },
+    {
+      "id": "house_midi_chords_14",
+      "type": "midi",
+      "name": "House Chords 14",
+      "path": "midi/house_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:5bfd7b35438226e34bf4c998eb003aff85454bb536661ee370e5c62b7ac1839a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_14"
+    },
+    {
+      "id": "house_midi_chords_15",
+      "type": "midi",
+      "name": "House Chords 15",
+      "path": "midi/house_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:d8a04d75523b809450026b4cff9eb281b314bcbdab34b9f087353452bfa1bd9c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_15"
+    },
+    {
+      "id": "house_midi_chords_16",
+      "type": "midi",
+      "name": "House Chords 16",
+      "path": "midi/house_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "house",
+        "midi",
+        "chords"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:186f2932fb7248bb9b4b78a9e274abd16f121345dccf3f792e668bba10f12576",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_chords_16"
+    },
+    {
+      "id": "house_midi_drums_01",
+      "type": "midi",
+      "name": "House Drums 01",
+      "path": "midi/house_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:4bc0c8590f18507558f7b3ff793d9bff2c31256de9c89aa4c8076fd609194e05",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_01"
+    },
+    {
+      "id": "house_midi_drums_02",
+      "type": "midi",
+      "name": "House Drums 02",
+      "path": "midi/house_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:82cc38da0f9d357c73ba99390bf391cacfd5e973db19fbe4c5803056a51c9147",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_02"
+    },
+    {
+      "id": "house_midi_drums_03",
+      "type": "midi",
+      "name": "House Drums 03",
+      "path": "midi/house_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:2d12edea0e654f161873e5052597f179e0f4d85091f6ce588d69bf8fb45d5d81",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_03"
+    },
+    {
+      "id": "house_midi_drums_04",
+      "type": "midi",
+      "name": "House Drums 04",
+      "path": "midi/house_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:7ffc780395f4c8553728383229cce57f322fbd104254ff25fa8efbc02256884d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_04"
+    },
+    {
+      "id": "house_midi_drums_05",
+      "type": "midi",
+      "name": "House Drums 05",
+      "path": "midi/house_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:e306031d6e78a9c2a020e62cd8bf76911ad2a159e5aa1f13b9d0de974fada5fe",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_05"
+    },
+    {
+      "id": "house_midi_drums_06",
+      "type": "midi",
+      "name": "House Drums 06",
+      "path": "midi/house_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:46251fe06796303013090d1f420f1f8a6a65f0d2af759b506412fd1facb62ffd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_06"
+    },
+    {
+      "id": "house_midi_drums_07",
+      "type": "midi",
+      "name": "House Drums 07",
+      "path": "midi/house_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:3b36a3d57a8dbf3b3aa3ec00ae8f4dcdf7b3b4fab8dbf89a1a554e204e3101cd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_07"
+    },
+    {
+      "id": "house_midi_drums_08",
+      "type": "midi",
+      "name": "House Drums 08",
+      "path": "midi/house_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:be402c7d280b3a62c2d3b0efe5b0e8f0f5d80e140374568d46bd5ee902073c28",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_08"
+    },
+    {
+      "id": "house_midi_drums_09",
+      "type": "midi",
+      "name": "House Drums 09",
+      "path": "midi/house_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:873f03b6384fe3ce4b1d2d466db875208e2ac5018bb0562ba1b1cb8b683f3830",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_09"
+    },
+    {
+      "id": "house_midi_drums_10",
+      "type": "midi",
+      "name": "House Drums 10",
+      "path": "midi/house_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:4eb007af5956f80c25db8150311cfe6b957c0a5b9b84b90e54916c9fa712d699",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_10"
+    },
+    {
+      "id": "house_midi_drums_11",
+      "type": "midi",
+      "name": "House Drums 11",
+      "path": "midi/house_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:ddf8c6f9c9ae10fdaf4b745fd65f31790c9d7c42ec35f9cfbf08b177f0a88961",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_11"
+    },
+    {
+      "id": "house_midi_drums_12",
+      "type": "midi",
+      "name": "House Drums 12",
+      "path": "midi/house_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:b808a7c19113c846c34042110f88427348924568bf412edc4dcfe841e6d0234f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_12"
+    },
+    {
+      "id": "house_midi_drums_13",
+      "type": "midi",
+      "name": "House Drums 13",
+      "path": "midi/house_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:c6b86ef8656e5720665e1f9af78bf734d12c99b4e841a764b8fada9d012722b3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_13"
+    },
+    {
+      "id": "house_midi_drums_14",
+      "type": "midi",
+      "name": "House Drums 14",
+      "path": "midi/house_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:b81fdc8162e9205d84afd660000efe35b2db53b63dbb11ed407b8cb3c30d6458",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_14"
+    },
+    {
+      "id": "house_midi_drums_15",
+      "type": "midi",
+      "name": "House Drums 15",
+      "path": "midi/house_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:70486f33be7f604af278e8889af7894979ac0e7df2ae9077c05c7a83d25b54f0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_15"
+    },
+    {
+      "id": "house_midi_drums_16",
+      "type": "midi",
+      "name": "House Drums 16",
+      "path": "midi/house_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:5b6b87ed2971b8b413d385823947f61568c8e2ae537d1712445feeec7c56c0f3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_16"
+    },
+    {
+      "id": "house_midi_drums_17",
+      "type": "midi",
+      "name": "House Drums 17",
+      "path": "midi/house_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:f41dd8446913695c85e25a966abb3f1acf9f7a8c6ca35bbc5ad7cabec616471e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_17"
+    },
+    {
+      "id": "house_midi_drums_18",
+      "type": "midi",
+      "name": "House Drums 18",
+      "path": "midi/house_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:82bc8f4de448478a8aba664f2b52ca75c14a7645eb41ab88d05a27b1e047849f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_18"
+    },
+    {
+      "id": "house_midi_drums_19",
+      "type": "midi",
+      "name": "House Drums 19",
+      "path": "midi/house_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:ba03de9a2b401134727118de307cd98535caf0e6cff8487ceba70666f1c66604",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_19"
+    },
+    {
+      "id": "house_midi_drums_20",
+      "type": "midi",
+      "name": "House Drums 20",
+      "path": "midi/house_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "house",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:08b55d066cc97712073100424c16640b97769d14a5cf0db33bab778301122376",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_drums_20"
+    },
+    {
+      "id": "house_midi_melody_01",
+      "type": "midi",
+      "name": "House Melody 01",
+      "path": "midi/house_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:b998162fbeb2ad7b17b52c0ba4dceef14c1412f38e402aa63c69783fbccd406c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_01"
+    },
+    {
+      "id": "house_midi_melody_02",
+      "type": "midi",
+      "name": "House Melody 02",
+      "path": "midi/house_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:35f01f03d5aebe441caf6fb7543e58eeff68f66c5c824b6118ce367ef705bd20",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_02"
+    },
+    {
+      "id": "house_midi_melody_03",
+      "type": "midi",
+      "name": "House Melody 03",
+      "path": "midi/house_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:be4252d84bb75380f2de5c1519899ff50b35186b64159b6e4a5d080bd37b466a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_03"
+    },
+    {
+      "id": "house_midi_melody_04",
+      "type": "midi",
+      "name": "House Melody 04",
+      "path": "midi/house_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:c9002a4a4747964606cbc362fd239002f363d69ace60ccf54266200f7bec8f5b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_04"
+    },
+    {
+      "id": "house_midi_melody_05",
+      "type": "midi",
+      "name": "House Melody 05",
+      "path": "midi/house_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:69bd7ddca187d539702e0861db78e8554aeab46df728a92e6a022e9668493dc7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_05"
+    },
+    {
+      "id": "house_midi_melody_06",
+      "type": "midi",
+      "name": "House Melody 06",
+      "path": "midi/house_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:902af09860e01607639906362c452787c4fe67846ce1166c3468ab44c599def0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_06"
+    },
+    {
+      "id": "house_midi_melody_07",
+      "type": "midi",
+      "name": "House Melody 07",
+      "path": "midi/house_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:1546590dc349102d945fb475e911a70fd81ae650b33b93c3732e0ab56ec6c6a5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_07"
+    },
+    {
+      "id": "house_midi_melody_08",
+      "type": "midi",
+      "name": "House Melody 08",
+      "path": "midi/house_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:3dff3eea319783481232f8f3d31f92acce4618cb812d4d16e4c8d795b590f314",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_08"
+    },
+    {
+      "id": "house_midi_melody_09",
+      "type": "midi",
+      "name": "House Melody 09",
+      "path": "midi/house_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:b35c99de75a8bb3b918c42329e9d99a240dd3b8a7ca0714a6a6270693db0e73d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_09"
+    },
+    {
+      "id": "house_midi_melody_10",
+      "type": "midi",
+      "name": "House Melody 10",
+      "path": "midi/house_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:e9e66b6ded2991f07610c293376da20ef68febabab425ce9b77f0f84bc75a35b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_10"
+    },
+    {
+      "id": "house_midi_melody_11",
+      "type": "midi",
+      "name": "House Melody 11",
+      "path": "midi/house_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:b8d0061a6c5abb01801c9805d683a6b1578cfb70054b879d307ad04b04ef6726",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_11"
+    },
+    {
+      "id": "house_midi_melody_12",
+      "type": "midi",
+      "name": "House Melody 12",
+      "path": "midi/house_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:49d38b6be4bc16ca59931b3c0bad48ea196e80364a690aa923bed9da3a82df27",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_12"
+    },
+    {
+      "id": "house_midi_melody_13",
+      "type": "midi",
+      "name": "House Melody 13",
+      "path": "midi/house_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:fadbabc1bf45c6f603bf01b2d4dc997675f65ba2957cec3583744ee330ac186f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_13"
+    },
+    {
+      "id": "house_midi_melody_14",
+      "type": "midi",
+      "name": "House Melody 14",
+      "path": "midi/house_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:d27539a0cc28796677e039e3fd12df87ceeb07e56f1ad88ad6bbcc4c0933bf74",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_14"
+    },
+    {
+      "id": "house_midi_melody_15",
+      "type": "midi",
+      "name": "House Melody 15",
+      "path": "midi/house_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:d88091a38353213945e51e27c6e0ae896e5aadfdcac7950a39970e3fbfaec968",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_15"
+    },
+    {
+      "id": "house_midi_melody_16",
+      "type": "midi",
+      "name": "House Melody 16",
+      "path": "midi/house_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:c3b98e10497feac15295292a050017419c73f6045c10b49f8e7e7fa20436ee64",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_16"
+    },
+    {
+      "id": "house_midi_melody_17",
+      "type": "midi",
+      "name": "House Melody 17",
+      "path": "midi/house_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:d877d2803f662a4693e9103a86c2e8e478c58c248be0eb6c339a0223a62d5a3f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_17"
+    },
+    {
+      "id": "house_midi_melody_18",
+      "type": "midi",
+      "name": "House Melody 18",
+      "path": "midi/house_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:761a645458513c07a1a6e132168e6e10f9f437215708ca9600cb3f1bcc68cbfa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_18"
+    },
+    {
+      "id": "house_midi_melody_19",
+      "type": "midi",
+      "name": "House Melody 19",
+      "path": "midi/house_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:1ac777256d555c5b27da5b3ffeae5ed83fbd927795152afece3b5ac2c99e3ef2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_19"
+    },
+    {
+      "id": "house_midi_melody_20",
+      "type": "midi",
+      "name": "House Melody 20",
+      "path": "midi/house_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "house",
+        "midi",
+        "melody"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:c78b9e38c0ba0c2390d68654971dcccdd392a5e5c95f49b6f5a2061c903c4409",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_melody_20"
+    },
+    {
+      "id": "house_midi_bass_01",
+      "type": "midi",
+      "name": "House Bass 01",
+      "path": "midi/house_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:65175402a2e3d3298966dea0064a7b370a87a546c651fe33a96e8b754bf102d5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_01"
+    },
+    {
+      "id": "house_midi_bass_02",
+      "type": "midi",
+      "name": "House Bass 02",
+      "path": "midi/house_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:78598fc4d75987c9e444637d6d1e875ae184f274b4afc278ce4e8ef37e0f2129",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_02"
+    },
+    {
+      "id": "house_midi_bass_03",
+      "type": "midi",
+      "name": "House Bass 03",
+      "path": "midi/house_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:e6a70ff7d9188fa7e0ece1d3c5d8bcc7782c58fd59b7a58cdc50581de36cbf67",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_03"
+    },
+    {
+      "id": "house_midi_bass_04",
+      "type": "midi",
+      "name": "House Bass 04",
+      "path": "midi/house_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:dd927ab215c4aa5dcea48e8f60d7b2066e356a6c73bc248303a736e40226cea0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_04"
+    },
+    {
+      "id": "house_midi_bass_05",
+      "type": "midi",
+      "name": "House Bass 05",
+      "path": "midi/house_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:e0e9faf568c4225483617f5b8192f80ad6f7f5c7ec1f7017dfdd295d88d3565d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_05"
+    },
+    {
+      "id": "house_midi_bass_06",
+      "type": "midi",
+      "name": "House Bass 06",
+      "path": "midi/house_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:6a6f73484bfc74c147f7def16435b5d294d4c97b7f0c3b15f7e66760da874cab",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_06"
+    },
+    {
+      "id": "house_midi_bass_07",
+      "type": "midi",
+      "name": "House Bass 07",
+      "path": "midi/house_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:006c485989c66e9ed26f39f4e3f732a8646cd6089a470657dbbb70c720fc05b6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_07"
+    },
+    {
+      "id": "house_midi_bass_08",
+      "type": "midi",
+      "name": "House Bass 08",
+      "path": "midi/house_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:8f55ca003c6d95cf6ee9cf6637e48ea354121a916eff7f35aee2f0d813f0cf41",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_08"
+    },
+    {
+      "id": "house_midi_bass_09",
+      "type": "midi",
+      "name": "House Bass 09",
+      "path": "midi/house_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:2bccd5b744f87f1238e77e8e830d8a8f3bde7908b22d350f0a1cd2aa00e43d08",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_09"
+    },
+    {
+      "id": "house_midi_bass_10",
+      "type": "midi",
+      "name": "House Bass 10",
+      "path": "midi/house_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:5bbc993dcac825104467fe2f32edb5071c6039c0d35ab2c130842466c8f24a62",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_10"
+    },
+    {
+      "id": "house_midi_bass_11",
+      "type": "midi",
+      "name": "House Bass 11",
+      "path": "midi/house_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:3edee7df02225413ffad2e9ea392286126329b3853940a7da0a66a98f66de93f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_11"
+    },
+    {
+      "id": "house_midi_bass_12",
+      "type": "midi",
+      "name": "House Bass 12",
+      "path": "midi/house_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:49643eeeb4968efd3082e7c63c9668dc951686f39c51c311557a30b38217e62b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_12"
+    },
+    {
+      "id": "house_midi_bass_13",
+      "type": "midi",
+      "name": "House Bass 13",
+      "path": "midi/house_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:12e3893e671532d6f9bebe9ff8cf3384f588f9a469b382c7f460ef9a473e06fe",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_13"
+    },
+    {
+      "id": "house_midi_bass_14",
+      "type": "midi",
+      "name": "House Bass 14",
+      "path": "midi/house_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:19dbe202a69f2633e43f749c81c6750af5fd46cab50d2cd78bdf8884eac73b0f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_14"
+    },
+    {
+      "id": "house_midi_bass_15",
+      "type": "midi",
+      "name": "House Bass 15",
+      "path": "midi/house_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:a4e0c3c94c91a9a152f12c339454d7f5f4591d6921b01248172c0bac8eb47400",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_15"
+    },
+    {
+      "id": "house_midi_bass_16",
+      "type": "midi",
+      "name": "House Bass 16",
+      "path": "midi/house_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:f103b9934de50d2e88a1a11df7dc1537ac026ff72682e18999703eec234953e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_16"
+    },
+    {
+      "id": "house_midi_bass_17",
+      "type": "midi",
+      "name": "House Bass 17",
+      "path": "midi/house_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:c8b4fc64091bde25e3487d1df02fb91535cf839a2c393c09281230a997273ba2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_17"
+    },
+    {
+      "id": "house_midi_bass_18",
+      "type": "midi",
+      "name": "House Bass 18",
+      "path": "midi/house_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:912fa3090bfcb79f2ce18f17fc2bf1be6edccbded60f532e1a531fd0a1fb4dc2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_18"
+    },
+    {
+      "id": "house_midi_bass_19",
+      "type": "midi",
+      "name": "House Bass 19",
+      "path": "midi/house_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:e9776d1e403a5065115771492510362ea5f89e01f76586903f886f638a8abf23",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_19"
+    },
+    {
+      "id": "house_midi_bass_20",
+      "type": "midi",
+      "name": "House Bass 20",
+      "path": "midi/house_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "house",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:99f1b1e72894109fac20f26247d4de9fbbfef76aa2d3dcc4fac5c4d58936b439",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_midi_bass_20"
+    },
+    {
+      "id": "house_template_01",
+      "type": "template",
+      "name": "House Template 01",
+      "path": "templates/house_template_01.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 8,
+      "key": "A",
+      "checksum": "sha256:b4db78b6862f6a681efcb50c4766a2f7bf8187399c456037482319ca31873cc0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_01"
+    },
+    {
+      "id": "house_template_02",
+      "type": "template",
+      "name": "House Template 02",
+      "path": "templates/house_template_02.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 16,
+      "key": "A",
+      "checksum": "sha256:6a90a856625da64c92f378a3a88fdd2d25e6643e80059f2c5ad9117e599032d9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_02"
+    },
+    {
+      "id": "house_template_03",
+      "type": "template",
+      "name": "House Template 03",
+      "path": "templates/house_template_03.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 16,
+      "key": "A",
+      "checksum": "sha256:70e344c457ad21744147529acbcd475fd9b0ddd3da8854509c852f69d40a6c07",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_03"
+    },
+    {
+      "id": "house_template_04",
+      "type": "template",
+      "name": "House Template 04",
+      "path": "templates/house_template_04.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 16,
+      "key": "A",
+      "checksum": "sha256:ac465d2d9b3580c7eb9561f4e703abb3fe11a92089b7fbe05441e1d2e94284a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_04"
+    },
+    {
+      "id": "house_template_05",
+      "type": "template",
+      "name": "House Template 05",
+      "path": "templates/house_template_05.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 32,
+      "key": "A",
+      "checksum": "sha256:aab304fa0ae91278febe5b18fbbaadfe52de039ec1d95e3014faacb89b381427",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_05"
+    },
+    {
+      "id": "house_template_06",
+      "type": "template",
+      "name": "House Template 06",
+      "path": "templates/house_template_06.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 16,
+      "key": "A",
+      "checksum": "sha256:ce063a9dff45a290ea2e814932fbc3c7d49526f9989371ab869537bbf742d82b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_06"
+    },
+    {
+      "id": "house_template_07",
+      "type": "template",
+      "name": "House Template 07",
+      "path": "templates/house_template_07.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 8,
+      "key": "A",
+      "checksum": "sha256:d08bed2e4c179dd2b53b7fb6eccff84b1a888d676474b69578c04016dff35306",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_07"
+    },
+    {
+      "id": "house_template_08",
+      "type": "template",
+      "name": "House Template 08",
+      "path": "templates/house_template_08.json",
+      "category": "house",
+      "tags": [
+        "house",
+        "template",
+        "house"
+      ],
+      "bpm": 124,
+      "bars": 16,
+      "key": "A",
+      "checksum": "sha256:20d6c235df540528782a63b728093f06386f2d1d46faa4437cc5729d8a7f34e6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://house-essentials/house_template_08"
+    }
+  ]
+}

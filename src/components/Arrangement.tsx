@@ -1,4 +1,7 @@
+/* Hublot_Cheung */
 import { useEffect, useRef, useState } from 'react';
+import { addAudioBufferToProject, addMidiFileToProject } from '../audio/audioImport';
+import { getUserAssetName } from '../audio/userAssets';
 import {
   addSection,
   duplicateClip,
@@ -47,7 +50,7 @@ function noteTopPercent(pitch: number | string): number {
 function clipLabel(clip: Clip): string {
   if (clip.kind === 'audio') {
     const asset = getAssetById(clip.assetId);
-    return asset?.item.name ?? clip.assetId;
+    return asset?.item.name ?? getUserAssetName(clip.assetId) ?? clip.assetId;
   }
   return '';
 }
@@ -153,9 +156,15 @@ export function Arrangement() {
   const selectClip = useProjectStore((s) => s.selectClip);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
   const positionBeats = useAppStore((s) => s.positionBeats);
+  const showToast = useAppStore((s) => s.showToast);
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
   dragRef.current = drag;
+  const [recording, setRecording] = useState(false);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const audioInputRef = useRef<HTMLInputElement>(null);
+  const midiInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!drag) return;
@@ -211,6 +220,86 @@ export function Arrangement() {
     mutate((p) => addSection(p, name, lastEnd, 4));
   };
 
+  const startRecording = async () => {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      showToast(t('arrangement.micDenied'), 'error');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop());
+        setRecording(false);
+        try {
+          const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+          const arrayBuffer = await blob.arrayBuffer();
+          const result = await addAudioBufferToProject(
+            useProjectStore.getState().project,
+            arrayBuffer,
+            `Recording ${new Date().toLocaleTimeString()}`,
+          );
+          useProjectStore.getState().applyDraft(result.project);
+          useProjectStore.getState().selectClip(result.trackId, result.clipId);
+          showToast(t('toast.recorded'), 'success');
+        } catch (err) {
+          console.error('Recording decode failed', err);
+          showToast(t('toast.recordFailed'), 'error');
+        }
+      };
+      recorder.start();
+      recorderRef.current = recorder;
+      setRecording(true);
+    } catch (err) {
+      console.error('Microphone unavailable', err);
+      showToast(t('arrangement.micDenied'), 'error');
+    }
+  };
+
+  const stopRecording = () => {
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+      recorderRef.current.stop();
+    }
+    recorderRef.current = null;
+  };
+
+  const handleImportAudio = async (file: File) => {
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const result = await addAudioBufferToProject(
+        useProjectStore.getState().project,
+        arrayBuffer,
+        file.name.replace(/\.[^.]+$/, ''),
+      );
+      useProjectStore.getState().applyDraft(result.project);
+      useProjectStore.getState().selectClip(result.trackId, result.clipId);
+      showToast(t('toast.audioImported'), 'success');
+    } catch (err) {
+      console.error('Audio import failed', err);
+      showToast(t('toast.recordFailed'), 'error');
+    }
+  };
+
+  const handleImportMidi = async (file: File) => {
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const result = addMidiFileToProject(useProjectStore.getState().project, arrayBuffer);
+      if (result.noteCount === 0) {
+        showToast(t('toast.midiEmpty'), 'error');
+        return;
+      }
+      useProjectStore.getState().applyDraft(result.project);
+      showToast(t('toast.midiImported', { count: result.noteCount }), 'success');
+    } catch (err) {
+      console.error('MIDI import failed', err);
+      showToast(t('toast.recordFailed'), 'error');
+    }
+  };
+
   return (
     <div className="arrangement-view">
       <div className="workspace-toolbar">
@@ -219,6 +308,41 @@ export function Arrangement() {
           <p className="workspace-hint">{t('arrangement.hint')}</p>
         </div>
         <div className="toolbar-actions">
+          <button
+            className={`btn btn-xs ${recording ? 'btn-primary recording-btn' : 'btn-ghost'}`}
+            onClick={() => (recording ? stopRecording() : void startRecording())}
+          >
+            {recording ? `■ ${t('arrangement.stopRecord')}` : `● ${t('arrangement.record')}`}
+          </button>
+          {recording && <span className="recording-indicator">{t('arrangement.recording')}</span>}
+          <button className="btn btn-ghost btn-xs" onClick={() => audioInputRef.current?.click()}>
+            {t('arrangement.importAudio')}
+          </button>
+          <input
+            ref={audioInputRef}
+            type="file"
+            accept="audio/*"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void handleImportAudio(file);
+              e.target.value = '';
+            }}
+          />
+          <button className="btn btn-ghost btn-xs" onClick={() => midiInputRef.current?.click()}>
+            {t('arrangement.importMidi')}
+          </button>
+          <input
+            ref={midiInputRef}
+            type="file"
+            accept=".mid,.midi,audio/midi"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void handleImportMidi(file);
+              e.target.value = '';
+            }}
+          />
           {selectedClip && selectedClipTrack && (
             <>
               <button

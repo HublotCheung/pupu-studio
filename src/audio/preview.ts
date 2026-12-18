@@ -1,4 +1,5 @@
-import { getAssetUrl } from './loader';
+/* Hublot_Cheung */
+import { getAssetPlayableUrl } from './loader';
 
 let current: HTMLAudioElement | null = null;
 let currentId: string | null = null;
@@ -23,7 +24,7 @@ export function togglePreview(assetId: string, onEnd?: () => void): boolean {
     return false;
   }
   stopPreview();
-  const url = getAssetUrl(assetId);
+  const url = getAssetPlayableUrl(assetId);
   if (!url) return false;
   const audio = new Audio(url);
   current = audio;

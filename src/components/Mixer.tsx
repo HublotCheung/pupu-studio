@@ -1,9 +1,14 @@
+/* Hublot_Cheung */
 import { useState } from 'react';
 import { effectDevices, getDeviceMeta, mergeParams, type DeviceMeta } from '../core/devices';
 import { resolvePreset } from '../core/presets';
 import {
+  addBus,
   addEffect,
+  removeBus,
   removeEffect,
+  setTrackSend,
+  updateBus,
   updateEffect,
   updateMaster,
   updateTrack,
@@ -12,18 +17,17 @@ import {
 import type { EffectSlot, ParamValue, Project, Track } from '../core/schema';
 import { getRegistry } from '../packs/registry';
 import { useI18n } from '../i18n/useI18n';
+import { useAppStore } from '../store/useAppStore';
 import { useProjectStore } from '../store/useProjectStore';
 import { ParamControl } from './ParamControl';
 
 function EffectCard({
   slot,
   target,
-  project,
   mutate,
 }: {
   slot: EffectSlot;
   target: EffectTarget;
-  project: Project;
   mutate: (updater: (p: Project) => Project) => void;
 }) {
   const { t } = useI18n();
@@ -115,6 +119,8 @@ function ChannelStrip({
   selected,
   onSelect,
   isMaster,
+  sends,
+  onRemove,
 }: {
   title: string;
   subtitle?: string;
@@ -129,12 +135,47 @@ function ChannelStrip({
   selected?: boolean;
   onSelect?: () => void;
   isMaster?: boolean;
+  sends?: { busId: string; busName: string; level: number }[];
+  onRemove?: () => void;
 }) {
   const { t } = useI18n();
+  const masterLevel = useAppStore((s) => s.masterLevel);
+  const meterPct = Math.max(0, Math.min(100, ((masterLevel + 60) / 60) * 100));
+
+  const setVolume = (value: number) => {
+    if (isMaster) mutate((p) => updateMaster(p, { volume: value }));
+    else if (target.busId) mutate((p) => updateBus(p, target.busId!, { volume: value }));
+    else if (target.trackId) mutate((p) => updateTrack(p, target.trackId!, { volume: value }));
+  };
+
+  const setPan = (value: number) => {
+    if (target.busId) mutate((p) => updateBus(p, target.busId!, { pan: value }));
+    else if (target.trackId) mutate((p) => updateTrack(p, target.trackId!, { pan: value }));
+  };
+
   return (
-    <div className={`channel-strip ${selected ? 'selected' : ''} ${isMaster ? 'master' : ''}`} onClick={onSelect}>
+    <div
+      className={`channel-strip ${selected ? 'selected' : ''} ${isMaster ? 'master' : ''} ${
+        target.busId ? 'bus' : ''
+      }`}
+      onClick={onSelect}
+    >
       <div className="channel-head">
-        <div className="channel-title">{title}</div>
+        <div className="channel-title-row">
+          <div className="channel-title">{title}</div>
+          {onRemove && (
+            <button
+              className="icon-btn danger"
+              title={t('mixer.remove')}
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemove();
+              }}
+            >
+              ×
+            </button>
+          )}
+        </div>
         {subtitle && <div className="channel-subtitle">{subtitle}</div>}
       </div>
 
@@ -148,14 +189,7 @@ function ChannelStrip({
               max={1}
               step={0.01}
               value={volume}
-              onChange={(e) => {
-                const value = Number(e.target.value);
-                if (isMaster) {
-                  mutate((p) => updateMaster(p, { volume: value }));
-                } else if (target.trackId) {
-                  mutate((p) => updateTrack(p, target.trackId!, { volume: value }));
-                }
-              }}
+              onChange={(e) => setVolume(Number(e.target.value))}
             />
             <span className="param-value">{volume.toFixed(2)}</span>
           </div>
@@ -170,18 +204,13 @@ function ChannelStrip({
                 max={1}
                 step={0.01}
                 value={pan}
-                onChange={(e) => {
-                  const value = Number(e.target.value);
-                  if (target.trackId) {
-                    mutate((p) => updateTrack(p, target.trackId!, { pan: value }));
-                  }
-                }}
+                onChange={(e) => setPan(Number(e.target.value))}
               />
               <span className="param-value">{pan.toFixed(2)}</span>
             </div>
           </label>
         )}
-        {!isMaster && (
+        {!isMaster && !target.busId && (
           <div className="channel-toggles">
             <button
               className={`mini-toggle ${mute ? 'active-danger' : ''}`}
@@ -205,13 +234,51 @@ function ChannelStrip({
             </button>
           </div>
         )}
+        {isMaster && (
+          <div className="master-meter-wrap" title={t('mixer.meter')}>
+            <div className="master-meter">
+              <div className="master-meter-fill" style={{ width: `${meterPct}%` }} />
+            </div>
+            <span className="muted tiny">
+              {Number.isFinite(masterLevel) && masterLevel > -60
+                ? `${masterLevel.toFixed(1)} dB`
+                : '-∞ dB'}
+            </span>
+          </div>
+        )}
       </div>
+
+      {sends && sends.length > 0 && (
+        <div className="channel-sends">
+          <div className="inserts-label">{t('mixer.sends')}</div>
+          {sends.map((send) => (
+            <label key={send.busId} className="param-row">
+              <span className="param-label">{send.busName}</span>
+              <div className="param-slider">
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={send.level}
+                  onChange={(e) => {
+                    if (target.trackId) {
+                      mutate((p) => setTrackSend(p, target.trackId!, send.busId, Number(e.target.value)));
+                    }
+                  }}
+                />
+                <span className="param-value">{send.level.toFixed(2)}</span>
+              </div>
+            </label>
+          ))}
+        </div>
+      )}
 
       <div className="channel-inserts">
         <div className="inserts-label">{t('track.effects')}</div>
         {inserts.length === 0 && <div className="muted tiny">{t('mixer.noEffects')}</div>}
         {inserts.map((slot) => (
-          <EffectCard key={slot.id} slot={slot} target={target} project={project} mutate={mutate} />
+          <EffectCard key={slot.id} slot={slot} target={target} mutate={mutate} />
         ))}
         <EffectAdder target={target} mutate={mutate} />
       </div>
@@ -219,7 +286,13 @@ function ChannelStrip({
   );
 }
 
-function InstrumentPanel({ track, project, mutate }: { track: Track; project: Project; mutate: (updater: (p: Project) => Project) => void }) {
+function InstrumentPanel({
+  track,
+  mutate,
+}: {
+  track: Track;
+  mutate: (updater: (p: Project) => Project) => void;
+}) {
   const { t } = useI18n();
   const preset = resolvePreset(track.instrument.preset, getRegistry()?.presets ?? []);
   const deviceId = track.instrument.device || preset?.device || 'synth.subtractive';
@@ -268,6 +341,14 @@ export function Mixer() {
     <div className="mixer-view">
       <div className="workspace-toolbar">
         <h2 className="workspace-title">{t('mixer.title')}</h2>
+        <div className="toolbar-actions">
+          <button className="btn btn-ghost btn-xs" onClick={() => mutate((p) => addBus(p))}>
+            + {t('mixer.addBus')}
+          </button>
+          {project.buses.length === 0 && (
+            <span className="muted tiny">{t('mixer.noBuses')}</span>
+          )}
+        </div>
       </div>
 
       <div className="mixer-scroll">
@@ -282,8 +363,27 @@ export function Mixer() {
           mutate={mutate}
           isMaster
         />
+        {project.buses.map((bus) => (
+          <ChannelStrip
+            key={bus.id}
+            title={bus.name}
+            subtitle={`${t('mixer.bus')} · ${bus.inserts.length} fx`}
+            volume={bus.volume}
+            pan={bus.pan}
+            inserts={bus.inserts}
+            target={{ busId: bus.id }}
+            project={project}
+            mutate={mutate}
+            onRemove={() => mutate((p) => removeBus(p, bus.id))}
+          />
+        ))}
         {project.tracks.map((track) => {
           const preset = resolvePreset(track.instrument.preset, getRegistry()?.presets ?? []);
+          const sends = project.buses.map((bus) => ({
+            busId: bus.id,
+            busName: bus.name,
+            level: track.sends.find((send) => send.busId === bus.id)?.level ?? 0,
+          }));
           return (
             <ChannelStrip
               key={track.id}
@@ -299,12 +399,13 @@ export function Mixer() {
               mutate={mutate}
               selected={track.id === selectedTrackId}
               onSelect={() => selectTrack(track.id)}
+              sends={sends}
             />
           );
         })}
       </div>
 
-      {selectedTrack && <InstrumentPanel track={selectedTrack} project={project} mutate={mutate} />}
+      {selectedTrack && <InstrumentPanel track={selectedTrack} mutate={mutate} />}
     </div>
   );
 }

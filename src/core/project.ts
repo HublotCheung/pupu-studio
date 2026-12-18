@@ -1,5 +1,6 @@
+/* Hublot_Cheung */
 import { makeId } from './id';
-import { ProjectSchema, type AudioClip, type Clip, type EffectSlot, type MidiClip, type Note, type Project, type Section, type Track } from './schema';
+import { ProjectSchema, type AudioClip, type Bus, type Clip, type EffectSlot, type MidiClip, type Note, type Project, type Section, type Track } from './schema';
 import { defaultParams } from './devices';
 import type { ParamValue } from './schema';
 
@@ -273,10 +274,11 @@ export function removeSection(project: Project, sectionId: string): Project {
   });
 }
 
-export type EffectTarget = { trackId?: string; master?: boolean };
+export type EffectTarget = { trackId?: string; master?: boolean; busId?: string };
 
 function resolveInserts(project: Project, target: EffectTarget): EffectSlot[] | undefined {
   if (target.master) return project.master.inserts;
+  if (target.busId) return project.buses.find((b) => b.id === target.busId)?.inserts;
   if (!target.trackId) return undefined;
   return project.tracks.find((t) => t.id === target.trackId)?.inserts;
 }
@@ -292,6 +294,8 @@ export function addEffect(
     const slot = createEffectSlot(device, params, preset);
     if (target.master) {
       draft.master.inserts.push(slot);
+    } else if (target.busId) {
+      draft.buses.find((b) => b.id === target.busId)?.inserts.push(slot);
     } else if (target.trackId) {
       const track = draft.tracks.find((t) => t.id === target.trackId);
       track?.inserts.push(slot);
@@ -317,6 +321,9 @@ export function removeEffect(project: Project, target: EffectTarget, slotId: str
   return commit(project, (draft) => {
     if (target.master) {
       draft.master.inserts = draft.master.inserts.filter((s) => s.id !== slotId);
+    } else if (target.busId) {
+      const bus = draft.buses.find((b) => b.id === target.busId);
+      if (bus) bus.inserts = bus.inserts.filter((s) => s.id !== slotId);
     } else if (target.trackId) {
       const track = draft.tracks.find((t) => t.id === target.trackId);
       if (track) track.inserts = track.inserts.filter((s) => s.id !== slotId);
@@ -352,6 +359,113 @@ export function replaceArrangement(
     draft.scale = patch.scale;
     draft.lengthBeats = patch.lengthBeats;
     draft.automation = [];
+  });
+}
+
+export function addBus(project: Project, name?: string): Project {
+  return commit(project, (draft) => {
+    const index = draft.buses.length + 1;
+    draft.buses.push({
+      id: makeId('bus'),
+      name: name ?? `Bus ${index}`,
+      volume: 0.8,
+      pan: 0,
+      inserts: [],
+    });
+  });
+}
+
+export function updateBus(
+  project: Project,
+  busId: string,
+  patch: Partial<Pick<Bus, 'name' | 'volume' | 'pan' | 'inserts'>>,
+): Project {
+  return commit(project, (draft) => {
+    const bus = draft.buses.find((b) => b.id === busId);
+    if (!bus) return;
+    Object.assign(bus, patch);
+  });
+}
+
+export function removeBus(project: Project, busId: string): Project {
+  return commit(project, (draft) => {
+    draft.buses = draft.buses.filter((b) => b.id !== busId);
+    for (const track of draft.tracks) {
+      track.sends = track.sends.filter((s) => s.busId !== busId);
+    }
+    draft.automation = draft.automation.filter(
+      (lane) => !(lane.target.param === `send:${busId}`),
+    );
+  });
+}
+
+export function setTrackSend(project: Project, trackId: string, busId: string, level: number): Project {
+  return commit(project, (draft) => {
+    const track = draft.tracks.find((t) => t.id === trackId);
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(1, level));
+    const existing = track.sends.find((s) => s.busId === busId);
+    if (existing) existing.level = clamped;
+    else track.sends.push({ busId, level: clamped });
+  });
+}
+
+export function addAutomationLane(project: Project, trackId: string, param: string): Project {
+  if (project.automation.some((l) => l.target.trackId === trackId && l.target.param === param)) {
+    return project;
+  }
+  return commit(project, (draft) => {
+    if (!draft.tracks.some((t) => t.id === trackId)) return;
+    draft.automation.push({
+      id: makeId('auto'),
+      target: { trackId, param },
+      points: [],
+    });
+  });
+}
+
+export function removeAutomationLane(project: Project, laneId: string): Project {
+  return commit(project, (draft) => {
+    draft.automation = draft.automation.filter((l) => l.id !== laneId);
+  });
+}
+
+export function addAutomationPoint(
+  project: Project,
+  laneId: string,
+  beat: number,
+  value: number,
+): Project {
+  return commit(project, (draft) => {
+    const lane = draft.automation.find((l) => l.id === laneId);
+    if (!lane) return;
+    lane.points.push({ beat: Math.max(0, beat), value: Math.max(0, Math.min(1, value)) });
+    lane.points.sort((a, b) => a.beat - b.beat);
+  });
+}
+
+export function updateAutomationPoint(
+  project: Project,
+  laneId: string,
+  index: number,
+  beat: number,
+  value: number,
+): Project {
+  return commit(project, (draft) => {
+    const lane = draft.automation.find((l) => l.id === laneId);
+    const point = lane?.points[index];
+    if (!lane || !point) return;
+    point.beat = Math.max(0, beat);
+    point.value = Math.max(0, Math.min(1, value));
+    lane.points.sort((a, b) => a.beat - b.beat);
+  });
+}
+
+export function removeAutomationPoint(project: Project, laneId: string, index: number): Project {
+  return commit(project, (draft) => {
+    const lane = draft.automation.find((l) => l.id === laneId);
+    if (!lane) return;
+    lane.points.splice(index, 1);
   });
 }
 

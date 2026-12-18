@@ -1,0 +1,88 @@
+{
+  "id": "lofi_midi_melody_14",
+  "name": "Lo-fi Melody 14",
+  "bars": 2,
+  "bpm": 88,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 72,
+      "startBeat": 0,
+      "durationBeats": 0.35,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 72,
+      "startBeat": 0.75,
+      "durationBeats": 0.35,
+      "velocity": 0.73
+    },
+    {
+      "pitch": 77,
+      "startBeat": 1.5,
+      "durationBeats": 0.65,
+      "velocity": 0.73
+    },
+    {
+      "pitch": 84,
+      "startBeat": 2,
+      "durationBeats": 0.65,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 84,
+      "startBeat": 2.75,
+      "durationBeats": 0.65,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.25,
+      "durationBeats": 0.35,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.75,
+      "durationBeats": 0.35,
+      "velocity": 0.69
+    },
+    {
+      "pitch": 80,
+      "startBeat": 4,
+      "durationBeats": 0.65,
+      "velocity": 0.65
+    },
+    {
+      "pitch": 80,
+      "startBeat": 4.75,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 74,
+      "startBeat": 5.5,
+      "durationBeats": 0.35,
+      "velocity": 0.65
+    },
+    {
+      "pitch": 72,
+      "startBeat": 6.75,
+      "durationBeats": 0.65,
+      "velocity": 0.8
+    },
+    {
+      "pitch": 68,
+      "startBeat": 7.25,
+      "durationBeats": 0.65,
+      "velocity": 0.8
+    },
+    {
+      "pitch": 84,
+      "startBeat": 7.75,
+      "durationBeats": 0.65,
+      "velocity": 0.71
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

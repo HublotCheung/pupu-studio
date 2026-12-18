@@ -1,4 +1,6 @@
+/* Hublot_Cheung */
 import { create } from 'zustand';
+import { loadUserAssetMetas } from '../audio/userAssets';
 import {
   installPack,
   loadRegistryFromNetwork,
@@ -29,6 +31,7 @@ export const usePackStore = create<PackState>((set, get) => ({
     if (get().loading) return;
     set({ loading: true, error: null });
     try {
+      await loadUserAssetMetas();
       await loadRegistryFromNetwork();
       set({ loading: false, loaded: true, version: get().version + 1 });
     } catch (err) {

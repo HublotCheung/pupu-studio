@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { Locale } from '../i18n';
 import { cloneProject, computeDiff, type DiffEntry } from '../core/project';
 import type { Project } from '../core/schema';

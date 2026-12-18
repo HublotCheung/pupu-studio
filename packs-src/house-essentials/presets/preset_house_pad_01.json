@@ -1,0 +1,27 @@
+{
+  "id": "preset_house_pad_01",
+  "name": "House Pad 01",
+  "device": "synth.subtractive",
+  "category": "pad",
+  "tags": [
+    "house",
+    "pad",
+    "pad"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "saw",
+    "detune": 20,
+    "cutoff": 2000,
+    "resonance": 1,
+    "attack": 0.75,
+    "decay": 1.1,
+    "sustain": 0.82,
+    "release": 2.1,
+    "envAmount": 800,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

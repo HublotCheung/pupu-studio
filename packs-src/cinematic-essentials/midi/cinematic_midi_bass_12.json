@@ -1,0 +1,40 @@
+{
+  "id": "cinematic_midi_bass_12",
+  "name": "Cinematic Bass 12",
+  "bars": 2,
+  "bpm": 80,
+  "key": "Dm",
+  "notes": [
+    {
+      "pitch": 45,
+      "startBeat": 0,
+      "durationBeats": 1.4,
+      "velocity": 0.86
+    },
+    {
+      "pitch": 45,
+      "startBeat": 1.75,
+      "durationBeats": 0.65,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 52,
+      "startBeat": 2.75,
+      "durationBeats": 0.9,
+      "velocity": 0.78
+    },
+    {
+      "pitch": 38,
+      "startBeat": 4,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 45,
+      "startBeat": 6.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

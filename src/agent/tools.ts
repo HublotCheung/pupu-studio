@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { z } from 'zod';
 import { defaultParams } from '../core/devices';
 import {
@@ -89,7 +90,7 @@ export const TOOL_SPECS: ToolSpec[] = [
     parameters: {
       type: 'object',
       properties: {
-        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave'] },
+        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
         density: { type: 'number', minimum: 0, maximum: 1 },
         swing: { type: 'number', minimum: 0, maximum: 1 },
@@ -106,7 +107,7 @@ export const TOOL_SPECS: ToolSpec[] = [
     parameters: {
       type: 'object',
       properties: {
-        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave'] },
+        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         key: { type: 'string' },
         scale: { type: 'string', enum: ['major', 'minor', 'dorian', 'pentatonic'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
@@ -122,7 +123,7 @@ export const TOOL_SPECS: ToolSpec[] = [
     parameters: {
       type: 'object',
       properties: {
-        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave'] },
+        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         key: { type: 'string' },
         scale: { type: 'string', enum: ['major', 'minor', 'dorian', 'pentatonic'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
@@ -137,7 +138,7 @@ export const TOOL_SPECS: ToolSpec[] = [
     parameters: {
       type: 'object',
       properties: {
-        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave'] },
+        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         key: { type: 'string' },
         scale: { type: 'string', enum: ['major', 'minor', 'dorian', 'pentatonic'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
@@ -153,7 +154,7 @@ export const TOOL_SPECS: ToolSpec[] = [
     parameters: {
       type: 'object',
       properties: {
-        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave'] },
+        style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
         mood: { type: 'string' },
         seed: { type: 'number' },
@@ -421,7 +422,7 @@ function applyArrangement(project: Project, style: StyleId, bars: number, seed: 
   return { project: next, result, packInfo };
 }
 
-const styleEnum = z.enum(['lofi', 'house', 'trap', 'synthwave']);
+const styleEnum = z.enum(['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world']);
 const scaleEnum = z.enum(['major', 'minor', 'dorian', 'pentatonic']);
 const sectionEnum = z.enum(['intro', 'verse', 'chorus', 'bridge', 'outro']);
 
@@ -849,6 +850,7 @@ export function executeTool(
             preset: 'builtin:sampler-keys',
           });
           project = setTrackPreset(ensured.project, ensured.trackId, 'sampler.multi', 'builtin:sampler-keys', {
+            instrumentId: args.assetId,
             sampleAssetId: def.sampleAssetId,
             rootNote: def.rootNote,
             ...(def.params ?? {}),

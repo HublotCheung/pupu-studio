@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { ParamValue } from './schema';
 
 export type ParamType = 'number' | 'select' | 'string' | 'boolean';
@@ -96,6 +97,7 @@ export const DEVICE_METAS: DeviceMeta[] = [
     kind: 'instrument',
     nameKey: 'devices.multiSampler',
     params: [
+      str('instrumentId', ''),
       str('sampleAssetId', ''),
       num('rootNote', 60, 36, 84, 1),
       num('attack', 0.01, 0, 1, 0.005),
@@ -210,6 +212,60 @@ export const DEVICE_METAS: DeviceMeta[] = [
     kind: 'effect',
     nameKey: 'devices.convolver',
     params: [str('irAssetId', ''), num('wet', 0.3, 0, 1, 0.01)],
+  },
+  {
+    id: 'fx.gate',
+    kind: 'effect',
+    nameKey: 'devices.gate',
+    params: [num('threshold', -35, -60, 0, 1), num('smoothing', 0.1, 0, 0.5, 0.01)],
+  },
+  {
+    id: 'fx.flanger',
+    kind: 'effect',
+    nameKey: 'devices.flanger',
+    params: [
+      num('frequency', 0.8, 0.1, 10, 0.1),
+      num('delayTime', 2.5, 1, 10, 0.1),
+      num('depth', 0.6, 0, 1, 0.01),
+      num('feedback', 0.3, 0, 0.8, 0.01),
+      num('wet', 0.5, 0, 1, 0.01),
+    ],
+  },
+  {
+    id: 'fx.autofilter',
+    kind: 'effect',
+    nameKey: 'devices.autofilter',
+    params: [
+      num('frequency', 1.5, 0.1, 10, 0.1),
+      num('baseFrequency', 300, 50, 2000, 10),
+      num('octaves', 2.5, 0, 5, 0.1),
+      num('depth', 0.6, 0, 1, 0.01),
+      num('wet', 0.7, 0, 1, 0.01),
+    ],
+  },
+  {
+    id: 'fx.sidechain',
+    kind: 'effect',
+    nameKey: 'devices.sidechain',
+    params: [num('depth', 0.65, 0, 1, 0.01), sel('sync', 'beat', ['half', 'beat', 'double'])],
+  },
+  {
+    id: 'fx.analyzer',
+    kind: 'effect',
+    nameKey: 'devices.analyzer',
+    params: [num('smoothing', 0.8, 0, 1, 0.01)],
+  },
+  {
+    id: 'fx.loudness',
+    kind: 'effect',
+    nameKey: 'devices.loudness',
+    params: [sel('target', '-14', ['-14', '-16', '-23'])],
+  },
+  {
+    id: 'fx.tuner',
+    kind: 'effect',
+    nameKey: 'devices.tuner',
+    params: [num('reference', 440, 400, 480, 1)],
   },
 ];
 

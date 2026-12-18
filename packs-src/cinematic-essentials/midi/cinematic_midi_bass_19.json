@@ -1,0 +1,76 @@
+{
+  "id": "cinematic_midi_bass_19",
+  "name": "Cinematic Bass 19",
+  "bars": 2,
+  "bpm": 80,
+  "key": "Dm",
+  "notes": [
+    {
+      "pitch": 43,
+      "startBeat": 0,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 43,
+      "startBeat": 0.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 43,
+      "startBeat": 1,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 43,
+      "startBeat": 1.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 43,
+      "startBeat": 2,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 43,
+      "startBeat": 2.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 43,
+      "startBeat": 3,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 50,
+      "startBeat": 3.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 45,
+      "startBeat": 4,
+      "durationBeats": 1.4,
+      "velocity": 0.86
+    },
+    {
+      "pitch": 45,
+      "startBeat": 5.75,
+      "durationBeats": 0.65,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 52,
+      "startBeat": 6.75,
+      "durationBeats": 0.9,
+      "velocity": 0.78
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { z } from 'zod';
 
 export const LICENSE_IDS = [
@@ -124,7 +125,7 @@ export function splitAssetId(assetId: string): { packId: string; itemId: string 
 
 export function assetUrl(packId: string, path: string): string {
   const cleanPath = path.replace(/^\/+/, '');
-  return `/packs/${packId}/${cleanPath}`;
+  return `packs/${packId}/${cleanPath}`;
 }
 
 export interface FxChainDef {
@@ -141,11 +142,21 @@ export interface DrumKitDef {
   pads: Record<string, string>; // pad name -> full asset id
 }
 
+export interface InstrumentZoneDef {
+  sampleAssetId: string;
+  rootNote: number;
+  lowNote: number;
+  highNote: number;
+  velocityLow: number;
+  velocityHigh: number;
+}
+
 export interface InstrumentDef {
   id: string;
   name: string;
   rootNote: number;
   sampleAssetId: string;
+  zones?: InstrumentZoneDef[];
   params?: Record<string, number | string | boolean>;
 }
 
@@ -166,7 +177,7 @@ export interface MidiPatternDef {
 export interface TemplateDef {
   id: string;
   name: string;
-  style: 'lofi' | 'house' | 'trap' | 'synthwave';
+  style: 'lofi' | 'house' | 'trap' | 'synthwave' | 'cinematic' | 'world';
   bars: number;
   seed: number;
   bpm?: number;

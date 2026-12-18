@@ -1,0 +1,2963 @@
+{
+  "schemaVersion": 1,
+  "id": "cinematic-essentials",
+  "name": "Cinematic Essentials",
+  "version": "1.0.0",
+  "description": "Cinematic pads, slow drums, wide IRs, sampled instruments, hybrid presets, FX chains and long-form MIDI patterns.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://cinematic-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "cinematic",
+    "epic",
+    "ambient",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "sizeBytes": 5673027,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "cinematic_kick_01",
+      "type": "one-shot",
+      "name": "Cinematic Kick",
+      "path": "samples/cinematic_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "cinematic",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -11.88,
+      "checksum": "sha256:1a9b7401831777aa0db37630428f6d177f838405bba98227bac39b8e46645237",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_kick_01"
+    },
+    {
+      "id": "cinematic_snare_01",
+      "type": "one-shot",
+      "name": "Cinematic Snare",
+      "path": "samples/cinematic_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "cinematic",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -17.33,
+      "checksum": "sha256:56953623c52d2db838b03726d4ba13c518bc378dac2678c0010d0346f33340f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_snare_01"
+    },
+    {
+      "id": "cinematic_clap_01",
+      "type": "one-shot",
+      "name": "Cinematic Clap",
+      "path": "samples/cinematic_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "cinematic",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -20.49,
+      "checksum": "sha256:143c6afad2b7fc43fcd4ada2c108fe2506a3db803e00b62465b102782ffc2d50",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_clap_01"
+    },
+    {
+      "id": "cinematic_hat_01",
+      "type": "one-shot",
+      "name": "Cinematic Closed Hat",
+      "path": "samples/cinematic_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "cinematic",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -12.12,
+      "checksum": "sha256:617ea1be921544d60825f9ae92d1c10c36427ea6b4b765c7e005898304c1fff4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_hat_01"
+    },
+    {
+      "id": "cinematic_openhat_01",
+      "type": "one-shot",
+      "name": "Cinematic Open Hat",
+      "path": "samples/cinematic_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "cinematic",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.11,
+      "checksum": "sha256:f88bd7b193a1bcac0a69adcb6ad4e8575dafa6a7c4669d73094b862e688118d2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_openhat_01"
+    },
+    {
+      "id": "cinematic_perc_01",
+      "type": "one-shot",
+      "name": "Cinematic Perc",
+      "path": "samples/cinematic_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "cinematic",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.45,
+      "checksum": "sha256:a4d7d2f71d8a74fafb94ff9e624d5eb52060c9676bba6dee96940aa937c30465",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_perc_01"
+    },
+    {
+      "id": "cinematic_tom_01",
+      "type": "one-shot",
+      "name": "Cinematic Tom",
+      "path": "samples/cinematic_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "cinematic",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.08,
+      "checksum": "sha256:3e3a213f2a873ff1e516d87304731e2bc2f6df6263e4141cee3d880db112df7c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_tom_01"
+    },
+    {
+      "id": "cinematic_bass_01",
+      "type": "one-shot",
+      "name": "Cinematic Bass Hit",
+      "path": "samples/cinematic_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "cinematic",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.29,
+      "checksum": "sha256:7377482d04d9b05ec37a79636fc6a290cfcdc89e9cfb14941060679699e34c0d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_bass_01"
+    },
+    {
+      "id": "cinematic_loop_drums_01",
+      "type": "loop",
+      "name": "Cinematic Drums Loop 01",
+      "path": "loops/cinematic_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "cinematic",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 6,
+      "peakDb": -1,
+      "loudnessLufs": -15.96,
+      "bpm": 80,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:db6610acb5c24a2d58b5a4917aac58813ff910e8d903688a453f5d2fa368320c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_loop_drums_01"
+    },
+    {
+      "id": "cinematic_loop_drums_02",
+      "type": "loop",
+      "name": "Cinematic Drums Loop 02",
+      "path": "loops/cinematic_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "cinematic",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 6,
+      "peakDb": -1,
+      "loudnessLufs": -16.51,
+      "bpm": 80,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:055f3f630f24563a0a2bbd09c75b284d6d4c1df30c4d00cd3ef5c1fc6b586aff",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_loop_drums_02"
+    },
+    {
+      "id": "cinematic_loop_chords_01",
+      "type": "loop",
+      "name": "Cinematic Chords Loop",
+      "path": "loops/cinematic_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "cinematic",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 6,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.02,
+      "bpm": 80,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:96c9b855e37429e4e8b1b34e89cc98a19f684900abfd46024ba783b22ddca3f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_loop_chords_01"
+    },
+    {
+      "id": "cinematic_loop_bass_01",
+      "type": "loop",
+      "name": "Cinematic Bass Loop",
+      "path": "loops/cinematic_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "cinematic",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 6,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.41,
+      "bpm": 80,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:9ee3eefb4e32d99e234ad86fd6f86794de8ced3c1c2ddcf0150b107b788f205a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_loop_bass_01"
+    },
+    {
+      "id": "cinematic_sfx_riser_01",
+      "type": "sfx",
+      "name": "Cinematic Riser",
+      "path": "sfx/cinematic_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "cinematic",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -16.59,
+      "checksum": "sha256:141195d8dd75c40db4e91b910ef3973774cfc042662e953527629eb8826e34ee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_sfx_riser_01"
+    },
+    {
+      "id": "cinematic_sfx_impact_01",
+      "type": "sfx",
+      "name": "Cinematic Impact",
+      "path": "sfx/cinematic_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "cinematic",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.77,
+      "checksum": "sha256:6fdb3fe2848d4254858bf043c9cc90d502f67f85931df7c6b8a6ede98f596924",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_sfx_impact_01"
+    },
+    {
+      "id": "cinematic_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "Cinematic Downlifter",
+      "path": "sfx/cinematic_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "cinematic",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.46,
+      "checksum": "sha256:4b78924226524f2dcc9f9232c67f21a0d0c182dbf75a7ac1e556dfd0e60e71ea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_sfx_downlifter_01"
+    },
+    {
+      "id": "cinematic_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "Cinematic Whoosh",
+      "path": "sfx/cinematic_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "cinematic",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -17.26,
+      "checksum": "sha256:07848c48e34c569cc30984a5976e83949ad6a4850f3772ad5a9c43c0e0f36575",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_sfx_whoosh_01"
+    },
+    {
+      "id": "cinematic_ir_room_01",
+      "type": "ir",
+      "name": "Cinematic Room IR",
+      "path": "ir/cinematic_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "cinematic",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -21.84,
+      "checksum": "sha256:d3e9512bd7af597831fea4b1b34b57565dabfdcada1ddcd81c7d76197c8d6b4c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_ir_room_01"
+    },
+    {
+      "id": "cinematic_ir_hall_01",
+      "type": "ir",
+      "name": "Cinematic Hall IR",
+      "path": "ir/cinematic_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "cinematic",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -23.92,
+      "checksum": "sha256:cf68339dfab7c374bbaba04dc16712b155c0d7d10e7ba8a03d49b22029d03d61",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_ir_hall_01"
+    },
+    {
+      "id": "cinematic_keys_c3",
+      "type": "one-shot",
+      "name": "Cinematic Keys C3",
+      "path": "samples/cinematic_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_keys_c3"
+    },
+    {
+      "id": "cinematic_keys_c4",
+      "type": "one-shot",
+      "name": "Cinematic Keys C4",
+      "path": "samples/cinematic_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_keys_c4"
+    },
+    {
+      "id": "cinematic_keys_c5",
+      "type": "one-shot",
+      "name": "Cinematic Keys C5",
+      "path": "samples/cinematic_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_keys_c5"
+    },
+    {
+      "id": "cinematic_pad_c3_soft",
+      "type": "one-shot",
+      "name": "Cinematic Pad C3 Soft",
+      "path": "samples/cinematic_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.21,
+      "checksum": "sha256:789e949cc3c5689dcb466e916995dd4c035ae2084ae9038b84e537f3f85fd9e1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_pad_c3_soft"
+    },
+    {
+      "id": "cinematic_pad_c3_loud",
+      "type": "one-shot",
+      "name": "Cinematic Pad C3 Loud",
+      "path": "samples/cinematic_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.48,
+      "checksum": "sha256:01af8f8406ea0ab17e8d035e2ecca2e61043bffef0cfda641699f6502ba21842",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_pad_c3_loud"
+    },
+    {
+      "id": "cinematic_pad_c4_soft",
+      "type": "one-shot",
+      "name": "Cinematic Pad C4 Soft",
+      "path": "samples/cinematic_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.55,
+      "checksum": "sha256:f972b81720a5aa14d5999cc0c1e1773b9401eeeae0c8c87d096e21d6e73b7075",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_pad_c4_soft"
+    },
+    {
+      "id": "cinematic_pad_c4_loud",
+      "type": "one-shot",
+      "name": "Cinematic Pad C4 Loud",
+      "path": "samples/cinematic_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "cinematic",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.01,
+      "checksum": "sha256:28855e0118a9d590a2a0b3d934d1a6cd74d9347e43608a21c63901ed517ef4f9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_pad_c4_loud"
+    },
+    {
+      "id": "drumkit_cinematic_01",
+      "type": "drum-kit",
+      "name": "Cinematic Kit 01",
+      "path": "kits/drumkit_cinematic_01.json",
+      "category": "kit",
+      "tags": [
+        "cinematic",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:eec60c0e69cae8c3deccd2d0a9d46679d323bd9c039c855d88796e201f2e76ef",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/drumkit_cinematic_01"
+    },
+    {
+      "id": "drumkit_cinematic_02",
+      "type": "drum-kit",
+      "name": "Cinematic Kit 02",
+      "path": "kits/drumkit_cinematic_02.json",
+      "category": "kit",
+      "tags": [
+        "cinematic",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:fb23b3abf97b684da722435da734b431de896e576ba24a0de1907abd6f1675bd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/drumkit_cinematic_02"
+    },
+    {
+      "id": "inst_cinematic_keys",
+      "type": "instrument",
+      "name": "Cinematic Electric Keys (3 zones)",
+      "path": "instruments/inst_cinematic_keys.json",
+      "category": "keys",
+      "tags": [
+        "cinematic",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:80e35955cb4f29664cc24f5d7928eb91c8cad04f21501d59eaaa060bd37e45e4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/inst_cinematic_keys"
+    },
+    {
+      "id": "inst_cinematic_pad",
+      "type": "instrument",
+      "name": "Cinematic Pad (zones + velocity layers)",
+      "path": "instruments/inst_cinematic_pad.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:58ae5ba4532356023eebdf253ce5134503e283120c10c9f10b3ea35aeade12c4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/inst_cinematic_pad"
+    },
+    {
+      "id": "preset_cinematic_bass_01",
+      "type": "preset",
+      "name": "Cinematic Bass 01",
+      "path": "presets/preset_cinematic_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "cinematic",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c34c993498967fc47827c841d28fb04ca08c1652e24d32852d9b74eb5c4ffd2f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_bass_01"
+    },
+    {
+      "id": "preset_cinematic_bass_02",
+      "type": "preset",
+      "name": "Cinematic Bass 02",
+      "path": "presets/preset_cinematic_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "cinematic",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:5ba1dcda1d4bfea9cfd579533391e81bc2e263e9a53fb34502fa43cab9eac071",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_bass_02"
+    },
+    {
+      "id": "preset_cinematic_bass_03",
+      "type": "preset",
+      "name": "Cinematic Bass 03",
+      "path": "presets/preset_cinematic_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "cinematic",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:d8a3d503b5a875e2362b7e4b27a19f0695b554f062d09126fe0549d08e2248a6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_bass_03"
+    },
+    {
+      "id": "preset_cinematic_bass_04",
+      "type": "preset",
+      "name": "Cinematic Bass 04",
+      "path": "presets/preset_cinematic_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "cinematic",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:147df1b5a0b06c16ad003ee0174c264c00ff710c1f269187125c94b44b9ac862",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_bass_04"
+    },
+    {
+      "id": "preset_cinematic_keys_01",
+      "type": "preset",
+      "name": "Cinematic Keys 01",
+      "path": "presets/preset_cinematic_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "cinematic",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ed592be7d6451c5eda6a9a8fe0197d6f6f6620499563218ff68ef3303b2a455b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_keys_01"
+    },
+    {
+      "id": "preset_cinematic_keys_02",
+      "type": "preset",
+      "name": "Cinematic Keys 02",
+      "path": "presets/preset_cinematic_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "cinematic",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:8f868917f6a5db0168cbbc06eeb230796aecaaf9d01f5125896f4991cd2aae77",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_keys_02"
+    },
+    {
+      "id": "preset_cinematic_keys_03",
+      "type": "preset",
+      "name": "Cinematic Keys 03",
+      "path": "presets/preset_cinematic_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "cinematic",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:9b179b1dd47c6c08fd405b5f72a53ea31796a4be4a2bc02649cc6a877c36baf9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_keys_03"
+    },
+    {
+      "id": "preset_cinematic_keys_04",
+      "type": "preset",
+      "name": "Cinematic Keys 04",
+      "path": "presets/preset_cinematic_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "cinematic",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:47b53cfe58eab4a1389805e45534c29593084540f3f63f2bd611c2c1e280107d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_keys_04"
+    },
+    {
+      "id": "preset_cinematic_fm_01",
+      "type": "preset",
+      "name": "Cinematic FM 01",
+      "path": "presets/preset_cinematic_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "cinematic",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:7875d88561ea25ea92e3460579a7a63679e16b09bf78a7ece7a3b8c63a0859db",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fm_01"
+    },
+    {
+      "id": "preset_cinematic_fm_02",
+      "type": "preset",
+      "name": "Cinematic FM 02",
+      "path": "presets/preset_cinematic_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:4d910e2e65096ae665c3872f42fbceecf4a2e2e6a12010466449cb12dc0ca3d3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fm_02"
+    },
+    {
+      "id": "preset_cinematic_fm_03",
+      "type": "preset",
+      "name": "Cinematic FM 03",
+      "path": "presets/preset_cinematic_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "cinematic",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:3dbb6092b50b98f396608868f1ae18d9e3b22bf5fe0eb62a658bc0c5770e9d4a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fm_03"
+    },
+    {
+      "id": "preset_cinematic_fm_04",
+      "type": "preset",
+      "name": "Cinematic FM 04",
+      "path": "presets/preset_cinematic_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:dc37d1d6f58bb8dcf70c6774155e49cbb714371a826fd73e17d979273f8955e2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fm_04"
+    },
+    {
+      "id": "preset_cinematic_fm_05",
+      "type": "preset",
+      "name": "Cinematic FM 05",
+      "path": "presets/preset_cinematic_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "cinematic",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:75c3732dfd86a666aef151c7e66cf41de5d63b89e1f304de648fe6e8e31c093b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fm_05"
+    },
+    {
+      "id": "preset_cinematic_fm_06",
+      "type": "preset",
+      "name": "Cinematic FM 06",
+      "path": "presets/preset_cinematic_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:85650d1af9c00735f33cf0d0f47d0b9b4915c937cba065d343bc6994db0de731",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fm_06"
+    },
+    {
+      "id": "preset_cinematic_pad_01",
+      "type": "preset",
+      "name": "Cinematic Pad 01",
+      "path": "presets/preset_cinematic_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:4bc0862b7c3deb21b49095e183d789f8e5342b130b66734d67391e2aaee17e21",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_pad_01"
+    },
+    {
+      "id": "preset_cinematic_lead_01",
+      "type": "preset",
+      "name": "Cinematic Lead 01",
+      "path": "presets/preset_cinematic_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "cinematic",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3f14eb5aaa50df1802c3f6aaf546ab1d215c6829c6806e2a9a89ae4455ca1cf6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_lead_01"
+    },
+    {
+      "id": "preset_cinematic_pad_02",
+      "type": "preset",
+      "name": "Cinematic Pad 02",
+      "path": "presets/preset_cinematic_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:d614ae9218355d99563cf91ccbceec19ccd9888a32e5138f50b4c7feb477b898",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_pad_02"
+    },
+    {
+      "id": "preset_cinematic_lead_02",
+      "type": "preset",
+      "name": "Cinematic Lead 02",
+      "path": "presets/preset_cinematic_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "cinematic",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:5477dfb0a085792e4056cffa3c731b52fab080441d9e669a4d791bd08ee8d5de",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_lead_02"
+    },
+    {
+      "id": "preset_cinematic_pluck_01",
+      "type": "preset",
+      "name": "Cinematic Pluck 01",
+      "path": "presets/preset_cinematic_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "cinematic",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ccecff0559565cdb0ce9fe8a53fe6a176f125a416eb82a3e869fba5c94ec96d6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_pluck_01"
+    },
+    {
+      "id": "preset_cinematic_pluck_02",
+      "type": "preset",
+      "name": "Cinematic Pluck 02",
+      "path": "presets/preset_cinematic_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "cinematic",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:40258983d8ee38f0e77df29faa36fdaaadd88d409be599275475ca73e7a1f521",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_pluck_02"
+    },
+    {
+      "id": "preset_cinematic_pluck_03",
+      "type": "preset",
+      "name": "Cinematic Pluck 03",
+      "path": "presets/preset_cinematic_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "cinematic",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:a02da074dd893fbad1c3ca0633f8c75235f22807d71284fdce2bd1878df173cf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_pluck_03"
+    },
+    {
+      "id": "preset_cinematic_pluck_04",
+      "type": "preset",
+      "name": "Cinematic Pluck 04",
+      "path": "presets/preset_cinematic_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "cinematic",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ed060db8012c3542a6a97ea7178b6947b6ec712e34adfd9a18388ba637e1e887",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_pluck_04"
+    },
+    {
+      "id": "preset_cinematic_drums_01",
+      "type": "preset",
+      "name": "Cinematic Drum Kit 01",
+      "path": "presets/preset_cinematic_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "cinematic",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:2f21ebd363b3a208b8d90b9b3291c5de4b01b5971bbc08b9ffd4a3f32abfa3e4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_drums_01"
+    },
+    {
+      "id": "preset_cinematic_drums_02",
+      "type": "preset",
+      "name": "Cinematic Drum Kit 02",
+      "path": "presets/preset_cinematic_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "cinematic",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:2ee5414e4180eee09b9384a490e917b304ddd2a6d388a42e586fea296a152e91",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_drums_02"
+    },
+    {
+      "id": "preset_cinematic_drums_03",
+      "type": "preset",
+      "name": "Cinematic Drum Kit 03",
+      "path": "presets/preset_cinematic_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "cinematic",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:24cac914c63d290a554cca325c537dd989bf52e0f4a3e5c62a758b3907507fc4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_drums_03"
+    },
+    {
+      "id": "preset_cinematic_drums_04",
+      "type": "preset",
+      "name": "Cinematic Drum Kit 04",
+      "path": "presets/preset_cinematic_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "cinematic",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:1f1bcfd8dc31061b454850638b871ea8b5bacd80de04e5f9254c5d8094102a40",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_drums_04"
+    },
+    {
+      "id": "preset_cinematic_sampler_keys",
+      "type": "preset",
+      "name": "Cinematic Sampled Keys",
+      "path": "presets/preset_cinematic_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "cinematic",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:824e305edb95f1d4ec66c53f92acd23e2e68d8ca8ff5e7874b680613768070bb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_sampler_keys"
+    },
+    {
+      "id": "preset_cinematic_sampler_pad",
+      "type": "preset",
+      "name": "Cinematic Sampled Pad",
+      "path": "presets/preset_cinematic_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "cinematic",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:862ef6f9947d3f6dfed4011383db0a1859a1b5a4dde1a457cb3e8fc615deb4dc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_sampler_pad"
+    },
+    {
+      "id": "preset_cinematic_fx_filter",
+      "type": "preset",
+      "name": "Cinematic Warm Filter",
+      "path": "presets/preset_cinematic_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "cinematic",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:bc4f4e842d0c3e1f02eeb2c953f33bace38b7d12b6ba67b84712a5cc097b5b08",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fx_filter"
+    },
+    {
+      "id": "preset_cinematic_fx_reverb",
+      "type": "preset",
+      "name": "Cinematic Plate Reverb",
+      "path": "presets/preset_cinematic_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "cinematic",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:8b6c272b0bd7b620b60c6ffe9bf71366fa0b7894cb19a80fc378ef055ab2cbf2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/preset_cinematic_fx_reverb"
+    },
+    {
+      "id": "chain_cinematic_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "Cinematic Lo-fi Channel Strip",
+      "path": "chains/chain_cinematic_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:5901e609081618739771ebc7181ab4fdff85ab1740c951425b305364c8a1e574",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_01_lofi_strip"
+    },
+    {
+      "id": "chain_cinematic_02_vocal",
+      "type": "fx-chain",
+      "name": "Cinematic Vocal Chain",
+      "path": "chains/chain_cinematic_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:aba52bc7cf238d59846a031f6b224694c4d5feadb7a0d9758ddf176c48c2774b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_02_vocal"
+    },
+    {
+      "id": "chain_cinematic_03_edm_drop",
+      "type": "fx-chain",
+      "name": "Cinematic EDM Drop Chain",
+      "path": "chains/chain_cinematic_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:c4a9ab11935c3ba91f894b0a96ef89e9f0cf8c78a6b70e3ad37ce770e268d3f3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_03_edm_drop"
+    },
+    {
+      "id": "chain_cinematic_04_master_warm",
+      "type": "fx-chain",
+      "name": "Cinematic Warm Master Chain",
+      "path": "chains/chain_cinematic_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "cinematic",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:afb2493d3167f4dd76c1f699a1b78d2a2223731c10b9cff59e20e1e60a5dec24",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_04_master_warm"
+    },
+    {
+      "id": "chain_cinematic_05_master_streaming",
+      "type": "fx-chain",
+      "name": "Cinematic Streaming Master Chain",
+      "path": "chains/chain_cinematic_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "cinematic",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:ccef3def4645d3df6d6165a0dd4e905e10505cb1374859ec32fa6662efe04c51",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_05_master_streaming"
+    },
+    {
+      "id": "chain_cinematic_06_house_bus",
+      "type": "fx-chain",
+      "name": "Cinematic House Bus Glue",
+      "path": "chains/chain_cinematic_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "cinematic",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:be13d4edd23a665033db89bfd60da821054fa335efea73ed1e51798f121508f9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_06_house_bus"
+    },
+    {
+      "id": "chain_cinematic_07_808",
+      "type": "fx-chain",
+      "name": "Cinematic 808 Bass Chain",
+      "path": "chains/chain_cinematic_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:f202b224d04e08d63f95e4efc677fd0b0b0d924c4f1b064e3d4f3432c9b7280a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_07_808"
+    },
+    {
+      "id": "chain_cinematic_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "Cinematic Synthwave Pad Chain",
+      "path": "chains/chain_cinematic_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:64870b7c8cc76f9748d4106d5f98f9dc7cff90e68abf46a76b4f6de2a2e5c7ff",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_08_synthwave_pad"
+    },
+    {
+      "id": "chain_cinematic_09_drum_punch",
+      "type": "fx-chain",
+      "name": "Cinematic Drum Punch Chain",
+      "path": "chains/chain_cinematic_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:3d98a533cdedc5f81b2d5d1f10cc1f0f885067b605f5c304c4b3d6192fb13990",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_09_drum_punch"
+    },
+    {
+      "id": "chain_cinematic_10_ambient_space",
+      "type": "fx-chain",
+      "name": "Cinematic Ambient Space",
+      "path": "chains/chain_cinematic_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:e058486706ee9d9bcb2a9b2ab094654fc5efaa1712c2599e2bf592cafcb0becb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_10_ambient_space"
+    },
+    {
+      "id": "chain_cinematic_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "Cinematic Tape Wobble",
+      "path": "chains/chain_cinematic_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:21838da881a5172a1a71abf9b5331d5f8540af05a4408a1d0f66e0a050f3fb82",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_11_tape_wobble"
+    },
+    {
+      "id": "chain_cinematic_12_radio",
+      "type": "fx-chain",
+      "name": "Cinematic Radio Lo-fi",
+      "path": "chains/chain_cinematic_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "cinematic",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:b78225a11912ef985f82c4f5dbf6be820d367dd0ea3572bb34ae0fcd190462cc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/chain_cinematic_12_radio"
+    },
+    {
+      "id": "cinematic_midi_chords_01",
+      "type": "midi",
+      "name": "Cinematic Chords 01",
+      "path": "midi/cinematic_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:0edc1fa52c2dd2e04d3878f5ec9c88b05c7244493635a2686c0ff64fec243e08",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_01"
+    },
+    {
+      "id": "cinematic_midi_chords_02",
+      "type": "midi",
+      "name": "Cinematic Chords 02",
+      "path": "midi/cinematic_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:46c36e729d2f7257bb1ea0eddc0fbc4e91cd365e66ec85c64c8faba72afb6e6a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_02"
+    },
+    {
+      "id": "cinematic_midi_chords_03",
+      "type": "midi",
+      "name": "Cinematic Chords 03",
+      "path": "midi/cinematic_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:94a006df75d0e2e098fd2f33327ece51472fafd5a5d259bd2808680c5b46b72b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_03"
+    },
+    {
+      "id": "cinematic_midi_chords_04",
+      "type": "midi",
+      "name": "Cinematic Chords 04",
+      "path": "midi/cinematic_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:3857f32f7cff387fa7b59ffdd904f2af58317f31891eaedd08896aa0ba4dfb50",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_04"
+    },
+    {
+      "id": "cinematic_midi_chords_05",
+      "type": "midi",
+      "name": "Cinematic Chords 05",
+      "path": "midi/cinematic_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:2e1a005a8402a35fcb5759b89a9d12df81a0acd9b0ed1775ededbd9d33d9e831",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_05"
+    },
+    {
+      "id": "cinematic_midi_chords_06",
+      "type": "midi",
+      "name": "Cinematic Chords 06",
+      "path": "midi/cinematic_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:0078523726bb5f79f6ad57c7f9e0d8d60d013e56018b815ee9f22e817f58d97d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_06"
+    },
+    {
+      "id": "cinematic_midi_chords_07",
+      "type": "midi",
+      "name": "Cinematic Chords 07",
+      "path": "midi/cinematic_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:f9aa3b3a15d3a295201c3faddd1b9b9e4a4226c847d4a2675c5d340d776365ae",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_07"
+    },
+    {
+      "id": "cinematic_midi_chords_08",
+      "type": "midi",
+      "name": "Cinematic Chords 08",
+      "path": "midi/cinematic_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:de64066806707985025458515acbbee3e3a1806df515529aaed8cd5f09c90748",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_08"
+    },
+    {
+      "id": "cinematic_midi_chords_09",
+      "type": "midi",
+      "name": "Cinematic Chords 09",
+      "path": "midi/cinematic_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:17d0d92a9b1e62bfe957acf9ce2654decfeb8a1c421a694fb5f86424a5c8ef54",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_09"
+    },
+    {
+      "id": "cinematic_midi_chords_10",
+      "type": "midi",
+      "name": "Cinematic Chords 10",
+      "path": "midi/cinematic_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:3056319a39eae7be416c110e0ece3ff52ba01d51d1baceff34168f367e912174",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_10"
+    },
+    {
+      "id": "cinematic_midi_chords_11",
+      "type": "midi",
+      "name": "Cinematic Chords 11",
+      "path": "midi/cinematic_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:13074ea9dfaaa89e002ceff22e0796fe812395d34396f601e8062fb9227ca4fd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_11"
+    },
+    {
+      "id": "cinematic_midi_chords_12",
+      "type": "midi",
+      "name": "Cinematic Chords 12",
+      "path": "midi/cinematic_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:684a9c5132ffea72afa320277ee8d725fd86742b28c57c8fcb29a11e38136fe3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_12"
+    },
+    {
+      "id": "cinematic_midi_chords_13",
+      "type": "midi",
+      "name": "Cinematic Chords 13",
+      "path": "midi/cinematic_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:95d4c5a85dd055be1fcc638e9e38e87cb5cfcd28096966f164a95399633ad6cf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_13"
+    },
+    {
+      "id": "cinematic_midi_chords_14",
+      "type": "midi",
+      "name": "Cinematic Chords 14",
+      "path": "midi/cinematic_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:59ade65438ff50090fa2abc05d4a5d89fe29506d2ab5ee4d0e8839c41e1efd84",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_14"
+    },
+    {
+      "id": "cinematic_midi_chords_15",
+      "type": "midi",
+      "name": "Cinematic Chords 15",
+      "path": "midi/cinematic_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:8222d8cbfb0ae4a994bb7c60d518fa3105d695d9090281179aaae369469dea01",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_15"
+    },
+    {
+      "id": "cinematic_midi_chords_16",
+      "type": "midi",
+      "name": "Cinematic Chords 16",
+      "path": "midi/cinematic_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "cinematic",
+        "midi",
+        "chords"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:e4225210ac2d415141deeba6a5af88d08ad87d3d0af7f3d7998d2495a112fb35",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_chords_16"
+    },
+    {
+      "id": "cinematic_midi_drums_01",
+      "type": "midi",
+      "name": "Cinematic Drums 01",
+      "path": "midi/cinematic_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:4b9ab288ba3c5e938ca3d785b67cd79f80d587621c8336933362a7e4e397deb1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_01"
+    },
+    {
+      "id": "cinematic_midi_drums_02",
+      "type": "midi",
+      "name": "Cinematic Drums 02",
+      "path": "midi/cinematic_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:5bfec2cb04d057276ce898493a5833759194fdf98be82319aca65466e0775c7c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_02"
+    },
+    {
+      "id": "cinematic_midi_drums_03",
+      "type": "midi",
+      "name": "Cinematic Drums 03",
+      "path": "midi/cinematic_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:05fdddba24351bcbaa022e3474862c6c56ede222e5a2236509a0e0a057346766",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_03"
+    },
+    {
+      "id": "cinematic_midi_drums_04",
+      "type": "midi",
+      "name": "Cinematic Drums 04",
+      "path": "midi/cinematic_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:64398da5844254f0df935ce16fab1a4f5429927f8c4c9a407cf8fb99092e84d3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_04"
+    },
+    {
+      "id": "cinematic_midi_drums_05",
+      "type": "midi",
+      "name": "Cinematic Drums 05",
+      "path": "midi/cinematic_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:345c25dca273772178b0cde81d1b8d4b397807848fe9783ad515da12126684c4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_05"
+    },
+    {
+      "id": "cinematic_midi_drums_06",
+      "type": "midi",
+      "name": "Cinematic Drums 06",
+      "path": "midi/cinematic_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:4836d73f871294faafda89d04dbdaf8a2b48c5357c79e8f8f0d4905b6eee2741",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_06"
+    },
+    {
+      "id": "cinematic_midi_drums_07",
+      "type": "midi",
+      "name": "Cinematic Drums 07",
+      "path": "midi/cinematic_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:ae4812084e0fe381c4629c202fe65f7e322f5b91e2f9f04484125d3d30926f9a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_07"
+    },
+    {
+      "id": "cinematic_midi_drums_08",
+      "type": "midi",
+      "name": "Cinematic Drums 08",
+      "path": "midi/cinematic_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:82e15502066a0a2c4fd590eadf65e83f6354a47f10444cacecb946d67fdf3d84",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_08"
+    },
+    {
+      "id": "cinematic_midi_drums_09",
+      "type": "midi",
+      "name": "Cinematic Drums 09",
+      "path": "midi/cinematic_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:687acd001572eaf13a9166704b665d6979dde1eee393d9d4616ec3265b74909d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_09"
+    },
+    {
+      "id": "cinematic_midi_drums_10",
+      "type": "midi",
+      "name": "Cinematic Drums 10",
+      "path": "midi/cinematic_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e9d56f70663676bbc5f290b49be828d58d8152c6657f609acf1872b49d2dcf9f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_10"
+    },
+    {
+      "id": "cinematic_midi_drums_11",
+      "type": "midi",
+      "name": "Cinematic Drums 11",
+      "path": "midi/cinematic_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:69fa7d4573a35cb942fec399db58cc9caf02cb01ae8c89512f3b522a0c848a49",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_11"
+    },
+    {
+      "id": "cinematic_midi_drums_12",
+      "type": "midi",
+      "name": "Cinematic Drums 12",
+      "path": "midi/cinematic_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:d2df7ee818ef4a3fa5ec5bcc0d3c37040387e735d951e69acdd0b0029b597ce9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_12"
+    },
+    {
+      "id": "cinematic_midi_drums_13",
+      "type": "midi",
+      "name": "Cinematic Drums 13",
+      "path": "midi/cinematic_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:0e8fb0e7486af575901c6749ed74e1f9658448443366bd4e576e5e9f49dccc2b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_13"
+    },
+    {
+      "id": "cinematic_midi_drums_14",
+      "type": "midi",
+      "name": "Cinematic Drums 14",
+      "path": "midi/cinematic_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e289aaf8bedf5385b8ce8a51b8d33d2ac040d5ce1bd70c9bea819efe1402342d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_14"
+    },
+    {
+      "id": "cinematic_midi_drums_15",
+      "type": "midi",
+      "name": "Cinematic Drums 15",
+      "path": "midi/cinematic_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:7fb607ef35d9aaa256d8faefdf56f4d390ce7a8d2f7261cda94cdd62399c3180",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_15"
+    },
+    {
+      "id": "cinematic_midi_drums_16",
+      "type": "midi",
+      "name": "Cinematic Drums 16",
+      "path": "midi/cinematic_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e8784383aaad240115d5f13ebc2e9a43b82ac019284f3423ab2cf1e5a420d9f6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_16"
+    },
+    {
+      "id": "cinematic_midi_drums_17",
+      "type": "midi",
+      "name": "Cinematic Drums 17",
+      "path": "midi/cinematic_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1c6d89d9f19a2481ffa995a8e2b519d058fd2b89bef23e8c15e3755540bd799b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_17"
+    },
+    {
+      "id": "cinematic_midi_drums_18",
+      "type": "midi",
+      "name": "Cinematic Drums 18",
+      "path": "midi/cinematic_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:285bb37d63ecd863f86039cdcdf3578da1a40b2a74d1dbc88946edd92042ad6b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_18"
+    },
+    {
+      "id": "cinematic_midi_drums_19",
+      "type": "midi",
+      "name": "Cinematic Drums 19",
+      "path": "midi/cinematic_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:f82ff7ff7cc45be2949b6eb58984f8aac0adbff66a4cf52149b388aac4b1b841",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_19"
+    },
+    {
+      "id": "cinematic_midi_drums_20",
+      "type": "midi",
+      "name": "Cinematic Drums 20",
+      "path": "midi/cinematic_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "cinematic",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1d86acacbedcbe064ee1f879983a88c4703e1de2fd2843c5b4fff219a1ae31e3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_drums_20"
+    },
+    {
+      "id": "cinematic_midi_melody_01",
+      "type": "midi",
+      "name": "Cinematic Melody 01",
+      "path": "midi/cinematic_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:3676f0c666b0f27766b1a13caba6bba2c164f28f6ae457467bdc029d4e399431",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_01"
+    },
+    {
+      "id": "cinematic_midi_melody_02",
+      "type": "midi",
+      "name": "Cinematic Melody 02",
+      "path": "midi/cinematic_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:b955408ff098c95ed1fa02b0d161a10f34308a4230f5189736cdd47992ecab2a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_02"
+    },
+    {
+      "id": "cinematic_midi_melody_03",
+      "type": "midi",
+      "name": "Cinematic Melody 03",
+      "path": "midi/cinematic_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e352be2fa9707164ab45fc363c1fea8335a73efd33856b5531c7f29026707914",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_03"
+    },
+    {
+      "id": "cinematic_midi_melody_04",
+      "type": "midi",
+      "name": "Cinematic Melody 04",
+      "path": "midi/cinematic_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:6cdfd75c1983ab6af987fdc9c860fbd098a56e226c4e6f4b3f2a72face0fe811",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_04"
+    },
+    {
+      "id": "cinematic_midi_melody_05",
+      "type": "midi",
+      "name": "Cinematic Melody 05",
+      "path": "midi/cinematic_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:a377b9a77d2a4f48e6debcbb74fbf20c372fe356d6f4a6401ab48a4a25c7f376",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_05"
+    },
+    {
+      "id": "cinematic_midi_melody_06",
+      "type": "midi",
+      "name": "Cinematic Melody 06",
+      "path": "midi/cinematic_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1b22537ff434015e00897fa94557a741293719124723317c4b8f9e0d093c81e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_06"
+    },
+    {
+      "id": "cinematic_midi_melody_07",
+      "type": "midi",
+      "name": "Cinematic Melody 07",
+      "path": "midi/cinematic_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:32c5f5f12a6f4291eae03f045956dff3c3723370aa7db84ce1f78c3d529a96ee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_07"
+    },
+    {
+      "id": "cinematic_midi_melody_08",
+      "type": "midi",
+      "name": "Cinematic Melody 08",
+      "path": "midi/cinematic_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:4c5c96fff1f760ca9ba8053d275a61b5f4ae582c9255685c7753c5949d2fd7dc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_08"
+    },
+    {
+      "id": "cinematic_midi_melody_09",
+      "type": "midi",
+      "name": "Cinematic Melody 09",
+      "path": "midi/cinematic_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:932ba1d5c229dea5520c9c047afa62a4d940caa516e0f2c50b0cbb764f6d15a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_09"
+    },
+    {
+      "id": "cinematic_midi_melody_10",
+      "type": "midi",
+      "name": "Cinematic Melody 10",
+      "path": "midi/cinematic_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:5c6130e591f5fe11a6f37fa06a0659657a227e814b9106901d9d6f1f8a7a4f8d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_10"
+    },
+    {
+      "id": "cinematic_midi_melody_11",
+      "type": "midi",
+      "name": "Cinematic Melody 11",
+      "path": "midi/cinematic_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:f136a378883a1d5756ceeb9e576f0c4bd1854ea83c8af5e0453699aa665d70fd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_11"
+    },
+    {
+      "id": "cinematic_midi_melody_12",
+      "type": "midi",
+      "name": "Cinematic Melody 12",
+      "path": "midi/cinematic_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:fa13a24e48886b81f25909cfe37f01ccd0c11325edf0943d0cce4ba0dbb8b943",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_12"
+    },
+    {
+      "id": "cinematic_midi_melody_13",
+      "type": "midi",
+      "name": "Cinematic Melody 13",
+      "path": "midi/cinematic_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:658de8f7cb3368c16dbda3fead535ba2339bd917a7fb6b618fbae04eee16e073",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_13"
+    },
+    {
+      "id": "cinematic_midi_melody_14",
+      "type": "midi",
+      "name": "Cinematic Melody 14",
+      "path": "midi/cinematic_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:406fe802fbdb92926c612bbe3b3f12cd4d45146528186e9103b6c699bbb4339d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_14"
+    },
+    {
+      "id": "cinematic_midi_melody_15",
+      "type": "midi",
+      "name": "Cinematic Melody 15",
+      "path": "midi/cinematic_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:fc50576653d4d8a8d2e446a0d38c1af948a3ebdbe9a4ae5d0b9ab4facb0a08a8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_15"
+    },
+    {
+      "id": "cinematic_midi_melody_16",
+      "type": "midi",
+      "name": "Cinematic Melody 16",
+      "path": "midi/cinematic_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:d07d9ebe50ff14bca9da68d1006079450db29354247e13d1fc6cd54c74e4aa77",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_16"
+    },
+    {
+      "id": "cinematic_midi_melody_17",
+      "type": "midi",
+      "name": "Cinematic Melody 17",
+      "path": "midi/cinematic_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:c1ae5530ceb32a69833186c185d5023bc89c00184f537475aa758a54e918f651",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_17"
+    },
+    {
+      "id": "cinematic_midi_melody_18",
+      "type": "midi",
+      "name": "Cinematic Melody 18",
+      "path": "midi/cinematic_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1b6006957d7d453db13c7e7055a8fb7236fdcb854ac5f1f59368f85039a280c8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_18"
+    },
+    {
+      "id": "cinematic_midi_melody_19",
+      "type": "midi",
+      "name": "Cinematic Melody 19",
+      "path": "midi/cinematic_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:20c9a3812ef0970ad47b04f757fc946ada89ffc77e9939c439c2d69d1ac9aa8c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_19"
+    },
+    {
+      "id": "cinematic_midi_melody_20",
+      "type": "midi",
+      "name": "Cinematic Melody 20",
+      "path": "midi/cinematic_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "cinematic",
+        "midi",
+        "melody"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:fd52af6246d45b446aab1ad20667ec8b6729c77529fda3a9b22469dcd67d3c98",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_melody_20"
+    },
+    {
+      "id": "cinematic_midi_bass_01",
+      "type": "midi",
+      "name": "Cinematic Bass 01",
+      "path": "midi/cinematic_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:c0526f3318dda818617312eab0ed37b41e99f992770b34ef27ca4a3060c93a83",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_01"
+    },
+    {
+      "id": "cinematic_midi_bass_02",
+      "type": "midi",
+      "name": "Cinematic Bass 02",
+      "path": "midi/cinematic_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1a5350ecf391ffc715ce98a0863d34e79569aecf3ec331531d3e64edbee24d9c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_02"
+    },
+    {
+      "id": "cinematic_midi_bass_03",
+      "type": "midi",
+      "name": "Cinematic Bass 03",
+      "path": "midi/cinematic_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:9ddd7e5bba69a5b397d21089a2b50e8ac965ae7aca91b38ef79492da0bceacba",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_03"
+    },
+    {
+      "id": "cinematic_midi_bass_04",
+      "type": "midi",
+      "name": "Cinematic Bass 04",
+      "path": "midi/cinematic_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1eae08be266f9e03dfc6d96477d2d42fe19db0787b921ac72de2ba2bbe6b5408",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_04"
+    },
+    {
+      "id": "cinematic_midi_bass_05",
+      "type": "midi",
+      "name": "Cinematic Bass 05",
+      "path": "midi/cinematic_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:336260660a9f855bcdb485d3c2f1d23a1a467b4671b5138b4223912fd50513d5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_05"
+    },
+    {
+      "id": "cinematic_midi_bass_06",
+      "type": "midi",
+      "name": "Cinematic Bass 06",
+      "path": "midi/cinematic_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:80b69d02eda060e5c6ee3e920ad0e9d6e70621dea79dcda97da35a86c2d41a72",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_06"
+    },
+    {
+      "id": "cinematic_midi_bass_07",
+      "type": "midi",
+      "name": "Cinematic Bass 07",
+      "path": "midi/cinematic_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:35375150e74f3bd1641c088b108cdf312d14dd0b819bddc2bf1121f80bca0c16",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_07"
+    },
+    {
+      "id": "cinematic_midi_bass_08",
+      "type": "midi",
+      "name": "Cinematic Bass 08",
+      "path": "midi/cinematic_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:84037168ec72eaa7201f3a4585b52155aa892e2f39559737448373792861acba",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_08"
+    },
+    {
+      "id": "cinematic_midi_bass_09",
+      "type": "midi",
+      "name": "Cinematic Bass 09",
+      "path": "midi/cinematic_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:daef5621f1a5afe4d82107a09f9fb9ccdfc1c128d0ef62b02b829ff274d0e933",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_09"
+    },
+    {
+      "id": "cinematic_midi_bass_10",
+      "type": "midi",
+      "name": "Cinematic Bass 10",
+      "path": "midi/cinematic_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:9cb487bb203535b08bd96e1a2e3da4226a0f65c54664dfde0adb8d3f295e5951",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_10"
+    },
+    {
+      "id": "cinematic_midi_bass_11",
+      "type": "midi",
+      "name": "Cinematic Bass 11",
+      "path": "midi/cinematic_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:0d4d8236b949a7911865839a2c402f858b3c3d711b061d7fe43461b41190b4f5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_11"
+    },
+    {
+      "id": "cinematic_midi_bass_12",
+      "type": "midi",
+      "name": "Cinematic Bass 12",
+      "path": "midi/cinematic_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:8fb9a3dbcd58294c9ca4e85ee0223635a5c9c358b8ef4765c6f6fce237aebc58",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_12"
+    },
+    {
+      "id": "cinematic_midi_bass_13",
+      "type": "midi",
+      "name": "Cinematic Bass 13",
+      "path": "midi/cinematic_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:f5320d2ee5af23c296fab662ec0b44b761ad169827da1c78ff0fdcd22f0617f0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_13"
+    },
+    {
+      "id": "cinematic_midi_bass_14",
+      "type": "midi",
+      "name": "Cinematic Bass 14",
+      "path": "midi/cinematic_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:30bcb7abcb480cfd0eb5bcd932f0edaf6285b25d330b2d090d0f1e7cfd33b33a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_14"
+    },
+    {
+      "id": "cinematic_midi_bass_15",
+      "type": "midi",
+      "name": "Cinematic Bass 15",
+      "path": "midi/cinematic_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:6b51108921a0d79cfbd69f24e900ae94afff8fda0da683c32535ab5e12d2e055",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_15"
+    },
+    {
+      "id": "cinematic_midi_bass_16",
+      "type": "midi",
+      "name": "Cinematic Bass 16",
+      "path": "midi/cinematic_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:ec5967c74dedfb0b71325cbc2ae1b306c00cc0126264b772572f90a06f72923e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_16"
+    },
+    {
+      "id": "cinematic_midi_bass_17",
+      "type": "midi",
+      "name": "Cinematic Bass 17",
+      "path": "midi/cinematic_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:ab1ce5411c1a46973ef6c6590b63992c8723173f0373e8e9cace4d36bdbfb735",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_17"
+    },
+    {
+      "id": "cinematic_midi_bass_18",
+      "type": "midi",
+      "name": "Cinematic Bass 18",
+      "path": "midi/cinematic_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:37ef69bc0563ae0f7d6f89ccc5b70071c66f0f87d470134690dd0e819d2064b8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_18"
+    },
+    {
+      "id": "cinematic_midi_bass_19",
+      "type": "midi",
+      "name": "Cinematic Bass 19",
+      "path": "midi/cinematic_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:24af8cdd3aeada5687af6a3f26e5c474da35b2ffdc7c4566fd9419ccce2caa2c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_19"
+    },
+    {
+      "id": "cinematic_midi_bass_20",
+      "type": "midi",
+      "name": "Cinematic Bass 20",
+      "path": "midi/cinematic_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "cinematic",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 80,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:b4dfb941b935411892ed28ffebeb0c731ba14187926a3e6cd138a48922ecebb4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_midi_bass_20"
+    },
+    {
+      "id": "cinematic_template_01",
+      "type": "template",
+      "name": "Cinematic Template 01",
+      "path": "templates/cinematic_template_01.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 8,
+      "key": "D",
+      "checksum": "sha256:0105ede7acc69c7dd12b01f1c87d76c0caa616b8babd4c44b65578904ede8f08",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_01"
+    },
+    {
+      "id": "cinematic_template_02",
+      "type": "template",
+      "name": "Cinematic Template 02",
+      "path": "templates/cinematic_template_02.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:c1a926b06eb2f89775a5b10cd84e7371e8e8017da60bbc947809fd7507606675",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_02"
+    },
+    {
+      "id": "cinematic_template_03",
+      "type": "template",
+      "name": "Cinematic Template 03",
+      "path": "templates/cinematic_template_03.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:927f6205883aff61133053e09835236885826097673e472764c3a714db89429c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_03"
+    },
+    {
+      "id": "cinematic_template_04",
+      "type": "template",
+      "name": "Cinematic Template 04",
+      "path": "templates/cinematic_template_04.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:84db3253c4c615a9fe19b1435296b756e07f6a525c2a615bd20deb0783ff6710",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_04"
+    },
+    {
+      "id": "cinematic_template_05",
+      "type": "template",
+      "name": "Cinematic Template 05",
+      "path": "templates/cinematic_template_05.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 32,
+      "key": "D",
+      "checksum": "sha256:8fa6fbe842ed534d351a98a883fc93f9c2a57e076966aa62127bdea9d5b5a4c1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_05"
+    },
+    {
+      "id": "cinematic_template_06",
+      "type": "template",
+      "name": "Cinematic Template 06",
+      "path": "templates/cinematic_template_06.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:125ea971d023ec29bbeeea0d666ae056a096ea7302f2e42d3f255d808402e84e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_06"
+    },
+    {
+      "id": "cinematic_template_07",
+      "type": "template",
+      "name": "Cinematic Template 07",
+      "path": "templates/cinematic_template_07.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 8,
+      "key": "D",
+      "checksum": "sha256:3281d6b57f948dd1f21841891f90276e9f225abf7d58d65e967b5e2a567d7653",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_07"
+    },
+    {
+      "id": "cinematic_template_08",
+      "type": "template",
+      "name": "Cinematic Template 08",
+      "path": "templates/cinematic_template_08.json",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 80,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:306c59fd563d05f9c00034447c45d1a32df0df4097d1bc014aba656d59f74bfe",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://cinematic-essentials/cinematic_template_08"
+    }
+  ]
+}

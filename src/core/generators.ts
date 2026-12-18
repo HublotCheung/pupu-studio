@@ -1,8 +1,9 @@
+/* Hublot_Cheung */
 import { makeId } from './id';
 import type { Note, Project, ScaleName, Section, Track } from './schema';
 import { chordRootMidi, diatonicChord, correctToScale, isInScale } from './theory';
 
-export type StyleId = 'lofi' | 'house' | 'trap' | 'synthwave';
+export type StyleId = 'lofi' | 'house' | 'trap' | 'synthwave' | 'cinematic' | 'world';
 
 export interface StyleConfig {
   id: StyleId;
@@ -121,6 +122,58 @@ export const STYLE_CONFIGS: Record<StyleId, StyleConfig> = {
       snare: [4, 12],
       hat: [0, 2, 4, 6, 8, 10, 12, 14],
       tom: [14],
+    },
+  },
+  cinematic: {
+    id: 'cinematic',
+    bpm: 80,
+    key: 'D',
+    scale: 'minor',
+    swing: 0,
+    chordDegrees: [0, 5, 3, 4],
+    seventh: true,
+    chordMode: 'sustain',
+    bassMode: 'sustain',
+    melodyDensity: 0.45,
+    tags: ['cinematic', 'epic', 'ambient'],
+    presets: {
+      drums: 'builtin:lofi-kit',
+      bass: 'builtin:warm-bass',
+      keys: 'builtin:warm-pad',
+      lead: 'builtin:soft-lead',
+    },
+    drumPatterns: {
+      kick: [0, 10],
+      snare: [8, 12],
+      hat: [0, 4, 8, 12],
+      tom: [14, 15],
+      perc: [3],
+    },
+  },
+  world: {
+    id: 'world',
+    bpm: 100,
+    key: 'G',
+    scale: 'major',
+    swing: 0.08,
+    chordDegrees: [0, 3, 5, 4],
+    seventh: false,
+    chordMode: 'arp',
+    bassMode: 'eighth',
+    melodyDensity: 0.62,
+    tags: ['world', 'organic', 'percussion'],
+    presets: {
+      drums: 'builtin:synth-kit',
+      bass: 'builtin:warm-bass',
+      keys: 'builtin:bright-keys',
+      lead: 'builtin:soft-lead',
+    },
+    drumPatterns: {
+      kick: [0, 6, 8],
+      snare: [4, 12],
+      hat: [0, 2, 4, 6, 8, 10, 12, 14],
+      perc: [1, 3, 5, 7, 9, 11, 13, 15],
+      tom: [10, 14],
     },
   },
 };

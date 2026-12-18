@@ -1,0 +1,82 @@
+{
+  "id": "house_midi_bass_10",
+  "name": "House Bass 10",
+  "bars": 2,
+  "bpm": 124,
+  "key": "Am",
+  "notes": [
+    {
+      "pitch": 53,
+      "startBeat": 0.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 1.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 2.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 3.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 50,
+      "startBeat": 4,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 50,
+      "startBeat": 4.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 50,
+      "startBeat": 5,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 50,
+      "startBeat": 5.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 50,
+      "startBeat": 6,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 50,
+      "startBeat": 6.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 50,
+      "startBeat": 7,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 57,
+      "startBeat": 7.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

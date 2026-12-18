@@ -1,0 +1,22 @@
+{
+  "id": "preset_trap_sampler_keys",
+  "name": "Trap Sampled Keys",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "trap",
+    "sampler",
+    "sampler",
+    "keys"
+  ],
+  "params": {
+    "instrumentId": "trap-essentials:inst_trap_keys",
+    "sampleAssetId": "trap-essentials:trap_keys_c4",
+    "rootNote": 60,
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

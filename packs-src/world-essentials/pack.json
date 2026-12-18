@@ -1,0 +1,2963 @@
+{
+  "schemaVersion": 1,
+  "id": "world-essentials",
+  "name": "World Essentials",
+  "version": "1.0.0",
+  "description": "Organic world percussion, bright major-key loops, sampled keys/pad instruments, presets, FX chains and MIDI grooves.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://world-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "world",
+    "organic",
+    "percussion",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "sizeBytes": 5185941,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "world_kick_01",
+      "type": "one-shot",
+      "name": "World Kick",
+      "path": "samples/world_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "world",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -12.04,
+      "checksum": "sha256:3767a7a2c313dad68b4615d9d7aca3358965978d545e520bfa5264446d672eb4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_kick_01"
+    },
+    {
+      "id": "world_snare_01",
+      "type": "one-shot",
+      "name": "World Snare",
+      "path": "samples/world_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "world",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -17.25,
+      "checksum": "sha256:ab455a93557c50494e7ac24c0cf184abaa321ab16a87c75942c527eadf1a7088",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_snare_01"
+    },
+    {
+      "id": "world_clap_01",
+      "type": "one-shot",
+      "name": "World Clap",
+      "path": "samples/world_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "world",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -20.05,
+      "checksum": "sha256:a2a7fcd26877d8890f6733c2483df09b2e387944fdb5589594fe699db1c4e54e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_clap_01"
+    },
+    {
+      "id": "world_hat_01",
+      "type": "one-shot",
+      "name": "World Closed Hat",
+      "path": "samples/world_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "world",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -12.09,
+      "checksum": "sha256:f9b127652a809828ad54dac88400be5eda3e26a6d8a8a98c785833f2f12bb324",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_hat_01"
+    },
+    {
+      "id": "world_openhat_01",
+      "type": "one-shot",
+      "name": "World Open Hat",
+      "path": "samples/world_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "world",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.14,
+      "checksum": "sha256:31b01de6372180f415c42e50a6c27ac3f161b90776e06a53be21439850f524bc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_openhat_01"
+    },
+    {
+      "id": "world_perc_01",
+      "type": "one-shot",
+      "name": "World Perc",
+      "path": "samples/world_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "world",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.36,
+      "checksum": "sha256:41c3bdb064d33e6c257032fef568708c5d7fa7b670e83c75bfc5e7c23095df31",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_perc_01"
+    },
+    {
+      "id": "world_tom_01",
+      "type": "one-shot",
+      "name": "World Tom",
+      "path": "samples/world_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "world",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.96,
+      "checksum": "sha256:68529f61f31422b5b26d5ef1f75efd00c3035566593559d580b214a60a5e42f5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_tom_01"
+    },
+    {
+      "id": "world_bass_01",
+      "type": "one-shot",
+      "name": "World Bass Hit",
+      "path": "samples/world_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "world",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.26,
+      "checksum": "sha256:e677be4aa9cfbf097e6a26de058fc3a95f74abe1d6fe0c7a464fa293e34f7114",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_bass_01"
+    },
+    {
+      "id": "world_loop_drums_01",
+      "type": "loop",
+      "name": "World Drums Loop 01",
+      "path": "loops/world_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "world",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.8,
+      "peakDb": -1,
+      "loudnessLufs": -12.99,
+      "bpm": 100,
+      "key": "G",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:1ab20784a1b38166dc5970e8b983a01ccfbf3c855c87e9f69360b8c64a14a025",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_loop_drums_01"
+    },
+    {
+      "id": "world_loop_drums_02",
+      "type": "loop",
+      "name": "World Drums Loop 02",
+      "path": "loops/world_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "world",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.8,
+      "peakDb": -1,
+      "loudnessLufs": -13.45,
+      "bpm": 100,
+      "key": "G",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:e6791d8725533be5ede458676af99744dc9a7d4460f26c0e3c95a61a95f7429f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_loop_drums_02"
+    },
+    {
+      "id": "world_loop_chords_01",
+      "type": "loop",
+      "name": "World Chords Loop",
+      "path": "loops/world_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "world",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 4.8,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.17,
+      "bpm": 100,
+      "key": "G",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:4035ff31d42e47fc3d82d0a7bf58886f934d320f71fb6ed3bebc692bfa7f9f65",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_loop_chords_01"
+    },
+    {
+      "id": "world_loop_bass_01",
+      "type": "loop",
+      "name": "World Bass Loop",
+      "path": "loops/world_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "world",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.8,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.75,
+      "bpm": 100,
+      "key": "G",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:c3b52e7770c86cc7abb5b245a3b4e23bd83fad0fb3c11465d0a1c99c9f959fba",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_loop_bass_01"
+    },
+    {
+      "id": "world_sfx_riser_01",
+      "type": "sfx",
+      "name": "World Riser",
+      "path": "sfx/world_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "world",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -16.85,
+      "checksum": "sha256:209325feff9c7d5903bb1e9e3f4e5ba307fdf42c6a2cf78e6840cc78b211e558",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_sfx_riser_01"
+    },
+    {
+      "id": "world_sfx_impact_01",
+      "type": "sfx",
+      "name": "World Impact",
+      "path": "sfx/world_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "world",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.64,
+      "checksum": "sha256:b02b2a818beab8d441403d833a733be9eed12ccff46104dc95c0055dffd48661",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_sfx_impact_01"
+    },
+    {
+      "id": "world_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "World Downlifter",
+      "path": "sfx/world_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "world",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.73,
+      "checksum": "sha256:ec853061ad8367681db225e4bb330444613ee57c4a15f829b6c4a4cccf19e9d6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_sfx_downlifter_01"
+    },
+    {
+      "id": "world_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "World Whoosh",
+      "path": "sfx/world_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "world",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -17.29,
+      "checksum": "sha256:63bdbcf718ba5386764db48e82de222e4cee12cdd62cb3d18a29d2e3a9d07020",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_sfx_whoosh_01"
+    },
+    {
+      "id": "world_ir_room_01",
+      "type": "ir",
+      "name": "World Room IR",
+      "path": "ir/world_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "world",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -22,
+      "checksum": "sha256:c39c40eed5f67679ec3710d43c838196076b1807492a32713d480b6d7c836f98",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_ir_room_01"
+    },
+    {
+      "id": "world_ir_hall_01",
+      "type": "ir",
+      "name": "World Hall IR",
+      "path": "ir/world_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "world",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -22.93,
+      "checksum": "sha256:b1870001b4d639fecd02acb9f40d5f8ae48b2bc001e17ba039141c166e6e46db",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_ir_hall_01"
+    },
+    {
+      "id": "world_keys_c3",
+      "type": "one-shot",
+      "name": "World Keys C3",
+      "path": "samples/world_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_keys_c3"
+    },
+    {
+      "id": "world_keys_c4",
+      "type": "one-shot",
+      "name": "World Keys C4",
+      "path": "samples/world_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_keys_c4"
+    },
+    {
+      "id": "world_keys_c5",
+      "type": "one-shot",
+      "name": "World Keys C5",
+      "path": "samples/world_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_keys_c5"
+    },
+    {
+      "id": "world_pad_c3_soft",
+      "type": "one-shot",
+      "name": "World Pad C3 Soft",
+      "path": "samples/world_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.21,
+      "checksum": "sha256:4dbb9a599a282b75daa4d71d9802b6c7b8b20e94b7b9548543a9225a1441dd79",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_pad_c3_soft"
+    },
+    {
+      "id": "world_pad_c3_loud",
+      "type": "one-shot",
+      "name": "World Pad C3 Loud",
+      "path": "samples/world_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.49,
+      "checksum": "sha256:78a8e3d69cc7a4b0cadcfed857c25d1a5c8c9179586ad7ed005f688a792e456b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_pad_c3_loud"
+    },
+    {
+      "id": "world_pad_c4_soft",
+      "type": "one-shot",
+      "name": "World Pad C4 Soft",
+      "path": "samples/world_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.54,
+      "checksum": "sha256:0b08ff5f6fd38388082d13bfd5841584e11ebe9b4fd58acdbe78b19e1e0a3eb6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_pad_c4_soft"
+    },
+    {
+      "id": "world_pad_c4_loud",
+      "type": "one-shot",
+      "name": "World Pad C4 Loud",
+      "path": "samples/world_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.02,
+      "checksum": "sha256:260fa1a52e3deab67e401d7fb8eb2a4d0cb1728b94c6fbe99702d6e67af73962",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_pad_c4_loud"
+    },
+    {
+      "id": "drumkit_world_01",
+      "type": "drum-kit",
+      "name": "World Kit 01",
+      "path": "kits/drumkit_world_01.json",
+      "category": "kit",
+      "tags": [
+        "world",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:acb934b46d984e7643127da8d8893f7866afcb02a98d1607b25c73107f912ebb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/drumkit_world_01"
+    },
+    {
+      "id": "drumkit_world_02",
+      "type": "drum-kit",
+      "name": "World Kit 02",
+      "path": "kits/drumkit_world_02.json",
+      "category": "kit",
+      "tags": [
+        "world",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:12017dfad7abf7aefc617bc6fd767c15aae45a49468cda2949a177f2293d2c2e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/drumkit_world_02"
+    },
+    {
+      "id": "inst_world_keys",
+      "type": "instrument",
+      "name": "World Electric Keys (3 zones)",
+      "path": "instruments/inst_world_keys.json",
+      "category": "keys",
+      "tags": [
+        "world",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:f7a52d084e12280512c0c725438dd769ebc3a19f058ca54760abdbc329009038",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/inst_world_keys"
+    },
+    {
+      "id": "inst_world_pad",
+      "type": "instrument",
+      "name": "World Pad (zones + velocity layers)",
+      "path": "instruments/inst_world_pad.json",
+      "category": "pad",
+      "tags": [
+        "world",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:305edae2090b73dae6894a003ab5f5248ebed628da3048ff8b1ab42fc7d6e600",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/inst_world_pad"
+    },
+    {
+      "id": "preset_world_bass_01",
+      "type": "preset",
+      "name": "World Bass 01",
+      "path": "presets/preset_world_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "world",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:cfa9a1ab5317dfaadf1e7abff377281e11370f85c4d0a0d9d5e5a101568b156c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_bass_01"
+    },
+    {
+      "id": "preset_world_bass_02",
+      "type": "preset",
+      "name": "World Bass 02",
+      "path": "presets/preset_world_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "world",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:e8c841b09fa4dc4af64867ba8d7232f30d4b936bf31dae18aaedc03481a5ab55",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_bass_02"
+    },
+    {
+      "id": "preset_world_bass_03",
+      "type": "preset",
+      "name": "World Bass 03",
+      "path": "presets/preset_world_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "world",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:4410dfaa13aa4906dc74dfd164db00223ee5dca158f10f3d2feb986c182d240a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_bass_03"
+    },
+    {
+      "id": "preset_world_bass_04",
+      "type": "preset",
+      "name": "World Bass 04",
+      "path": "presets/preset_world_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "world",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:2e7db3b87dcebac780d87581580b969f5d612a1a683bcb2ac5e3a35b5147262d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_bass_04"
+    },
+    {
+      "id": "preset_world_keys_01",
+      "type": "preset",
+      "name": "World Keys 01",
+      "path": "presets/preset_world_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "world",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:afe7b9535a101f72bcea9ea092a29bb3b040fbb8ef4a2497e35e69dfe8d6b705",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_keys_01"
+    },
+    {
+      "id": "preset_world_keys_02",
+      "type": "preset",
+      "name": "World Keys 02",
+      "path": "presets/preset_world_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "world",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:81e734582443aeb3bebc38420d0b3db40d213501a5c0609c3463852b9d4a3361",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_keys_02"
+    },
+    {
+      "id": "preset_world_keys_03",
+      "type": "preset",
+      "name": "World Keys 03",
+      "path": "presets/preset_world_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "world",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:f78ebab7dd5f5bdfca61bbfa5bd8cdfeddc08cc313c1b4ec35911e33426b5266",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_keys_03"
+    },
+    {
+      "id": "preset_world_keys_04",
+      "type": "preset",
+      "name": "World Keys 04",
+      "path": "presets/preset_world_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "world",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:218777e161b13a89a6605c2578a759b29c18b0760300de1b0953a5a7b01776cc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_keys_04"
+    },
+    {
+      "id": "preset_world_fm_01",
+      "type": "preset",
+      "name": "World FM 01",
+      "path": "presets/preset_world_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "world",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:cc3827aa0a458864e37bf3bad9cb6f7f11b14bd5e3dc29de3fca30cba8d40b12",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fm_01"
+    },
+    {
+      "id": "preset_world_fm_02",
+      "type": "preset",
+      "name": "World FM 02",
+      "path": "presets/preset_world_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "world",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:a06be59ad669994772f9634ff7b58d9831fcfc054b942acdc816fe37227557aa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fm_02"
+    },
+    {
+      "id": "preset_world_fm_03",
+      "type": "preset",
+      "name": "World FM 03",
+      "path": "presets/preset_world_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "world",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:a1306ca7fe8e98c9f711b05fba8b509df2fc7fae90badf61b80e0688c5387ed8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fm_03"
+    },
+    {
+      "id": "preset_world_fm_04",
+      "type": "preset",
+      "name": "World FM 04",
+      "path": "presets/preset_world_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "world",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:1913d1473f00ff8d1e1804caee43ccb39b33b4683af282c0e69b652a3535163e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fm_04"
+    },
+    {
+      "id": "preset_world_fm_05",
+      "type": "preset",
+      "name": "World FM 05",
+      "path": "presets/preset_world_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "world",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:270b16d1c912a3d528930460bb3fd1c11f75d408354d3f6e0576b88aa6a62981",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fm_05"
+    },
+    {
+      "id": "preset_world_fm_06",
+      "type": "preset",
+      "name": "World FM 06",
+      "path": "presets/preset_world_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "world",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:229e41c9df1cd55f89a0909822b10daf663380f70d4a508c3034164ce69a02ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fm_06"
+    },
+    {
+      "id": "preset_world_pad_01",
+      "type": "preset",
+      "name": "World Pad 01",
+      "path": "presets/preset_world_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "world",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:74766e4055d5cf581c123e4920b963ed1d4c75c0b6d382357bac451c83c7396c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_pad_01"
+    },
+    {
+      "id": "preset_world_lead_01",
+      "type": "preset",
+      "name": "World Lead 01",
+      "path": "presets/preset_world_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "world",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ee4a1ae2db63f3843a3599fdff7b5dcef8fb647978c296b512aaede2dc6eb5c2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_lead_01"
+    },
+    {
+      "id": "preset_world_pad_02",
+      "type": "preset",
+      "name": "World Pad 02",
+      "path": "presets/preset_world_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "world",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c014278e05499678ae4a7df5f6ed3370341ee3948b6bfcd883d29314b0da5c16",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_pad_02"
+    },
+    {
+      "id": "preset_world_lead_02",
+      "type": "preset",
+      "name": "World Lead 02",
+      "path": "presets/preset_world_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "world",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:def4fba75c3e29be0e09beaefeef948705284623cb335ba931e20fcf9f3d803e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_lead_02"
+    },
+    {
+      "id": "preset_world_pluck_01",
+      "type": "preset",
+      "name": "World Pluck 01",
+      "path": "presets/preset_world_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "world",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:6ed797ece3eea00b8629f7dc5d33ef17523e02f3db886277aed884e8acf438a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_pluck_01"
+    },
+    {
+      "id": "preset_world_pluck_02",
+      "type": "preset",
+      "name": "World Pluck 02",
+      "path": "presets/preset_world_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "world",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:72b7a251e68c8aac0d066c6469eb2bbb0dbe10d6edb046504d0af801888ecc9c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_pluck_02"
+    },
+    {
+      "id": "preset_world_pluck_03",
+      "type": "preset",
+      "name": "World Pluck 03",
+      "path": "presets/preset_world_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "world",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:1bb46576a962dd4a7c295b2c17c962dcbfe4b17fcdaa5ab5c542dcb00bb69559",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_pluck_03"
+    },
+    {
+      "id": "preset_world_pluck_04",
+      "type": "preset",
+      "name": "World Pluck 04",
+      "path": "presets/preset_world_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "world",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:1a2088b4c7079a5240a04fcd0a5df0a6a3833e61e170ff1f70c890bed724c0ca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_pluck_04"
+    },
+    {
+      "id": "preset_world_drums_01",
+      "type": "preset",
+      "name": "World Drum Kit 01",
+      "path": "presets/preset_world_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "world",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:7b7f227adf12a0dc34dc62b4716dfb06ce7e3534ce603c1a49d2d76c1060fe2f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_drums_01"
+    },
+    {
+      "id": "preset_world_drums_02",
+      "type": "preset",
+      "name": "World Drum Kit 02",
+      "path": "presets/preset_world_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "world",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:7ff99889ceb4f0e28d51a85d04d080e7e055a02873dad88d7c7b5e28089258ee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_drums_02"
+    },
+    {
+      "id": "preset_world_drums_03",
+      "type": "preset",
+      "name": "World Drum Kit 03",
+      "path": "presets/preset_world_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "world",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:74185882f2e87bdf988f370f5ad60039becd9740636dba8ec5afbb615d346ad6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_drums_03"
+    },
+    {
+      "id": "preset_world_drums_04",
+      "type": "preset",
+      "name": "World Drum Kit 04",
+      "path": "presets/preset_world_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "world",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:58073a2d3aa18ac601baafc020171e0e7030e6e20181220c34746666989f04de",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_drums_04"
+    },
+    {
+      "id": "preset_world_sampler_keys",
+      "type": "preset",
+      "name": "World Sampled Keys",
+      "path": "presets/preset_world_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "world",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:b20d35d2ad1f3e2eadce6aa88b94255c2cf6f177f2ff07c16b45fe73496e2531",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_sampler_keys"
+    },
+    {
+      "id": "preset_world_sampler_pad",
+      "type": "preset",
+      "name": "World Sampled Pad",
+      "path": "presets/preset_world_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "world",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:735595badbf1e769b3d3a907559f41f88bd37b249dfd49167b592cfaea8657bb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_sampler_pad"
+    },
+    {
+      "id": "preset_world_fx_filter",
+      "type": "preset",
+      "name": "World Warm Filter",
+      "path": "presets/preset_world_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "world",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:160061c91ebf3b25f18f048c7969235a493c230b642797733164b18eee13ff44",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fx_filter"
+    },
+    {
+      "id": "preset_world_fx_reverb",
+      "type": "preset",
+      "name": "World Plate Reverb",
+      "path": "presets/preset_world_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "world",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:c2480de34d1202cc1fd5285b6c6496dbb81b6b26d9c46c132af0cb309b44b273",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_fx_reverb"
+    },
+    {
+      "id": "chain_world_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "World Lo-fi Channel Strip",
+      "path": "chains/chain_world_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:7d07afca14fa7dbb358a7330227fd1e42f5a571d7b442f34ebfd46a7920896d9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_01_lofi_strip"
+    },
+    {
+      "id": "chain_world_02_vocal",
+      "type": "fx-chain",
+      "name": "World Vocal Chain",
+      "path": "chains/chain_world_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:510c46d42a51a18ccef165322f583d5e2b4ba21c53e06118c674746cb2500821",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_02_vocal"
+    },
+    {
+      "id": "chain_world_03_edm_drop",
+      "type": "fx-chain",
+      "name": "World EDM Drop Chain",
+      "path": "chains/chain_world_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:025b24d5d3da0742a2d13fef2b0d3f5b92e3c235e92c94eb7bd168881dea3b6e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_03_edm_drop"
+    },
+    {
+      "id": "chain_world_04_master_warm",
+      "type": "fx-chain",
+      "name": "World Warm Master Chain",
+      "path": "chains/chain_world_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "world",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:77cf3cd5a75969a44e6087874d9434419d7f766480f5b495c9bd35e55f72c536",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_04_master_warm"
+    },
+    {
+      "id": "chain_world_05_master_streaming",
+      "type": "fx-chain",
+      "name": "World Streaming Master Chain",
+      "path": "chains/chain_world_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "world",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:0925fc1da66adb2db4f974fdc4f3becc13e1f4e219b9583821c9045cd85ebb44",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_05_master_streaming"
+    },
+    {
+      "id": "chain_world_06_house_bus",
+      "type": "fx-chain",
+      "name": "World House Bus Glue",
+      "path": "chains/chain_world_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "world",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:f7bf8690cf332ff370d447c6f989841f4bfd11af29da6d1d669f2daa0d999fb3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_06_house_bus"
+    },
+    {
+      "id": "chain_world_07_808",
+      "type": "fx-chain",
+      "name": "World 808 Bass Chain",
+      "path": "chains/chain_world_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:cbf6841490e43a610834b819eb48cfcff45f024c23bd93049fe00a9fb504fdae",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_07_808"
+    },
+    {
+      "id": "chain_world_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "World Synthwave Pad Chain",
+      "path": "chains/chain_world_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:19aabc7db7cf5778b0fd2c9129af43657ce8002c907bd3e867b1e64375fbefb6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_08_synthwave_pad"
+    },
+    {
+      "id": "chain_world_09_drum_punch",
+      "type": "fx-chain",
+      "name": "World Drum Punch Chain",
+      "path": "chains/chain_world_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:439a52c12115b1076febcff6811ed697ca1889fa2998cda38f829bb2e21aed96",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_09_drum_punch"
+    },
+    {
+      "id": "chain_world_10_ambient_space",
+      "type": "fx-chain",
+      "name": "World Ambient Space",
+      "path": "chains/chain_world_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:bc0dfda72c7c20e37a767cd2ba07d9729828db9a16552669f287d3bc27caf266",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_10_ambient_space"
+    },
+    {
+      "id": "chain_world_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "World Tape Wobble",
+      "path": "chains/chain_world_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:a42096f2454e5079340443dfec25a1c171d56fa8ec6d368dfa503a495868bd2c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_11_tape_wobble"
+    },
+    {
+      "id": "chain_world_12_radio",
+      "type": "fx-chain",
+      "name": "World Radio Lo-fi",
+      "path": "chains/chain_world_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "world",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:a364c1a5644208a5838445e66e33032a4416024815bab266cadb6fc9dd9f1fcc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/chain_world_12_radio"
+    },
+    {
+      "id": "world_midi_chords_01",
+      "type": "midi",
+      "name": "World Chords 01",
+      "path": "midi/world_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:aaff0294589979c69242facdb5518a47a51b4dde1d90ba9b2a287479671157f0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_01"
+    },
+    {
+      "id": "world_midi_chords_02",
+      "type": "midi",
+      "name": "World Chords 02",
+      "path": "midi/world_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:2ef6a0de4b4f0c530a64543454e72acffc0cb0b8b4cbd95ca0f230b6ac314617",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_02"
+    },
+    {
+      "id": "world_midi_chords_03",
+      "type": "midi",
+      "name": "World Chords 03",
+      "path": "midi/world_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:9c765dd1b2fdc1f83c3221c5450de5b3a09df45c98b139b80b09bbd00f6409b4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_03"
+    },
+    {
+      "id": "world_midi_chords_04",
+      "type": "midi",
+      "name": "World Chords 04",
+      "path": "midi/world_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:d3f05c3dc6a2374903a1b420c4268b914d7549b4b363bdee49632f357b2f7f10",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_04"
+    },
+    {
+      "id": "world_midi_chords_05",
+      "type": "midi",
+      "name": "World Chords 05",
+      "path": "midi/world_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:c42c161f27eeac74ec680c7aa16f31226e3c038251929fb53703ac88b7462ed2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_05"
+    },
+    {
+      "id": "world_midi_chords_06",
+      "type": "midi",
+      "name": "World Chords 06",
+      "path": "midi/world_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:40958095fbee21b2c4290d4510b6c48e77b867c7db6dd4041fc2ba24b6a2577b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_06"
+    },
+    {
+      "id": "world_midi_chords_07",
+      "type": "midi",
+      "name": "World Chords 07",
+      "path": "midi/world_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:243ae62b00bf8f46af717140ebbc986462634e9c6e12cd95317eb02fcdc8c44a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_07"
+    },
+    {
+      "id": "world_midi_chords_08",
+      "type": "midi",
+      "name": "World Chords 08",
+      "path": "midi/world_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:b9ab8cfd4621f1c0c8754b5f2d2593138548a6a0193cbe96b3c5454e3a660397",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_08"
+    },
+    {
+      "id": "world_midi_chords_09",
+      "type": "midi",
+      "name": "World Chords 09",
+      "path": "midi/world_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:67a3db459250b937dc9705dd67df96bf491da9a2490d498e36f2951bd03cec4e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_09"
+    },
+    {
+      "id": "world_midi_chords_10",
+      "type": "midi",
+      "name": "World Chords 10",
+      "path": "midi/world_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:89c6a9561994189a994703b9d22caa5c2c50e82f006f9e69aa1ef0ffcedab54a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_10"
+    },
+    {
+      "id": "world_midi_chords_11",
+      "type": "midi",
+      "name": "World Chords 11",
+      "path": "midi/world_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:6d15ee259af92511f9a6755f25f7c27635900a0f023907290268470319fb75b6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_11"
+    },
+    {
+      "id": "world_midi_chords_12",
+      "type": "midi",
+      "name": "World Chords 12",
+      "path": "midi/world_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:c24ff31a5ab0a30a84b36ae077eb5ab7eb183480139da818010e1a3cd5083d49",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_12"
+    },
+    {
+      "id": "world_midi_chords_13",
+      "type": "midi",
+      "name": "World Chords 13",
+      "path": "midi/world_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:86bf021916a5145f09ebcd49e12163bd8018cbdf8ca0f962e7c0d71d2a1a4b69",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_13"
+    },
+    {
+      "id": "world_midi_chords_14",
+      "type": "midi",
+      "name": "World Chords 14",
+      "path": "midi/world_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:50cd5cbaa480af55b2baa9610fa36681c47b1b22ec482256d4c89530e0c8bb49",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_14"
+    },
+    {
+      "id": "world_midi_chords_15",
+      "type": "midi",
+      "name": "World Chords 15",
+      "path": "midi/world_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:dd2113d479108b6c6369f93d0be6622871b0c429c42348672e15649475235b8a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_15"
+    },
+    {
+      "id": "world_midi_chords_16",
+      "type": "midi",
+      "name": "World Chords 16",
+      "path": "midi/world_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "world",
+        "midi",
+        "chords"
+      ],
+      "bpm": 100,
+      "bars": 4,
+      "key": "G",
+      "checksum": "sha256:6912734cbc26ffe48732ac36be81e5b564ca906b65405548bfe3ff027970382b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_chords_16"
+    },
+    {
+      "id": "world_midi_drums_01",
+      "type": "midi",
+      "name": "World Drums 01",
+      "path": "midi/world_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:5aff310ff50b077816cf4074a50af8250d8c2f41e625c8008c3adaf8ea962a88",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_01"
+    },
+    {
+      "id": "world_midi_drums_02",
+      "type": "midi",
+      "name": "World Drums 02",
+      "path": "midi/world_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:5046c7a079dcd22aee9fa85801f33282a83e5af0233b8c6a1a2e30a5327fcba3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_02"
+    },
+    {
+      "id": "world_midi_drums_03",
+      "type": "midi",
+      "name": "World Drums 03",
+      "path": "midi/world_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:36115c5631cfa8f9a57e488c1dbd9550de11487d9d48a5d49e02d5825cc3d321",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_03"
+    },
+    {
+      "id": "world_midi_drums_04",
+      "type": "midi",
+      "name": "World Drums 04",
+      "path": "midi/world_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:dff73482bba8caebd3d0c4cce0b23628b83b336fb5254306f429f089d20fea44",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_04"
+    },
+    {
+      "id": "world_midi_drums_05",
+      "type": "midi",
+      "name": "World Drums 05",
+      "path": "midi/world_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:79583f473c8aa5b405f90aa757d0a8009a7700774b11d4462b1d64bdd3ba764c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_05"
+    },
+    {
+      "id": "world_midi_drums_06",
+      "type": "midi",
+      "name": "World Drums 06",
+      "path": "midi/world_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:498d3f72308cae96e7771645bdb7352f8d3e3e65ce80919a97a425ba1c3651f6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_06"
+    },
+    {
+      "id": "world_midi_drums_07",
+      "type": "midi",
+      "name": "World Drums 07",
+      "path": "midi/world_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:c84e98889614b4152fde6d2d85312b86eab39c2fefcdb1328ed2a0644a3a5e29",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_07"
+    },
+    {
+      "id": "world_midi_drums_08",
+      "type": "midi",
+      "name": "World Drums 08",
+      "path": "midi/world_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:46927ba5ba3ded2632fd420c230e9a5558bfd7fc8c93d21bebccd7dea9f24f54",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_08"
+    },
+    {
+      "id": "world_midi_drums_09",
+      "type": "midi",
+      "name": "World Drums 09",
+      "path": "midi/world_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:b05ff86e266b18600ecac15808e55a9424339d78e0493fe930ce5142f100e11d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_09"
+    },
+    {
+      "id": "world_midi_drums_10",
+      "type": "midi",
+      "name": "World Drums 10",
+      "path": "midi/world_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:d79ef9305dfe013d59e3ecad5e7986f162de2f656a71e11d3be4bcd27854f9f9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_10"
+    },
+    {
+      "id": "world_midi_drums_11",
+      "type": "midi",
+      "name": "World Drums 11",
+      "path": "midi/world_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:2dddf7c64eb6c6204d6780a6380135a6e22c57c5417c9b3dd26b5f9cb4a1dca0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_11"
+    },
+    {
+      "id": "world_midi_drums_12",
+      "type": "midi",
+      "name": "World Drums 12",
+      "path": "midi/world_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:f70997d15ed529bb5f4f55d083fbf403229a99881aff3e42969718c5add58c0a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_12"
+    },
+    {
+      "id": "world_midi_drums_13",
+      "type": "midi",
+      "name": "World Drums 13",
+      "path": "midi/world_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:3092c29a870fb2421016ec84487412c3c61a992197211f3e9a2fcdf204b56d52",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_13"
+    },
+    {
+      "id": "world_midi_drums_14",
+      "type": "midi",
+      "name": "World Drums 14",
+      "path": "midi/world_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:7e810038c059858fbd27a946ecfa7fec343024f2fb7548201715c5dd12b07a58",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_14"
+    },
+    {
+      "id": "world_midi_drums_15",
+      "type": "midi",
+      "name": "World Drums 15",
+      "path": "midi/world_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:f0b418b4381dd737cc915ddac391c445e29e0117a0a947f96dfa221950e5a786",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_15"
+    },
+    {
+      "id": "world_midi_drums_16",
+      "type": "midi",
+      "name": "World Drums 16",
+      "path": "midi/world_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:9becef440a315e6c111a073dab69d6e32ba9c040434f0746c49a7b04911fcb73",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_16"
+    },
+    {
+      "id": "world_midi_drums_17",
+      "type": "midi",
+      "name": "World Drums 17",
+      "path": "midi/world_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:70434e8a285826070d5ce638b61e7240a0ec272272587b7324e48185a706b5f3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_17"
+    },
+    {
+      "id": "world_midi_drums_18",
+      "type": "midi",
+      "name": "World Drums 18",
+      "path": "midi/world_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:046ef29bd797075c3c32aef326376c20b4561f129d5c53f60d9efb3bdf22b993",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_18"
+    },
+    {
+      "id": "world_midi_drums_19",
+      "type": "midi",
+      "name": "World Drums 19",
+      "path": "midi/world_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:530711d386911d38e25a8a05f366ea3aee2f28ef63bc82f4657d4aaf835eb8a0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_19"
+    },
+    {
+      "id": "world_midi_drums_20",
+      "type": "midi",
+      "name": "World Drums 20",
+      "path": "midi/world_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "world",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:aea4b4870650900ac310fbe51bd8100c1f6a1bfc8456aba112d060865e40b427",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_drums_20"
+    },
+    {
+      "id": "world_midi_melody_01",
+      "type": "midi",
+      "name": "World Melody 01",
+      "path": "midi/world_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:0838c9ac3bac74b7f68abe1c1c3cf58c21c3a86ae070f8f989b5b998a2460bae",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_01"
+    },
+    {
+      "id": "world_midi_melody_02",
+      "type": "midi",
+      "name": "World Melody 02",
+      "path": "midi/world_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:cf5cbfa24697e451f424d976ebc739b0cdcdb976ac93b4d4db64b8480ae06923",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_02"
+    },
+    {
+      "id": "world_midi_melody_03",
+      "type": "midi",
+      "name": "World Melody 03",
+      "path": "midi/world_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:044297941388a4fc632be739857b2f2604d82e6e65c73c63ab3f119e94cbb40a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_03"
+    },
+    {
+      "id": "world_midi_melody_04",
+      "type": "midi",
+      "name": "World Melody 04",
+      "path": "midi/world_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:0eade23ef84af1fbcb06e59a70648e3d73c84fa9a8d5bb9d1bc96e7eae9044b0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_04"
+    },
+    {
+      "id": "world_midi_melody_05",
+      "type": "midi",
+      "name": "World Melody 05",
+      "path": "midi/world_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:3b22c0e74b8b5f2a9e9486a248a83a099c4687ae84f62d43c8a9327bd4f12e8a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_05"
+    },
+    {
+      "id": "world_midi_melody_06",
+      "type": "midi",
+      "name": "World Melody 06",
+      "path": "midi/world_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:706edab3f20827fbe29463607130168066114e906d2c584ed35792c8cae34308",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_06"
+    },
+    {
+      "id": "world_midi_melody_07",
+      "type": "midi",
+      "name": "World Melody 07",
+      "path": "midi/world_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:88fa67392800897e1d0c211d94371ba1f57cd3309c278db4c7e57cc2f04400f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_07"
+    },
+    {
+      "id": "world_midi_melody_08",
+      "type": "midi",
+      "name": "World Melody 08",
+      "path": "midi/world_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:4aae39e5ab7dafa099364a9df235bda14894a4c8e64928bcb38659780d905203",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_08"
+    },
+    {
+      "id": "world_midi_melody_09",
+      "type": "midi",
+      "name": "World Melody 09",
+      "path": "midi/world_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:74ab849c9d9d5857833cf8403ce91a3ccf0424d57a23861c832144d3478704e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_09"
+    },
+    {
+      "id": "world_midi_melody_10",
+      "type": "midi",
+      "name": "World Melody 10",
+      "path": "midi/world_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:498e410c81e5c65974ee5f67b9ec384de765dcb36e38f013f241da5e771a3c0c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_10"
+    },
+    {
+      "id": "world_midi_melody_11",
+      "type": "midi",
+      "name": "World Melody 11",
+      "path": "midi/world_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:41cace757d01c918a2a79148464c2f83df3597652793c8e36eac693de0cb8a6d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_11"
+    },
+    {
+      "id": "world_midi_melody_12",
+      "type": "midi",
+      "name": "World Melody 12",
+      "path": "midi/world_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:5331013f1ce791fd08e2ab1c78172cae6e08db9d8115d7607fcc872059e1384e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_12"
+    },
+    {
+      "id": "world_midi_melody_13",
+      "type": "midi",
+      "name": "World Melody 13",
+      "path": "midi/world_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:3202034a8493b3dbd66410b3a6f37c1988dc41f73d6487ea30e1bd5d0ca030ea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_13"
+    },
+    {
+      "id": "world_midi_melody_14",
+      "type": "midi",
+      "name": "World Melody 14",
+      "path": "midi/world_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:e5a1f393800e496631efe4109f3447c6dbf946d86f701f41b579aa6986884958",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_14"
+    },
+    {
+      "id": "world_midi_melody_15",
+      "type": "midi",
+      "name": "World Melody 15",
+      "path": "midi/world_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:00907daca207d039a5ab4e0c0b1569ea3490ba7f92f64f3dca7ab5efefc5acbb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_15"
+    },
+    {
+      "id": "world_midi_melody_16",
+      "type": "midi",
+      "name": "World Melody 16",
+      "path": "midi/world_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:5cc6b537b050f76a92825f305acdb52a16f37d6e96e5811b50eec0e51f3dfbf3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_16"
+    },
+    {
+      "id": "world_midi_melody_17",
+      "type": "midi",
+      "name": "World Melody 17",
+      "path": "midi/world_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:8c0899266b60f5b86b463f5d083187efce102c478dcb4c57f4d85914d7500467",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_17"
+    },
+    {
+      "id": "world_midi_melody_18",
+      "type": "midi",
+      "name": "World Melody 18",
+      "path": "midi/world_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:b6c961b25f2d2a5c0b0cfc99a2d5965a9a480fc40fe5321394814c6bf2e728f4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_18"
+    },
+    {
+      "id": "world_midi_melody_19",
+      "type": "midi",
+      "name": "World Melody 19",
+      "path": "midi/world_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:b2c1517542ee3d63170f051a3473240987e22bb23de4110a8f8c4503c3b11a14",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_19"
+    },
+    {
+      "id": "world_midi_melody_20",
+      "type": "midi",
+      "name": "World Melody 20",
+      "path": "midi/world_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "world",
+        "midi",
+        "melody"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:fe249fe4df71675ca97c0268926e39e8cfc241ec476c34d2b48be12cfd90f799",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_melody_20"
+    },
+    {
+      "id": "world_midi_bass_01",
+      "type": "midi",
+      "name": "World Bass 01",
+      "path": "midi/world_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:5f99ea6a13abc327f959b5c9197cb508cbf0436c64c28409fe818f097b048859",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_01"
+    },
+    {
+      "id": "world_midi_bass_02",
+      "type": "midi",
+      "name": "World Bass 02",
+      "path": "midi/world_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:a4e293a6d284f64e5cb11569ccd35f5a28255e8f7ddf19e67b83179e2d874372",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_02"
+    },
+    {
+      "id": "world_midi_bass_03",
+      "type": "midi",
+      "name": "World Bass 03",
+      "path": "midi/world_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:4c1acc432f1fed7f51fe5ae16d6f0bd3500ba90774cacda1036ed78009df3d46",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_03"
+    },
+    {
+      "id": "world_midi_bass_04",
+      "type": "midi",
+      "name": "World Bass 04",
+      "path": "midi/world_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:e6c537e8d1b0e3b5570b0f1f9b020d274718c5cb5a680096fb7aa6bbb5116703",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_04"
+    },
+    {
+      "id": "world_midi_bass_05",
+      "type": "midi",
+      "name": "World Bass 05",
+      "path": "midi/world_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:82495e23c46e6645f3e6c64807845ed22e92aa01cc822dce6128b5ff1469006e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_05"
+    },
+    {
+      "id": "world_midi_bass_06",
+      "type": "midi",
+      "name": "World Bass 06",
+      "path": "midi/world_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:b75c492e93aa9f5b8ece3002c5f868637e7c029083ada47f20902f70c4623615",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_06"
+    },
+    {
+      "id": "world_midi_bass_07",
+      "type": "midi",
+      "name": "World Bass 07",
+      "path": "midi/world_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:9ab5a97979ccbdb7fffff27d0950a456d4974e729d3bd685adb771f1aa4315e9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_07"
+    },
+    {
+      "id": "world_midi_bass_08",
+      "type": "midi",
+      "name": "World Bass 08",
+      "path": "midi/world_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:a2fe7c71d4ea624fea5e7325db56a0112423fafc3b747bace8ea3514f7a5f70e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_08"
+    },
+    {
+      "id": "world_midi_bass_09",
+      "type": "midi",
+      "name": "World Bass 09",
+      "path": "midi/world_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:1ba18920557017057b4ae674d5b5215589ac59f059badc22bd1cd6c2efcc90c5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_09"
+    },
+    {
+      "id": "world_midi_bass_10",
+      "type": "midi",
+      "name": "World Bass 10",
+      "path": "midi/world_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:79d1b219e7fde74b6b9864d1010e166bee7141aade5ff9a439c4e3531b3c2384",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_10"
+    },
+    {
+      "id": "world_midi_bass_11",
+      "type": "midi",
+      "name": "World Bass 11",
+      "path": "midi/world_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:31ea5a16af2b6fa3dfeda6e6a76d7881194be4506fdc849571ab245222a86535",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_11"
+    },
+    {
+      "id": "world_midi_bass_12",
+      "type": "midi",
+      "name": "World Bass 12",
+      "path": "midi/world_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:8945057e2351fd1ae4f4d63714061534099c5da4b43519c5d460064d72bfb857",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_12"
+    },
+    {
+      "id": "world_midi_bass_13",
+      "type": "midi",
+      "name": "World Bass 13",
+      "path": "midi/world_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:5d0e3bf738d5b7823455701526187127f393afe804657dab84b59de3380e4cfd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_13"
+    },
+    {
+      "id": "world_midi_bass_14",
+      "type": "midi",
+      "name": "World Bass 14",
+      "path": "midi/world_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:52bb3a221ed4bcf3e1ec52715652a759dc3df9ed526c7ef327ac36a7062559a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_14"
+    },
+    {
+      "id": "world_midi_bass_15",
+      "type": "midi",
+      "name": "World Bass 15",
+      "path": "midi/world_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:be7b347eec5ca459494be8ebf2e554ee3a7293de00827a35d0d35c6a966287c7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_15"
+    },
+    {
+      "id": "world_midi_bass_16",
+      "type": "midi",
+      "name": "World Bass 16",
+      "path": "midi/world_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:41da6b9a99eea2c468126883d35f69903019812af8c7beb5af7aa0c4d8602cef",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_16"
+    },
+    {
+      "id": "world_midi_bass_17",
+      "type": "midi",
+      "name": "World Bass 17",
+      "path": "midi/world_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:a3c9e27c1f7fe58df7513e7aa3244076be3ca2a987cf3d4452cf46ce1237945f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_17"
+    },
+    {
+      "id": "world_midi_bass_18",
+      "type": "midi",
+      "name": "World Bass 18",
+      "path": "midi/world_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:efe2dcd96452625cf6885d500b15a838405003dbe1778327813220d31b2a5995",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_18"
+    },
+    {
+      "id": "world_midi_bass_19",
+      "type": "midi",
+      "name": "World Bass 19",
+      "path": "midi/world_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:1eb1b6e9387d12245b8a6de7859f0055ecadbe8a8875cdacde823fd78e823ad0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_19"
+    },
+    {
+      "id": "world_midi_bass_20",
+      "type": "midi",
+      "name": "World Bass 20",
+      "path": "midi/world_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "world",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 100,
+      "bars": 2,
+      "key": "G",
+      "checksum": "sha256:02c9d4ca2a295b21f73acf1f5f07fd56ce5d53eecab789e16cfa287ac4448392",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_midi_bass_20"
+    },
+    {
+      "id": "world_template_01",
+      "type": "template",
+      "name": "World Template 01",
+      "path": "templates/world_template_01.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 8,
+      "key": "G",
+      "checksum": "sha256:3dbcd4e83f2b27b6434ffabc9f52454f44de422c29e5cd555d814bb340354fcd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_01"
+    },
+    {
+      "id": "world_template_02",
+      "type": "template",
+      "name": "World Template 02",
+      "path": "templates/world_template_02.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 16,
+      "key": "G",
+      "checksum": "sha256:d5a921be3d12a98e8854f4fa69d045518eb994d6b10bc92a0bd0216b288c525a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_02"
+    },
+    {
+      "id": "world_template_03",
+      "type": "template",
+      "name": "World Template 03",
+      "path": "templates/world_template_03.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 16,
+      "key": "G",
+      "checksum": "sha256:a0c9b05e384bc374bf4ac86f7de57bb947dfa23ca3637d8a38fe095ee242b9a5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_03"
+    },
+    {
+      "id": "world_template_04",
+      "type": "template",
+      "name": "World Template 04",
+      "path": "templates/world_template_04.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 16,
+      "key": "G",
+      "checksum": "sha256:1c2f58ac8d81017f955cfeb45f381eca81d83548c9d8f54b020a13e433a70421",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_04"
+    },
+    {
+      "id": "world_template_05",
+      "type": "template",
+      "name": "World Template 05",
+      "path": "templates/world_template_05.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 32,
+      "key": "G",
+      "checksum": "sha256:e5c653095a651e44a216bce87c08ba780c58d13cd63c8fb486f08f28a3d24ed2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_05"
+    },
+    {
+      "id": "world_template_06",
+      "type": "template",
+      "name": "World Template 06",
+      "path": "templates/world_template_06.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 16,
+      "key": "G",
+      "checksum": "sha256:d42d785f8c26faf13b21764b43eae51ec9264a5a87b0cdd2b2d84e94babf2c0e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_06"
+    },
+    {
+      "id": "world_template_07",
+      "type": "template",
+      "name": "World Template 07",
+      "path": "templates/world_template_07.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 8,
+      "key": "G",
+      "checksum": "sha256:169c9bf85642e63730645a2e66fd2beff5a8bbd6f95827b4e4dbb1ad5ec9d63d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_07"
+    },
+    {
+      "id": "world_template_08",
+      "type": "template",
+      "name": "World Template 08",
+      "path": "templates/world_template_08.json",
+      "category": "world",
+      "tags": [
+        "world",
+        "template",
+        "world"
+      ],
+      "bpm": 100,
+      "bars": 16,
+      "key": "G",
+      "checksum": "sha256:5b638d5040a0b0b8bc120022ee06f0837a1c25198cb1e565e8734780e8263ec4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_template_08"
+    }
+  ]
+}

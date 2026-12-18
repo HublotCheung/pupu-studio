@@ -1,0 +1,27 @@
+{
+  "id": "preset_world_pluck_04",
+  "name": "World Pluck 04",
+  "device": "synth.subtractive",
+  "category": "pluck",
+  "tags": [
+    "world",
+    "pluck",
+    "pluck"
+  ],
+  "params": {
+    "osc1": "square",
+    "osc2": "triangle",
+    "detune": 6,
+    "cutoff": 3400,
+    "resonance": 1.6,
+    "attack": 0.003,
+    "decay": 0.22000000000000003,
+    "sustain": 0.1,
+    "release": 0.37,
+    "envAmount": 2200,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

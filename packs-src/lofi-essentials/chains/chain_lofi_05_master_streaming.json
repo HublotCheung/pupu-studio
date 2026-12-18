@@ -1,0 +1,36 @@
+{
+  "id": "chain_lofi_05_master_streaming",
+  "name": "Lo-fi Streaming Master Chain",
+  "category": "master",
+  "tags": [
+    "lofi",
+    "master",
+    "loud"
+  ],
+  "chain": [
+    {
+      "device": "fx.eq3",
+      "params": {
+        "low": 0.5,
+        "mid": 0,
+        "high": 1.5
+      }
+    },
+    {
+      "device": "fx.compressor",
+      "params": {
+        "threshold": -12,
+        "ratio": 2.5,
+        "attack": 0.01,
+        "release": 0.18
+      }
+    },
+    {
+      "device": "fx.limiter",
+      "params": {
+        "threshold": -0.8
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

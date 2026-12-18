@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { create } from 'zustand';
 import type { ProviderConfig } from '../agent/types';
 import { detectLocale, isLocale, type Locale } from '../i18n';
@@ -59,7 +60,7 @@ function loadTransport(): { loop: boolean; metronome: boolean } {
   return { loop: true, metronome: false };
 }
 
-export type ActiveTab = 'arrangement' | 'pianoRoll' | 'mixer';
+export type ActiveTab = 'arrangement' | 'pianoRoll' | 'mixer' | 'automation';
 export type ModalKind = 'packs' | 'credits' | 'settings' | 'templates' | null;
 
 export interface ToastState {
@@ -86,6 +87,8 @@ export interface AppState {
   setPlaying: (value: boolean) => void;
   positionBeats: number;
   setPositionBeats: (value: number) => void;
+  masterLevel: number;
+  setMasterLevel: (value: number) => void;
   providerConfig: ProviderConfig;
   setProviderConfig: (config: ProviderConfig) => void;
 }
@@ -144,6 +147,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   positionBeats: 0,
   setPositionBeats(value) {
     set({ positionBeats: value });
+  },
+  masterLevel: -60,
+  setMasterLevel(value) {
+    set({ masterLevel: value });
   },
   providerConfig: loadProvider(),
   setProviderConfig(config) {

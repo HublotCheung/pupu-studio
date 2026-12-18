@@ -1,4 +1,6 @@
+/* Hublot_Cheung */
 import type { Preset } from '../core/presets';
+import { appUrl } from '../core/paths';
 import {
   assetUrl,
   parseCatalog,
@@ -13,6 +15,7 @@ import {
   type TemplateDef,
 } from './manifest';
 import type { SearchableAsset } from './search';
+import { deleteUserPack, isUserPack, loadUserPacksFromDb } from './userPacks';
 
 export interface RegistrySnapshot {
   catalog: Catalog;
@@ -25,6 +28,7 @@ export interface RegistrySnapshot {
   instruments: Map<string, InstrumentDef>;
   midiPatterns: Map<string, MidiPatternDef>;
   templates: Map<string, TemplateDef>;
+  userPackIds: Set<string>;
 }
 
 export function fullAssetId(packId: string, itemId: string): string {
@@ -103,17 +107,48 @@ export function buildSnapshot(
           rootNote?: number;
           sample?: string;
           sampleAssetId?: string;
+          zones?: {
+            sample?: string;
+            sampleAssetId?: string;
+            rootNote?: number;
+            lowNote?: number;
+            highNote?: number;
+            velocityLow?: number;
+            velocityHigh?: number;
+          }[];
           params?: Record<string, number | string | boolean>;
         };
+        const resolveRef = (ref: string) =>
+          ref.includes(':') ? ref : fullAssetId(manifest.id, ref);
         const sampleRef = data.sampleAssetId ?? data.sample;
-        if (sampleRef) {
-          instruments.set(id, {
-            id,
-            name: data.name ?? item.name,
-            rootNote: data.rootNote ?? 60,
-            sampleAssetId: sampleRef.includes(':') ? sampleRef : fullAssetId(manifest.id, sampleRef),
-            params: data.params,
-          });
+        if (sampleRef || Array.isArray(data.zones)) {
+          const zones = Array.isArray(data.zones)
+            ? data.zones
+                .map((zone) => {
+                  const zoneRef = zone.sampleAssetId ?? zone.sample;
+                  if (!zoneRef) return null;
+                  return {
+                    sampleAssetId: resolveRef(zoneRef),
+                    rootNote: zone.rootNote ?? 60,
+                    lowNote: zone.lowNote ?? 0,
+                    highNote: zone.highNote ?? 127,
+                    velocityLow: zone.velocityLow ?? 0,
+                    velocityHigh: zone.velocityHigh ?? 127,
+                  };
+                })
+                .filter((zone): zone is NonNullable<typeof zone> => zone !== null)
+            : undefined;
+          const primary = sampleRef ? resolveRef(sampleRef) : zones?.[0]?.sampleAssetId;
+          if (primary) {
+            instruments.set(id, {
+              id,
+              name: data.name ?? item.name,
+              rootNote: data.rootNote ?? zones?.[0]?.rootNote ?? 60,
+              sampleAssetId: primary,
+              zones: zones && zones.length > 0 ? zones : undefined,
+              params: data.params,
+            });
+          }
         }
       } else if (item.type === 'midi') {
         const data = content as Partial<MidiPatternDef>;
@@ -155,6 +190,7 @@ export function buildSnapshot(
     instruments,
     midiPatterns,
     templates,
+    userPackIds: new Set<string>(),
   };
 }
 
@@ -213,8 +249,9 @@ export function isItemAvailable(assetId: string): boolean {
 }
 
 async function fetchJson(url: string): Promise<unknown> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  const resolved = appUrl(url);
+  const res = await fetch(resolved);
+  if (!res.ok) throw new Error(`Failed to fetch ${resolved}: ${res.status}`);
   return res.json();
 }
 
@@ -223,7 +260,7 @@ async function fetchJson(url: string): Promise<unknown> {
  * in-memory registry. Built-in packs are always marked installed.
  */
 export async function loadRegistryFromNetwork(): Promise<RegistrySnapshot> {
-  const catalog = parseCatalog(await fetchJson('/packs/catalog.json'));
+  const catalog = parseCatalog(await fetchJson('packs/catalog.json'));
   const manifests: PackManifest[] = [];
   const jsonContents = new Map<string, unknown>();
   const jsonTypes = new Set(['preset', 'fx-chain', 'drum-kit', 'instrument', 'midi', 'template']);
@@ -250,11 +287,52 @@ export async function loadRegistryFromNetwork(): Promise<RegistrySnapshot> {
     }),
   );
 
+  const userRecords = await loadUserPacksFromDb();
+  const userPackIds = new Set<string>();
+  for (const record of userRecords) {
+    const manifest: PackManifest = { ...record.manifest, builtIn: false };
+    manifests.push(manifest);
+    userPackIds.add(manifest.id);
+    let sizeBytes = 0;
+    for (const bytes of Object.values(record.files)) sizeBytes += bytes.byteLength;
+    for (const item of manifest.items) {
+      if (jsonTypes.has(item.type)) {
+        const bytes = record.files[item.path.replace(/^\/+/, '')];
+        if (!bytes) continue;
+        try {
+          jsonContents.set(
+            fullAssetId(manifest.id, item.id),
+            JSON.parse(new TextDecoder().decode(bytes)),
+          );
+        } catch (err) {
+          console.warn(`Skipping unreadable user pack item ${manifest.id}:${item.id}`, err);
+        }
+      }
+    }
+    catalog.packs.push({
+      id: manifest.id,
+      name: manifest.name,
+      version: manifest.version,
+      description: manifest.description,
+      builtIn: false,
+      license: manifest.license,
+      tags: manifest.tags,
+      assetCount: manifest.items.length,
+      sizeBytes,
+      manifestUrl: '',
+    });
+  }
+
   const builtInIds = manifests.filter((m) => m.builtIn).map((m) => m.id);
   const stored = readStoredInstalled();
-  installed = new Set([...builtInIds, ...stored.filter((id) => manifests.some((m) => m.id === id))]);
+  installed = new Set([
+    ...builtInIds,
+    ...stored.filter((id) => manifests.some((m) => m.id === id)),
+    ...userPackIds,
+  ]);
 
   snapshot = buildSnapshot(catalog, manifests, jsonContents, installed);
+  snapshot.userPackIds = userPackIds;
   return snapshot;
 }
 
@@ -278,6 +356,7 @@ export async function installPack(
   if (!snapshot) throw new Error('Registry not loaded');
   const manifest = snapshot.packs.get(packId);
   if (!manifest) throw new Error(`Unknown pack: ${packId}`);
+  if (isUserPack(packId)) return;
   const audioItems: PackItem[] = manifest.items.filter((item) =>
     ['loop', 'one-shot', 'sfx', 'ir'].includes(item.type),
   );
@@ -299,6 +378,11 @@ export async function installPack(
 
 export async function uninstallPack(packId: string): Promise<void> {
   if (!snapshot) return;
+  if (isUserPack(packId)) {
+    await deleteUserPack(packId);
+    await loadRegistryFromNetwork();
+    return;
+  }
   const manifest = snapshot.packs.get(packId);
   if (!manifest || manifest.builtIn) return;
   if (typeof caches !== 'undefined') {

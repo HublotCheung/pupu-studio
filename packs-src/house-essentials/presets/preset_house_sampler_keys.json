@@ -1,0 +1,22 @@
+{
+  "id": "preset_house_sampler_keys",
+  "name": "House Sampled Keys",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "house",
+    "sampler",
+    "sampler",
+    "keys"
+  ],
+  "params": {
+    "instrumentId": "house-essentials:inst_house_keys",
+    "sampleAssetId": "house-essentials:house_keys_c4",
+    "rootNote": 60,
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

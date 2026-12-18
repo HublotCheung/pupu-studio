@@ -1,0 +1,39 @@
+{
+  "id": "inst_cinematic_keys",
+  "name": "Cinematic Electric Keys",
+  "rootNote": 60,
+  "sample": "cinematic_keys_c4",
+  "zones": [
+    {
+      "sample": "cinematic_keys_c3",
+      "rootNote": 48,
+      "lowNote": 0,
+      "highNote": 54,
+      "velocityLow": 0,
+      "velocityHigh": 127
+    },
+    {
+      "sample": "cinematic_keys_c4",
+      "rootNote": 60,
+      "lowNote": 55,
+      "highNote": 66,
+      "velocityLow": 0,
+      "velocityHigh": 127
+    },
+    {
+      "sample": "cinematic_keys_c5",
+      "rootNote": 72,
+      "lowNote": 67,
+      "highNote": 127,
+      "velocityLow": 0,
+      "velocityHigh": 127
+    }
+  ],
+  "params": {
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { PackItem, PackItemType } from './manifest';
 
 export interface SearchableAsset {

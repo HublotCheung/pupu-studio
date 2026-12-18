@@ -1,0 +1,2963 @@
+{
+  "schemaVersion": 1,
+  "id": "trap-essentials",
+  "name": "Trap Essentials",
+  "version": "1.0.0",
+  "description": "808-ready trap drums, dark loops, sub drops, sampled instruments, presets, FX chains and rolling hi-hat MIDI patterns.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://trap-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "trap",
+    "dark",
+    "808",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "sizeBytes": 4582074,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "trap_kick_01",
+      "type": "one-shot",
+      "name": "Trap Kick",
+      "path": "samples/trap_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "trap",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -12.03,
+      "checksum": "sha256:0ec4eea54b1db40ab20a4985cd1e5008319dd4bb8b89e5bc9fd6284d096a2326",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_kick_01"
+    },
+    {
+      "id": "trap_snare_01",
+      "type": "one-shot",
+      "name": "Trap Snare",
+      "path": "samples/trap_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "trap",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -17.23,
+      "checksum": "sha256:f33fd8c6a8e4a0bc61f7b7fbce8710276800a0d526da40f04104d8e9c9d08538",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_snare_01"
+    },
+    {
+      "id": "trap_clap_01",
+      "type": "one-shot",
+      "name": "Trap Clap",
+      "path": "samples/trap_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "trap",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -19.94,
+      "checksum": "sha256:085afc7fd58d594909ea589312abca01ca8e4373b725982e75a0372a9b1b8089",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_clap_01"
+    },
+    {
+      "id": "trap_hat_01",
+      "type": "one-shot",
+      "name": "Trap Closed Hat",
+      "path": "samples/trap_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "trap",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -11.97,
+      "checksum": "sha256:6c22a6f32899f7ab98ad31fb34303deceeccabbecf0dbc35d8dfe2b43eb31e8d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_hat_01"
+    },
+    {
+      "id": "trap_openhat_01",
+      "type": "one-shot",
+      "name": "Trap Open Hat",
+      "path": "samples/trap_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "trap",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.04,
+      "checksum": "sha256:112bd25e424554e1c97c535503e9b643bc49ac47a0df37aa17ec2a801f34b408",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_openhat_01"
+    },
+    {
+      "id": "trap_perc_01",
+      "type": "one-shot",
+      "name": "Trap Perc",
+      "path": "samples/trap_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "trap",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.3,
+      "checksum": "sha256:1b8e8b5a3d679c163bb36c5ded07db5cd3b752cb578d3c13946b6a86cbe623da",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_perc_01"
+    },
+    {
+      "id": "trap_tom_01",
+      "type": "one-shot",
+      "name": "Trap Tom",
+      "path": "samples/trap_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "trap",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.01,
+      "checksum": "sha256:d170d99077895de766db2c823147ba66752d45710e159a62ec0e3c72237e7baa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_tom_01"
+    },
+    {
+      "id": "trap_bass_01",
+      "type": "one-shot",
+      "name": "Trap Bass Hit",
+      "path": "samples/trap_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "trap",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.28,
+      "checksum": "sha256:061f9a8e46400fac7641d55dba92f8864dce33ec65522450778bee9ee7b642bc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_bass_01"
+    },
+    {
+      "id": "trap_loop_drums_01",
+      "type": "loop",
+      "name": "Trap Drums Loop 01",
+      "path": "loops/trap_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "trap",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1,
+      "loudnessLufs": -13.16,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:44c94d870a333f8e9699c0c0a2f422eefa57b240b57bb095d4e3193512193563",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_loop_drums_01"
+    },
+    {
+      "id": "trap_loop_drums_02",
+      "type": "loop",
+      "name": "Trap Drums Loop 02",
+      "path": "loops/trap_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "trap",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1,
+      "loudnessLufs": -14.72,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:8305d82b1de50922505451de4199e995ec1d48be0b61204efbeaa17510c94263",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_loop_drums_02"
+    },
+    {
+      "id": "trap_loop_chords_01",
+      "type": "loop",
+      "name": "Trap Chords Loop",
+      "path": "loops/trap_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "trap",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 3.429,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.19,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:b0145dcca3b02465b043ae5d0cd2bccfec3186777d395b8aa55414fcbabf665f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_loop_chords_01"
+    },
+    {
+      "id": "trap_loop_bass_01",
+      "type": "loop",
+      "name": "Trap Bass Loop",
+      "path": "loops/trap_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "trap",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.37,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:464f64096e47810e90078fa629160a6d04fe5f22efe30febd72a59d6a9331222",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_loop_bass_01"
+    },
+    {
+      "id": "trap_sfx_riser_01",
+      "type": "sfx",
+      "name": "Trap Riser",
+      "path": "sfx/trap_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "trap",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -17.02,
+      "checksum": "sha256:acc9be2a11fe3dfcdc61891f2f840d61d102ae2de5e58e3ec9089364003ee179",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_sfx_riser_01"
+    },
+    {
+      "id": "trap_sfx_impact_01",
+      "type": "sfx",
+      "name": "Trap Impact",
+      "path": "sfx/trap_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "trap",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.71,
+      "checksum": "sha256:d831635000c4e55df2c540646a9c34ccbc26f1c4d3de862f200b2a5cf0bdcf2a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_sfx_impact_01"
+    },
+    {
+      "id": "trap_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "Trap Downlifter",
+      "path": "sfx/trap_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "trap",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.3,
+      "checksum": "sha256:fff8b23f299e1711cb2bc91a168ee0e7c1bc884eba3493198d0e1d2f6b361c71",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_sfx_downlifter_01"
+    },
+    {
+      "id": "trap_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "Trap Whoosh",
+      "path": "sfx/trap_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "trap",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -16.97,
+      "checksum": "sha256:5e7b529f0a10089418e834fe541ff9651f03f8b56d19c52dd66211cadb79b582",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_sfx_whoosh_01"
+    },
+    {
+      "id": "trap_ir_room_01",
+      "type": "ir",
+      "name": "Trap Room IR",
+      "path": "ir/trap_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "trap",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -21.45,
+      "checksum": "sha256:2e2fe60af1c9955c07468ae3705c776682b17a8fdfdc2bf7b6dfdbcc95a0fd5a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_ir_room_01"
+    },
+    {
+      "id": "trap_ir_hall_01",
+      "type": "ir",
+      "name": "Trap Hall IR",
+      "path": "ir/trap_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "trap",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -23.11,
+      "checksum": "sha256:edca467c01d58be92b67c4d478ce4022280d9fd2c76767fc0775eeb58f55889b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_ir_hall_01"
+    },
+    {
+      "id": "trap_keys_c3",
+      "type": "one-shot",
+      "name": "Trap Keys C3",
+      "path": "samples/trap_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_keys_c3"
+    },
+    {
+      "id": "trap_keys_c4",
+      "type": "one-shot",
+      "name": "Trap Keys C4",
+      "path": "samples/trap_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_keys_c4"
+    },
+    {
+      "id": "trap_keys_c5",
+      "type": "one-shot",
+      "name": "Trap Keys C5",
+      "path": "samples/trap_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_keys_c5"
+    },
+    {
+      "id": "trap_pad_c3_soft",
+      "type": "one-shot",
+      "name": "Trap Pad C3 Soft",
+      "path": "samples/trap_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.22,
+      "checksum": "sha256:95fb76c81a3ea07fdc4b06d6a3855e9e995f6333bb8df9007a2ee4a4ff47fb2a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_pad_c3_soft"
+    },
+    {
+      "id": "trap_pad_c3_loud",
+      "type": "one-shot",
+      "name": "Trap Pad C3 Loud",
+      "path": "samples/trap_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.49,
+      "checksum": "sha256:0fca87618d90eda16b79c334c2d064e0ea7de8e394cd43c77276334a5175aa56",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_pad_c3_loud"
+    },
+    {
+      "id": "trap_pad_c4_soft",
+      "type": "one-shot",
+      "name": "Trap Pad C4 Soft",
+      "path": "samples/trap_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.58,
+      "checksum": "sha256:093931285ffa8d96cced9f4058b193d1c62ff3b0c2606c53d2934064d68b2555",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_pad_c4_soft"
+    },
+    {
+      "id": "trap_pad_c4_loud",
+      "type": "one-shot",
+      "name": "Trap Pad C4 Loud",
+      "path": "samples/trap_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "trap",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.02,
+      "checksum": "sha256:1d2a4ca568c28bd73058baeca1bab48d497705fc9a228f03213e88aaaa5f622d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_pad_c4_loud"
+    },
+    {
+      "id": "drumkit_trap_01",
+      "type": "drum-kit",
+      "name": "Trap Kit 01",
+      "path": "kits/drumkit_trap_01.json",
+      "category": "kit",
+      "tags": [
+        "trap",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:b1d743703af56b4643ad8118bb10fd32e060d0ccd1372503568c2422576802c1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/drumkit_trap_01"
+    },
+    {
+      "id": "drumkit_trap_02",
+      "type": "drum-kit",
+      "name": "Trap Kit 02",
+      "path": "kits/drumkit_trap_02.json",
+      "category": "kit",
+      "tags": [
+        "trap",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:50c452fa66b72d132f316b394b768a1d975c9bcd498440d6a47406f9b20434ef",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/drumkit_trap_02"
+    },
+    {
+      "id": "inst_trap_keys",
+      "type": "instrument",
+      "name": "Trap Electric Keys (3 zones)",
+      "path": "instruments/inst_trap_keys.json",
+      "category": "keys",
+      "tags": [
+        "trap",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:06a5fd71e4feea424e4ea21e2781657e662f9c5e8a3230977ef7193ac0b68360",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/inst_trap_keys"
+    },
+    {
+      "id": "inst_trap_pad",
+      "type": "instrument",
+      "name": "Trap Pad (zones + velocity layers)",
+      "path": "instruments/inst_trap_pad.json",
+      "category": "pad",
+      "tags": [
+        "trap",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:b10a9832324274d16fa7ce7caddda0eb00936e9decb4bd186c464f5466f4408d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/inst_trap_pad"
+    },
+    {
+      "id": "preset_trap_bass_01",
+      "type": "preset",
+      "name": "Trap Bass 01",
+      "path": "presets/preset_trap_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "trap",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:e27bead59d6ec183f91fbfa9d1045f302f1e231d9c1d3718cd3d228d57a43aee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_bass_01"
+    },
+    {
+      "id": "preset_trap_bass_02",
+      "type": "preset",
+      "name": "Trap Bass 02",
+      "path": "presets/preset_trap_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "trap",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3cf8b2cb337f86002a5e19bdaeecacc5ac80ce7bf3c8b694ce6a92af56aeaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_bass_02"
+    },
+    {
+      "id": "preset_trap_bass_03",
+      "type": "preset",
+      "name": "Trap Bass 03",
+      "path": "presets/preset_trap_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "trap",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:8d6ab90427db04abc6a6dadd1e3ae67a1c3650cfde9e63487beb1c699eee9f18",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_bass_03"
+    },
+    {
+      "id": "preset_trap_bass_04",
+      "type": "preset",
+      "name": "Trap Bass 04",
+      "path": "presets/preset_trap_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "trap",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:7c97113c04311cdc862663a6abb2f774d12c102855788271039e3a5159c7814e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_bass_04"
+    },
+    {
+      "id": "preset_trap_keys_01",
+      "type": "preset",
+      "name": "Trap Keys 01",
+      "path": "presets/preset_trap_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "trap",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:590a9170617cca92326a66442cbdd021502c47c89b1f741cdf25db7620583e12",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_keys_01"
+    },
+    {
+      "id": "preset_trap_keys_02",
+      "type": "preset",
+      "name": "Trap Keys 02",
+      "path": "presets/preset_trap_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "trap",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ef9b72a8f7981b1e99fabdef74338b66306a352f36fd305f198851d26972fa7e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_keys_02"
+    },
+    {
+      "id": "preset_trap_keys_03",
+      "type": "preset",
+      "name": "Trap Keys 03",
+      "path": "presets/preset_trap_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "trap",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:703e785a72db98d1a1505e3ee027f9740d26c68826c7cd23ed3e3c2b15891a1c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_keys_03"
+    },
+    {
+      "id": "preset_trap_keys_04",
+      "type": "preset",
+      "name": "Trap Keys 04",
+      "path": "presets/preset_trap_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "trap",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:6d46a9877c946abad1a01455fa97cbb743e24ab24e32ea8ea781f75f422a0e3d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_keys_04"
+    },
+    {
+      "id": "preset_trap_fm_01",
+      "type": "preset",
+      "name": "Trap FM 01",
+      "path": "presets/preset_trap_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "trap",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:06b17d87b42ffe8cee891c989668baf6f1f260981268b28b74e95b82e034b824",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fm_01"
+    },
+    {
+      "id": "preset_trap_fm_02",
+      "type": "preset",
+      "name": "Trap FM 02",
+      "path": "presets/preset_trap_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "trap",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:4bf06078ad0ba09b83d417aa4aabeb73b709e8e0b4e6400120dab755bfbe8035",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fm_02"
+    },
+    {
+      "id": "preset_trap_fm_03",
+      "type": "preset",
+      "name": "Trap FM 03",
+      "path": "presets/preset_trap_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "trap",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:c1fc20cedd01de291cd7449f628d7ddaaebd499c807263a36aada9dc615f15cd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fm_03"
+    },
+    {
+      "id": "preset_trap_fm_04",
+      "type": "preset",
+      "name": "Trap FM 04",
+      "path": "presets/preset_trap_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "trap",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:1b5bed3d3a7e2dca2375413ca54a62ec7b952837db8f9408586c24cc8b27372b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fm_04"
+    },
+    {
+      "id": "preset_trap_fm_05",
+      "type": "preset",
+      "name": "Trap FM 05",
+      "path": "presets/preset_trap_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "trap",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:776ebd352e61fac8d590dcbd60000d867b9183e5e3e3ff7539af2073129b2aab",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fm_05"
+    },
+    {
+      "id": "preset_trap_fm_06",
+      "type": "preset",
+      "name": "Trap FM 06",
+      "path": "presets/preset_trap_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "trap",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:a08db98fc353b9e8a14849971fc096df5cacc790576b0c8c5c3c1f5e070bf910",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fm_06"
+    },
+    {
+      "id": "preset_trap_pad_01",
+      "type": "preset",
+      "name": "Trap Pad 01",
+      "path": "presets/preset_trap_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "trap",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3e7da25daa8c7ffd6dbc5a38e01ad4102badc21f1a733be63b3c7d69acb39f5d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_pad_01"
+    },
+    {
+      "id": "preset_trap_lead_01",
+      "type": "preset",
+      "name": "Trap Lead 01",
+      "path": "presets/preset_trap_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "trap",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:9ea25c158768f05f48de2cf50751ce6f00b01ce1dac3ace3ffbc52ea089e4af5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_lead_01"
+    },
+    {
+      "id": "preset_trap_pad_02",
+      "type": "preset",
+      "name": "Trap Pad 02",
+      "path": "presets/preset_trap_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "trap",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c92019e27fe2e5baa575e1b1b5a9b0c4555e11e52abd9fed45d2d85462bed192",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_pad_02"
+    },
+    {
+      "id": "preset_trap_lead_02",
+      "type": "preset",
+      "name": "Trap Lead 02",
+      "path": "presets/preset_trap_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "trap",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b314d94fe17469e50a0aee368beffc133bec7678316a2cbc4aa9da3393954a86",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_lead_02"
+    },
+    {
+      "id": "preset_trap_pluck_01",
+      "type": "preset",
+      "name": "Trap Pluck 01",
+      "path": "presets/preset_trap_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "trap",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:4eb3c5ff4a1af0dee11b1e892f7182cde2a87d9c158f232a61a2de4d2d18b307",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_pluck_01"
+    },
+    {
+      "id": "preset_trap_pluck_02",
+      "type": "preset",
+      "name": "Trap Pluck 02",
+      "path": "presets/preset_trap_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "trap",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:a0a7ebc3680e5bd04017a8ad0a563be64129ff122c55aa9dd819e0e91e5dcebf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_pluck_02"
+    },
+    {
+      "id": "preset_trap_pluck_03",
+      "type": "preset",
+      "name": "Trap Pluck 03",
+      "path": "presets/preset_trap_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "trap",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:19fd3cd0378f14080575703c5559f74ea7bdbda866c78d1b35ab83b68fd9c5bf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_pluck_03"
+    },
+    {
+      "id": "preset_trap_pluck_04",
+      "type": "preset",
+      "name": "Trap Pluck 04",
+      "path": "presets/preset_trap_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "trap",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:782fbb7d6cf98276bfcc79eff1de018479a3a34646850f104e08d0fd6e884d97",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_pluck_04"
+    },
+    {
+      "id": "preset_trap_drums_01",
+      "type": "preset",
+      "name": "Trap Drum Kit 01",
+      "path": "presets/preset_trap_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "trap",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:dff74a11151a0a115a98956c53900560ddaeeaa1c032147c9aaf1ee656f56d65",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_drums_01"
+    },
+    {
+      "id": "preset_trap_drums_02",
+      "type": "preset",
+      "name": "Trap Drum Kit 02",
+      "path": "presets/preset_trap_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "trap",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:8ca30344e8b5539bec6c68b3abdc089d15e34f6512820b42d9ca6f547d663acc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_drums_02"
+    },
+    {
+      "id": "preset_trap_drums_03",
+      "type": "preset",
+      "name": "Trap Drum Kit 03",
+      "path": "presets/preset_trap_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "trap",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:330d614f075a8c6205f265ccb44698b29635f987c8334c47d74e2e45086b3ab1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_drums_03"
+    },
+    {
+      "id": "preset_trap_drums_04",
+      "type": "preset",
+      "name": "Trap Drum Kit 04",
+      "path": "presets/preset_trap_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "trap",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:e73c72d3fc88400c547f8b183f5cf48778261e6f1c2695875965f3213f9e5d1b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_drums_04"
+    },
+    {
+      "id": "preset_trap_sampler_keys",
+      "type": "preset",
+      "name": "Trap Sampled Keys",
+      "path": "presets/preset_trap_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "trap",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:752d57f51409beb47722eb927acdd900901dcd7b613b0980f96847d326dc0148",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_sampler_keys"
+    },
+    {
+      "id": "preset_trap_sampler_pad",
+      "type": "preset",
+      "name": "Trap Sampled Pad",
+      "path": "presets/preset_trap_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "trap",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:6cea9f15bc1642edc40fc31db8b8c41602bb9ebbea56d163369274ae9a925668",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_sampler_pad"
+    },
+    {
+      "id": "preset_trap_fx_filter",
+      "type": "preset",
+      "name": "Trap Warm Filter",
+      "path": "presets/preset_trap_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "trap",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:e754013b2cd12d427becf14142ba024fc1338da47da17e3f53e71bc8adc996a1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fx_filter"
+    },
+    {
+      "id": "preset_trap_fx_reverb",
+      "type": "preset",
+      "name": "Trap Plate Reverb",
+      "path": "presets/preset_trap_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "trap",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:90cc59def9c7a49fee38ff25e523ec01a7af31dd3eac4ddb1af7f34f65ddf57d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/preset_trap_fx_reverb"
+    },
+    {
+      "id": "chain_trap_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "Trap Lo-fi Channel Strip",
+      "path": "chains/chain_trap_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:0314262ad4d10b3246fca9f47f99890467bf0101864deed070ee225499bb91ea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_01_lofi_strip"
+    },
+    {
+      "id": "chain_trap_02_vocal",
+      "type": "fx-chain",
+      "name": "Trap Vocal Chain",
+      "path": "chains/chain_trap_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:92d10868a569b9243b2b853368ad2f6a2e6dbcfd05a20a64439f2beb732ccc28",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_02_vocal"
+    },
+    {
+      "id": "chain_trap_03_edm_drop",
+      "type": "fx-chain",
+      "name": "Trap EDM Drop Chain",
+      "path": "chains/chain_trap_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:df00d2a0a021bbb91dd77a39e6a2f8c068d1ef0e1df1d4a7fe93014b5b08f622",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_03_edm_drop"
+    },
+    {
+      "id": "chain_trap_04_master_warm",
+      "type": "fx-chain",
+      "name": "Trap Warm Master Chain",
+      "path": "chains/chain_trap_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "trap",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:c5cfb33fc273e73004f694b6a4d540c23c2e1f3d7392e812baf4de86267964ca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_04_master_warm"
+    },
+    {
+      "id": "chain_trap_05_master_streaming",
+      "type": "fx-chain",
+      "name": "Trap Streaming Master Chain",
+      "path": "chains/chain_trap_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "trap",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:3318bca2a9dce7d071ef8636151faa1a4d87994a8481edc1da96b85ae2aab259",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_05_master_streaming"
+    },
+    {
+      "id": "chain_trap_06_house_bus",
+      "type": "fx-chain",
+      "name": "Trap House Bus Glue",
+      "path": "chains/chain_trap_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "trap",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:e7147ca0bf2a0bbd5b6d3d173a5ca03d7ce0f6a8ebf5291b9ab43cfa5171d2ef",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_06_house_bus"
+    },
+    {
+      "id": "chain_trap_07_808",
+      "type": "fx-chain",
+      "name": "Trap 808 Bass Chain",
+      "path": "chains/chain_trap_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:c00bc97a55cbfce93fb5801f408556ad46a2af2e88c74495285df6b45dd0621f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_07_808"
+    },
+    {
+      "id": "chain_trap_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "Trap Synthwave Pad Chain",
+      "path": "chains/chain_trap_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:3760e283237eca3c83b564c40339ec1b7b939d98d974787163622abe12495db3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_08_synthwave_pad"
+    },
+    {
+      "id": "chain_trap_09_drum_punch",
+      "type": "fx-chain",
+      "name": "Trap Drum Punch Chain",
+      "path": "chains/chain_trap_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:bcdb1fb9119f14f446aa6a1e80ade16ab19fce436eb24e0aa2f7b6c73d8ec8ce",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_09_drum_punch"
+    },
+    {
+      "id": "chain_trap_10_ambient_space",
+      "type": "fx-chain",
+      "name": "Trap Ambient Space",
+      "path": "chains/chain_trap_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:3eba50fde60a3c4863dc9c20b1beb367d088bf28cf2483dee17a0873401a7bbb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_10_ambient_space"
+    },
+    {
+      "id": "chain_trap_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "Trap Tape Wobble",
+      "path": "chains/chain_trap_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:3d3f0a80425b8c40c96865693504f74b2d18cb60a9479df83ebb32532afd1281",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_11_tape_wobble"
+    },
+    {
+      "id": "chain_trap_12_radio",
+      "type": "fx-chain",
+      "name": "Trap Radio Lo-fi",
+      "path": "chains/chain_trap_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:015a0754e68014588fa7f05938b2bc7b82d0c1184252002effe61919addeae84",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/chain_trap_12_radio"
+    },
+    {
+      "id": "trap_midi_chords_01",
+      "type": "midi",
+      "name": "Trap Chords 01",
+      "path": "midi/trap_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:93e8eb2b5e8c2509f976ded4ed83d63be5ffdb351f00c6b227d82ab6301716cf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_01"
+    },
+    {
+      "id": "trap_midi_chords_02",
+      "type": "midi",
+      "name": "Trap Chords 02",
+      "path": "midi/trap_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:61da6bc00d1b718055ba75f73214d7027b353feb1348ebe73679e91de3bfc483",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_02"
+    },
+    {
+      "id": "trap_midi_chords_03",
+      "type": "midi",
+      "name": "Trap Chords 03",
+      "path": "midi/trap_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:b4b688f94d64d14d3bd77ae432000611e7e0414910c5f94e0953de8bf6f70888",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_03"
+    },
+    {
+      "id": "trap_midi_chords_04",
+      "type": "midi",
+      "name": "Trap Chords 04",
+      "path": "midi/trap_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:7a92f16f7dbff05dd506c47e111f0a35a1e8caeb4459205f6f72925d50f75e6b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_04"
+    },
+    {
+      "id": "trap_midi_chords_05",
+      "type": "midi",
+      "name": "Trap Chords 05",
+      "path": "midi/trap_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:cc0cd58574bb8373e670264b3035163c1658dd31caa231a16a90e0f626e30570",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_05"
+    },
+    {
+      "id": "trap_midi_chords_06",
+      "type": "midi",
+      "name": "Trap Chords 06",
+      "path": "midi/trap_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:fb8271ab46d674a13649bc9e284c0cba672266473d7f108cc79afb04e739af70",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_06"
+    },
+    {
+      "id": "trap_midi_chords_07",
+      "type": "midi",
+      "name": "Trap Chords 07",
+      "path": "midi/trap_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:790fe64b5ae838b569fe5c34bda63a52d41546454a6eaa0a52e688d2c8613289",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_07"
+    },
+    {
+      "id": "trap_midi_chords_08",
+      "type": "midi",
+      "name": "Trap Chords 08",
+      "path": "midi/trap_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:59e79f27a1f3a69ef7087ecb1de4c2299d455f5f89ddf78089e9c3d13a4f2c01",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_08"
+    },
+    {
+      "id": "trap_midi_chords_09",
+      "type": "midi",
+      "name": "Trap Chords 09",
+      "path": "midi/trap_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:78327d8798b3daea2dbce03d0e84fd55af2a2c761f7e00da31d68ec7ddc8f3d9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_09"
+    },
+    {
+      "id": "trap_midi_chords_10",
+      "type": "midi",
+      "name": "Trap Chords 10",
+      "path": "midi/trap_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:9decbc7419b8406bcc673559573154986ad3b50ac3c697b5cc97f9e9ced56485",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_10"
+    },
+    {
+      "id": "trap_midi_chords_11",
+      "type": "midi",
+      "name": "Trap Chords 11",
+      "path": "midi/trap_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:628cf821057146c26d28f10535076b5ff2af0e10234dd44d5848f27fe69f1ea7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_11"
+    },
+    {
+      "id": "trap_midi_chords_12",
+      "type": "midi",
+      "name": "Trap Chords 12",
+      "path": "midi/trap_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:cf13c69dee5cc0079668df8d5b2cd22e62aebba429d18baabcd687abcf8f4e70",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_12"
+    },
+    {
+      "id": "trap_midi_chords_13",
+      "type": "midi",
+      "name": "Trap Chords 13",
+      "path": "midi/trap_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:1507233924a3eb8032fd722e0d631c3f1b5303ba9003540895bd48c85f32f697",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_13"
+    },
+    {
+      "id": "trap_midi_chords_14",
+      "type": "midi",
+      "name": "Trap Chords 14",
+      "path": "midi/trap_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:29fe8b38fd96f3e62f8a60bcddc5944d005e1fd8dbb42f09c4b1fdc094a6e566",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_14"
+    },
+    {
+      "id": "trap_midi_chords_15",
+      "type": "midi",
+      "name": "Trap Chords 15",
+      "path": "midi/trap_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:80cebc715d36169dae0c7c18b9d279c672e3e3ef3ec4a10fbbe2b84fe0e4076b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_15"
+    },
+    {
+      "id": "trap_midi_chords_16",
+      "type": "midi",
+      "name": "Trap Chords 16",
+      "path": "midi/trap_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "trap",
+        "midi",
+        "chords"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:fb469aa6a59d024402048877dd004aeaeb521b7e38f51bb50b1429d5ce62711c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_chords_16"
+    },
+    {
+      "id": "trap_midi_drums_01",
+      "type": "midi",
+      "name": "Trap Drums 01",
+      "path": "midi/trap_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:eb574a20e3f10b957c48f119d3fbacb5164a211f216e8cc30815677bc6b61688",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_01"
+    },
+    {
+      "id": "trap_midi_drums_02",
+      "type": "midi",
+      "name": "Trap Drums 02",
+      "path": "midi/trap_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:2028f2d972b5d1109a45730825f7035382c83560d0f0c6b4d43c46d0e8164157",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_02"
+    },
+    {
+      "id": "trap_midi_drums_03",
+      "type": "midi",
+      "name": "Trap Drums 03",
+      "path": "midi/trap_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:5d84e6a5342b00481a39365e1da45a7be71af88c5c636057cb9e0b0a23c48419",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_03"
+    },
+    {
+      "id": "trap_midi_drums_04",
+      "type": "midi",
+      "name": "Trap Drums 04",
+      "path": "midi/trap_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:fc99b2d83d80860df10ef26c24fef58827a63c4d808ca7d22f1f02d88d33cea5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_04"
+    },
+    {
+      "id": "trap_midi_drums_05",
+      "type": "midi",
+      "name": "Trap Drums 05",
+      "path": "midi/trap_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:709ff91cd6297d4f6e9ff54751c67bccca28eef522f4f232cf0812df0919460f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_05"
+    },
+    {
+      "id": "trap_midi_drums_06",
+      "type": "midi",
+      "name": "Trap Drums 06",
+      "path": "midi/trap_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:3076d2a78c5445b70f98bcaed3fd873d8bdbf9043b62e92c8ceb2c53f953476a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_06"
+    },
+    {
+      "id": "trap_midi_drums_07",
+      "type": "midi",
+      "name": "Trap Drums 07",
+      "path": "midi/trap_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:f149eff9cbd4884c1f07c10b8742554a5485bd2c2a4d9f39ac9849c41598ccf4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_07"
+    },
+    {
+      "id": "trap_midi_drums_08",
+      "type": "midi",
+      "name": "Trap Drums 08",
+      "path": "midi/trap_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:758cae07a356fe914072ab5b9ca00c420f9e9482c9cb504e90135ebbf0758fb9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_08"
+    },
+    {
+      "id": "trap_midi_drums_09",
+      "type": "midi",
+      "name": "Trap Drums 09",
+      "path": "midi/trap_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:77c26d93512440382db9a58b56ca3f4f8215bd999614ac96dd81cc803d4d12df",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_09"
+    },
+    {
+      "id": "trap_midi_drums_10",
+      "type": "midi",
+      "name": "Trap Drums 10",
+      "path": "midi/trap_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:14c63cc1e6de83a521c4c346e6edcb78176f6caac81ab62b3373f0c83b4438d3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_10"
+    },
+    {
+      "id": "trap_midi_drums_11",
+      "type": "midi",
+      "name": "Trap Drums 11",
+      "path": "midi/trap_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:20098c41d740af576cd165dbc948999e276d2b67bab26c62f5379df59d31b44e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_11"
+    },
+    {
+      "id": "trap_midi_drums_12",
+      "type": "midi",
+      "name": "Trap Drums 12",
+      "path": "midi/trap_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:88d93b8311dd3e29b5b5bd933efc63f956e75602ea7c26d1689d66a6930ede96",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_12"
+    },
+    {
+      "id": "trap_midi_drums_13",
+      "type": "midi",
+      "name": "Trap Drums 13",
+      "path": "midi/trap_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:4617f867429c9104375327a7f801ff4270973e5466dade9b97af32e72fa312fd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_13"
+    },
+    {
+      "id": "trap_midi_drums_14",
+      "type": "midi",
+      "name": "Trap Drums 14",
+      "path": "midi/trap_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:24adf15363a10b089c8e666ced2f65b334d1f1b20aaefcd342531166a370aed9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_14"
+    },
+    {
+      "id": "trap_midi_drums_15",
+      "type": "midi",
+      "name": "Trap Drums 15",
+      "path": "midi/trap_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:bbf42d01086c0b4758c073392a8e3af04fca1026ccdf74746109f6885520f825",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_15"
+    },
+    {
+      "id": "trap_midi_drums_16",
+      "type": "midi",
+      "name": "Trap Drums 16",
+      "path": "midi/trap_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:cca26e2d08239cf6f6930dfd31c89c94dafb29fac159d177fda065b740c024fb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_16"
+    },
+    {
+      "id": "trap_midi_drums_17",
+      "type": "midi",
+      "name": "Trap Drums 17",
+      "path": "midi/trap_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:fba0d346b186bcd73360e427f484cb4babd78913d642c3c00aeef3da7f240239",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_17"
+    },
+    {
+      "id": "trap_midi_drums_18",
+      "type": "midi",
+      "name": "Trap Drums 18",
+      "path": "midi/trap_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:d8d6e1d84f6349cba03874f290303d9cb08837bd7f37fb131a375b51ff66eded",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_18"
+    },
+    {
+      "id": "trap_midi_drums_19",
+      "type": "midi",
+      "name": "Trap Drums 19",
+      "path": "midi/trap_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:8b5048b9b1b924488a057686115ff1bb769d2290441c10769de018178a757e7c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_19"
+    },
+    {
+      "id": "trap_midi_drums_20",
+      "type": "midi",
+      "name": "Trap Drums 20",
+      "path": "midi/trap_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "trap",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:43ac1f6a149f1e2a57c2ccf07e1e374e7e7996168914c848d49285faf769bba3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_drums_20"
+    },
+    {
+      "id": "trap_midi_melody_01",
+      "type": "midi",
+      "name": "Trap Melody 01",
+      "path": "midi/trap_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:1d09264c2d6ac26e94a3aae0bd5328883c229aecea99eb38ece07bf19626ea92",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_01"
+    },
+    {
+      "id": "trap_midi_melody_02",
+      "type": "midi",
+      "name": "Trap Melody 02",
+      "path": "midi/trap_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:77cdc84c09bc202babc55ab3a0031505407e883fd51288d94618cea1bdefbcec",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_02"
+    },
+    {
+      "id": "trap_midi_melody_03",
+      "type": "midi",
+      "name": "Trap Melody 03",
+      "path": "midi/trap_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:6aaed35693fe82671a487d0e2f05a93104aad904c7b8c6cfbdf5ec6362ed75c9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_03"
+    },
+    {
+      "id": "trap_midi_melody_04",
+      "type": "midi",
+      "name": "Trap Melody 04",
+      "path": "midi/trap_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:83f82a66145dadbbb2d1593469e0fc181a1ad0d643fb74d6e42fe0fa2affe994",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_04"
+    },
+    {
+      "id": "trap_midi_melody_05",
+      "type": "midi",
+      "name": "Trap Melody 05",
+      "path": "midi/trap_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:e16defe97cd1ffc8326b9022694a6eb36518fe703bce24f5a69b6a53e9e70cfb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_05"
+    },
+    {
+      "id": "trap_midi_melody_06",
+      "type": "midi",
+      "name": "Trap Melody 06",
+      "path": "midi/trap_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:558639cf0e97ff7be90d46352f758c261331a7a9d95361524ffcc3cf2bb2a501",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_06"
+    },
+    {
+      "id": "trap_midi_melody_07",
+      "type": "midi",
+      "name": "Trap Melody 07",
+      "path": "midi/trap_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:afc3fe022da42753b49b18937e7b8400e75bab7b8232ee5be87c9ae4875248bd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_07"
+    },
+    {
+      "id": "trap_midi_melody_08",
+      "type": "midi",
+      "name": "Trap Melody 08",
+      "path": "midi/trap_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:6e0a300d84d33916a1e15f5b1776e371d9d60db2b79745ed03c9a404a4bfd3e1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_08"
+    },
+    {
+      "id": "trap_midi_melody_09",
+      "type": "midi",
+      "name": "Trap Melody 09",
+      "path": "midi/trap_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:9750d11f6403291db8f2cb5e5e4eddfda0bc016b93211f796ce03537ef85c4a3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_09"
+    },
+    {
+      "id": "trap_midi_melody_10",
+      "type": "midi",
+      "name": "Trap Melody 10",
+      "path": "midi/trap_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:211f5eb5a48d52caebbcce581fd807f9b123a162e9744de3582e7f229c5d3698",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_10"
+    },
+    {
+      "id": "trap_midi_melody_11",
+      "type": "midi",
+      "name": "Trap Melody 11",
+      "path": "midi/trap_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:a63d988a68933f6e8e336f34eb3a425cde92e36a26275c9cbd833bd4953b61fc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_11"
+    },
+    {
+      "id": "trap_midi_melody_12",
+      "type": "midi",
+      "name": "Trap Melody 12",
+      "path": "midi/trap_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:243523a7145e2e37723b4309ff5453d6792a1197e0467cd66c37d02fd3cb37fa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_12"
+    },
+    {
+      "id": "trap_midi_melody_13",
+      "type": "midi",
+      "name": "Trap Melody 13",
+      "path": "midi/trap_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:156eb7c8947cd60f4a5280c636255798ab63aaf4b3a2b42f8336392fcd8e1987",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_13"
+    },
+    {
+      "id": "trap_midi_melody_14",
+      "type": "midi",
+      "name": "Trap Melody 14",
+      "path": "midi/trap_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:23081d176a88b828db5a694679c32466efbfcb3b35373f288ba3355012a813bb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_14"
+    },
+    {
+      "id": "trap_midi_melody_15",
+      "type": "midi",
+      "name": "Trap Melody 15",
+      "path": "midi/trap_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:5bbfc2d1be57dc2c9bfdb3c29721a09def1a9091f75b64ec9789374df21ed13f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_15"
+    },
+    {
+      "id": "trap_midi_melody_16",
+      "type": "midi",
+      "name": "Trap Melody 16",
+      "path": "midi/trap_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:7c57052ca984b9783d1a50da67ca87bc835280cd1f06a3ae2bbfe63ec2cedba6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_16"
+    },
+    {
+      "id": "trap_midi_melody_17",
+      "type": "midi",
+      "name": "Trap Melody 17",
+      "path": "midi/trap_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:824ac60a305c17debc7006af407d3c88a695a96f0b45b4d553239f21b557f2fa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_17"
+    },
+    {
+      "id": "trap_midi_melody_18",
+      "type": "midi",
+      "name": "Trap Melody 18",
+      "path": "midi/trap_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:8e6bb353f149fc155ce6d88fb0cb703fbba276b9b09daa438022da75512e5090",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_18"
+    },
+    {
+      "id": "trap_midi_melody_19",
+      "type": "midi",
+      "name": "Trap Melody 19",
+      "path": "midi/trap_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:5ffb6428098cb363b18cacbc760b1bbc19ba9180f310763ae48acd2be22b0324",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_19"
+    },
+    {
+      "id": "trap_midi_melody_20",
+      "type": "midi",
+      "name": "Trap Melody 20",
+      "path": "midi/trap_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "trap",
+        "midi",
+        "melody"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:2620ad7358c5da0430f58f36f0a8fa2bf331010288920bf6bb85ba18e380314e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_melody_20"
+    },
+    {
+      "id": "trap_midi_bass_01",
+      "type": "midi",
+      "name": "Trap Bass 01",
+      "path": "midi/trap_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:027ec281fbfeb574c7268a9da32eeb32eacea27ed569e7c550c71121f68ac74d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_01"
+    },
+    {
+      "id": "trap_midi_bass_02",
+      "type": "midi",
+      "name": "Trap Bass 02",
+      "path": "midi/trap_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:df1be6bc71fa03c85c51c3028793b79b295529275f1de75518025f36406c3c60",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_02"
+    },
+    {
+      "id": "trap_midi_bass_03",
+      "type": "midi",
+      "name": "Trap Bass 03",
+      "path": "midi/trap_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:f53d06a842d2f10f03e5d7a3acb6eebdc2b146c4ffe956f33e1cada14d658495",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_03"
+    },
+    {
+      "id": "trap_midi_bass_04",
+      "type": "midi",
+      "name": "Trap Bass 04",
+      "path": "midi/trap_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:59c5ea66dacecd51497e139cf6832bdb9a70ab7680a79b134552d760f37ace56",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_04"
+    },
+    {
+      "id": "trap_midi_bass_05",
+      "type": "midi",
+      "name": "Trap Bass 05",
+      "path": "midi/trap_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:85e2eff3ca567d8f16998f4bc90236bc1752b773829aabe38afd8d08559c2b36",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_05"
+    },
+    {
+      "id": "trap_midi_bass_06",
+      "type": "midi",
+      "name": "Trap Bass 06",
+      "path": "midi/trap_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:c0c6b9833c5cfad66eddb0e9924045f122907bdee454bac429f590f01f7ff3d4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_06"
+    },
+    {
+      "id": "trap_midi_bass_07",
+      "type": "midi",
+      "name": "Trap Bass 07",
+      "path": "midi/trap_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:807c63948f58a302effa2600e7ea3c9541787dfc49da4710ebc98f2dc5702ae8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_07"
+    },
+    {
+      "id": "trap_midi_bass_08",
+      "type": "midi",
+      "name": "Trap Bass 08",
+      "path": "midi/trap_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:0be71c2f65fd1b208d548f96e38030a964d13b99ded6bd1fa29c531d36c6ec8b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_08"
+    },
+    {
+      "id": "trap_midi_bass_09",
+      "type": "midi",
+      "name": "Trap Bass 09",
+      "path": "midi/trap_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:f5f463288c18a2edb55c940b9f5afb64ba1ef68dbc25d59454ab4c070d686f70",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_09"
+    },
+    {
+      "id": "trap_midi_bass_10",
+      "type": "midi",
+      "name": "Trap Bass 10",
+      "path": "midi/trap_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:1af1135158f7176ddbec6a889eb79855ed3379ef01c66c0284d7b3e496dd0ad6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_10"
+    },
+    {
+      "id": "trap_midi_bass_11",
+      "type": "midi",
+      "name": "Trap Bass 11",
+      "path": "midi/trap_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:03ce7dedd46d80479152c3cf2eca27c73c6f871e0bf1f220135ef793d7787f15",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_11"
+    },
+    {
+      "id": "trap_midi_bass_12",
+      "type": "midi",
+      "name": "Trap Bass 12",
+      "path": "midi/trap_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:75211dd58289957cd29836f81c2aa138c5d3eda61e3e220d1d27c766a93c4a8e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_12"
+    },
+    {
+      "id": "trap_midi_bass_13",
+      "type": "midi",
+      "name": "Trap Bass 13",
+      "path": "midi/trap_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:6fb49f525dcbc631c29c877e3900f6024028262818902016032ad64abc5db934",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_13"
+    },
+    {
+      "id": "trap_midi_bass_14",
+      "type": "midi",
+      "name": "Trap Bass 14",
+      "path": "midi/trap_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:2165352e745eccfb95d53c95733035f7247f221ef610d246ce1e07bea33d20ae",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_14"
+    },
+    {
+      "id": "trap_midi_bass_15",
+      "type": "midi",
+      "name": "Trap Bass 15",
+      "path": "midi/trap_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:7936b729dd999a0b39d688ec00d903693e3d3435e377f5199b6ad84268322203",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_15"
+    },
+    {
+      "id": "trap_midi_bass_16",
+      "type": "midi",
+      "name": "Trap Bass 16",
+      "path": "midi/trap_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:55ba9a7e19740942cf77ee9ecdb1a0ea324e69d3950bf8b1190da62164afb0bd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_16"
+    },
+    {
+      "id": "trap_midi_bass_17",
+      "type": "midi",
+      "name": "Trap Bass 17",
+      "path": "midi/trap_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:20a1a6148c4372540efdefa2ffed8d08f28dfff3289914aa47eea57857325153",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_17"
+    },
+    {
+      "id": "trap_midi_bass_18",
+      "type": "midi",
+      "name": "Trap Bass 18",
+      "path": "midi/trap_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:9580a294e5b96443983f263f0f9301adb92a00b46b76fcbbd5e467e1bb1e3c47",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_18"
+    },
+    {
+      "id": "trap_midi_bass_19",
+      "type": "midi",
+      "name": "Trap Bass 19",
+      "path": "midi/trap_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:bfca48f52eff259eb4eed56467c7b27eea607e7abee60057e0b1ba2a08d90e66",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_19"
+    },
+    {
+      "id": "trap_midi_bass_20",
+      "type": "midi",
+      "name": "Trap Bass 20",
+      "path": "midi/trap_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "trap",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:0d82b3d767431a0b5ea28908f9ecb83fc2ff1cecaf8a3e87d14e7edc059ce7a1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_midi_bass_20"
+    },
+    {
+      "id": "trap_template_01",
+      "type": "template",
+      "name": "Trap Template 01",
+      "path": "templates/trap_template_01.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 8,
+      "key": "F",
+      "checksum": "sha256:b6754e25addf276ed8b122ea0072492211ac217037092f319edf1f657a15605c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_01"
+    },
+    {
+      "id": "trap_template_02",
+      "type": "template",
+      "name": "Trap Template 02",
+      "path": "templates/trap_template_02.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 16,
+      "key": "F",
+      "checksum": "sha256:3507d7b2d125cd5799746ef2dcdc5ca5a4e8f71745766cfd1fcb02cd807e401d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_02"
+    },
+    {
+      "id": "trap_template_03",
+      "type": "template",
+      "name": "Trap Template 03",
+      "path": "templates/trap_template_03.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 16,
+      "key": "F",
+      "checksum": "sha256:075c7b1d225c2ce9a5ae75b6dc18ea02282191c65a55a05fbe6927b6f959da49",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_03"
+    },
+    {
+      "id": "trap_template_04",
+      "type": "template",
+      "name": "Trap Template 04",
+      "path": "templates/trap_template_04.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 16,
+      "key": "F",
+      "checksum": "sha256:2ebb5a54c96d4956aa4cce65b1dc6677339f90a0cb5e911dbca1dc6fd5d933b3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_04"
+    },
+    {
+      "id": "trap_template_05",
+      "type": "template",
+      "name": "Trap Template 05",
+      "path": "templates/trap_template_05.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 32,
+      "key": "F",
+      "checksum": "sha256:1439033cba88746f5bd69a54be0bcc7f2642cd243fa732e15bac596e0994fe78",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_05"
+    },
+    {
+      "id": "trap_template_06",
+      "type": "template",
+      "name": "Trap Template 06",
+      "path": "templates/trap_template_06.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 16,
+      "key": "F",
+      "checksum": "sha256:2457ef2ca287e0b748987460338de5471deb54b80d0f9bafb79d3bc6905ff5ce",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_06"
+    },
+    {
+      "id": "trap_template_07",
+      "type": "template",
+      "name": "Trap Template 07",
+      "path": "templates/trap_template_07.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 8,
+      "key": "F",
+      "checksum": "sha256:9b651225d3301cf990d1d9d249b84920f540e77215533360768e868bd8c2d05b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_07"
+    },
+    {
+      "id": "trap_template_08",
+      "type": "template",
+      "name": "Trap Template 08",
+      "path": "templates/trap_template_08.json",
+      "category": "trap",
+      "tags": [
+        "trap",
+        "template",
+        "trap"
+      ],
+      "bpm": 140,
+      "bars": 16,
+      "key": "F",
+      "checksum": "sha256:81c9064f7e26d00581f06a3d8fc95152e206b29baf2ef15500040846b8291c3a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://trap-essentials/trap_template_08"
+    }
+  ]
+}

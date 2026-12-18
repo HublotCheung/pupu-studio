@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lintPackDir } from './pack-utils.ts';

@@ -1,0 +1,10 @@
+{
+  "id": "cinematic_template_01",
+  "name": "Cinematic Template 01",
+  "style": "cinematic",
+  "bars": 8,
+  "seed": 1200,
+  "bpm": 80,
+  "key": "D",
+  "watermark": "Hublot_Cheung"
+}

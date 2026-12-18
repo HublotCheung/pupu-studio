@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import { makeId } from './id';
 import { buildArrangement, type StyleId } from './generators';
 import type { Project, Track } from './schema';
@@ -93,4 +94,6 @@ export const STYLE_TEMPLATES: { id: StyleId; labelKey: string; descriptionKey: s
   { id: 'house', labelKey: 'styles.house', descriptionKey: 'styles.houseDesc' },
   { id: 'trap', labelKey: 'styles.trap', descriptionKey: 'styles.trapDesc' },
   { id: 'synthwave', labelKey: 'styles.synthwave', descriptionKey: 'styles.synthwaveDesc' },
+  { id: 'cinematic', labelKey: 'styles.cinematic', descriptionKey: 'styles.cinematicDesc' },
+  { id: 'world', labelKey: 'styles.world', descriptionKey: 'styles.worldDesc' },
 ];

@@ -1,0 +1,82 @@
+{
+  "id": "house_midi_chords_06",
+  "name": "House Chords 06",
+  "bars": 4,
+  "bpm": 124,
+  "key": "Am",
+  "notes": [
+    {
+      "pitch": 77,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 81,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 84,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 74,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 77,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 81,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 76,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 79,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 83,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 69,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 72,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 76,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.72
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

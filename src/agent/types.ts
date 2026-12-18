@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { Locale } from '../i18n';
 
 export interface ToolSpec {

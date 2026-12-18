@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 let counter = 0;
 
 /** Short unique id with an optional prefix. Deterministic enough for local projects. */

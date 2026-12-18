@@ -1,0 +1,22 @@
+{
+  "id": "preset_lofi_fm_03",
+  "name": "Lo-fi FM 03",
+  "device": "synth.fm",
+  "category": "lead",
+  "tags": [
+    "lofi",
+    "lead",
+    "fm"
+  ],
+  "params": {
+    "harmonicity": 2.7,
+    "modulationIndex": 5.4,
+    "oscType": "sine",
+    "attack": 0.008,
+    "decay": 0.53,
+    "sustain": 0.5,
+    "release": 0.84,
+    "volume": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

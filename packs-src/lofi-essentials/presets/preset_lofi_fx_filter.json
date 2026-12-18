@@ -1,0 +1,17 @@
+{
+  "id": "preset_lofi_fx_filter",
+  "name": "Lo-fi Warm Filter",
+  "device": "fx.filter",
+  "category": "fx",
+  "tags": [
+    "lofi",
+    "fx",
+    "filter"
+  ],
+  "params": {
+    "type": "lowpass",
+    "cutoff": 3200,
+    "resonance": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

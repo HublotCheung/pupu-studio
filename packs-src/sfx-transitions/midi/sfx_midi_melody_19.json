@@ -1,0 +1,64 @@
+{
+  "id": "sfx_midi_melody_19",
+  "name": "SFX Melody 19",
+  "bars": 2,
+  "bpm": 120,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 84,
+      "startBeat": 1.75,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 80,
+      "startBeat": 2.5,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 77,
+      "startBeat": 3,
+      "durationBeats": 0.65,
+      "velocity": 0.64
+    },
+    {
+      "pitch": 70,
+      "startBeat": 3.5,
+      "durationBeats": 0.65,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 68,
+      "startBeat": 4,
+      "durationBeats": 0.65,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 82,
+      "startBeat": 4.5,
+      "durationBeats": 0.65,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5,
+      "durationBeats": 0.65,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 82,
+      "startBeat": 7,
+      "durationBeats": 0.35,
+      "velocity": 0.79
+    },
+    {
+      "pitch": 82,
+      "startBeat": 7.5,
+      "durationBeats": 0.35,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

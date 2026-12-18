@@ -1,0 +1,18 @@
+{
+  "id": "preset_lofi_drums_02",
+  "name": "Lo-fi Drum Kit 02",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "lofi",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "lofi-essentials:drumkit_lofi_01",
+    "tune": 0,
+    "decay": 1.01,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

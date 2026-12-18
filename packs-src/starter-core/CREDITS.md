@@ -1,5 +1,7 @@
 # Credits — Starter Core
 
+- Watermark: Hublot_Cheung
+- Notice: Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。
 - Pack: Starter Core (starter-core v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0

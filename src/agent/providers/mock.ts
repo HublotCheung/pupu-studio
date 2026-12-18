@@ -1,7 +1,8 @@
+/* Hublot_Cheung */
 import { translate, type Locale } from '../../i18n';
 import type { ChatProvider, ChatRequest, ChatResponse, ToolCall, ToolResult } from '../types';
 
-const STYLE_IDS = ['lofi', 'house', 'trap', 'synthwave'] as const;
+const STYLE_IDS = ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] as const;
 type MockStyle = (typeof STYLE_IDS)[number];
 
 function detectStyle(text: string): MockStyle | undefined {
@@ -9,6 +10,8 @@ function detectStyle(text: string): MockStyle | undefined {
   if (text.includes('house')) return 'house';
   if (text.includes('trap')) return 'trap';
   if (text.includes('synthwave') || text.includes('synth wave')) return 'synthwave';
+  if (text.includes('cinematic') || text.includes('电影') || text.includes('電影')) return 'cinematic';
+  if (text.includes('world') || text.includes('世界音乐') || text.includes('世界音樂')) return 'world';
   return undefined;
 }
 

@@ -1,0 +1,64 @@
+{
+  "id": "lofi_midi_melody_20",
+  "name": "Lo-fi Melody 20",
+  "bars": 2,
+  "bpm": 88,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 72,
+      "startBeat": 0,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 77,
+      "startBeat": 0.75,
+      "durationBeats": 0.65,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 82,
+      "startBeat": 1.5,
+      "durationBeats": 0.35,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 80,
+      "startBeat": 2,
+      "durationBeats": 0.65,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 72,
+      "startBeat": 4,
+      "durationBeats": 0.65,
+      "velocity": 0.67
+    },
+    {
+      "pitch": 72,
+      "startBeat": 4.75,
+      "durationBeats": 0.65,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 79,
+      "startBeat": 5.5,
+      "durationBeats": 0.35,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6,
+      "durationBeats": 0.35,
+      "velocity": 0.77
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6.75,
+      "durationBeats": 0.65,
+      "velocity": 0.66
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

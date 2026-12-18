@@ -1,0 +1,22 @@
+{
+  "id": "preset_sfx_fm_06",
+  "name": "SFX FM 06",
+  "device": "synth.fm",
+  "category": "pad",
+  "tags": [
+    "sfx",
+    "pad",
+    "fm"
+  ],
+  "params": {
+    "harmonicity": 3.9000000000000004,
+    "modulationIndex": 7.800000000000001,
+    "oscType": "sine",
+    "attack": 0.7000000000000001,
+    "decay": 0.71,
+    "sustain": 0.5,
+    "release": 1.08,
+    "volume": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

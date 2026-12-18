@@ -1,0 +1,18 @@
+{
+  "id": "preset_trap_drums_02",
+  "name": "Trap Drum Kit 02",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "trap",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "trap-essentials:drumkit_trap_01",
+    "tune": 0,
+    "decay": 1.01,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

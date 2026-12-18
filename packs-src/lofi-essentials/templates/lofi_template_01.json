@@ -1,0 +1,10 @@
+{
+  "id": "lofi_template_01",
+  "name": "Lo-fi Template 01",
+  "style": "lofi",
+  "bars": 8,
+  "seed": 800,
+  "bpm": 88,
+  "key": "C",
+  "watermark": "Hublot_Cheung"
+}

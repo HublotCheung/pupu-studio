@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { DiffEntry } from '../core/project';
 
 export function formatDiffEntry(

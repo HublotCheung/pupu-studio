@@ -1,3 +1,4 @@
+/* Hublot_Cheung */
 import type { AgentMessage, ChatProvider, ChatRequest, ChatResponse, ToolCall } from '../types';
 
 interface OpenAIMessage {

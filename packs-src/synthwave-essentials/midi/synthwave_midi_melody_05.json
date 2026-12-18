@@ -1,0 +1,94 @@
+{
+  "id": "synthwave_midi_melody_05",
+  "name": "Synthwave Melody 05",
+  "bars": 2,
+  "bpm": 110,
+  "key": "Dm",
+  "notes": [
+    {
+      "pitch": 81,
+      "startBeat": 0,
+      "durationBeats": 0.35,
+      "velocity": 0.79
+    },
+    {
+      "pitch": 74,
+      "startBeat": 0.5,
+      "durationBeats": 0.35,
+      "velocity": 0.73
+    },
+    {
+      "pitch": 74,
+      "startBeat": 1,
+      "durationBeats": 0.35,
+      "velocity": 0.77
+    },
+    {
+      "pitch": 77,
+      "startBeat": 1.75,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 77,
+      "startBeat": 2.5,
+      "durationBeats": 0.65,
+      "velocity": 0.71
+    },
+    {
+      "pitch": 74,
+      "startBeat": 3,
+      "durationBeats": 0.65,
+      "velocity": 0.79
+    },
+    {
+      "pitch": 74,
+      "startBeat": 3.5,
+      "durationBeats": 0.35,
+      "velocity": 0.65
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4,
+      "durationBeats": 0.65,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4.5,
+      "durationBeats": 0.35,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5,
+      "durationBeats": 0.35,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 82,
+      "startBeat": 5.75,
+      "durationBeats": 0.65,
+      "velocity": 0.84
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6.5,
+      "durationBeats": 0.35,
+      "velocity": 0.73
+    },
+    {
+      "pitch": 82,
+      "startBeat": 7,
+      "durationBeats": 0.65,
+      "velocity": 0.76
+    },
+    {
+      "pitch": 84,
+      "startBeat": 7.5,
+      "durationBeats": 0.65,
+      "velocity": 0.65
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

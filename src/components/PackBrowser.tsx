@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+/* Hublot_Cheung */
+import { useMemo, useRef, useState } from 'react';
 import { executeTool } from '../agent/tools';
 import { formatBytes } from '../i18n';
 import { useI18n } from '../i18n/useI18n';
 import { getPreviewingId, togglePreview, stopPreview } from '../audio/preview';
 import { AUDIO_ITEM_TYPES } from '../packs/manifest';
 import { getRegistry, isInstalled } from '../packs/registry';
+import { importUserPackFromZip } from '../packs/userPacks';
 import { useAppStore } from '../store/useAppStore';
 import { usePackStore } from '../store/usePackStore';
 import { useProjectStore } from '../store/useProjectStore';
@@ -35,6 +37,8 @@ export function PackBrowser() {
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [previewing, setPreviewing] = useState<string | null>(getPreviewingId());
+  const [importing, setImporting] = useState(false);
+  const zipInputRef = useRef<HTMLInputElement>(null);
 
   const activePack = packs.find((p) => p.id === selectedPackId) ?? packs[0];
   const manifest = activePack ? registry?.packs.get(activePack.id) : undefined;
@@ -90,8 +94,27 @@ export function PackBrowser() {
   };
 
   const handleUninstall = async (packId: string) => {
+    const wasLocal = registry?.userPackIds.has(packId);
     await uninstall(packId);
-    showToast(t('toast.packUninstalled'), 'info');
+    showToast(t(wasLocal ? 'toast.userPackRemoved' : 'toast.packUninstalled'), 'info');
+  };
+
+  const handleImportZip = async (file: File) => {
+    setImporting(true);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const existing = new Set(registry?.packs.keys() ?? []);
+      const manifest = await importUserPackFromZip(bytes, existing);
+      await usePackStore.getState().load();
+      setSelectedPackId(manifest.id);
+      showToast(t('packs.imported'), 'success');
+    } catch (err) {
+      console.error('Local pack import failed', err);
+      const reason = err instanceof Error ? err.message : String(err);
+      showToast(t('packs.importFailed', { reason }), 'error');
+    } finally {
+      setImporting(false);
+    }
   };
 
   return (
@@ -132,9 +155,31 @@ export function PackBrowser() {
         {registry && activePack && (
           <div className="packs-layout">
             <div className="pack-list">
+              <div className="pack-import-box">
+                <button
+                  className="btn btn-ghost btn-xs"
+                  disabled={importing}
+                  title={t('packs.importHint')}
+                  onClick={() => zipInputRef.current?.click()}
+                >
+                  {importing ? t('common.loading') : `+ ${t('packs.importZip')}`}
+                </button>
+                <input
+                  ref={zipInputRef}
+                  type="file"
+                  accept=".zip,application/zip"
+                  hidden
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) void handleImportZip(file);
+                    e.target.value = '';
+                  }}
+                />
+              </div>
               {packs.map((pack) => {
                 const packInstalled = isInstalled(pack.id);
                 const isActive = pack.id === activePack.id;
+                const isLocal = registry.userPackIds.has(pack.id);
                 return (
                   <button
                     key={pack.id}
@@ -148,6 +193,7 @@ export function PackBrowser() {
                     <div className="pack-list-top">
                       <span className="pack-list-name">{pack.name}</span>
                       {pack.builtIn && <span className="badge">{t('packs.builtIn')}</span>}
+                      {isLocal && <span className="badge">{t('packs.local')}</span>}
                     </div>
                     <div className="pack-list-meta">
                       <span>{t('packs.itemCount', { count: pack.assetCount })}</span>
@@ -163,7 +209,12 @@ export function PackBrowser() {
             <div className="pack-content">
               <div className="pack-detail-head">
                 <div>
-                  <h3>{manifest?.name ?? activePack.name}</h3>
+                  <h3>
+                    {manifest?.name ?? activePack.name}{' '}
+                    {registry.userPackIds.has(activePack.id) && (
+                      <span className="badge">{t('packs.local')}</span>
+                    )}
+                  </h3>
                   <p className="muted small">{manifest?.description ?? activePack.description}</p>
                   <div className="pack-license-line">
                     <span>

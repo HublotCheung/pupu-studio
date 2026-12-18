@@ -1,5 +1,12 @@
+/* Hublot_Cheung */
 import { useRef, useState } from 'react';
-import { downloadMidi, downloadProjectJson, downloadWav } from '../audio/export';
+import {
+  downloadMidi,
+  downloadMp3,
+  downloadProjectJson,
+  downloadStemsZip,
+  downloadWav,
+} from '../audio/export';
 import { safeParseProject } from '../core/schema';
 import { updateProjectMeta } from '../core/project';
 import { createEmptyProject } from '../core/templates';
@@ -48,6 +55,34 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
     try {
       await downloadWav(project);
       showToast(t('toast.exported'), 'success');
+    } catch (err) {
+      console.error(err);
+      showToast(t('toast.exportFailed'), 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleExportMp3 = async () => {
+    setExportOpen(false);
+    setExporting(true);
+    try {
+      await downloadMp3(project);
+      showToast(t('toast.mp3Exported'), 'success');
+    } catch (err) {
+      console.error(err);
+      showToast(t('toast.exportFailed'), 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleExportStems = async () => {
+    setExportOpen(false);
+    setExporting(true);
+    try {
+      await downloadStemsZip(project);
+      showToast(t('toast.stemsExported'), 'success');
     } catch (err) {
       console.error(err);
       showToast(t('toast.exportFailed'), 'error');
@@ -145,6 +180,22 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
                 }}
               >
                 {t('header.exportWav')}
+              </button>
+              <button
+                className="dropdown-item"
+                onClick={() => {
+                  void handleExportMp3();
+                }}
+              >
+                {t('header.exportMp3')}
+              </button>
+              <button
+                className="dropdown-item"
+                onClick={() => {
+                  void handleExportStems();
+                }}
+              >
+                {t('header.exportStems')}
               </button>
               <button className="dropdown-item" onClick={handleExportMidi}>
                 MIDI (.mid)

@@ -1,0 +1,47 @@
+{
+  "id": "inst_cinematic_pad",
+  "name": "Cinematic Pad",
+  "rootNote": 60,
+  "sample": "cinematic_pad_c4_loud",
+  "zones": [
+    {
+      "sample": "cinematic_pad_c3_soft",
+      "rootNote": 48,
+      "lowNote": 0,
+      "highNote": 54,
+      "velocityLow": 0,
+      "velocityHigh": 80
+    },
+    {
+      "sample": "cinematic_pad_c3_loud",
+      "rootNote": 48,
+      "lowNote": 0,
+      "highNote": 54,
+      "velocityLow": 81,
+      "velocityHigh": 127
+    },
+    {
+      "sample": "cinematic_pad_c4_soft",
+      "rootNote": 60,
+      "lowNote": 55,
+      "highNote": 127,
+      "velocityLow": 0,
+      "velocityHigh": 80
+    },
+    {
+      "sample": "cinematic_pad_c4_loud",
+      "rootNote": 60,
+      "lowNote": 55,
+      "highNote": 127,
+      "velocityLow": 81,
+      "velocityHigh": 127
+    }
+  ],
+  "params": {
+    "attack": 0.05,
+    "release": 0.6,
+    "cutoff": 8000,
+    "volume": 0.85
+  },
+  "watermark": "Hublot_Cheung"
+}

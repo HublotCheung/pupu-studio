@@ -1,0 +1,22 @@
+{
+  "id": "preset_world_fm_05",
+  "name": "World FM 05",
+  "device": "synth.fm",
+  "category": "lead",
+  "tags": [
+    "world",
+    "lead",
+    "fm"
+  ],
+  "params": {
+    "harmonicity": 3.5,
+    "modulationIndex": 7,
+    "oscType": "sine",
+    "attack": 0.008,
+    "decay": 0.6499999999999999,
+    "sustain": 0.7,
+    "release": 1,
+    "volume": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

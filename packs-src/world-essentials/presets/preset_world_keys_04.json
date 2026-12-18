@@ -1,0 +1,27 @@
+{
+  "id": "preset_world_keys_04",
+  "name": "World Keys 04",
+  "device": "synth.subtractive",
+  "category": "keys",
+  "tags": [
+    "world",
+    "keys",
+    "keys"
+  ],
+  "params": {
+    "osc1": "triangle",
+    "osc2": "square",
+    "detune": 6,
+    "cutoff": 3120,
+    "resonance": 0.9,
+    "attack": 0.028,
+    "decay": 0.77,
+    "sustain": 0.45,
+    "release": 1.02,
+    "envAmount": 1470,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

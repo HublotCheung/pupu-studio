@@ -1,0 +1,22 @@
+{
+  "id": "preset_lofi_sampler_pad",
+  "name": "Lo-fi Sampled Pad",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "lofi",
+    "sampler",
+    "sampler",
+    "pad"
+  ],
+  "params": {
+    "instrumentId": "lofi-essentials:inst_lofi_pad",
+    "sampleAssetId": "lofi-essentials:lofi_pad_c4_loud",
+    "rootNote": 60,
+    "attack": 0.05,
+    "release": 0.6,
+    "cutoff": 8000,
+    "volume": 0.85
+  },
+  "watermark": "Hublot_Cheung"
+}

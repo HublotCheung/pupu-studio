@@ -1,0 +1,82 @@
+{
+  "id": "trap_midi_bass_14",
+  "name": "Trap Bass 14",
+  "bars": 2,
+  "bpm": 140,
+  "key": "Fm",
+  "notes": [
+    {
+      "pitch": 49,
+      "startBeat": 0.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 49,
+      "startBeat": 1.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 49,
+      "startBeat": 2.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 49,
+      "startBeat": 3.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 46,
+      "startBeat": 4,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 46,
+      "startBeat": 4.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 46,
+      "startBeat": 5,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 46,
+      "startBeat": 5.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 46,
+      "startBeat": 6,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 46,
+      "startBeat": 6.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 46,
+      "startBeat": 7,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 7.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

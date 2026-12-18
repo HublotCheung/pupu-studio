@@ -1,0 +1,17 @@
+{
+  "id": "kit_synthwave",
+  "name": "Synthwave Kit (Sampled)",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "synthwave",
+    "drums"
+  ],
+  "params": {
+    "kit": "starter-core:drumkit_synthwave_01",
+    "tune": 1,
+    "decay": 1,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

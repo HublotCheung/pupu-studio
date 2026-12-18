@@ -1,0 +1,36 @@
+{
+  "id": "chain_sfx_12_radio",
+  "name": "SFX Radio Lo-fi",
+  "category": "channel-strip",
+  "tags": [
+    "sfx",
+    "lofi",
+    "radio"
+  ],
+  "chain": [
+    {
+      "device": "fx.filter",
+      "params": {
+        "type": "bandpass",
+        "cutoff": 1400,
+        "resonance": 2.2
+      }
+    },
+    {
+      "device": "fx.saturation",
+      "params": {
+        "distortion": 0.35,
+        "wet": 0.5
+      }
+    },
+    {
+      "device": "fx.tremolo",
+      "params": {
+        "frequency": 3,
+        "depth": 0.2,
+        "wet": 0.4
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

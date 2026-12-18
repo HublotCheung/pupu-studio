@@ -1,0 +1,23 @@
+{
+  "id": "neon_pad",
+  "name": "Neon Pad",
+  "device": "synth.subtractive",
+  "category": "pad",
+  "tags": [
+    "synthwave",
+    "pad"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "saw",
+    "detune": 18,
+    "cutoff": 2500,
+    "envAmount": 1300,
+    "attack": 0.45,
+    "decay": 1.2,
+    "sustain": 0.8,
+    "release": 2.1,
+    "resonance": 1.3
+  },
+  "watermark": "Hublot_Cheung"
+}

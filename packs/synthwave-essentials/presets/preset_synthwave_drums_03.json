@@ -1,0 +1,18 @@
+{
+  "id": "preset_synthwave_drums_03",
+  "name": "Synthwave Drum Kit 03",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "synthwave",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "synthwave-essentials:drumkit_synthwave_02",
+    "tune": 1,
+    "decay": 1.0899999999999999,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

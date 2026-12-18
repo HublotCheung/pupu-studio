@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_synthwave_02",
+  "name": "Synthwave Kit 02",
+  "pads": {
+    "kick": "synthwave_kick_01",
+    "snare": "synthwave_snare_01",
+    "clap": "synthwave_clap_01",
+    "hat": "synthwave_hat_01",
+    "openhat": "synthwave_openhat_01",
+    "perc": "synthwave_perc_01",
+    "tom": "synthwave_tom_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

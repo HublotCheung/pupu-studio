@@ -1,0 +1,10 @@
+{
+  "id": "trap_template_02",
+  "name": "Trap Template 02",
+  "style": "trap",
+  "bars": 16,
+  "seed": 1001,
+  "bpm": 140,
+  "key": "F",
+  "watermark": "Hublot_Cheung"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "preset_house_fm_02",
+  "name": "House FM 02",
+  "device": "synth.fm",
+  "category": "pad",
+  "tags": [
+    "house",
+    "pad",
+    "fm"
+  ],
+  "params": {
+    "harmonicity": 2.3,
+    "modulationIndex": 4.6,
+    "oscType": "sine",
+    "attack": 0.5,
+    "decay": 0.47,
+    "sustain": 0.7,
+    "release": 0.76,
+    "volume": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

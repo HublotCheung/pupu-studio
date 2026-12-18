@@ -1,0 +1,40 @@
+{
+  "id": "lofi_midi_bass_16",
+  "name": "Lo-fi Bass 16",
+  "bars": 2,
+  "bpm": 88,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 43,
+      "startBeat": 0,
+      "durationBeats": 1.4,
+      "velocity": 0.86
+    },
+    {
+      "pitch": 43,
+      "startBeat": 1.75,
+      "durationBeats": 0.65,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 50,
+      "startBeat": 2.75,
+      "durationBeats": 0.9,
+      "velocity": 0.78
+    },
+    {
+      "pitch": 36,
+      "startBeat": 4,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 43,
+      "startBeat": 6.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

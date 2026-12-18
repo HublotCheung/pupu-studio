@@ -1,0 +1,82 @@
+{
+  "id": "midi_chords_trap",
+  "name": "Trap Chords (Fm)",
+  "bars": 4,
+  "bpm": 140,
+  "key": "Fm",
+  "notes": [
+    {
+      "pitch": 65,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 68,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 72,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 60,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 63,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 67,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 56,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 60,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 63,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 58,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 62,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 65,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

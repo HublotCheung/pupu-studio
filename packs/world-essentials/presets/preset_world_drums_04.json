@@ -1,0 +1,18 @@
+{
+  "id": "preset_world_drums_04",
+  "name": "World Drum Kit 04",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "world",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "world-essentials:drumkit_world_01",
+    "tune": 2,
+    "decay": 1.17,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

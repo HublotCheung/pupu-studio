@@ -1,0 +1,27 @@
+{
+  "id": "preset_sfx_lead_02",
+  "name": "SFX Lead 02",
+  "device": "synth.subtractive",
+  "category": "lead",
+  "tags": [
+    "sfx",
+    "lead",
+    "lead"
+  ],
+  "params": {
+    "osc1": "square",
+    "osc2": "saw",
+    "detune": 10,
+    "cutoff": 4000,
+    "resonance": 1.5,
+    "attack": 0.006,
+    "decay": 0.22,
+    "sustain": 0.58,
+    "release": 0.35,
+    "envAmount": 2300,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0.08
+  },
+  "watermark": "Hublot_Cheung"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dust_pluck",
+  "name": "Dusty Pluck",
+  "device": "synth.subtractive",
+  "category": "pluck",
+  "tags": [
+    "lofi",
+    "pluck"
+  ],
+  "params": {
+    "osc1": "triangle",
+    "osc2": "saw",
+    "cutoff": 1700,
+    "envAmount": 1700,
+    "attack": 0.004,
+    "decay": 0.2,
+    "sustain": 0.14,
+    "release": 0.32,
+    "resonance": 1.4
+  },
+  "watermark": "Hublot_Cheung"
+}

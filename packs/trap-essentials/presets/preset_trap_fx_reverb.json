@@ -1,0 +1,17 @@
+{
+  "id": "preset_trap_fx_reverb",
+  "name": "Trap Plate Reverb",
+  "device": "fx.reverb",
+  "category": "fx",
+  "tags": [
+    "trap",
+    "fx",
+    "reverb"
+  ],
+  "params": {
+    "roomSize": 0.75,
+    "dampening": 3800,
+    "wet": 0.26
+  },
+  "watermark": "Hublot_Cheung"
+}

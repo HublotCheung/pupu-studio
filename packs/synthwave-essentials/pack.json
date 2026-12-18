@@ -1,0 +1,3063 @@
+{
+  "schemaVersion": 1,
+  "id": "synthwave-essentials",
+  "name": "Synthwave Essentials",
+  "version": "1.0.0",
+  "description": "Retro synthwave loops, analog-style one-shots, risers, sampled pad/keys instruments, presets and arpeggio MIDI packs.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://synthwave-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "synthwave",
+    "retro",
+    "neon",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "cover": "cover.svg",
+  "preview": "loops/synthwave_loop_drums_01.wav",
+  "sizeBytes": 5304530,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "synthwave_kick_01",
+      "type": "one-shot",
+      "name": "Synthwave Kick",
+      "path": "samples/synthwave_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "synthwave",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -12.02,
+      "checksum": "sha256:a608de020899849692511cd40909c287e2d463b33708249d2c3d79ee58da0052",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_kick_01"
+    },
+    {
+      "id": "synthwave_snare_01",
+      "type": "one-shot",
+      "name": "Synthwave Snare",
+      "path": "samples/synthwave_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "synthwave",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -17.09,
+      "checksum": "sha256:d53a9e4d93bfc0363f4cfee39d7cca309bc62937c7424a2b701b45275e67b125",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_snare_01"
+    },
+    {
+      "id": "synthwave_clap_01",
+      "type": "one-shot",
+      "name": "Synthwave Clap",
+      "path": "samples/synthwave_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "synthwave",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -19.9,
+      "checksum": "sha256:57edd6744bad4da3304dd5dc8a9ae63d70f5ea0938df5ef6710651b57444c653",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_clap_01"
+    },
+    {
+      "id": "synthwave_hat_01",
+      "type": "one-shot",
+      "name": "Synthwave Closed Hat",
+      "path": "samples/synthwave_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "synthwave",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -12.11,
+      "checksum": "sha256:4016d73e692c0a25a73216d6ec3a23f5caddb3d659503317e7e7c98df7e99dd2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_hat_01"
+    },
+    {
+      "id": "synthwave_openhat_01",
+      "type": "one-shot",
+      "name": "Synthwave Open Hat",
+      "path": "samples/synthwave_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "synthwave",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.1,
+      "checksum": "sha256:7ec080abe2456e9f5e7fdd71bb60839a47b6ddec5582a1d95d032d61fbaa9803",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_openhat_01"
+    },
+    {
+      "id": "synthwave_perc_01",
+      "type": "one-shot",
+      "name": "Synthwave Perc",
+      "path": "samples/synthwave_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "synthwave",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.36,
+      "checksum": "sha256:8009cc8805315fcca66bb0f7220abc0ea7979cbede786637f7a95e85a4fb6e2d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_perc_01"
+    },
+    {
+      "id": "synthwave_tom_01",
+      "type": "one-shot",
+      "name": "Synthwave Tom",
+      "path": "samples/synthwave_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "synthwave",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.99,
+      "checksum": "sha256:862d7d8424ac4616f9bf133f2ce5bb7a128630a7a454a2f61278649c975a13c4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_tom_01"
+    },
+    {
+      "id": "synthwave_bass_01",
+      "type": "one-shot",
+      "name": "Synthwave Bass Hit",
+      "path": "samples/synthwave_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.29,
+      "checksum": "sha256:7377482d04d9b05ec37a79636fc6a290cfcdc89e9cfb14941060679699e34c0d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_01"
+    },
+    {
+      "id": "synthwave_loop_drums_01",
+      "type": "loop",
+      "name": "Synthwave Drums Loop 01",
+      "path": "loops/synthwave_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "synthwave",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1,
+      "loudnessLufs": -14.82,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:6fb96d28b317536a92e0ed957512c3968a8589d072dea6522e434c1f9c12c96a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_loop_drums_01"
+    },
+    {
+      "id": "synthwave_loop_drums_02",
+      "type": "loop",
+      "name": "Synthwave Drums Loop 02",
+      "path": "loops/synthwave_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "synthwave",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1,
+      "loudnessLufs": -14.04,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:91d841f9d3ee678924740c8b56e435a001c2fb89b31343393172d830e7b6c5ea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_loop_drums_02"
+    },
+    {
+      "id": "synthwave_loop_chords_01",
+      "type": "loop",
+      "name": "Synthwave Chords Loop",
+      "path": "loops/synthwave_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "synthwave",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 4.364,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.22,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:1c8e9d94295b9825b1e6b9dd9a92e1a568307b940a7724d549833977b66ac051",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_loop_chords_01"
+    },
+    {
+      "id": "synthwave_loop_bass_01",
+      "type": "loop",
+      "name": "Synthwave Bass Loop",
+      "path": "loops/synthwave_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "synthwave",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.71,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:af3fc8b821b669a097acb5b9e668fff64003242154bf355a71af42a786f3243e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_loop_bass_01"
+    },
+    {
+      "id": "synthwave_sfx_riser_01",
+      "type": "sfx",
+      "name": "Synthwave Riser",
+      "path": "sfx/synthwave_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "synthwave",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -17.11,
+      "checksum": "sha256:d5f224806239d88d4a86844419742bd18f23e0587e5717f659f19f850effaa28",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_sfx_riser_01"
+    },
+    {
+      "id": "synthwave_sfx_impact_01",
+      "type": "sfx",
+      "name": "Synthwave Impact",
+      "path": "sfx/synthwave_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "synthwave",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.6,
+      "checksum": "sha256:d7b77f35e282d5b80cecde15139e73d1c3597948e0ec9e4f5c88253983131e64",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_sfx_impact_01"
+    },
+    {
+      "id": "synthwave_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "Synthwave Downlifter",
+      "path": "sfx/synthwave_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "synthwave",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.76,
+      "checksum": "sha256:72b7ef580572f9a09876291732e75acb6faad6f10dc1ea550a8ac452fba76972",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_sfx_downlifter_01"
+    },
+    {
+      "id": "synthwave_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "Synthwave Whoosh",
+      "path": "sfx/synthwave_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "synthwave",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -17.58,
+      "checksum": "sha256:e78d06c6d03fb66db1a3c01607263327fac0316ee756964454a484cbeff0e348",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_sfx_whoosh_01"
+    },
+    {
+      "id": "synthwave_ir_room_01",
+      "type": "ir",
+      "name": "Synthwave Room IR",
+      "path": "ir/synthwave_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "synthwave",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -21.42,
+      "checksum": "sha256:e380d779d0876eb8786719dd5f289768c0dea7aed0df171bab4f924f35b7ddcc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_ir_room_01"
+    },
+    {
+      "id": "synthwave_ir_hall_01",
+      "type": "ir",
+      "name": "Synthwave Hall IR",
+      "path": "ir/synthwave_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "synthwave",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -23.04,
+      "checksum": "sha256:cdd480bc498d3891275ea6fd8faa2119b94ef3d7a1dfb4a06be5427c11c3e0df",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_ir_hall_01"
+    },
+    {
+      "id": "synthwave_keys_c3",
+      "type": "one-shot",
+      "name": "Synthwave Keys C3",
+      "path": "samples/synthwave_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_keys_c3"
+    },
+    {
+      "id": "synthwave_keys_c4",
+      "type": "one-shot",
+      "name": "Synthwave Keys C4",
+      "path": "samples/synthwave_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_keys_c4"
+    },
+    {
+      "id": "synthwave_keys_c5",
+      "type": "one-shot",
+      "name": "Synthwave Keys C5",
+      "path": "samples/synthwave_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_keys_c5"
+    },
+    {
+      "id": "synthwave_pad_c3_soft",
+      "type": "one-shot",
+      "name": "Synthwave Pad C3 Soft",
+      "path": "samples/synthwave_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.22,
+      "checksum": "sha256:bb8afba4a3aec8c4ab605ec178f09cb1a67efa51793aa326a767d3f4931bab14",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_pad_c3_soft"
+    },
+    {
+      "id": "synthwave_pad_c3_loud",
+      "type": "one-shot",
+      "name": "Synthwave Pad C3 Loud",
+      "path": "samples/synthwave_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.48,
+      "checksum": "sha256:f6434a04f08104c9ed34da509547dc038badb9ae32a9714697743a1226fd19c7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_pad_c3_loud"
+    },
+    {
+      "id": "synthwave_pad_c4_soft",
+      "type": "one-shot",
+      "name": "Synthwave Pad C4 Soft",
+      "path": "samples/synthwave_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.57,
+      "checksum": "sha256:370dc83007f8fecf14e5f604a419f7c24762c13dac8f8a111f049cc28ffeef5b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_pad_c4_soft"
+    },
+    {
+      "id": "synthwave_pad_c4_loud",
+      "type": "one-shot",
+      "name": "Synthwave Pad C4 Loud",
+      "path": "samples/synthwave_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.03,
+      "checksum": "sha256:fc19f1276662ae61c3448984abec55550e2e146409d7a558d6b8132a89f552a7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_pad_c4_loud"
+    },
+    {
+      "id": "synthwave_bass_c2",
+      "type": "one-shot",
+      "name": "Synthwave Bass C2",
+      "path": "samples/synthwave_bass_c2.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.56,
+      "checksum": "sha256:ab637c05b566a60438bb44f0295c24e5ad1be330a2e675dc274b8a626e1d8324",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_c2"
+    },
+    {
+      "id": "synthwave_bass_c3",
+      "type": "one-shot",
+      "name": "Synthwave Bass C3",
+      "path": "samples/synthwave_bass_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.43,
+      "checksum": "sha256:233ca282799348170d05a55f13c8f839b8c5268a1045ed21ffac2103d9fa9a49",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_c3"
+    },
+    {
+      "id": "synthwave_bass_c4",
+      "type": "one-shot",
+      "name": "Synthwave Bass C4",
+      "path": "samples/synthwave_bass_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.6,
+      "checksum": "sha256:4d00bbd0d46ae024da5b0669ec4a0293882bfd755d478a4e6ec4d2ac094619a1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_c4"
+    },
+    {
+      "id": "drumkit_synthwave_01",
+      "type": "drum-kit",
+      "name": "Synthwave Kit 01",
+      "path": "kits/drumkit_synthwave_01.json",
+      "category": "kit",
+      "tags": [
+        "synthwave",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:2827f2fdcef7b838ad4c39dae5fe3e1f474ee4f74a3b3430c6432c9ef5820fa7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/drumkit_synthwave_01"
+    },
+    {
+      "id": "drumkit_synthwave_02",
+      "type": "drum-kit",
+      "name": "Synthwave Kit 02",
+      "path": "kits/drumkit_synthwave_02.json",
+      "category": "kit",
+      "tags": [
+        "synthwave",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:9014e591cbdd9f679c4caa3fb4d6c446d369793654f785156a91ad08289b59b6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/drumkit_synthwave_02"
+    },
+    {
+      "id": "inst_synthwave_keys",
+      "type": "instrument",
+      "name": "Synthwave Electric Keys (3 zones)",
+      "path": "instruments/inst_synthwave_keys.json",
+      "category": "keys",
+      "tags": [
+        "synthwave",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:9ad92692088a5b7fde5de6ec8a795a2e32f3d066428e45584e3baa08cb499a8b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/inst_synthwave_keys"
+    },
+    {
+      "id": "inst_synthwave_pad",
+      "type": "instrument",
+      "name": "Synthwave Pad (zones + velocity layers)",
+      "path": "instruments/inst_synthwave_pad.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:99867a535b8b9e58e51b1010b40a7c701ee3c479db5c0f0ff8def32c726a44e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/inst_synthwave_pad"
+    },
+    {
+      "id": "inst_synthwave_bass",
+      "type": "instrument",
+      "name": "Synthwave Bass (3 zones)",
+      "path": "instruments/inst_synthwave_bass.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:7cba9ecede49d9dee75da61ae5292b46ea3b477cf97c37e15838e3248abcfd10",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/inst_synthwave_bass"
+    },
+    {
+      "id": "preset_synthwave_bass_01",
+      "type": "preset",
+      "name": "Synthwave Bass 01",
+      "path": "presets/preset_synthwave_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:f05c5c25d8d7dcb54ee5a97c6d16e89e80e2eae5cf7e3f1be03bfcdf7e70ce74",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_bass_01"
+    },
+    {
+      "id": "preset_synthwave_bass_02",
+      "type": "preset",
+      "name": "Synthwave Bass 02",
+      "path": "presets/preset_synthwave_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c731e83f2aaaf25a8a6fdf99f82ae478501118db0a1c245f55dc449e581e5a57",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_bass_02"
+    },
+    {
+      "id": "preset_synthwave_bass_03",
+      "type": "preset",
+      "name": "Synthwave Bass 03",
+      "path": "presets/preset_synthwave_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:12121bc9bdd241c01e2f89201c537303afd8e5203e3344a99429557834725b72",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_bass_03"
+    },
+    {
+      "id": "preset_synthwave_bass_04",
+      "type": "preset",
+      "name": "Synthwave Bass 04",
+      "path": "presets/preset_synthwave_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:268bcd3c11334ffafbef274ab2f6e1f44f4f4df09dfa2da555854de5510097f1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_bass_04"
+    },
+    {
+      "id": "preset_synthwave_keys_01",
+      "type": "preset",
+      "name": "Synthwave Keys 01",
+      "path": "presets/preset_synthwave_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "synthwave",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:360d00a7a06786f2037c24f11ff4d8669910c918baabc2f9da36391b43c1a6ad",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_keys_01"
+    },
+    {
+      "id": "preset_synthwave_keys_02",
+      "type": "preset",
+      "name": "Synthwave Keys 02",
+      "path": "presets/preset_synthwave_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "synthwave",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:2f3dd4747473f108d2e51b063cf3f2bc28371aaa99647c098e91156bb82bb791",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_keys_02"
+    },
+    {
+      "id": "preset_synthwave_keys_03",
+      "type": "preset",
+      "name": "Synthwave Keys 03",
+      "path": "presets/preset_synthwave_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "synthwave",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:6ca1b40acba0c5232f79018dfcfc736346dd04430f0ed725cc34e8613dd9dde0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_keys_03"
+    },
+    {
+      "id": "preset_synthwave_keys_04",
+      "type": "preset",
+      "name": "Synthwave Keys 04",
+      "path": "presets/preset_synthwave_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "synthwave",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:fbbbf607a03d7b5f8059db3eabbca8f1377ecc788c1774dfaf96b3d3b92ee806",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_keys_04"
+    },
+    {
+      "id": "preset_synthwave_fm_01",
+      "type": "preset",
+      "name": "Synthwave FM 01",
+      "path": "presets/preset_synthwave_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "synthwave",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:3c82d9e22a6a7ac2f9bdd5e4b2b3b9bcbaf3aa135909da1c7c7f44a749d9428a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fm_01"
+    },
+    {
+      "id": "preset_synthwave_fm_02",
+      "type": "preset",
+      "name": "Synthwave FM 02",
+      "path": "presets/preset_synthwave_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:b7c25c72a72bb96aa69ea6cbd4cd6e4c4ec75454e83e4c3c98d52cbce67f4be4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fm_02"
+    },
+    {
+      "id": "preset_synthwave_fm_03",
+      "type": "preset",
+      "name": "Synthwave FM 03",
+      "path": "presets/preset_synthwave_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "synthwave",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:46f4a9c04c1a221d4e267eb06dbd4a26a738fd85e64daedfb17b9f598a95d1ca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fm_03"
+    },
+    {
+      "id": "preset_synthwave_fm_04",
+      "type": "preset",
+      "name": "Synthwave FM 04",
+      "path": "presets/preset_synthwave_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:5988796077de330df8c1ab666868fef75c471c0170533f938a787b89e6e89dcd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fm_04"
+    },
+    {
+      "id": "preset_synthwave_fm_05",
+      "type": "preset",
+      "name": "Synthwave FM 05",
+      "path": "presets/preset_synthwave_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "synthwave",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:418259599fe8fde45a12d9cb0f60d004dd49ab68f56bb7e312df31efd566e844",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fm_05"
+    },
+    {
+      "id": "preset_synthwave_fm_06",
+      "type": "preset",
+      "name": "Synthwave FM 06",
+      "path": "presets/preset_synthwave_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:b678078440e7a317b142b74774d951c85bcc801aa05f0f6788bd3eab3e77baac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fm_06"
+    },
+    {
+      "id": "preset_synthwave_pad_01",
+      "type": "preset",
+      "name": "Synthwave Pad 01",
+      "path": "presets/preset_synthwave_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:396ae5a492f8c2e7bfb51337be948c21a35917b23d90c36245ac9f723e85f6c1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_pad_01"
+    },
+    {
+      "id": "preset_synthwave_lead_01",
+      "type": "preset",
+      "name": "Synthwave Lead 01",
+      "path": "presets/preset_synthwave_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "synthwave",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:9157c07c0bfbc47b0b6a4c561d51b94b6d0e46b7e1df080fb195e21de8bdfad1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_lead_01"
+    },
+    {
+      "id": "preset_synthwave_pad_02",
+      "type": "preset",
+      "name": "Synthwave Pad 02",
+      "path": "presets/preset_synthwave_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:a6485d300ade02a4334bb636e7348f45015253823a367aa5f5fe843d24c44b24",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_pad_02"
+    },
+    {
+      "id": "preset_synthwave_lead_02",
+      "type": "preset",
+      "name": "Synthwave Lead 02",
+      "path": "presets/preset_synthwave_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "synthwave",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:524710ef40dcb1ba71852615b1a068749f0ef10518788ea33fbe9de805063157",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_lead_02"
+    },
+    {
+      "id": "preset_synthwave_pluck_01",
+      "type": "preset",
+      "name": "Synthwave Pluck 01",
+      "path": "presets/preset_synthwave_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "synthwave",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ac64c02edf8c48767577bb2a24b4b5da9b1f040866c95a48c2d39e20ad9d56b3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_pluck_01"
+    },
+    {
+      "id": "preset_synthwave_pluck_02",
+      "type": "preset",
+      "name": "Synthwave Pluck 02",
+      "path": "presets/preset_synthwave_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "synthwave",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:1f6210b117e8b6d1824bb4f83dbed8f685ab979154f79a3ea948f9299d560aca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_pluck_02"
+    },
+    {
+      "id": "preset_synthwave_pluck_03",
+      "type": "preset",
+      "name": "Synthwave Pluck 03",
+      "path": "presets/preset_synthwave_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "synthwave",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b3220f5ae5334fa71b68777bb090b9524ab65c4b6ec3144f473951b04822ba77",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_pluck_03"
+    },
+    {
+      "id": "preset_synthwave_pluck_04",
+      "type": "preset",
+      "name": "Synthwave Pluck 04",
+      "path": "presets/preset_synthwave_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "synthwave",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:dda6eff0ce1c4ccf4dfd7181a678b033c0fc0733fde707afe47f5db45c5bfa27",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_pluck_04"
+    },
+    {
+      "id": "preset_synthwave_drums_01",
+      "type": "preset",
+      "name": "Synthwave Drum Kit 01",
+      "path": "presets/preset_synthwave_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "synthwave",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:c5953f81d2198657d25e4000acee980758e718edc2c2af6ac49a5d92bb3e8bbd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_drums_01"
+    },
+    {
+      "id": "preset_synthwave_drums_02",
+      "type": "preset",
+      "name": "Synthwave Drum Kit 02",
+      "path": "presets/preset_synthwave_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "synthwave",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:10b03e9021ed33cb1bdb08ed248d21ff1ccd686a748e49b7b79f0c3a66555a18",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_drums_02"
+    },
+    {
+      "id": "preset_synthwave_drums_03",
+      "type": "preset",
+      "name": "Synthwave Drum Kit 03",
+      "path": "presets/preset_synthwave_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "synthwave",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:7d022dac9a7c3d8bb6a18f57ed7ff5b816a74557eef4d7324cf6ca0adf450d03",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_drums_03"
+    },
+    {
+      "id": "preset_synthwave_drums_04",
+      "type": "preset",
+      "name": "Synthwave Drum Kit 04",
+      "path": "presets/preset_synthwave_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "synthwave",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:633337a7819c36cf7397c23b2349b5d44171f1ebf6cf1dc6b3ca1bebcb03cd99",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_drums_04"
+    },
+    {
+      "id": "preset_synthwave_sampler_keys",
+      "type": "preset",
+      "name": "Synthwave Sampled Keys",
+      "path": "presets/preset_synthwave_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "synthwave",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:255e22c076ad3ce3213cfa7773d0e232e7d272cd192ea8cd8dc109293ac59d88",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_sampler_keys"
+    },
+    {
+      "id": "preset_synthwave_sampler_pad",
+      "type": "preset",
+      "name": "Synthwave Sampled Pad",
+      "path": "presets/preset_synthwave_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "synthwave",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:50073d984c46d4a3b6ac983a5df513c5dd41fa1874f2a4ab560525700e448371",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_sampler_pad"
+    },
+    {
+      "id": "preset_synthwave_sampler_bass",
+      "type": "preset",
+      "name": "Synthwave Sampled Bass",
+      "path": "presets/preset_synthwave_sampler_bass.json",
+      "category": "sampler",
+      "tags": [
+        "synthwave",
+        "sampler",
+        "sampler",
+        "bass"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:0bef163a91f30e1d874699b4630f581daab78394321e80e5d364f0104d67e5bf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_sampler_bass"
+    },
+    {
+      "id": "preset_synthwave_fx_filter",
+      "type": "preset",
+      "name": "Synthwave Warm Filter",
+      "path": "presets/preset_synthwave_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "synthwave",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:8efb71dfa89cbd7452052a236c4333442b8c158664da309112fa81c0724817f6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fx_filter"
+    },
+    {
+      "id": "preset_synthwave_fx_reverb",
+      "type": "preset",
+      "name": "Synthwave Plate Reverb",
+      "path": "presets/preset_synthwave_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "synthwave",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:bfffa37e0fce3283879c6e23608e9a7f3e1c706ca45e9cdd98f106d7ef72e5e9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_fx_reverb"
+    },
+    {
+      "id": "chain_synthwave_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "Synthwave Lo-fi Channel Strip",
+      "path": "chains/chain_synthwave_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:0da97ba9429f5fd8d6120bdcbdc94335b487a53a17666e57b437060e7fbb35b4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_01_lofi_strip"
+    },
+    {
+      "id": "chain_synthwave_02_vocal",
+      "type": "fx-chain",
+      "name": "Synthwave Vocal Chain",
+      "path": "chains/chain_synthwave_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:1618f261613f05bfc8becf443269bccf93ce5407b8724c19f8e2ea36aaa4ad5b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_02_vocal"
+    },
+    {
+      "id": "chain_synthwave_03_edm_drop",
+      "type": "fx-chain",
+      "name": "Synthwave EDM Drop Chain",
+      "path": "chains/chain_synthwave_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:d96dab1a4bc96307b745bd092b70c2ab9741b941b493bc8f97cc3c8d0b99326e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_03_edm_drop"
+    },
+    {
+      "id": "chain_synthwave_04_master_warm",
+      "type": "fx-chain",
+      "name": "Synthwave Warm Master Chain",
+      "path": "chains/chain_synthwave_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "synthwave",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:ab8696a37201f77493e8e604963563453bf2f2aeabaed6dcdb96cebd9b0c44be",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_04_master_warm"
+    },
+    {
+      "id": "chain_synthwave_05_master_streaming",
+      "type": "fx-chain",
+      "name": "Synthwave Streaming Master Chain",
+      "path": "chains/chain_synthwave_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "synthwave",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:c674e27b0a9855e6ff9c762a535487ca46d1aa512fc4e50640539fe3b47137b4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_05_master_streaming"
+    },
+    {
+      "id": "chain_synthwave_06_house_bus",
+      "type": "fx-chain",
+      "name": "Synthwave House Bus Glue",
+      "path": "chains/chain_synthwave_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "synthwave",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:b909d6701bac7b32a5c1bdf5da433a0e94e4528b17290512fb1338749cf1df76",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_06_house_bus"
+    },
+    {
+      "id": "chain_synthwave_07_808",
+      "type": "fx-chain",
+      "name": "Synthwave 808 Bass Chain",
+      "path": "chains/chain_synthwave_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:f19f1c7805549b482730a6a5a35323b61665b7bb748553be346fb86ca5587927",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_07_808"
+    },
+    {
+      "id": "chain_synthwave_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "Synthwave Synthwave Pad Chain",
+      "path": "chains/chain_synthwave_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:ff7100ab67b0facd8f7aaa9b2ec4a45015d8af40f26f08368c46b8852da57c31",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_08_synthwave_pad"
+    },
+    {
+      "id": "chain_synthwave_09_drum_punch",
+      "type": "fx-chain",
+      "name": "Synthwave Drum Punch Chain",
+      "path": "chains/chain_synthwave_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:b93d0f9396794918d83040b9e30f7e9cc2e4707f78ae7b389eae663845c76569",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_09_drum_punch"
+    },
+    {
+      "id": "chain_synthwave_10_ambient_space",
+      "type": "fx-chain",
+      "name": "Synthwave Ambient Space",
+      "path": "chains/chain_synthwave_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:6e7265ba38583421707a3a9ba5ee91ef06908a820f1476724e12c6af0485a0e5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_10_ambient_space"
+    },
+    {
+      "id": "chain_synthwave_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "Synthwave Tape Wobble",
+      "path": "chains/chain_synthwave_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:549b5f1b08a908b3416eed7f8a5bb3adece229362fbdaf795eea6d88c5da8096",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_11_tape_wobble"
+    },
+    {
+      "id": "chain_synthwave_12_radio",
+      "type": "fx-chain",
+      "name": "Synthwave Radio Lo-fi",
+      "path": "chains/chain_synthwave_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:32b2db971e9c2077c1a852ebb5fe502fef9f1e00f85ab9bad4beb30804e226a8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/chain_synthwave_12_radio"
+    },
+    {
+      "id": "synthwave_midi_chords_01",
+      "type": "midi",
+      "name": "Synthwave Chords 01",
+      "path": "midi/synthwave_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:e1fbb7e1e7e7e6ad97c1fef1f748e9454ebddda745f6d5a10b4a28d4d76203db",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_01"
+    },
+    {
+      "id": "synthwave_midi_chords_02",
+      "type": "midi",
+      "name": "Synthwave Chords 02",
+      "path": "midi/synthwave_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:f8c3c3c31fd22972c2161727b04321884e7f3d250272422f62ddbdc008851ad4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_02"
+    },
+    {
+      "id": "synthwave_midi_chords_03",
+      "type": "midi",
+      "name": "Synthwave Chords 03",
+      "path": "midi/synthwave_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:40f95095a78571bf3ff01f4573a88f1f6ae96fa07d83d1c6e2ca6993738b80c5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_03"
+    },
+    {
+      "id": "synthwave_midi_chords_04",
+      "type": "midi",
+      "name": "Synthwave Chords 04",
+      "path": "midi/synthwave_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:1072538e11832f0523b2b005886a952dcfa4d8aeaad2e576518e559ef6377694",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_04"
+    },
+    {
+      "id": "synthwave_midi_chords_05",
+      "type": "midi",
+      "name": "Synthwave Chords 05",
+      "path": "midi/synthwave_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:79266c27686d8408e3c93b8fa97b6695408ad58a052fc804999d8980b164704b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_05"
+    },
+    {
+      "id": "synthwave_midi_chords_06",
+      "type": "midi",
+      "name": "Synthwave Chords 06",
+      "path": "midi/synthwave_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:8e944495c722836b5c45493080e31e319640b27ce82fcbf3240a6128b4d0a99d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_06"
+    },
+    {
+      "id": "synthwave_midi_chords_07",
+      "type": "midi",
+      "name": "Synthwave Chords 07",
+      "path": "midi/synthwave_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:d673d6e8775e40a3273c0de05570236d40efcf56ffc4cb7114b3e791e2b3924f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_07"
+    },
+    {
+      "id": "synthwave_midi_chords_08",
+      "type": "midi",
+      "name": "Synthwave Chords 08",
+      "path": "midi/synthwave_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:3cd16711e0aceb103891d21abcc3b4191911ebb35b2e7221463152e60cb64c63",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_08"
+    },
+    {
+      "id": "synthwave_midi_chords_09",
+      "type": "midi",
+      "name": "Synthwave Chords 09",
+      "path": "midi/synthwave_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:705122c5f4ad6cf5e31e3cf352bd075f49156e2274ead7092e582fc2d9902296",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_09"
+    },
+    {
+      "id": "synthwave_midi_chords_10",
+      "type": "midi",
+      "name": "Synthwave Chords 10",
+      "path": "midi/synthwave_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:fc2f740e598fd144d0e196b63a7b8c1dda25938ca0041559ef95a48b661e3d8d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_10"
+    },
+    {
+      "id": "synthwave_midi_chords_11",
+      "type": "midi",
+      "name": "Synthwave Chords 11",
+      "path": "midi/synthwave_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:3357655de93c31f40098ed9e76b060e7a354f0d1e348e9f52ccedee51ca016f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_11"
+    },
+    {
+      "id": "synthwave_midi_chords_12",
+      "type": "midi",
+      "name": "Synthwave Chords 12",
+      "path": "midi/synthwave_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:8d14597727cbb91b1fcb51d1f56df3e1da765461686c7d87e969e0f6c897d6b4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_12"
+    },
+    {
+      "id": "synthwave_midi_chords_13",
+      "type": "midi",
+      "name": "Synthwave Chords 13",
+      "path": "midi/synthwave_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:431bc7f94cbef1f78a28be3597aa060c34cf9a30cd3aea29ee9d6aef9085c74a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_13"
+    },
+    {
+      "id": "synthwave_midi_chords_14",
+      "type": "midi",
+      "name": "Synthwave Chords 14",
+      "path": "midi/synthwave_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:123cf824a2ccf035868b3de7373903628b9e168ff37c53a2dd20f20183dc29a4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_14"
+    },
+    {
+      "id": "synthwave_midi_chords_15",
+      "type": "midi",
+      "name": "Synthwave Chords 15",
+      "path": "midi/synthwave_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:352d44f4e1deaad7ecf3d270f6be40fa8d4201261bc801acca68000672199d2e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_15"
+    },
+    {
+      "id": "synthwave_midi_chords_16",
+      "type": "midi",
+      "name": "Synthwave Chords 16",
+      "path": "midi/synthwave_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "synthwave",
+        "midi",
+        "chords"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:e29d7ab2765ae76f191def8ed3b6955b0e25931f4ccfb67325cd7b0ec6aeb748",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_chords_16"
+    },
+    {
+      "id": "synthwave_midi_drums_01",
+      "type": "midi",
+      "name": "Synthwave Drums 01",
+      "path": "midi/synthwave_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:baec0c99c13fca2dd58cd62a27b9cdf40ac034b925132a8dbfb4a9948dd21f64",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_01"
+    },
+    {
+      "id": "synthwave_midi_drums_02",
+      "type": "midi",
+      "name": "Synthwave Drums 02",
+      "path": "midi/synthwave_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:185496f0fcbafe29cd5d40dcaee39b1eda367b89b3bca4b3478ee1206eb8108c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_02"
+    },
+    {
+      "id": "synthwave_midi_drums_03",
+      "type": "midi",
+      "name": "Synthwave Drums 03",
+      "path": "midi/synthwave_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:3646208ea3ef258ac7b4ddcd04df80eb727d8382acb3568fc935ae252fb72c51",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_03"
+    },
+    {
+      "id": "synthwave_midi_drums_04",
+      "type": "midi",
+      "name": "Synthwave Drums 04",
+      "path": "midi/synthwave_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:bfdbf0b15d24648d006a07fe085603fc4b3e1f154685594580bb732e7501b497",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_04"
+    },
+    {
+      "id": "synthwave_midi_drums_05",
+      "type": "midi",
+      "name": "Synthwave Drums 05",
+      "path": "midi/synthwave_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:46d11d1adf3aea3c94497bde0b92836c2a7f26cc6fddf93ad73c92df2ca30bb5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_05"
+    },
+    {
+      "id": "synthwave_midi_drums_06",
+      "type": "midi",
+      "name": "Synthwave Drums 06",
+      "path": "midi/synthwave_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:357617a544c1a45457758644cdd308e02791679c502bb4a9d9fab2003aa639fc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_06"
+    },
+    {
+      "id": "synthwave_midi_drums_07",
+      "type": "midi",
+      "name": "Synthwave Drums 07",
+      "path": "midi/synthwave_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:3aab66ecb948dd09fd4f5b802cf9b56f332062747a6ae50c0f5ddeff24609f1d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_07"
+    },
+    {
+      "id": "synthwave_midi_drums_08",
+      "type": "midi",
+      "name": "Synthwave Drums 08",
+      "path": "midi/synthwave_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:8eb882cfa14bcbacfc49f577fc270ab2699d50593522366aec902ea1dd683539",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_08"
+    },
+    {
+      "id": "synthwave_midi_drums_09",
+      "type": "midi",
+      "name": "Synthwave Drums 09",
+      "path": "midi/synthwave_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:dbae64fb2557bc8b480c12e6457e8920aa356123856b440cf1b9355fef4a8801",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_09"
+    },
+    {
+      "id": "synthwave_midi_drums_10",
+      "type": "midi",
+      "name": "Synthwave Drums 10",
+      "path": "midi/synthwave_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:77239e398f16cb7efc24bb6ebcae93d13c9aa2910d52a9e452d634e80057a6c1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_10"
+    },
+    {
+      "id": "synthwave_midi_drums_11",
+      "type": "midi",
+      "name": "Synthwave Drums 11",
+      "path": "midi/synthwave_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:7298f9e1d3e0b3d710b67ee82492ae864675eb3879dbe260c5c89d72cd20febb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_11"
+    },
+    {
+      "id": "synthwave_midi_drums_12",
+      "type": "midi",
+      "name": "Synthwave Drums 12",
+      "path": "midi/synthwave_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:27963f2bfe100cb1a842d814226e12a69097d8362dbf47caeb6375e43c60b43d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_12"
+    },
+    {
+      "id": "synthwave_midi_drums_13",
+      "type": "midi",
+      "name": "Synthwave Drums 13",
+      "path": "midi/synthwave_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:8848b3888d5b88912c01e6b6d9f707cf056079c8e9ae32835c4b9a5b4a148297",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_13"
+    },
+    {
+      "id": "synthwave_midi_drums_14",
+      "type": "midi",
+      "name": "Synthwave Drums 14",
+      "path": "midi/synthwave_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:8d7a62cd038976340fc443442a283ea675bbae4ad490944b2dbf03279646e5d8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_14"
+    },
+    {
+      "id": "synthwave_midi_drums_15",
+      "type": "midi",
+      "name": "Synthwave Drums 15",
+      "path": "midi/synthwave_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:9ecb1e08e719edcb3d2183b2d48fcdee213a52f771025f96d5874044d523c690",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_15"
+    },
+    {
+      "id": "synthwave_midi_drums_16",
+      "type": "midi",
+      "name": "Synthwave Drums 16",
+      "path": "midi/synthwave_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e466ea871392f0f0e8c3ce70e8b34c1ff7836824154519ab3b97ebca0d23aace",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_16"
+    },
+    {
+      "id": "synthwave_midi_drums_17",
+      "type": "midi",
+      "name": "Synthwave Drums 17",
+      "path": "midi/synthwave_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:37ccc5925b674c8749dfacd454e22ba7df81f6bcaab4d8538ebaeecda0a19f10",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_17"
+    },
+    {
+      "id": "synthwave_midi_drums_18",
+      "type": "midi",
+      "name": "Synthwave Drums 18",
+      "path": "midi/synthwave_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:83fded48bc5d2aa590cf91f9f5e4be9c83f044f5890e9625f82bb6db3719fb33",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_18"
+    },
+    {
+      "id": "synthwave_midi_drums_19",
+      "type": "midi",
+      "name": "Synthwave Drums 19",
+      "path": "midi/synthwave_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:76c0d5d028bbe5804db8a69bb0db727467fe205ac8160278e7c2e4bd1a1fac1e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_19"
+    },
+    {
+      "id": "synthwave_midi_drums_20",
+      "type": "midi",
+      "name": "Synthwave Drums 20",
+      "path": "midi/synthwave_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "synthwave",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:b419cabbe4a416359e0dcc856f305f45807dacaa3c99385a3bbe32fead07fb2b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_drums_20"
+    },
+    {
+      "id": "synthwave_midi_melody_01",
+      "type": "midi",
+      "name": "Synthwave Melody 01",
+      "path": "midi/synthwave_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:56a037ad159a86aacd37b55faf17e140b521f4c1e6a587be6f0b3250c3586a6e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_01"
+    },
+    {
+      "id": "synthwave_midi_melody_02",
+      "type": "midi",
+      "name": "Synthwave Melody 02",
+      "path": "midi/synthwave_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:228972bd49ad72af0d48242cd52f98c8bbabd3dcd6df04241f7918606c2fa3b3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_02"
+    },
+    {
+      "id": "synthwave_midi_melody_03",
+      "type": "midi",
+      "name": "Synthwave Melody 03",
+      "path": "midi/synthwave_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:7279cd72dfd9f5e2ab06eade456860e72d65602e479bdcbfb1a2de0caa8c05ba",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_03"
+    },
+    {
+      "id": "synthwave_midi_melody_04",
+      "type": "midi",
+      "name": "Synthwave Melody 04",
+      "path": "midi/synthwave_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:c0023ca8d7c34b095f2ff38de06a552ac6ac444b0dce64238e6e3b359e5a5fa0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_04"
+    },
+    {
+      "id": "synthwave_midi_melody_05",
+      "type": "midi",
+      "name": "Synthwave Melody 05",
+      "path": "midi/synthwave_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:8de5e8e13e84d04500044ae380f212a589f03ac5d0f9ca9e2ade0e6d48e7b357",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_05"
+    },
+    {
+      "id": "synthwave_midi_melody_06",
+      "type": "midi",
+      "name": "Synthwave Melody 06",
+      "path": "midi/synthwave_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:ca96b1e67e9620b7d2fb628e00f1a40f17139e075e05c8b67425e04111611ee6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_06"
+    },
+    {
+      "id": "synthwave_midi_melody_07",
+      "type": "midi",
+      "name": "Synthwave Melody 07",
+      "path": "midi/synthwave_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:d96c2f8acddb6ce9df66ff3f9c1202043bde00040fb0b8e01be0f2548f61edfe",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_07"
+    },
+    {
+      "id": "synthwave_midi_melody_08",
+      "type": "midi",
+      "name": "Synthwave Melody 08",
+      "path": "midi/synthwave_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:5497b7fd477fc83628c98961286f67db61fe5dbf6e2aab72e4ddd42861e8deca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_08"
+    },
+    {
+      "id": "synthwave_midi_melody_09",
+      "type": "midi",
+      "name": "Synthwave Melody 09",
+      "path": "midi/synthwave_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:c5ac290dd8f95e2bdb5b68f7f7fd771b1b93d9a0b73e378fc70abd8ad33793f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_09"
+    },
+    {
+      "id": "synthwave_midi_melody_10",
+      "type": "midi",
+      "name": "Synthwave Melody 10",
+      "path": "midi/synthwave_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:41f055406bf4a74408eb7476945fa30e19258004eb85e12f4648bd8db1bc5f7d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_10"
+    },
+    {
+      "id": "synthwave_midi_melody_11",
+      "type": "midi",
+      "name": "Synthwave Melody 11",
+      "path": "midi/synthwave_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e9482fcd5902366bcb52ff795b2e662382b52f911dd7d6229efca00c61bf4e4c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_11"
+    },
+    {
+      "id": "synthwave_midi_melody_12",
+      "type": "midi",
+      "name": "Synthwave Melody 12",
+      "path": "midi/synthwave_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:387cdd929e78b7d159d6fed49de585c9883c6d099a10f82972d68840a58f30e2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_12"
+    },
+    {
+      "id": "synthwave_midi_melody_13",
+      "type": "midi",
+      "name": "Synthwave Melody 13",
+      "path": "midi/synthwave_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:6b3199f8b4dbfe757c45e7f8ad3c5504cbe4ecd41adbd6ce6d7730bb37da9425",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_13"
+    },
+    {
+      "id": "synthwave_midi_melody_14",
+      "type": "midi",
+      "name": "Synthwave Melody 14",
+      "path": "midi/synthwave_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:9ed8394d820c5714f7c07dfda24f64c0cda2c8b0c273ef4fc3b3ffd4a9a942df",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_14"
+    },
+    {
+      "id": "synthwave_midi_melody_15",
+      "type": "midi",
+      "name": "Synthwave Melody 15",
+      "path": "midi/synthwave_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:d3044ea183855bc38a16842c642d0930b0f7a3942fa20da72359fe604a3bc255",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_15"
+    },
+    {
+      "id": "synthwave_midi_melody_16",
+      "type": "midi",
+      "name": "Synthwave Melody 16",
+      "path": "midi/synthwave_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:699a33b79edafab10ca3557c60799c85a2d47805c3d40cab599e45178e827efb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_16"
+    },
+    {
+      "id": "synthwave_midi_melody_17",
+      "type": "midi",
+      "name": "Synthwave Melody 17",
+      "path": "midi/synthwave_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:6e97f05ddd4cb9a93e8b9b19a647ad8786d85f4b13e42a4d2c28a41e45df8403",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_17"
+    },
+    {
+      "id": "synthwave_midi_melody_18",
+      "type": "midi",
+      "name": "Synthwave Melody 18",
+      "path": "midi/synthwave_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e250af7614531e86c64b10e0f53ff2bc622f953dfcc6e4ae746153fad1e40215",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_18"
+    },
+    {
+      "id": "synthwave_midi_melody_19",
+      "type": "midi",
+      "name": "Synthwave Melody 19",
+      "path": "midi/synthwave_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:7810beb71cd6a970303c8666e1f098d2b9661316e8e8ad20b9183a877062920d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_19"
+    },
+    {
+      "id": "synthwave_midi_melody_20",
+      "type": "midi",
+      "name": "Synthwave Melody 20",
+      "path": "midi/synthwave_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "synthwave",
+        "midi",
+        "melody"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:a7329fecdb56b81ae54ec16578f3afe8f2494be85589f021f29a5f7c3e662a3b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_melody_20"
+    },
+    {
+      "id": "synthwave_midi_bass_01",
+      "type": "midi",
+      "name": "Synthwave Bass 01",
+      "path": "midi/synthwave_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e3410929d29d49a86397e604c69a3830253bbfc5760a839e101ce48f7ef38779",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_01"
+    },
+    {
+      "id": "synthwave_midi_bass_02",
+      "type": "midi",
+      "name": "Synthwave Bass 02",
+      "path": "midi/synthwave_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:7c4222e4651ca42ae254237cb5691c4f7ca20a04a106d8549016a4973ca9e4f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_02"
+    },
+    {
+      "id": "synthwave_midi_bass_03",
+      "type": "midi",
+      "name": "Synthwave Bass 03",
+      "path": "midi/synthwave_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:10550b6b07e7fa042c1b3101976a514a23d0c61f98b91f4c29199c23880e6077",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_03"
+    },
+    {
+      "id": "synthwave_midi_bass_04",
+      "type": "midi",
+      "name": "Synthwave Bass 04",
+      "path": "midi/synthwave_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:09c49cbb16618f7ed5e669aecb2ca2f5cddfa43e4edab8e1c97a936c9bf7215c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_04"
+    },
+    {
+      "id": "synthwave_midi_bass_05",
+      "type": "midi",
+      "name": "Synthwave Bass 05",
+      "path": "midi/synthwave_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:31345a6f94a2aaf47bf8c99d1e854133042d561f39e596754844f9fad2e68732",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_05"
+    },
+    {
+      "id": "synthwave_midi_bass_06",
+      "type": "midi",
+      "name": "Synthwave Bass 06",
+      "path": "midi/synthwave_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:dbca64d054967e708f680214602deb31fbbf20a21460fc6bee5b8cb5101274b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_06"
+    },
+    {
+      "id": "synthwave_midi_bass_07",
+      "type": "midi",
+      "name": "Synthwave Bass 07",
+      "path": "midi/synthwave_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:1470bcbfca94f3b4d11719c84483f5ed23b58392975065d19290d1762c53a98c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_07"
+    },
+    {
+      "id": "synthwave_midi_bass_08",
+      "type": "midi",
+      "name": "Synthwave Bass 08",
+      "path": "midi/synthwave_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:db4a11e834cdaf039972d9190c4675a36a126aa58c23dbcfdea1c06aa716afc5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_08"
+    },
+    {
+      "id": "synthwave_midi_bass_09",
+      "type": "midi",
+      "name": "Synthwave Bass 09",
+      "path": "midi/synthwave_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:b46d88acb57e31296f78a6854b666c900e0e8b157bcf0b29ec00f3c9900e1259",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_09"
+    },
+    {
+      "id": "synthwave_midi_bass_10",
+      "type": "midi",
+      "name": "Synthwave Bass 10",
+      "path": "midi/synthwave_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:f9d251f2bca4d2ebfc1d8ffdae234691913e3e16ed3740a469215d30fd3ad208",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_10"
+    },
+    {
+      "id": "synthwave_midi_bass_11",
+      "type": "midi",
+      "name": "Synthwave Bass 11",
+      "path": "midi/synthwave_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:b6d71121d72d488aab5e8cca116f167508aa1f2c4693d1c4d1868e094d44efcd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_11"
+    },
+    {
+      "id": "synthwave_midi_bass_12",
+      "type": "midi",
+      "name": "Synthwave Bass 12",
+      "path": "midi/synthwave_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:e9ecf11e5347e36ea61634973840260fdb7cb4ca039aa22d32b75b10d995cf66",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_12"
+    },
+    {
+      "id": "synthwave_midi_bass_13",
+      "type": "midi",
+      "name": "Synthwave Bass 13",
+      "path": "midi/synthwave_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:3ec6d8d70452518996066d6b52d3f489d0faf6304620b774fd3e140a8e89ae6a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_13"
+    },
+    {
+      "id": "synthwave_midi_bass_14",
+      "type": "midi",
+      "name": "Synthwave Bass 14",
+      "path": "midi/synthwave_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:fb82af01cb564a114bef3409a5e4020626adedb2d7715c713c83a37da0811f56",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_14"
+    },
+    {
+      "id": "synthwave_midi_bass_15",
+      "type": "midi",
+      "name": "Synthwave Bass 15",
+      "path": "midi/synthwave_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:9b415e01b6bae19596c571c3a17829569559a9f3d1966df6660d67050b82f3d6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_15"
+    },
+    {
+      "id": "synthwave_midi_bass_16",
+      "type": "midi",
+      "name": "Synthwave Bass 16",
+      "path": "midi/synthwave_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:403c0b9bc55906ede2921bce7870f72e52f0eb216b66e2fe4de5a5aa7399a36b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_16"
+    },
+    {
+      "id": "synthwave_midi_bass_17",
+      "type": "midi",
+      "name": "Synthwave Bass 17",
+      "path": "midi/synthwave_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:51fff4b0c548cd4c99d04c320ab6c4b673fe28821a9afc010e0bdab4333abfe5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_17"
+    },
+    {
+      "id": "synthwave_midi_bass_18",
+      "type": "midi",
+      "name": "Synthwave Bass 18",
+      "path": "midi/synthwave_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:0ef96dddd4d05bcdb32deb6913198818f662781531c6f2b5dce9ecfc2d79cef4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_18"
+    },
+    {
+      "id": "synthwave_midi_bass_19",
+      "type": "midi",
+      "name": "Synthwave Bass 19",
+      "path": "midi/synthwave_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:3c5a9b728b4b0f1cc332a2839bdb516c132301145f90a641046c3673e6661401",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_19"
+    },
+    {
+      "id": "synthwave_midi_bass_20",
+      "type": "midi",
+      "name": "Synthwave Bass 20",
+      "path": "midi/synthwave_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "synthwave",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:826d20b1871362ef09db96b8c157ee01e1b0265cbfef956e45bfbc7679052605",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_midi_bass_20"
+    },
+    {
+      "id": "synthwave_template_01",
+      "type": "template",
+      "name": "Synthwave Template 01",
+      "path": "templates/synthwave_template_01.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 8,
+      "key": "D",
+      "checksum": "sha256:62673fb2d4d1daf06e493acd1a3e05ee9cb88a42ebc060579728f3f0311f5c99",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_01"
+    },
+    {
+      "id": "synthwave_template_02",
+      "type": "template",
+      "name": "Synthwave Template 02",
+      "path": "templates/synthwave_template_02.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:e5216c9af138677a1a07cc328b4d49a0fc7bc75b0180c473bfe56eb04df08b4b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_02"
+    },
+    {
+      "id": "synthwave_template_03",
+      "type": "template",
+      "name": "Synthwave Template 03",
+      "path": "templates/synthwave_template_03.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:823d41aee60e6931e0fdb73b448ab7825ee345d1f6bb4ed612a1e4d043f23d6c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_03"
+    },
+    {
+      "id": "synthwave_template_04",
+      "type": "template",
+      "name": "Synthwave Template 04",
+      "path": "templates/synthwave_template_04.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:6abb264cfb6e7f19fe123640997f27f1e04e85e982bebbf31e3acb9a8a538337",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_04"
+    },
+    {
+      "id": "synthwave_template_05",
+      "type": "template",
+      "name": "Synthwave Template 05",
+      "path": "templates/synthwave_template_05.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 32,
+      "key": "D",
+      "checksum": "sha256:84df03d0bc55310dff439e49420627a98a38d78a851485ead20f4f16849e1870",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_05"
+    },
+    {
+      "id": "synthwave_template_06",
+      "type": "template",
+      "name": "Synthwave Template 06",
+      "path": "templates/synthwave_template_06.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:3a0107aae0bf69beac4cf458786a5139b70c088bda9f199fa8deb5ed50544440",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_06"
+    },
+    {
+      "id": "synthwave_template_07",
+      "type": "template",
+      "name": "Synthwave Template 07",
+      "path": "templates/synthwave_template_07.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 8,
+      "key": "D",
+      "checksum": "sha256:d14ffbb68d7cd2650a3ee81fb2d91d929ca3c772c5a090f3171bf785c83ae836",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_07"
+    },
+    {
+      "id": "synthwave_template_08",
+      "type": "template",
+      "name": "Synthwave Template 08",
+      "path": "templates/synthwave_template_08.json",
+      "category": "synthwave",
+      "tags": [
+        "synthwave",
+        "template",
+        "synthwave"
+      ],
+      "bpm": 110,
+      "bars": 16,
+      "key": "D",
+      "checksum": "sha256:1d0ff819212f764c3724711b6519422a67a77bbb6991558ee33eef3a5957f7f0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_template_08"
+    }
+  ]
+}

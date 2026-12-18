@@ -1,0 +1,40 @@
+{
+  "id": "world_midi_bass_20",
+  "name": "World Bass 20",
+  "bars": 2,
+  "bpm": 100,
+  "key": "G",
+  "notes": [
+    {
+      "pitch": 50,
+      "startBeat": 0,
+      "durationBeats": 1.4,
+      "velocity": 0.86
+    },
+    {
+      "pitch": 50,
+      "startBeat": 1.75,
+      "durationBeats": 0.65,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 57,
+      "startBeat": 2.75,
+      "durationBeats": 0.9,
+      "velocity": 0.78
+    },
+    {
+      "pitch": 43,
+      "startBeat": 4,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 50,
+      "startBeat": 6.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

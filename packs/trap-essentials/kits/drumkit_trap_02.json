@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_trap_02",
+  "name": "Trap Kit 02",
+  "pads": {
+    "kick": "trap_kick_01",
+    "snare": "trap_snare_01",
+    "clap": "trap_clap_01",
+    "hat": "trap_hat_01",
+    "openhat": "trap_openhat_01",
+    "perc": "trap_perc_01",
+    "tom": "trap_tom_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

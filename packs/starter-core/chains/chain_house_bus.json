@@ -1,0 +1,29 @@
+{
+  "id": "chain_house_bus",
+  "name": "House Bus Glue",
+  "category": "bus",
+  "tags": [
+    "house",
+    "bus"
+  ],
+  "chain": [
+    {
+      "device": "fx.eq3",
+      "params": {
+        "low": 1,
+        "mid": 0,
+        "high": 1.5
+      }
+    },
+    {
+      "device": "fx.compressor",
+      "params": {
+        "threshold": -15,
+        "ratio": 2.5,
+        "attack": 0.015,
+        "release": 0.2
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

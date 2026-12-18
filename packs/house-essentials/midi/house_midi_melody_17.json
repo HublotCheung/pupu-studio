@@ -1,0 +1,88 @@
+{
+  "id": "house_midi_melody_17",
+  "name": "House Melody 17",
+  "bars": 2,
+  "bpm": 124,
+  "key": "Am",
+  "notes": [
+    {
+      "pitch": 84,
+      "startBeat": 0.5,
+      "durationBeats": 0.65,
+      "velocity": 0.65
+    },
+    {
+      "pitch": 84,
+      "startBeat": 1,
+      "durationBeats": 0.35,
+      "velocity": 0.83
+    },
+    {
+      "pitch": 81,
+      "startBeat": 1.75,
+      "durationBeats": 0.35,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 79,
+      "startBeat": 2.5,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 81,
+      "startBeat": 3,
+      "durationBeats": 0.35,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.5,
+      "durationBeats": 0.35,
+      "velocity": 0.73
+    },
+    {
+      "pitch": 81,
+      "startBeat": 4,
+      "durationBeats": 0.65,
+      "velocity": 0.78
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4.5,
+      "durationBeats": 0.65,
+      "velocity": 0.84
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5,
+      "durationBeats": 0.35,
+      "velocity": 0.73
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5.75,
+      "durationBeats": 0.35,
+      "velocity": 0.79
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6.5,
+      "durationBeats": 0.35,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 77,
+      "startBeat": 7,
+      "durationBeats": 0.35,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 77,
+      "startBeat": 7.5,
+      "durationBeats": 0.65,
+      "velocity": 0.83
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

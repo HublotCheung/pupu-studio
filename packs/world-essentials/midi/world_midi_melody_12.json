@@ -1,0 +1,70 @@
+{
+  "id": "world_midi_melody_12",
+  "name": "World Melody 12",
+  "bars": 2,
+  "bpm": 100,
+  "key": "G",
+  "notes": [
+    {
+      "pitch": 84,
+      "startBeat": 0.75,
+      "durationBeats": 0.35,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 84,
+      "startBeat": 2,
+      "durationBeats": 0.65,
+      "velocity": 0.79
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.25,
+      "durationBeats": 0.65,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4.75,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 83,
+      "startBeat": 5.5,
+      "durationBeats": 0.65,
+      "velocity": 0.65
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6,
+      "durationBeats": 0.65,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 83,
+      "startBeat": 6.75,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 79,
+      "startBeat": 7.25,
+      "durationBeats": 0.65,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 83,
+      "startBeat": 7.75,
+      "durationBeats": 0.65,
+      "velocity": 0.69
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

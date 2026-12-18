@@ -1,0 +1,3064 @@
+{
+  "schemaVersion": 1,
+  "id": "sfx-transitions",
+  "name": "SFX & Transitions",
+  "version": "1.0.0",
+  "description": "Risers, impacts, downlifters, whooshes, IRs, transition loops, presets, FX chains and MIDI tools for builds and drops.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://sfx-transitions",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "sfx",
+    "transition",
+    "riser",
+    "impact",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "cover": "cover.svg",
+  "preview": "loops/sfx_loop_drums_01.wav",
+  "sizeBytes": 5133380,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "sfx_kick_01",
+      "type": "one-shot",
+      "name": "SFX Kick",
+      "path": "samples/sfx_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "sfx",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -11.89,
+      "checksum": "sha256:40f3f7dcd8f2640d940c658d63cf3d2501e7f18fd05cf68b3eaa960a862f7887",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_kick_01"
+    },
+    {
+      "id": "sfx_snare_01",
+      "type": "one-shot",
+      "name": "SFX Snare",
+      "path": "samples/sfx_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "sfx",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -16.92,
+      "checksum": "sha256:b18a671dbff07411994fde4d0b7150d0229f487ccc1c809339344109157e13c7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_snare_01"
+    },
+    {
+      "id": "sfx_clap_01",
+      "type": "one-shot",
+      "name": "SFX Clap",
+      "path": "samples/sfx_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "sfx",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -20.05,
+      "checksum": "sha256:b4db73308c76b052fa7fe09830c79f32a598c0cfb9e4000111b369f1354a61f9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_clap_01"
+    },
+    {
+      "id": "sfx_hat_01",
+      "type": "one-shot",
+      "name": "SFX Closed Hat",
+      "path": "samples/sfx_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "sfx",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -11.99,
+      "checksum": "sha256:43c357a1415941cf84f52d937137c85c664d857bde84562f429bf45e2312c972",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_hat_01"
+    },
+    {
+      "id": "sfx_openhat_01",
+      "type": "one-shot",
+      "name": "SFX Open Hat",
+      "path": "samples/sfx_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "sfx",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.1,
+      "checksum": "sha256:c7907487d81b63b33279573a34433c17bcc87dc6f977d2c554c3cb4314e3bb4a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_openhat_01"
+    },
+    {
+      "id": "sfx_perc_01",
+      "type": "one-shot",
+      "name": "SFX Perc",
+      "path": "samples/sfx_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "sfx",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.47,
+      "checksum": "sha256:5e679e2c96f64a7affef882de95200a2e25bc52b522b8c55a41dd273ec89504b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_perc_01"
+    },
+    {
+      "id": "sfx_tom_01",
+      "type": "one-shot",
+      "name": "SFX Tom",
+      "path": "samples/sfx_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "sfx",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -15,
+      "checksum": "sha256:6f00c817129ab5d17d51e5192d9ff0c1b6bbdda4470a3b712e0b62d330ab1c37",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_tom_01"
+    },
+    {
+      "id": "sfx_bass_01",
+      "type": "one-shot",
+      "name": "SFX Bass Hit",
+      "path": "samples/sfx_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "sfx",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.3,
+      "checksum": "sha256:8b87b4f0f439b3228d8b3117e360914912063a67cc17073aa577ebf5ada41d93",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_bass_01"
+    },
+    {
+      "id": "sfx_loop_drums_01",
+      "type": "loop",
+      "name": "SFX Drums Loop 01",
+      "path": "loops/sfx_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "sfx",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4,
+      "peakDb": -1,
+      "loudnessLufs": -15.29,
+      "bpm": 120,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:7880a962f3a7d3e28455be15571f49117303dfdf7ef0baaaf14b53e18e6126eb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_loop_drums_01"
+    },
+    {
+      "id": "sfx_loop_drums_02",
+      "type": "loop",
+      "name": "SFX Drums Loop 02",
+      "path": "loops/sfx_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "sfx",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4,
+      "peakDb": -1,
+      "loudnessLufs": -14.23,
+      "bpm": 120,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:cb9dca1a225ddfcfc825d7b4f6ce0b40b5631633ba5c8f6c6d47ecc9ea0c9a0b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_loop_drums_02"
+    },
+    {
+      "id": "sfx_loop_chords_01",
+      "type": "loop",
+      "name": "SFX Chords Loop",
+      "path": "loops/sfx_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "sfx",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 4,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.17,
+      "bpm": 120,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:1b5ea1d714740c2921625e1bf88c3dcb5c7680b58bd761e143815991d201e876",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_loop_chords_01"
+    },
+    {
+      "id": "sfx_loop_bass_01",
+      "type": "loop",
+      "name": "SFX Bass Loop",
+      "path": "loops/sfx_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "sfx",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.4,
+      "bpm": 120,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:6e8577892ee88a6974a9b85ba80308c95a610e111cac3cf953b9021d28a66c9f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_loop_bass_01"
+    },
+    {
+      "id": "sfx_sfx_riser_01",
+      "type": "sfx",
+      "name": "SFX Riser",
+      "path": "sfx/sfx_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "sfx",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -16.39,
+      "checksum": "sha256:5b6ff6d4fe7cdb2b68fb2cf3ac39ecb83986825e718ed594a9ead59a97c43957",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_sfx_riser_01"
+    },
+    {
+      "id": "sfx_sfx_impact_01",
+      "type": "sfx",
+      "name": "SFX Impact",
+      "path": "sfx/sfx_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "sfx",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.49,
+      "checksum": "sha256:6dc7735d465c139de9b91144d50398b75f7cd20ec03728a80b3482c85625c102",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_sfx_impact_01"
+    },
+    {
+      "id": "sfx_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "SFX Downlifter",
+      "path": "sfx/sfx_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "sfx",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.43,
+      "checksum": "sha256:b8adb83a146f000d1fe47d932f582e4f2814cb361b3973c4ffbdc07765bf8d3e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_sfx_downlifter_01"
+    },
+    {
+      "id": "sfx_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "SFX Whoosh",
+      "path": "sfx/sfx_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "sfx",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -17.52,
+      "checksum": "sha256:335164b6d99789578d9733c25582161a9b15a4df348616927f5efcb595d04370",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_sfx_whoosh_01"
+    },
+    {
+      "id": "sfx_ir_room_01",
+      "type": "ir",
+      "name": "SFX Room IR",
+      "path": "ir/sfx_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "sfx",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -21.54,
+      "checksum": "sha256:9d745feb98314fb55bccebb85cb81c36a5f6a10c9537688f1b5b59db2e11cb2e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_ir_room_01"
+    },
+    {
+      "id": "sfx_ir_hall_01",
+      "type": "ir",
+      "name": "SFX Hall IR",
+      "path": "ir/sfx_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "sfx",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -22.65,
+      "checksum": "sha256:69f2198d6d013b2a173aff8bd6a28d0c12e60c94f0d58eeff3000de4492ac8ab",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_ir_hall_01"
+    },
+    {
+      "id": "sfx_keys_c3",
+      "type": "one-shot",
+      "name": "SFX Keys C3",
+      "path": "samples/sfx_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_keys_c3"
+    },
+    {
+      "id": "sfx_keys_c4",
+      "type": "one-shot",
+      "name": "SFX Keys C4",
+      "path": "samples/sfx_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_keys_c4"
+    },
+    {
+      "id": "sfx_keys_c5",
+      "type": "one-shot",
+      "name": "SFX Keys C5",
+      "path": "samples/sfx_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_keys_c5"
+    },
+    {
+      "id": "sfx_pad_c3_soft",
+      "type": "one-shot",
+      "name": "SFX Pad C3 Soft",
+      "path": "samples/sfx_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.21,
+      "checksum": "sha256:aea4ccfa41ac5d1434ea74748f4291d7cafe7abba3ac721bdd61965d080f41cc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_pad_c3_soft"
+    },
+    {
+      "id": "sfx_pad_c3_loud",
+      "type": "one-shot",
+      "name": "SFX Pad C3 Loud",
+      "path": "samples/sfx_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.48,
+      "checksum": "sha256:3f1501d9e4a17939356126f5a9eaae104abaa3139fc865e13c768feca21d249a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_pad_c3_loud"
+    },
+    {
+      "id": "sfx_pad_c4_soft",
+      "type": "one-shot",
+      "name": "SFX Pad C4 Soft",
+      "path": "samples/sfx_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.57,
+      "checksum": "sha256:0851624d4c110333954214d784f607be9f3ecd2297012a6a15d3f89378553075",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_pad_c4_soft"
+    },
+    {
+      "id": "sfx_pad_c4_loud",
+      "type": "one-shot",
+      "name": "SFX Pad C4 Loud",
+      "path": "samples/sfx_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.03,
+      "checksum": "sha256:93a7a5bb771d0e461d7091334a7dd296a6a8cbc6fc4b2103c9798b8c75febc2b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_pad_c4_loud"
+    },
+    {
+      "id": "sfx_bass_c2",
+      "type": "one-shot",
+      "name": "SFX Bass C2",
+      "path": "samples/sfx_bass_c2.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.52,
+      "checksum": "sha256:7ee31a55341a4c074d383effb43e2ea707fa2e3f5cb80cf54dd2fddb7f2452a1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_bass_c2"
+    },
+    {
+      "id": "sfx_bass_c3",
+      "type": "one-shot",
+      "name": "SFX Bass C3",
+      "path": "samples/sfx_bass_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.35,
+      "checksum": "sha256:a2c2d35c928637a0516be9c736d8c5feb862c6f257cd7277f80d599c885d96ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_bass_c3"
+    },
+    {
+      "id": "sfx_bass_c4",
+      "type": "one-shot",
+      "name": "SFX Bass C4",
+      "path": "samples/sfx_bass_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "sfx",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.44,
+      "checksum": "sha256:70546d63de813cdd24d47be3e98229a810b0f8758e49677da1213806e2fca59b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_bass_c4"
+    },
+    {
+      "id": "drumkit_sfx_01",
+      "type": "drum-kit",
+      "name": "SFX Kit 01",
+      "path": "kits/drumkit_sfx_01.json",
+      "category": "kit",
+      "tags": [
+        "sfx",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:bdb5d1c005643d69a0238f5a9fa5ada30885e67e12ccf4cd1d6a9dcae1ff8f61",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/drumkit_sfx_01"
+    },
+    {
+      "id": "drumkit_sfx_02",
+      "type": "drum-kit",
+      "name": "SFX Kit 02",
+      "path": "kits/drumkit_sfx_02.json",
+      "category": "kit",
+      "tags": [
+        "sfx",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:405913456536175d3afe7a166ba2cf6cbdba6cac9b702f626468c24193574326",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/drumkit_sfx_02"
+    },
+    {
+      "id": "inst_sfx_keys",
+      "type": "instrument",
+      "name": "SFX Electric Keys (3 zones)",
+      "path": "instruments/inst_sfx_keys.json",
+      "category": "keys",
+      "tags": [
+        "sfx",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:4948e11a6727d4e6bcf0eca22d4aa0aba21954e1790a3a4908906c7011c28674",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/inst_sfx_keys"
+    },
+    {
+      "id": "inst_sfx_pad",
+      "type": "instrument",
+      "name": "SFX Pad (zones + velocity layers)",
+      "path": "instruments/inst_sfx_pad.json",
+      "category": "pad",
+      "tags": [
+        "sfx",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:6a05394b36870d14c150ba86496253a3c71e95fcc0fa1d9cd2c58cb62e39064f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/inst_sfx_pad"
+    },
+    {
+      "id": "inst_sfx_bass",
+      "type": "instrument",
+      "name": "SFX Bass (3 zones)",
+      "path": "instruments/inst_sfx_bass.json",
+      "category": "bass",
+      "tags": [
+        "sfx",
+        "bass",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:6d2a00333c3ac03a57b2d869834a993f12d8669a80091743c5fc0b0d50f444db",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/inst_sfx_bass"
+    },
+    {
+      "id": "preset_sfx_bass_01",
+      "type": "preset",
+      "name": "SFX Bass 01",
+      "path": "presets/preset_sfx_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "sfx",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b077e30f33130f58bb53c5cf646e24bc2d4192c2484b8e7665b7553997a5cf20",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_bass_01"
+    },
+    {
+      "id": "preset_sfx_bass_02",
+      "type": "preset",
+      "name": "SFX Bass 02",
+      "path": "presets/preset_sfx_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "sfx",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:79c74870c54c39ebc5c0c88638e5e2273d7c0a7294d91a191996dfca899fb70b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_bass_02"
+    },
+    {
+      "id": "preset_sfx_bass_03",
+      "type": "preset",
+      "name": "SFX Bass 03",
+      "path": "presets/preset_sfx_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "sfx",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b3f6a5882cce45fe1037d9f1133da08efac27efbb85cf92924bf91a41f5d3761",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_bass_03"
+    },
+    {
+      "id": "preset_sfx_bass_04",
+      "type": "preset",
+      "name": "SFX Bass 04",
+      "path": "presets/preset_sfx_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "sfx",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c2569a6838a1b33e6d3345ba0be861c8b38f10075063de747b99f7a0fde7851d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_bass_04"
+    },
+    {
+      "id": "preset_sfx_keys_01",
+      "type": "preset",
+      "name": "SFX Keys 01",
+      "path": "presets/preset_sfx_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "sfx",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:527abc6a75367adab070efc7ff3589401d6fae269074f5c33635b5bb3e5548a0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_keys_01"
+    },
+    {
+      "id": "preset_sfx_keys_02",
+      "type": "preset",
+      "name": "SFX Keys 02",
+      "path": "presets/preset_sfx_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "sfx",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c753ddf067d9d152d288f7423ebd696ef41660ae615c4e94f5a095fefd571e83",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_keys_02"
+    },
+    {
+      "id": "preset_sfx_keys_03",
+      "type": "preset",
+      "name": "SFX Keys 03",
+      "path": "presets/preset_sfx_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "sfx",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:f25ca03592a2e3032ab1de9ca3f8c92ed830128693cae89ed8071a13645f0b63",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_keys_03"
+    },
+    {
+      "id": "preset_sfx_keys_04",
+      "type": "preset",
+      "name": "SFX Keys 04",
+      "path": "presets/preset_sfx_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "sfx",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:4919c53102ad003e270c35206b462abcf4008bb4813812b2ac8c2b110eae65da",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_keys_04"
+    },
+    {
+      "id": "preset_sfx_fm_01",
+      "type": "preset",
+      "name": "SFX FM 01",
+      "path": "presets/preset_sfx_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "sfx",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:197512e126954ab10f2e468e67317417b378fc443b81bcffb8e6b49f9d76135c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fm_01"
+    },
+    {
+      "id": "preset_sfx_fm_02",
+      "type": "preset",
+      "name": "SFX FM 02",
+      "path": "presets/preset_sfx_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "sfx",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:d46fa5284fb5d01ce63a4b383667a3d05912e242fae0832065597bbbf13512a3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fm_02"
+    },
+    {
+      "id": "preset_sfx_fm_03",
+      "type": "preset",
+      "name": "SFX FM 03",
+      "path": "presets/preset_sfx_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "sfx",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:7c2eb3ce14e1a928aa5b42b39206f8515e88b1cef8b30b5558fc511c90de7a04",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fm_03"
+    },
+    {
+      "id": "preset_sfx_fm_04",
+      "type": "preset",
+      "name": "SFX FM 04",
+      "path": "presets/preset_sfx_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "sfx",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:1a3a77cb998bbdbb098171c27f3a86e1f683aa76b5c8ace92c807b524c8af6a0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fm_04"
+    },
+    {
+      "id": "preset_sfx_fm_05",
+      "type": "preset",
+      "name": "SFX FM 05",
+      "path": "presets/preset_sfx_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "sfx",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:a5bef7748838f20222ffb5fbfdc76614db71cd64fb65c2725e394cd8b1f5d7fc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fm_05"
+    },
+    {
+      "id": "preset_sfx_fm_06",
+      "type": "preset",
+      "name": "SFX FM 06",
+      "path": "presets/preset_sfx_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "sfx",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:1d0757adcf9befa6336f18be35f8339e2d77dc351092660281b592e1a815a4b8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fm_06"
+    },
+    {
+      "id": "preset_sfx_pad_01",
+      "type": "preset",
+      "name": "SFX Pad 01",
+      "path": "presets/preset_sfx_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "sfx",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:42dbb08d82db3d22fd7ac3d589ad256e9202358f3a00203c4cae5142b29b49bc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_pad_01"
+    },
+    {
+      "id": "preset_sfx_lead_01",
+      "type": "preset",
+      "name": "SFX Lead 01",
+      "path": "presets/preset_sfx_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "sfx",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ee36a7ed484fd47dc54c393fe26068cc5aa688ece007b11e6359f8f25860d156",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_lead_01"
+    },
+    {
+      "id": "preset_sfx_pad_02",
+      "type": "preset",
+      "name": "SFX Pad 02",
+      "path": "presets/preset_sfx_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "sfx",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:415922b59a1c4b3e779f7b27bc75e0dd60948da08c81ac72b7d52f274bffd15e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_pad_02"
+    },
+    {
+      "id": "preset_sfx_lead_02",
+      "type": "preset",
+      "name": "SFX Lead 02",
+      "path": "presets/preset_sfx_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "sfx",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:391af936c9fac3a10cdb1f28b2ec7384ad83aaf6cfa22705a3ecfab5b3019362",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_lead_02"
+    },
+    {
+      "id": "preset_sfx_pluck_01",
+      "type": "preset",
+      "name": "SFX Pluck 01",
+      "path": "presets/preset_sfx_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "sfx",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:050575761ca6d5d7e41692bc7d2708a0bad4b0f50cb9f7bd0a31d54c57ef92bc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_pluck_01"
+    },
+    {
+      "id": "preset_sfx_pluck_02",
+      "type": "preset",
+      "name": "SFX Pluck 02",
+      "path": "presets/preset_sfx_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "sfx",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:0bf04fe9e489aa369e773067bbdddb98bf0a160ec9c1ccd0c6b7cc21847a6558",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_pluck_02"
+    },
+    {
+      "id": "preset_sfx_pluck_03",
+      "type": "preset",
+      "name": "SFX Pluck 03",
+      "path": "presets/preset_sfx_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "sfx",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ac3bca7823d2ade314f622871f9a7b7a403704c501937e43c27a706edeb71878",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_pluck_03"
+    },
+    {
+      "id": "preset_sfx_pluck_04",
+      "type": "preset",
+      "name": "SFX Pluck 04",
+      "path": "presets/preset_sfx_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "sfx",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:d201417911711b7cc9bfbe2b48c9b2661d36591b2021236306326cd18bdb179f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_pluck_04"
+    },
+    {
+      "id": "preset_sfx_drums_01",
+      "type": "preset",
+      "name": "SFX Drum Kit 01",
+      "path": "presets/preset_sfx_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "sfx",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:892a5b3d51db407d379451d4e45210799bb11ef01d89805a3aef0e924facc1a5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_drums_01"
+    },
+    {
+      "id": "preset_sfx_drums_02",
+      "type": "preset",
+      "name": "SFX Drum Kit 02",
+      "path": "presets/preset_sfx_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "sfx",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:391e5a0a6d2c3334345c654943309361d4801f3fb17e35d205aa0e6ed79997d7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_drums_02"
+    },
+    {
+      "id": "preset_sfx_drums_03",
+      "type": "preset",
+      "name": "SFX Drum Kit 03",
+      "path": "presets/preset_sfx_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "sfx",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:256a8d0255e691b5d728a3c24e40f713f4866c61f2ffdaf5ba3725b44d67dc35",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_drums_03"
+    },
+    {
+      "id": "preset_sfx_drums_04",
+      "type": "preset",
+      "name": "SFX Drum Kit 04",
+      "path": "presets/preset_sfx_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "sfx",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:03a8d699bbca57e4439cc55df2817d461edca1338bfeb2c73940b95a234b9a0f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_drums_04"
+    },
+    {
+      "id": "preset_sfx_sampler_keys",
+      "type": "preset",
+      "name": "SFX Sampled Keys",
+      "path": "presets/preset_sfx_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "sfx",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:28c4ab5a7587d9f20a9661d1d27e2b4b8d9736de767446f2a635b56f488af7d4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_sampler_keys"
+    },
+    {
+      "id": "preset_sfx_sampler_pad",
+      "type": "preset",
+      "name": "SFX Sampled Pad",
+      "path": "presets/preset_sfx_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "sfx",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:cc7364b9b6defac273c27a0e3bd48406f93c666da91b881ed46bdecbbc8da613",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_sampler_pad"
+    },
+    {
+      "id": "preset_sfx_sampler_bass",
+      "type": "preset",
+      "name": "SFX Sampled Bass",
+      "path": "presets/preset_sfx_sampler_bass.json",
+      "category": "sampler",
+      "tags": [
+        "sfx",
+        "sampler",
+        "sampler",
+        "bass"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:cce15b9c539e423c307e71c3306d722c4e8958f2aec7a1769d8330537f2d2fc4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_sampler_bass"
+    },
+    {
+      "id": "preset_sfx_fx_filter",
+      "type": "preset",
+      "name": "SFX Warm Filter",
+      "path": "presets/preset_sfx_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "sfx",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:8fb7c62ccdd4f53fb2fb81bde849f4d08be7fb64e834ba9b6b03c50de797ce74",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fx_filter"
+    },
+    {
+      "id": "preset_sfx_fx_reverb",
+      "type": "preset",
+      "name": "SFX Plate Reverb",
+      "path": "presets/preset_sfx_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "sfx",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:34766167137b4c8ccf5f5ba506627c8de37fd5a59cbfcdf7623417ca10223536",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/preset_sfx_fx_reverb"
+    },
+    {
+      "id": "chain_sfx_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "SFX Lo-fi Channel Strip",
+      "path": "chains/chain_sfx_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:99a491ea1379e21cc65db9a775e0dd1c0272dba2110a772909e1edb98e9d85a8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_01_lofi_strip"
+    },
+    {
+      "id": "chain_sfx_02_vocal",
+      "type": "fx-chain",
+      "name": "SFX Vocal Chain",
+      "path": "chains/chain_sfx_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:d4fcd8c63305b1987dedbb2bcf1d8f08a49a7d22d5bcbb4f0248509818605c37",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_02_vocal"
+    },
+    {
+      "id": "chain_sfx_03_edm_drop",
+      "type": "fx-chain",
+      "name": "SFX EDM Drop Chain",
+      "path": "chains/chain_sfx_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:9b8a5917346442f4e480627fe71120269db12a4b1c676087409df145396f44b0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_03_edm_drop"
+    },
+    {
+      "id": "chain_sfx_04_master_warm",
+      "type": "fx-chain",
+      "name": "SFX Warm Master Chain",
+      "path": "chains/chain_sfx_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "sfx",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:bd8196da7527522b71873141b82b30b202c153eea4553357d845aa326f37e68d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_04_master_warm"
+    },
+    {
+      "id": "chain_sfx_05_master_streaming",
+      "type": "fx-chain",
+      "name": "SFX Streaming Master Chain",
+      "path": "chains/chain_sfx_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "sfx",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:d2415a1c45845f03b027876f5ee243832fe22ec1687c9270d55f760752fc8756",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_05_master_streaming"
+    },
+    {
+      "id": "chain_sfx_06_house_bus",
+      "type": "fx-chain",
+      "name": "SFX House Bus Glue",
+      "path": "chains/chain_sfx_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "sfx",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:42e5d77ce1cfafacce3a4d2da0e305cb2787367c9b6605a86eec6c55f23b89cd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_06_house_bus"
+    },
+    {
+      "id": "chain_sfx_07_808",
+      "type": "fx-chain",
+      "name": "SFX 808 Bass Chain",
+      "path": "chains/chain_sfx_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:bb141a87774094132c747085e90549627cf65d119dcf101c8af85053c1a4e6c9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_07_808"
+    },
+    {
+      "id": "chain_sfx_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "SFX Synthwave Pad Chain",
+      "path": "chains/chain_sfx_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:95f84f7c1bc146a4c10faf0938f559975facbeab27698185d6a5ee3b54dae487",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_08_synthwave_pad"
+    },
+    {
+      "id": "chain_sfx_09_drum_punch",
+      "type": "fx-chain",
+      "name": "SFX Drum Punch Chain",
+      "path": "chains/chain_sfx_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:1f051216d309ff19644ba23415bbd0befda4ca68e73489538ca7dbad341f0434",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_09_drum_punch"
+    },
+    {
+      "id": "chain_sfx_10_ambient_space",
+      "type": "fx-chain",
+      "name": "SFX Ambient Space",
+      "path": "chains/chain_sfx_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:d1b0ffe1d8779a58b38284735d08d51bc62492f9a58510674b09e734594c12a8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_10_ambient_space"
+    },
+    {
+      "id": "chain_sfx_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "SFX Tape Wobble",
+      "path": "chains/chain_sfx_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:5e781404caeb22375bd75e5f21ca8edc0e399b9cdaa3a5ba6b585ed9539741e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_11_tape_wobble"
+    },
+    {
+      "id": "chain_sfx_12_radio",
+      "type": "fx-chain",
+      "name": "SFX Radio Lo-fi",
+      "path": "chains/chain_sfx_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "sfx",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:1a588185a9627809281bd1e09d305191ac5663019ef7a1b2806f6dec97a29b69",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/chain_sfx_12_radio"
+    },
+    {
+      "id": "sfx_midi_chords_01",
+      "type": "midi",
+      "name": "SFX Chords 01",
+      "path": "midi/sfx_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:eb31f1c2bdf2c927be1d0672b2ce072bbf842bc0c039454d3a89cb8c26f7d811",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_01"
+    },
+    {
+      "id": "sfx_midi_chords_02",
+      "type": "midi",
+      "name": "SFX Chords 02",
+      "path": "midi/sfx_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:309e7772ddba7153b55da0ab539b22533df42bc6c2979fa76fb979f8824c06d5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_02"
+    },
+    {
+      "id": "sfx_midi_chords_03",
+      "type": "midi",
+      "name": "SFX Chords 03",
+      "path": "midi/sfx_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:3c61d7a2fcdd6e8d4a6e554ecb8795f9badc28dbffc9e0997058037086c8aafd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_03"
+    },
+    {
+      "id": "sfx_midi_chords_04",
+      "type": "midi",
+      "name": "SFX Chords 04",
+      "path": "midi/sfx_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:3b95283b2c853d97d8464f66a2636a6dde705da489d5f65e0800870ec08a42b3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_04"
+    },
+    {
+      "id": "sfx_midi_chords_05",
+      "type": "midi",
+      "name": "SFX Chords 05",
+      "path": "midi/sfx_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:4e05f99c8b731de0ebc77df4d9b2e3d1b115f86e0acf2d4a182abbdd912284df",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_05"
+    },
+    {
+      "id": "sfx_midi_chords_06",
+      "type": "midi",
+      "name": "SFX Chords 06",
+      "path": "midi/sfx_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:2c0886b4e145b6d752330cc469145782ed1a9f3ff18168ae2d70b361a0e206dd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_06"
+    },
+    {
+      "id": "sfx_midi_chords_07",
+      "type": "midi",
+      "name": "SFX Chords 07",
+      "path": "midi/sfx_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:1efca2eccf96b443e6ce3ee57caa1066ea9fda244cd1e2d4a1bba0078e56d540",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_07"
+    },
+    {
+      "id": "sfx_midi_chords_08",
+      "type": "midi",
+      "name": "SFX Chords 08",
+      "path": "midi/sfx_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:700bd54dfb4e84f0ab4fdd25e5d3952155684c8389fb73d262e493b5174f213b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_08"
+    },
+    {
+      "id": "sfx_midi_chords_09",
+      "type": "midi",
+      "name": "SFX Chords 09",
+      "path": "midi/sfx_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:6a20e70375ba971e1b3a4546707993845c723db710b9face1123a23be41f60a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_09"
+    },
+    {
+      "id": "sfx_midi_chords_10",
+      "type": "midi",
+      "name": "SFX Chords 10",
+      "path": "midi/sfx_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:74d54721c8c02f307df2e8275708c45a474519c29b34430b2b38a7de870e3583",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_10"
+    },
+    {
+      "id": "sfx_midi_chords_11",
+      "type": "midi",
+      "name": "SFX Chords 11",
+      "path": "midi/sfx_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:ad808b71bffb2b88dc9600cf17a3bcdc290f2e1853d80788402b3b76c6c5043d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_11"
+    },
+    {
+      "id": "sfx_midi_chords_12",
+      "type": "midi",
+      "name": "SFX Chords 12",
+      "path": "midi/sfx_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:3918831dcc7649df03268b651af347136e3ee4b3f6f4ccf1fa64a97ca7f8b41d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_12"
+    },
+    {
+      "id": "sfx_midi_chords_13",
+      "type": "midi",
+      "name": "SFX Chords 13",
+      "path": "midi/sfx_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:78bc8e8e025c0483a6ef6fd5dbb970fee9e96fd388b2e28b9c76c5e347d2ec93",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_13"
+    },
+    {
+      "id": "sfx_midi_chords_14",
+      "type": "midi",
+      "name": "SFX Chords 14",
+      "path": "midi/sfx_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:7bf9cb1f7dc27a60d8fcb05e1d9102509f4aa9af2412ee032eafca6babb2844a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_14"
+    },
+    {
+      "id": "sfx_midi_chords_15",
+      "type": "midi",
+      "name": "SFX Chords 15",
+      "path": "midi/sfx_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:91c65b417cc261e128c33ef0fb2ba97166b5e91903b30fc50e7b15236b09366c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_15"
+    },
+    {
+      "id": "sfx_midi_chords_16",
+      "type": "midi",
+      "name": "SFX Chords 16",
+      "path": "midi/sfx_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "sfx",
+        "midi",
+        "chords"
+      ],
+      "bpm": 120,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:343063bf44e5c54b708988f2638ffa206d50d86b6dc1802c0b95992e4712bb3c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_chords_16"
+    },
+    {
+      "id": "sfx_midi_drums_01",
+      "type": "midi",
+      "name": "SFX Drums 01",
+      "path": "midi/sfx_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a5c8e70f4adb25b344abd23969c1e9c9632273c2ce081d2c9d8ee7ae4b4cae42",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_01"
+    },
+    {
+      "id": "sfx_midi_drums_02",
+      "type": "midi",
+      "name": "SFX Drums 02",
+      "path": "midi/sfx_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ed3e7189f6d3949760c3dc166acb5838033a6ce6a326187f92b42e99b4430960",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_02"
+    },
+    {
+      "id": "sfx_midi_drums_03",
+      "type": "midi",
+      "name": "SFX Drums 03",
+      "path": "midi/sfx_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:68af1cfe5f059f92348dc873d461da79a703b7bf0cf77e24b06408998b199b5b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_03"
+    },
+    {
+      "id": "sfx_midi_drums_04",
+      "type": "midi",
+      "name": "SFX Drums 04",
+      "path": "midi/sfx_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:7d5a0037809a3cd3de93fcbd35008abba5b2abff03e24d4e4accec534590b66c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_04"
+    },
+    {
+      "id": "sfx_midi_drums_05",
+      "type": "midi",
+      "name": "SFX Drums 05",
+      "path": "midi/sfx_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:f2d8b8a60dd6712a17840879e4b968c63d307e022af985adfbe7e9e8f201f143",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_05"
+    },
+    {
+      "id": "sfx_midi_drums_06",
+      "type": "midi",
+      "name": "SFX Drums 06",
+      "path": "midi/sfx_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:3a507fa0c59503f002ef49feaf1d97aff47dc99ad9554584a2e901b43cdc0fa9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_06"
+    },
+    {
+      "id": "sfx_midi_drums_07",
+      "type": "midi",
+      "name": "SFX Drums 07",
+      "path": "midi/sfx_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:59edf2f9eb89c1c3e4378c81dba24ae8b828000503f8ac1f0fd8bc3b38dbf9e7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_07"
+    },
+    {
+      "id": "sfx_midi_drums_08",
+      "type": "midi",
+      "name": "SFX Drums 08",
+      "path": "midi/sfx_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:558677da0c81e41052ed71fb5c6a14e0cecbf997c0bc332c723fe59894fbe05f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_08"
+    },
+    {
+      "id": "sfx_midi_drums_09",
+      "type": "midi",
+      "name": "SFX Drums 09",
+      "path": "midi/sfx_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:9efca935a3e3301e564c1c570fcffa263505fbdecaa011922928698c703cf860",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_09"
+    },
+    {
+      "id": "sfx_midi_drums_10",
+      "type": "midi",
+      "name": "SFX Drums 10",
+      "path": "midi/sfx_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:42e4ef0470a45112ced192898cb4b64cfd9d732e03bcc527663ff06a86b4f177",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_10"
+    },
+    {
+      "id": "sfx_midi_drums_11",
+      "type": "midi",
+      "name": "SFX Drums 11",
+      "path": "midi/sfx_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:4bb53d14f975abd3bbdf482b67334e61386b551605dd1a12cd7896a5eed065c9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_11"
+    },
+    {
+      "id": "sfx_midi_drums_12",
+      "type": "midi",
+      "name": "SFX Drums 12",
+      "path": "midi/sfx_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:3e23fe5a169d0e24fea90a02e5a273a0e5cba806220d4df8ffbe183597f45525",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_12"
+    },
+    {
+      "id": "sfx_midi_drums_13",
+      "type": "midi",
+      "name": "SFX Drums 13",
+      "path": "midi/sfx_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:666c9d7f620ad65539a849d601ad72171d554d3c8356cd20bef85088cb401efd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_13"
+    },
+    {
+      "id": "sfx_midi_drums_14",
+      "type": "midi",
+      "name": "SFX Drums 14",
+      "path": "midi/sfx_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:4fd4aee8e4a0241a0c824eec84a896fc9aae128989ecb22ee1a4792d83de72ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_14"
+    },
+    {
+      "id": "sfx_midi_drums_15",
+      "type": "midi",
+      "name": "SFX Drums 15",
+      "path": "midi/sfx_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:632df4ef5246f45258465a3c96145502d9bacc09fc292ad2e0452bca15269da8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_15"
+    },
+    {
+      "id": "sfx_midi_drums_16",
+      "type": "midi",
+      "name": "SFX Drums 16",
+      "path": "midi/sfx_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:5fbdcea4fb0c09e698435e01b147934740f4d62abe25c417afa57923b21d70ec",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_16"
+    },
+    {
+      "id": "sfx_midi_drums_17",
+      "type": "midi",
+      "name": "SFX Drums 17",
+      "path": "midi/sfx_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:58243cb48ffca10b018199eb0539fc55cf0a8a606666eed28913ad8c030d7f8c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_17"
+    },
+    {
+      "id": "sfx_midi_drums_18",
+      "type": "midi",
+      "name": "SFX Drums 18",
+      "path": "midi/sfx_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:b97df33f81d9d20dd28f7f73940c643df37b590cccb7b3151d2ff729f9b478ad",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_18"
+    },
+    {
+      "id": "sfx_midi_drums_19",
+      "type": "midi",
+      "name": "SFX Drums 19",
+      "path": "midi/sfx_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:4f740585c0e6d5aa870c28f61e8bfe552c0607de190c422681335b6d4753721d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_19"
+    },
+    {
+      "id": "sfx_midi_drums_20",
+      "type": "midi",
+      "name": "SFX Drums 20",
+      "path": "midi/sfx_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "sfx",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:94ee143b61ddcc6d70110663e0fbcb28b56912db5b403bea7b66fbf2b8c36f6d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_drums_20"
+    },
+    {
+      "id": "sfx_midi_melody_01",
+      "type": "midi",
+      "name": "SFX Melody 01",
+      "path": "midi/sfx_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:867b33c5b6f4b91e6b3ee3ee38a6a0d4c2e061094604b2feac51f3501facdb30",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_01"
+    },
+    {
+      "id": "sfx_midi_melody_02",
+      "type": "midi",
+      "name": "SFX Melody 02",
+      "path": "midi/sfx_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:f111b4c6209c32e7b079794d1cdfc56e7e6520ccd152c32b7f39885752811506",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_02"
+    },
+    {
+      "id": "sfx_midi_melody_03",
+      "type": "midi",
+      "name": "SFX Melody 03",
+      "path": "midi/sfx_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a1d4efdd95724a9d36c5c270ecd27ee7a66ee9e45ad81e80e7f40c1975a215e5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_03"
+    },
+    {
+      "id": "sfx_midi_melody_04",
+      "type": "midi",
+      "name": "SFX Melody 04",
+      "path": "midi/sfx_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:4b9e3626c59c20522121955972510de638157b5c293900059c3e36d640363a41",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_04"
+    },
+    {
+      "id": "sfx_midi_melody_05",
+      "type": "midi",
+      "name": "SFX Melody 05",
+      "path": "midi/sfx_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:19eb972a39c1f38023cbcdefc45f33304d540d35e60d4ef9eb07819bd62892c4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_05"
+    },
+    {
+      "id": "sfx_midi_melody_06",
+      "type": "midi",
+      "name": "SFX Melody 06",
+      "path": "midi/sfx_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:c66efdab4668cf6346443085ef7dd50c1025be8ce0fb269aed65e6546674eae2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_06"
+    },
+    {
+      "id": "sfx_midi_melody_07",
+      "type": "midi",
+      "name": "SFX Melody 07",
+      "path": "midi/sfx_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a76754499ed43e1e55f9b72bcd038df882e2f496f287e71014c573233d10e26b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_07"
+    },
+    {
+      "id": "sfx_midi_melody_08",
+      "type": "midi",
+      "name": "SFX Melody 08",
+      "path": "midi/sfx_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:845e37f3dc1a6682b1850115fabbc466f315026315c39431486cbcc80daf9382",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_08"
+    },
+    {
+      "id": "sfx_midi_melody_09",
+      "type": "midi",
+      "name": "SFX Melody 09",
+      "path": "midi/sfx_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:d7babb30ab253de78242e63f7c775911f41247234fde0d090c54d153311a2534",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_09"
+    },
+    {
+      "id": "sfx_midi_melody_10",
+      "type": "midi",
+      "name": "SFX Melody 10",
+      "path": "midi/sfx_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:0ed8817f453175fae792f78f79ce67ac8049d819390a7d3029fb31db8e20f602",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_10"
+    },
+    {
+      "id": "sfx_midi_melody_11",
+      "type": "midi",
+      "name": "SFX Melody 11",
+      "path": "midi/sfx_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ae6bca634d29ab78bd1dc33ca78a79641545c3a5f505a76e7d990d9aead077d4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_11"
+    },
+    {
+      "id": "sfx_midi_melody_12",
+      "type": "midi",
+      "name": "SFX Melody 12",
+      "path": "midi/sfx_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:0807e35a8940be978371151736227c04db48c8bda44fb460721c8a52340601a6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_12"
+    },
+    {
+      "id": "sfx_midi_melody_13",
+      "type": "midi",
+      "name": "SFX Melody 13",
+      "path": "midi/sfx_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:80d53219a45bba25d32d85f63a7841b3b569cacefa48546c113680d6879406e7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_13"
+    },
+    {
+      "id": "sfx_midi_melody_14",
+      "type": "midi",
+      "name": "SFX Melody 14",
+      "path": "midi/sfx_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:30fc419accb2931c7ff85b02ffdc7604768d39677f4016ca0610c191eaabd2d9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_14"
+    },
+    {
+      "id": "sfx_midi_melody_15",
+      "type": "midi",
+      "name": "SFX Melody 15",
+      "path": "midi/sfx_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:c1cd3e09477a1467bfe601d0f5881b7f5434c35df026458b5dfea2058fa26d28",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_15"
+    },
+    {
+      "id": "sfx_midi_melody_16",
+      "type": "midi",
+      "name": "SFX Melody 16",
+      "path": "midi/sfx_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a6c17d8626b9352770628411e9089cb03d7d459aa78a91829d3ec82cf32da139",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_16"
+    },
+    {
+      "id": "sfx_midi_melody_17",
+      "type": "midi",
+      "name": "SFX Melody 17",
+      "path": "midi/sfx_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:9883fd27fdcaf0c938322122a32414802898f453baea4eec8412c24c4fd71dce",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_17"
+    },
+    {
+      "id": "sfx_midi_melody_18",
+      "type": "midi",
+      "name": "SFX Melody 18",
+      "path": "midi/sfx_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:fe3f3f1c6b8dff7a7e7821e8149a6350a230c080c2a7ac8f385270eeb300d9e9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_18"
+    },
+    {
+      "id": "sfx_midi_melody_19",
+      "type": "midi",
+      "name": "SFX Melody 19",
+      "path": "midi/sfx_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:04465292417c8ee52c070417ca77adee9f008fd3d6101eacb27c54f8cdf0659f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_19"
+    },
+    {
+      "id": "sfx_midi_melody_20",
+      "type": "midi",
+      "name": "SFX Melody 20",
+      "path": "midi/sfx_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "sfx",
+        "midi",
+        "melody"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:5ed8e9d9a367d3b2abcec254fd767478718a9583b62ad69a493f546bdd26a7f8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_melody_20"
+    },
+    {
+      "id": "sfx_midi_bass_01",
+      "type": "midi",
+      "name": "SFX Bass 01",
+      "path": "midi/sfx_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:46d7871f4fb82cc1a916dbc159cd9f625a583043160a65bc86376c8949e49d2c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_01"
+    },
+    {
+      "id": "sfx_midi_bass_02",
+      "type": "midi",
+      "name": "SFX Bass 02",
+      "path": "midi/sfx_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:1a1f873f3920df137371a1c1b4d0c776c0174299a3a53a1801c33f61f103a692",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_02"
+    },
+    {
+      "id": "sfx_midi_bass_03",
+      "type": "midi",
+      "name": "SFX Bass 03",
+      "path": "midi/sfx_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:b55a9334215830d1fc7411026b4fa808ea1bbf422d3dc17db04115d402fc8cf0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_03"
+    },
+    {
+      "id": "sfx_midi_bass_04",
+      "type": "midi",
+      "name": "SFX Bass 04",
+      "path": "midi/sfx_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:8f22c9cdbc43ce60e8d87c1d984adfe7b5f3c735a4e07bfee269862e9a4ef56b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_04"
+    },
+    {
+      "id": "sfx_midi_bass_05",
+      "type": "midi",
+      "name": "SFX Bass 05",
+      "path": "midi/sfx_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6781bc798ade09801480066d0a5ad6dad4fcfb3a0b966e687a0efd1a32b27776",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_05"
+    },
+    {
+      "id": "sfx_midi_bass_06",
+      "type": "midi",
+      "name": "SFX Bass 06",
+      "path": "midi/sfx_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:516eec030a401295256e256f809f9ce3fbbdc311e7c797b93d6fd2bf53c02b01",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_06"
+    },
+    {
+      "id": "sfx_midi_bass_07",
+      "type": "midi",
+      "name": "SFX Bass 07",
+      "path": "midi/sfx_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a7544b24123c12b4995bd78083170ae969493b1ec6ef8c362bfc83062e7effb2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_07"
+    },
+    {
+      "id": "sfx_midi_bass_08",
+      "type": "midi",
+      "name": "SFX Bass 08",
+      "path": "midi/sfx_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:edce89817742f734815115d793c36fc61e981ea7d6a68921cd49e9d58ff8cb0e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_08"
+    },
+    {
+      "id": "sfx_midi_bass_09",
+      "type": "midi",
+      "name": "SFX Bass 09",
+      "path": "midi/sfx_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:79cbccbcd8ed7835042f26c8b5439adeb2316e233f5f1d65f5ed240a5ac18d92",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_09"
+    },
+    {
+      "id": "sfx_midi_bass_10",
+      "type": "midi",
+      "name": "SFX Bass 10",
+      "path": "midi/sfx_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6b97f7ff50df0525ae9ed4204a715e10fde6252b4cf3bb1c9ee8b9cf7fefa4d3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_10"
+    },
+    {
+      "id": "sfx_midi_bass_11",
+      "type": "midi",
+      "name": "SFX Bass 11",
+      "path": "midi/sfx_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:b7aff3a10d5c37e150e811ea2a3bda1fd304d9244e7ec65de71688182177badb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_11"
+    },
+    {
+      "id": "sfx_midi_bass_12",
+      "type": "midi",
+      "name": "SFX Bass 12",
+      "path": "midi/sfx_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:4ac75ce76f03f471bf358eee83f050be1cbcbc756c75691bb570baa1302736d9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_12"
+    },
+    {
+      "id": "sfx_midi_bass_13",
+      "type": "midi",
+      "name": "SFX Bass 13",
+      "path": "midi/sfx_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:39259e208d843a15cd60ee35e73b03dc6e23866b3770cc7bfb7f263d2262823e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_13"
+    },
+    {
+      "id": "sfx_midi_bass_14",
+      "type": "midi",
+      "name": "SFX Bass 14",
+      "path": "midi/sfx_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:bc67ec6f3da5548e388acc59f6354cc05b52461a0721dd8b0752aef71a3c5301",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_14"
+    },
+    {
+      "id": "sfx_midi_bass_15",
+      "type": "midi",
+      "name": "SFX Bass 15",
+      "path": "midi/sfx_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:b81451dbeec638a2bacac3fe88d98d4032b83e4a8287db072758591ab81b5935",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_15"
+    },
+    {
+      "id": "sfx_midi_bass_16",
+      "type": "midi",
+      "name": "SFX Bass 16",
+      "path": "midi/sfx_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:44188047e37878d311f513ba7b9f893563b7b7d3193547dae30489fee178ff29",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_16"
+    },
+    {
+      "id": "sfx_midi_bass_17",
+      "type": "midi",
+      "name": "SFX Bass 17",
+      "path": "midi/sfx_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:c64f22e818f15a76cf0c705b0ea33cc8480feead7647f8a171d1073d7391583c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_17"
+    },
+    {
+      "id": "sfx_midi_bass_18",
+      "type": "midi",
+      "name": "SFX Bass 18",
+      "path": "midi/sfx_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:f2dbac482ac84bbd1f98f10d9eff1d72786d958eee85004f050955cbeee680fa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_18"
+    },
+    {
+      "id": "sfx_midi_bass_19",
+      "type": "midi",
+      "name": "SFX Bass 19",
+      "path": "midi/sfx_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:71cd4effa9fb0b64b897cbd3bc027b466425184bef0f518d2702b67ce364ce69",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_19"
+    },
+    {
+      "id": "sfx_midi_bass_20",
+      "type": "midi",
+      "name": "SFX Bass 20",
+      "path": "midi/sfx_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "sfx",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 120,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:bf7410e718490322b7f6e2ed64b1953ccc2d1dec3fad9ba528e61e8d3f7d2631",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_midi_bass_20"
+    },
+    {
+      "id": "sfx_template_01",
+      "type": "template",
+      "name": "SFX Template 01",
+      "path": "templates/sfx_template_01.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 8,
+      "key": "C",
+      "checksum": "sha256:30a99b732f234890c5178e85195247a3297d5aca69539383283db5c0d70eca37",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_01"
+    },
+    {
+      "id": "sfx_template_02",
+      "type": "template",
+      "name": "SFX Template 02",
+      "path": "templates/sfx_template_02.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:6fba8b825ac972343948563bcf9e8aa4703be812d27f2769f108ffc85c8b818a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_02"
+    },
+    {
+      "id": "sfx_template_03",
+      "type": "template",
+      "name": "SFX Template 03",
+      "path": "templates/sfx_template_03.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:e356d8d18ec352dbe16b0989226c495912ebb3b79aac63bc6fe7aa92f7ee3ef3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_03"
+    },
+    {
+      "id": "sfx_template_04",
+      "type": "template",
+      "name": "SFX Template 04",
+      "path": "templates/sfx_template_04.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:af56e8d154c52188d061c45c6f239c2d73ad68d9d5f8d6c0b424c5b246e2d566",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_04"
+    },
+    {
+      "id": "sfx_template_05",
+      "type": "template",
+      "name": "SFX Template 05",
+      "path": "templates/sfx_template_05.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 32,
+      "key": "C",
+      "checksum": "sha256:de7890ea3643aef7e930048da4c2ab41b634bc6be8bed6f13b5931fdc8916910",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_05"
+    },
+    {
+      "id": "sfx_template_06",
+      "type": "template",
+      "name": "SFX Template 06",
+      "path": "templates/sfx_template_06.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:030f8432424c9abd32c442cac2b0b4f3554135f3ca10b83376e58f11a306525e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_06"
+    },
+    {
+      "id": "sfx_template_07",
+      "type": "template",
+      "name": "SFX Template 07",
+      "path": "templates/sfx_template_07.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 8,
+      "key": "C",
+      "checksum": "sha256:2f3135633abd97c80931684380cb3fba56b8457016d049d882902036fe2c8b09",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_07"
+    },
+    {
+      "id": "sfx_template_08",
+      "type": "template",
+      "name": "SFX Template 08",
+      "path": "templates/sfx_template_08.json",
+      "category": "cinematic",
+      "tags": [
+        "sfx",
+        "template",
+        "cinematic"
+      ],
+      "bpm": 120,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:5418843d2d54641cf52a22e4f2a74d6384a99ce4e7d123cf422e73f4e9a926cb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://sfx-transitions/sfx_template_08"
+    }
+  ]
+}

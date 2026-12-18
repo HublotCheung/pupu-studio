@@ -1,0 +1,18 @@
+{
+  "id": "preset_cinematic_drums_02",
+  "name": "Cinematic Drum Kit 02",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "cinematic",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "cinematic-essentials:drumkit_cinematic_01",
+    "tune": 0,
+    "decay": 1.01,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

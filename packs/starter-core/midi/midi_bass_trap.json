@@ -1,0 +1,34 @@
+{
+  "id": "midi_bass_trap",
+  "name": "Trap 808 Line (Fm)",
+  "bars": 2,
+  "bpm": 140,
+  "key": "Fm",
+  "notes": [
+    {
+      "pitch": 29,
+      "startBeat": 0,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 36,
+      "startBeat": 2.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 29,
+      "startBeat": 4,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 36,
+      "startBeat": 6.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

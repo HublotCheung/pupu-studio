@@ -1,0 +1,22 @@
+{
+  "id": "preset_house_sampler_pad",
+  "name": "House Sampled Pad",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "house",
+    "sampler",
+    "sampler",
+    "pad"
+  ],
+  "params": {
+    "instrumentId": "house-essentials:inst_house_pad",
+    "sampleAssetId": "house-essentials:house_pad_c4_loud",
+    "rootNote": 60,
+    "attack": 0.05,
+    "release": 0.6,
+    "cutoff": 8000,
+    "volume": 0.85
+  },
+  "watermark": "Hublot_Cheung"
+}

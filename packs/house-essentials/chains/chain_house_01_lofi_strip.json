@@ -1,0 +1,54 @@
+{
+  "id": "chain_house_01_lofi_strip",
+  "name": "House Lo-fi Channel Strip",
+  "category": "channel-strip",
+  "tags": [
+    "house",
+    "lofi",
+    "warm"
+  ],
+  "chain": [
+    {
+      "device": "fx.filter",
+      "params": {
+        "type": "lowpass",
+        "cutoff": 4200,
+        "resonance": 0.4
+      }
+    },
+    {
+      "device": "fx.saturation",
+      "params": {
+        "distortion": 0.32,
+        "wet": 0.55
+      }
+    },
+    {
+      "device": "fx.compressor",
+      "params": {
+        "threshold": -18,
+        "ratio": 3,
+        "attack": 0.01,
+        "release": 0.16
+      }
+    },
+    {
+      "device": "fx.chorus",
+      "params": {
+        "frequency": 0.6,
+        "delayTime": 4,
+        "depth": 0.32,
+        "wet": 0.22
+      }
+    },
+    {
+      "device": "fx.delay",
+      "params": {
+        "delayTime": 0.32,
+        "feedback": 0.22,
+        "wet": 0.14
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arp_pluck",
+  "name": "Arp Pluck",
+  "device": "synth.subtractive",
+  "category": "pluck",
+  "tags": [
+    "arp",
+    "short"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "triangle",
+    "cutoff": 2900,
+    "envAmount": 2500,
+    "attack": 0.002,
+    "decay": 0.13,
+    "sustain": 0.08,
+    "release": 0.2,
+    "resonance": 1.8
+  },
+  "watermark": "Hublot_Cheung"
+}

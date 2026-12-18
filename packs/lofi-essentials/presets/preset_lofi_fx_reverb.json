@@ -1,0 +1,17 @@
+{
+  "id": "preset_lofi_fx_reverb",
+  "name": "Lo-fi Plate Reverb",
+  "device": "fx.reverb",
+  "category": "fx",
+  "tags": [
+    "lofi",
+    "fx",
+    "reverb"
+  ],
+  "params": {
+    "roomSize": 0.75,
+    "dampening": 3800,
+    "wet": 0.26
+  },
+  "watermark": "Hublot_Cheung"
+}

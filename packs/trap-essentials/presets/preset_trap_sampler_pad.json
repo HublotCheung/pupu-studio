@@ -1,0 +1,22 @@
+{
+  "id": "preset_trap_sampler_pad",
+  "name": "Trap Sampled Pad",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "trap",
+    "sampler",
+    "sampler",
+    "pad"
+  ],
+  "params": {
+    "instrumentId": "trap-essentials:inst_trap_pad",
+    "sampleAssetId": "trap-essentials:trap_pad_c4_loud",
+    "rootNote": 60,
+    "attack": 0.05,
+    "release": 0.6,
+    "cutoff": 8000,
+    "volume": 0.85
+  },
+  "watermark": "Hublot_Cheung"
+}

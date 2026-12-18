@@ -1,0 +1,10 @@
+{
+  "id": "synthwave_template_02",
+  "name": "Synthwave Template 02",
+  "style": "synthwave",
+  "bars": 16,
+  "seed": 1101,
+  "bpm": 110,
+  "key": "D",
+  "watermark": "Hublot_Cheung"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "trap_midi_bass_13",
+  "name": "Trap Bass 13",
+  "bars": 2,
+  "bpm": 140,
+  "key": "Fm",
+  "notes": [
+    {
+      "pitch": 41,
+      "startBeat": 0,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 48,
+      "startBeat": 2.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 49,
+      "startBeat": 4.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 49,
+      "startBeat": 5.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 49,
+      "startBeat": 6.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 49,
+      "startBeat": 7.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

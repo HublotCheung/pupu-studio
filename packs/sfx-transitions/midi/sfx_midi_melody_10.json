@@ -1,0 +1,88 @@
+{
+  "id": "sfx_midi_melody_10",
+  "name": "SFX Melody 10",
+  "bars": 2,
+  "bpm": 120,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 84,
+      "startBeat": 0,
+      "durationBeats": 0.65,
+      "velocity": 0.71
+    },
+    {
+      "pitch": 80,
+      "startBeat": 0.75,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 79,
+      "startBeat": 2,
+      "durationBeats": 0.65,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 75,
+      "startBeat": 2.75,
+      "durationBeats": 0.65,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.25,
+      "durationBeats": 0.35,
+      "velocity": 0.71
+    },
+    {
+      "pitch": 77,
+      "startBeat": 3.75,
+      "durationBeats": 0.65,
+      "velocity": 0.76
+    },
+    {
+      "pitch": 80,
+      "startBeat": 4,
+      "durationBeats": 0.35,
+      "velocity": 0.63
+    },
+    {
+      "pitch": 80,
+      "startBeat": 4.75,
+      "durationBeats": 0.35,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 77,
+      "startBeat": 5.5,
+      "durationBeats": 0.65,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 80,
+      "startBeat": 6,
+      "durationBeats": 0.65,
+      "velocity": 0.8
+    },
+    {
+      "pitch": 80,
+      "startBeat": 6.75,
+      "durationBeats": 0.65,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 80,
+      "startBeat": 7.25,
+      "durationBeats": 0.35,
+      "velocity": 0.77
+    },
+    {
+      "pitch": 77,
+      "startBeat": 7.75,
+      "durationBeats": 0.35,
+      "velocity": 0.83
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

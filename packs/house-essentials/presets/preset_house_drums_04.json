@@ -1,0 +1,18 @@
+{
+  "id": "preset_house_drums_04",
+  "name": "House Drum Kit 04",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "house",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "house-essentials:drumkit_house_01",
+    "tune": 2,
+    "decay": 1.17,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

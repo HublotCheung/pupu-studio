@@ -1,0 +1,27 @@
+{
+  "id": "preset_trap_keys_01",
+  "name": "Trap Keys 01",
+  "device": "synth.subtractive",
+  "category": "keys",
+  "tags": [
+    "trap",
+    "keys",
+    "keys"
+  ],
+  "params": {
+    "osc1": "triangle",
+    "osc2": "saw",
+    "detune": 6,
+    "cutoff": 1980,
+    "resonance": 0.9,
+    "attack": 0.016,
+    "decay": 0.53,
+    "sustain": 0.45,
+    "release": 0.7799999999999999,
+    "envAmount": 930,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

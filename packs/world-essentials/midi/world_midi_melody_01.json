@@ -1,0 +1,82 @@
+{
+  "id": "world_midi_melody_01",
+  "name": "World Melody 01",
+  "bars": 2,
+  "bpm": 100,
+  "key": "G",
+  "notes": [
+    {
+      "pitch": 79,
+      "startBeat": 0,
+      "durationBeats": 0.65,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 84,
+      "startBeat": 1,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 83,
+      "startBeat": 1.75,
+      "durationBeats": 0.35,
+      "velocity": 0.67
+    },
+    {
+      "pitch": 83,
+      "startBeat": 3,
+      "durationBeats": 0.35,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3.5,
+      "durationBeats": 0.65,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4,
+      "durationBeats": 0.35,
+      "velocity": 0.66
+    },
+    {
+      "pitch": 83,
+      "startBeat": 4.5,
+      "durationBeats": 0.65,
+      "velocity": 0.71
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5.75,
+      "durationBeats": 0.65,
+      "velocity": 0.79
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6.5,
+      "durationBeats": 0.35,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 84,
+      "startBeat": 7,
+      "durationBeats": 0.65,
+      "velocity": 0.64
+    },
+    {
+      "pitch": 84,
+      "startBeat": 7.5,
+      "durationBeats": 0.65,
+      "velocity": 0.79
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

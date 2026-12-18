@@ -1,0 +1,76 @@
+{
+  "id": "sfx_midi_bass_03",
+  "name": "SFX Bass 03",
+  "bars": 2,
+  "bpm": 120,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 41,
+      "startBeat": 0,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 41,
+      "startBeat": 0.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 41,
+      "startBeat": 1,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 41,
+      "startBeat": 1.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 41,
+      "startBeat": 2,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 41,
+      "startBeat": 2.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 41,
+      "startBeat": 3,
+      "durationBeats": 0.42,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 48,
+      "startBeat": 3.5,
+      "durationBeats": 0.42,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 43,
+      "startBeat": 4,
+      "durationBeats": 1.4,
+      "velocity": 0.86
+    },
+    {
+      "pitch": 43,
+      "startBeat": 5.75,
+      "durationBeats": 0.65,
+      "velocity": 0.74
+    },
+    {
+      "pitch": 50,
+      "startBeat": 6.75,
+      "durationBeats": 0.9,
+      "velocity": 0.78
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

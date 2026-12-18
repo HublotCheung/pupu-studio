@@ -1,0 +1,17 @@
+{
+  "id": "preset_sfx_fx_filter",
+  "name": "SFX Warm Filter",
+  "device": "fx.filter",
+  "category": "fx",
+  "tags": [
+    "sfx",
+    "fx",
+    "filter"
+  ],
+  "params": {
+    "type": "lowpass",
+    "cutoff": 3200,
+    "resonance": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

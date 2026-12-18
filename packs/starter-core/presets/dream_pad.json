@@ -1,0 +1,22 @@
+{
+  "id": "dream_pad",
+  "name": "Dream Pad",
+  "device": "synth.subtractive",
+  "category": "pad",
+  "tags": [
+    "pad",
+    "ambient"
+  ],
+  "params": {
+    "osc1": "sine",
+    "osc2": "triangle",
+    "cutoff": 1300,
+    "envAmount": 350,
+    "attack": 1.1,
+    "decay": 1.6,
+    "sustain": 0.9,
+    "release": 2.8,
+    "resonance": 0.6
+  },
+  "watermark": "Hublot_Cheung"
+}

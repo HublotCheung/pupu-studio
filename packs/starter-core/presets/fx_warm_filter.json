@@ -1,0 +1,16 @@
+{
+  "id": "fx_warm_filter",
+  "name": "Warm Lowpass",
+  "device": "fx.filter",
+  "category": "fx",
+  "tags": [
+    "filter",
+    "warm"
+  ],
+  "params": {
+    "type": "lowpass",
+    "cutoff": 3200,
+    "resonance": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

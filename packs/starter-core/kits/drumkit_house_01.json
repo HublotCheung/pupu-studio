@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_house_01",
+  "name": "House Kit 01",
+  "pads": {
+    "kick": "kick_punch_01",
+    "snare": "snare_tight_01",
+    "clap": "clap_tight_01",
+    "hat": "hat_closed_02",
+    "openhat": "hat_open_02",
+    "perc": "perc_shaker_01",
+    "tom": "tom_high_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

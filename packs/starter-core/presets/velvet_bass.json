@@ -1,0 +1,22 @@
+{
+  "id": "velvet_bass",
+  "name": "Velvet Bass",
+  "device": "synth.subtractive",
+  "category": "bass",
+  "tags": [
+    "lofi",
+    "warm"
+  ],
+  "params": {
+    "osc1": "triangle",
+    "osc2": "sine",
+    "cutoff": 760,
+    "envAmount": 480,
+    "attack": 0.012,
+    "decay": 0.32,
+    "sustain": 0.62,
+    "release": 0.36,
+    "resonance": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

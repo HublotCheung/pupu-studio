@@ -1,0 +1,27 @@
+{
+  "id": "preset_sfx_bass_01",
+  "name": "SFX Bass 01",
+  "device": "synth.subtractive",
+  "category": "bass",
+  "tags": [
+    "sfx",
+    "bass",
+    "bass"
+  ],
+  "params": {
+    "osc1": "triangle",
+    "osc2": "sine",
+    "detune": 6,
+    "cutoff": 980,
+    "resonance": 1.05,
+    "attack": 0.01,
+    "decay": 0.27999999999999997,
+    "sustain": 0.55,
+    "release": 0.35,
+    "envAmount": 920,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

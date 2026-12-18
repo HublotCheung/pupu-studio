@@ -1,0 +1,22 @@
+{
+  "id": "preset_world_sampler_keys",
+  "name": "World Sampled Keys",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "world",
+    "sampler",
+    "sampler",
+    "keys"
+  ],
+  "params": {
+    "instrumentId": "world-essentials:inst_world_keys",
+    "sampleAssetId": "world-essentials:world_keys_c4",
+    "rootNote": 60,
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

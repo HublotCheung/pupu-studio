@@ -1,0 +1,27 @@
+{
+  "id": "preset_sfx_pluck_03",
+  "name": "SFX Pluck 03",
+  "device": "synth.subtractive",
+  "category": "pluck",
+  "tags": [
+    "sfx",
+    "pluck",
+    "pluck"
+  ],
+  "params": {
+    "osc1": "sine",
+    "osc2": "triangle",
+    "detune": 6,
+    "cutoff": 3050,
+    "resonance": 1.6,
+    "attack": 0.003,
+    "decay": 0.2,
+    "sustain": 0.1,
+    "release": 0.33999999999999997,
+    "envAmount": 2200,
+    "lfoRate": 2,
+    "lfoDepth": 0,
+    "glide": 0
+  },
+  "watermark": "Hublot_Cheung"
+}

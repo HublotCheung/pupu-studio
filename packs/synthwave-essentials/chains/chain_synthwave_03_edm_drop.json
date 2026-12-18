@@ -1,0 +1,43 @@
+{
+  "id": "chain_synthwave_03_edm_drop",
+  "name": "Synthwave EDM Drop Chain",
+  "category": "channel-strip",
+  "tags": [
+    "synthwave",
+    "edm",
+    "drop"
+  ],
+  "chain": [
+    {
+      "device": "fx.eq3",
+      "params": {
+        "low": 2,
+        "mid": -1,
+        "high": 2
+      }
+    },
+    {
+      "device": "fx.compressor",
+      "params": {
+        "threshold": -16,
+        "ratio": 4.5,
+        "attack": 0.004,
+        "release": 0.12
+      }
+    },
+    {
+      "device": "fx.saturation",
+      "params": {
+        "distortion": 0.4,
+        "wet": 0.45
+      }
+    },
+    {
+      "device": "fx.limiter",
+      "params": {
+        "threshold": -1
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

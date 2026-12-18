@@ -1,0 +1,38 @@
+{
+  "id": "chain_lofi_08_synthwave_pad",
+  "name": "Lo-fi Synthwave Pad Chain",
+  "category": "channel-strip",
+  "tags": [
+    "lofi",
+    "synthwave",
+    "pad"
+  ],
+  "chain": [
+    {
+      "device": "fx.chorus",
+      "params": {
+        "frequency": 0.8,
+        "delayTime": 6,
+        "depth": 0.55,
+        "wet": 0.45
+      }
+    },
+    {
+      "device": "fx.delay",
+      "params": {
+        "delayTime": 0.41,
+        "feedback": 0.32,
+        "wet": 0.2
+      }
+    },
+    {
+      "device": "fx.reverb",
+      "params": {
+        "roomSize": 0.85,
+        "dampening": 4800,
+        "wet": 0.3
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

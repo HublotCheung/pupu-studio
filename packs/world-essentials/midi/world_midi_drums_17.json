@@ -1,0 +1,256 @@
+{
+  "id": "world_midi_drums_17",
+  "name": "World Drums 17",
+  "bars": 2,
+  "bpm": 100,
+  "key": "G",
+  "notes": [
+    {
+      "pitch": "kick",
+      "startBeat": 0,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 1.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 2,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 1,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 3,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 0,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 0.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 1,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 1.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 2,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 2.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 3.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 0.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 0.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 1.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 1.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 2.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 2.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 3.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 3.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "tom",
+      "startBeat": 2.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 4,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 5.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "kick",
+      "startBeat": 6,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 5,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "snare",
+      "startBeat": 7,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 4,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 4.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 5,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 5.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 6,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 7,
+      "durationBeats": 0.25,
+      "velocity": 0.9
+    },
+    {
+      "pitch": "hat",
+      "startBeat": 7.5,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 4.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 4.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 5.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 5.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 6.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 6.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 7.2596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    },
+    {
+      "pitch": "perc",
+      "startBeat": 7.7596,
+      "durationBeats": 0.25,
+      "velocity": 0.72
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

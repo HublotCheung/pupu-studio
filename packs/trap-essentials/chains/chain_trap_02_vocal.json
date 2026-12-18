@@ -1,0 +1,38 @@
+{
+  "id": "chain_trap_02_vocal",
+  "name": "Trap Vocal Chain",
+  "category": "channel-strip",
+  "tags": [
+    "trap",
+    "vocal",
+    "clean"
+  ],
+  "chain": [
+    {
+      "device": "fx.eq3",
+      "params": {
+        "low": -3,
+        "mid": 1.5,
+        "high": 3
+      }
+    },
+    {
+      "device": "fx.compressor",
+      "params": {
+        "threshold": -20,
+        "ratio": 4,
+        "attack": 0.006,
+        "release": 0.14
+      }
+    },
+    {
+      "device": "fx.reverb",
+      "params": {
+        "roomSize": 0.55,
+        "dampening": 5000,
+        "wet": 0.18
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

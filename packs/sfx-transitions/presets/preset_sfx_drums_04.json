@@ -1,0 +1,18 @@
+{
+  "id": "preset_sfx_drums_04",
+  "name": "SFX Drum Kit 04",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "sfx",
+    "drums",
+    "drums"
+  ],
+  "params": {
+    "kit": "sfx-transitions:drumkit_sfx_01",
+    "tune": 2,
+    "decay": 1.17,
+    "volume": 0.92
+  },
+  "watermark": "Hublot_Cheung"
+}

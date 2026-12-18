@@ -1,0 +1,22 @@
+{
+  "id": "preset_lofi_sampler_keys",
+  "name": "Lo-fi Sampled Keys",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "lofi",
+    "sampler",
+    "sampler",
+    "keys"
+  ],
+  "params": {
+    "instrumentId": "lofi-essentials:inst_lofi_keys",
+    "sampleAssetId": "lofi-essentials:lofi_keys_c4",
+    "rootNote": 60,
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

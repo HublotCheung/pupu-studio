@@ -1,0 +1,17 @@
+{
+  "id": "preset_trap_fx_filter",
+  "name": "Trap Warm Filter",
+  "device": "fx.filter",
+  "category": "fx",
+  "tags": [
+    "trap",
+    "fx",
+    "filter"
+  ],
+  "params": {
+    "type": "lowpass",
+    "cutoff": 3200,
+    "resonance": 0.8
+  },
+  "watermark": "Hublot_Cheung"
+}

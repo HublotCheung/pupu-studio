@@ -1,0 +1,22 @@
+{
+  "id": "preset_lofi_sampler_bass",
+  "name": "Lo-fi Sampled Bass",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "lofi",
+    "sampler",
+    "sampler",
+    "bass"
+  ],
+  "params": {
+    "instrumentId": "lofi-essentials:inst_lofi_bass",
+    "sampleAssetId": "lofi-essentials:lofi_bass_c3",
+    "rootNote": 48,
+    "attack": 0.005,
+    "release": 0.3,
+    "cutoff": 3600,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

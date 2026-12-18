@@ -1,0 +1,3063 @@
+{
+  "schemaVersion": 1,
+  "id": "lofi-essentials",
+  "name": "Lo-fi Essentials",
+  "version": "1.0.0",
+  "description": "Dusty lo-fi one-shots, swung loops, SFX, multi-sample keys/pad instruments, 30 presets, 12 FX chains, 76 MIDI patterns and 8 templates.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://lofi-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "lofi",
+    "chill",
+    "warm",
+    "loops",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "cover": "cover.svg",
+  "preview": "loops/lofi_loop_drums_01.wav",
+  "sizeBytes": 5793316,
+  "watermark": "Hublot_Cheung",
+  "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
+  "items": [
+    {
+      "id": "lofi_kick_01",
+      "type": "one-shot",
+      "name": "Lo-fi Kick",
+      "path": "samples/lofi_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "lofi",
+        "kick",
+        "kick"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -12.03,
+      "checksum": "sha256:952ba3aed9fc5e5e1dfa49f42f5507573f15842b8d3ab04f4bf8c01601ae3ea7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_kick_01"
+    },
+    {
+      "id": "lofi_snare_01",
+      "type": "one-shot",
+      "name": "Lo-fi Snare",
+      "path": "samples/lofi_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "lofi",
+        "snare",
+        "snare"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.78,
+      "peakDb": -1,
+      "loudnessLufs": -17.19,
+      "checksum": "sha256:64e553537f8afad164c2ea403a97f49f37d98f7aea90ced80b7edb2a564969da",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_snare_01"
+    },
+    {
+      "id": "lofi_clap_01",
+      "type": "one-shot",
+      "name": "Lo-fi Clap",
+      "path": "samples/lofi_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "lofi",
+        "clap",
+        "clap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.75,
+      "peakDb": -1,
+      "loudnessLufs": -19.88,
+      "checksum": "sha256:68171364cd8f7fa29e582dc7760e8473916dd14931af84dfe94ffca654042180",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_clap_01"
+    },
+    {
+      "id": "lofi_hat_01",
+      "type": "one-shot",
+      "name": "Lo-fi Closed Hat",
+      "path": "samples/lofi_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "lofi",
+        "hat",
+        "hat"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -12.17,
+      "checksum": "sha256:6eaa19a60a18268e6fd644aad39a712fc214ebc244681a4b04f45f5f26694c83",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_hat_01"
+    },
+    {
+      "id": "lofi_openhat_01",
+      "type": "one-shot",
+      "name": "Lo-fi Open Hat",
+      "path": "samples/lofi_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "lofi",
+        "openhat",
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -2,
+      "loudnessLufs": -11.11,
+      "checksum": "sha256:3ef3bc3b0977a2366768c784734fdd1919f2be9167014668e3ef6b4dc031ba20",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_openhat_01"
+    },
+    {
+      "id": "lofi_perc_01",
+      "type": "one-shot",
+      "name": "Lo-fi Perc",
+      "path": "samples/lofi_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "lofi",
+        "perc",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.45,
+      "checksum": "sha256:04fae14fb3fcb69601a40cb774941d8a63bbb2049e47a95ddf71dc067a2f8906",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_perc_01"
+    },
+    {
+      "id": "lofi_tom_01",
+      "type": "one-shot",
+      "name": "Lo-fi Tom",
+      "path": "samples/lofi_tom_01.wav",
+      "category": "tom",
+      "tags": [
+        "lofi",
+        "tom",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.03,
+      "checksum": "sha256:e37e959d58696c5507b3affff655052be6d81d754ca4a3383093ca8b8da5c42e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_tom_01"
+    },
+    {
+      "id": "lofi_bass_01",
+      "type": "one-shot",
+      "name": "Lo-fi Bass Hit",
+      "path": "samples/lofi_bass_01.wav",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.33,
+      "peakDb": -1,
+      "loudnessLufs": -14.3,
+      "checksum": "sha256:8b87b4f0f439b3228d8b3117e360914912063a67cc17073aa577ebf5ada41d93",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_bass_01"
+    },
+    {
+      "id": "lofi_loop_drums_01",
+      "type": "loop",
+      "name": "Lo-fi Drums Loop 01",
+      "path": "loops/lofi_loop_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.455,
+      "peakDb": -1,
+      "loudnessLufs": -15.7,
+      "bpm": 88,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:08b6937bc6fe7bb2ac8a5ceca11f9c3e838bef15130685756f2d71020175f249",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_loop_drums_01"
+    },
+    {
+      "id": "lofi_loop_drums_02",
+      "type": "loop",
+      "name": "Lo-fi Drums Loop 02",
+      "path": "loops/lofi_loop_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drum-loop",
+        "drums",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.455,
+      "peakDb": -1,
+      "loudnessLufs": -15.51,
+      "bpm": 88,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:e153c559ec27e9e23b6ca24bbc31f7870c5be197f8477bdc6d60eb3bf32007ab",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_loop_drums_02"
+    },
+    {
+      "id": "lofi_loop_chords_01",
+      "type": "loop",
+      "name": "Lo-fi Chords Loop",
+      "path": "loops/lofi_loop_chords_01.wav",
+      "category": "chord-loop",
+      "tags": [
+        "lofi",
+        "chord-loop",
+        "chords",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 5.455,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.9,
+      "bpm": 88,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:edb0d3264e27a99dd5bb35a57b364124313dc181e1286bf4f9833f5935fdd785",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_loop_chords_01"
+    },
+    {
+      "id": "lofi_loop_bass_01",
+      "type": "loop",
+      "name": "Lo-fi Bass Loop",
+      "path": "loops/lofi_loop_bass_01.wav",
+      "category": "bass-loop",
+      "tags": [
+        "lofi",
+        "bass-loop",
+        "bass",
+        "loop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.455,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.43,
+      "bpm": 88,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:da192c13d43d3fa796e348e10a1ee620c159a9d782f1087c03871131d64175f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_loop_bass_01"
+    },
+    {
+      "id": "lofi_sfx_riser_01",
+      "type": "sfx",
+      "name": "Lo-fi Riser",
+      "path": "sfx/lofi_sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "lofi",
+        "riser",
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1,
+      "loudnessLufs": -17.09,
+      "checksum": "sha256:da89d84713298b1395a96c99e1d2f75c26f9d168e8d5910dc5bf03c0311a170f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_sfx_riser_01"
+    },
+    {
+      "id": "lofi_sfx_impact_01",
+      "type": "sfx",
+      "name": "Lo-fi Impact",
+      "path": "sfx/lofi_sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "lofi",
+        "impact",
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.3,
+      "peakDb": -1,
+      "loudnessLufs": -10.7,
+      "checksum": "sha256:2857e5d4994a7eba7e1a55d277a72fc4f52057040bf07b9fc4d56e7f610a058d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_sfx_impact_01"
+    },
+    {
+      "id": "lofi_sfx_downlifter_01",
+      "type": "sfx",
+      "name": "Lo-fi Downlifter",
+      "path": "sfx/lofi_sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "lofi",
+        "downlifter",
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.07,
+      "checksum": "sha256:4e1d7a2e21ad60f55a1de47a894978c6f3af2a2acc484bfc4b23b360b218639e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_sfx_downlifter_01"
+    },
+    {
+      "id": "lofi_sfx_whoosh_01",
+      "type": "sfx",
+      "name": "Lo-fi Whoosh",
+      "path": "sfx/lofi_sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "lofi",
+        "whoosh",
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.85,
+      "peakDb": -2,
+      "loudnessLufs": -17.51,
+      "checksum": "sha256:711c1e0c1d52bf05c4e668e599605fa2854e746d3565db662cfa125d9eecc425",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_sfx_whoosh_01"
+    },
+    {
+      "id": "lofi_ir_room_01",
+      "type": "ir",
+      "name": "Lo-fi Room IR",
+      "path": "ir/lofi_ir_room_01.wav",
+      "category": "reverb",
+      "tags": [
+        "lofi",
+        "ir",
+        "reverb",
+        "room"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -21.69,
+      "checksum": "sha256:74252baed3ce5aae90a82f6531ec4fc7db73e76377302b4fad4f014798fa0f2f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_ir_room_01"
+    },
+    {
+      "id": "lofi_ir_hall_01",
+      "type": "ir",
+      "name": "Lo-fi Hall IR",
+      "path": "ir/lofi_ir_hall_01.wav",
+      "category": "reverb",
+      "tags": [
+        "lofi",
+        "ir",
+        "reverb",
+        "hall"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.19,
+      "peakDb": -1,
+      "loudnessLufs": -23.19,
+      "checksum": "sha256:f0ab55d50fb1c1bffee5f2a7ec659c9d793a12a0aca0577c89346d3d4d4997e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_ir_hall_01"
+    },
+    {
+      "id": "lofi_keys_c3",
+      "type": "one-shot",
+      "name": "Lo-fi Keys C3",
+      "path": "samples/lofi_keys_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:d4948357ac07082bbf44290bc2a81db397a0c12abd5abcb4d5d37d3a11f4e9b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_keys_c3"
+    },
+    {
+      "id": "lofi_keys_c4",
+      "type": "one-shot",
+      "name": "Lo-fi Keys C4",
+      "path": "samples/lofi_keys_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:fcbc3dddb4d36fe2667babe01f62653528a04b74a0746d6869f0782058abaaa4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_keys_c4"
+    },
+    {
+      "id": "lofi_keys_c5",
+      "type": "one-shot",
+      "name": "Lo-fi Keys C5",
+      "path": "samples/lofi_keys_c5.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:4f4807233e2d1276de236a1c8bfbb2b0183216b1d7e1be8508902704c0a4753a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_keys_c5"
+    },
+    {
+      "id": "lofi_pad_c3_soft",
+      "type": "one-shot",
+      "name": "Lo-fi Pad C3 Soft",
+      "path": "samples/lofi_pad_c3_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.22,
+      "checksum": "sha256:76db99a7625354ea3a522309f2af373d9be03419ee689919bd45aa01d8186863",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_pad_c3_soft"
+    },
+    {
+      "id": "lofi_pad_c3_loud",
+      "type": "one-shot",
+      "name": "Lo-fi Pad C3 Loud",
+      "path": "samples/lofi_pad_c3_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.48,
+      "checksum": "sha256:9f52ef2cd39384ba01f58dc52fc87a88a2fdaab015bc920d29c7bb4987c74185",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_pad_c3_loud"
+    },
+    {
+      "id": "lofi_pad_c4_soft",
+      "type": "one-shot",
+      "name": "Lo-fi Pad C4 Soft",
+      "path": "samples/lofi_pad_c4_soft.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -10.55,
+      "checksum": "sha256:dbd361dad2b32c45327f08c05441212eb4f4bdcf3491fdb63b6464ee6161a284",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_pad_c4_soft"
+    },
+    {
+      "id": "lofi_pad_c4_loud",
+      "type": "one-shot",
+      "name": "Lo-fi Pad C4 Loud",
+      "path": "samples/lofi_pad_c4_loud.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.6,
+      "peakDb": -2,
+      "loudnessLufs": -11.03,
+      "checksum": "sha256:8c8451e0deb06ab8a8563429aea65267c9009466066e7cf16ce43a6a9230b533",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_pad_c4_loud"
+    },
+    {
+      "id": "lofi_bass_c2",
+      "type": "one-shot",
+      "name": "Lo-fi Bass C2",
+      "path": "samples/lofi_bass_c2.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.54,
+      "checksum": "sha256:2bc453df71f4124a05979d686cc4b1c6624cb2b2e98088c76d5cc88ba6bd6603",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_bass_c2"
+    },
+    {
+      "id": "lofi_bass_c3",
+      "type": "one-shot",
+      "name": "Lo-fi Bass C3",
+      "path": "samples/lofi_bass_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.39,
+      "checksum": "sha256:232779e3d09d52830e3188c99acbd7890bd3ac944e59d74e5b4042fb3382a686",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_bass_c3"
+    },
+    {
+      "id": "lofi_bass_c4",
+      "type": "one-shot",
+      "name": "Lo-fi Bass C4",
+      "path": "samples/lofi_bass_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "lofi",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.51,
+      "checksum": "sha256:31300d26b2f3e429549094164564a0dd1ac0c3357c2a68d3af19727cd1864076",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_bass_c4"
+    },
+    {
+      "id": "drumkit_lofi_01",
+      "type": "drum-kit",
+      "name": "Lo-fi Kit 01",
+      "path": "kits/drumkit_lofi_01.json",
+      "category": "kit",
+      "tags": [
+        "lofi",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:04945d9d9d00748f34e5f8b3966b83e6bfd142cf3658ed319b877ff029dc2f54",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/drumkit_lofi_01"
+    },
+    {
+      "id": "drumkit_lofi_02",
+      "type": "drum-kit",
+      "name": "Lo-fi Kit 02",
+      "path": "kits/drumkit_lofi_02.json",
+      "category": "kit",
+      "tags": [
+        "lofi",
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:c960e188a4be4bc8c33b09376fb91fe1b2f6e7928207686ff9d1f40b61f9b30c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/drumkit_lofi_02"
+    },
+    {
+      "id": "inst_lofi_keys",
+      "type": "instrument",
+      "name": "Lo-fi Electric Keys (3 zones)",
+      "path": "instruments/inst_lofi_keys.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "keys",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:72327b30211724e7cc6c7474ff6f726703c74765c317f3dbf5cccb18ecba0355",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/inst_lofi_keys"
+    },
+    {
+      "id": "inst_lofi_pad",
+      "type": "instrument",
+      "name": "Lo-fi Pad (zones + velocity layers)",
+      "path": "instruments/inst_lofi_pad.json",
+      "category": "pad",
+      "tags": [
+        "lofi",
+        "pad",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:b8e4a38607e5c8578611b62f35422e7aeaf1068625fbfe18950668829c7c9ca1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/inst_lofi_pad"
+    },
+    {
+      "id": "inst_lofi_bass",
+      "type": "instrument",
+      "name": "Lo-fi Bass (3 zones)",
+      "path": "instruments/inst_lofi_bass.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:45c057e541e9f6656094326584512e9545a3ef2a2411f411fceb98b6066d7502",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/inst_lofi_bass"
+    },
+    {
+      "id": "preset_lofi_bass_01",
+      "type": "preset",
+      "name": "Lo-fi Bass 01",
+      "path": "presets/preset_lofi_bass_01.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:293f34bd378b84ccd77a6f449d8c10f907deb93d2e4636a2a3ba738e24b3c6e7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_bass_01"
+    },
+    {
+      "id": "preset_lofi_bass_02",
+      "type": "preset",
+      "name": "Lo-fi Bass 02",
+      "path": "presets/preset_lofi_bass_02.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3cde91472eb7cebfd53a355d7973985ecc9d1dae056e76172627018b4411f174",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_bass_02"
+    },
+    {
+      "id": "preset_lofi_bass_03",
+      "type": "preset",
+      "name": "Lo-fi Bass 03",
+      "path": "presets/preset_lofi_bass_03.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:cc1ffe5e96835881af5a8630b53bff59c8de8419664fc20092935616e6a35f36",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_bass_03"
+    },
+    {
+      "id": "preset_lofi_bass_04",
+      "type": "preset",
+      "name": "Lo-fi Bass 04",
+      "path": "presets/preset_lofi_bass_04.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:bdeb2f8dfec89d39dbadb1b0b61aa5cfa143bed24aa2d0d4f8ce6b7b46d75344",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_bass_04"
+    },
+    {
+      "id": "preset_lofi_keys_01",
+      "type": "preset",
+      "name": "Lo-fi Keys 01",
+      "path": "presets/preset_lofi_keys_01.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3d34ee95cdf718b2075014b0e1c0bd5a52fc16fd912c16b20526a48880ece029",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_keys_01"
+    },
+    {
+      "id": "preset_lofi_keys_02",
+      "type": "preset",
+      "name": "Lo-fi Keys 02",
+      "path": "presets/preset_lofi_keys_02.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ea36604c5fe07778a83b6b3ceab5beb43d36b368a88c3fc8966326600b36677a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_keys_02"
+    },
+    {
+      "id": "preset_lofi_keys_03",
+      "type": "preset",
+      "name": "Lo-fi Keys 03",
+      "path": "presets/preset_lofi_keys_03.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:d1f7e35a671ac9748ac1a9a6f774ee6f202ee9f5922008b207e8833f5c68db3d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_keys_03"
+    },
+    {
+      "id": "preset_lofi_keys_04",
+      "type": "preset",
+      "name": "Lo-fi Keys 04",
+      "path": "presets/preset_lofi_keys_04.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "keys",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:fd07456da6274b3d06687073df77ff54f636ef2e20873dc7ec5945cce6d5037b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_keys_04"
+    },
+    {
+      "id": "preset_lofi_fm_01",
+      "type": "preset",
+      "name": "Lo-fi FM 01",
+      "path": "presets/preset_lofi_fm_01.json",
+      "category": "lead",
+      "tags": [
+        "lofi",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:856fda72b09f267b33eb481577752ff8d04cd0d7a66d8c69b146695c64a97267",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fm_01"
+    },
+    {
+      "id": "preset_lofi_fm_02",
+      "type": "preset",
+      "name": "Lo-fi FM 02",
+      "path": "presets/preset_lofi_fm_02.json",
+      "category": "pad",
+      "tags": [
+        "lofi",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:860fc8c8e026182460444867f323ebefa02d88748d01bbf382c83efc461678ba",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fm_02"
+    },
+    {
+      "id": "preset_lofi_fm_03",
+      "type": "preset",
+      "name": "Lo-fi FM 03",
+      "path": "presets/preset_lofi_fm_03.json",
+      "category": "lead",
+      "tags": [
+        "lofi",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:fa4231e1a84a96749b00bd7dabf284f858bbda08d6d8469d9c56503822b89e77",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fm_03"
+    },
+    {
+      "id": "preset_lofi_fm_04",
+      "type": "preset",
+      "name": "Lo-fi FM 04",
+      "path": "presets/preset_lofi_fm_04.json",
+      "category": "pad",
+      "tags": [
+        "lofi",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:89758e835e79c51c90e7b27eb46a34b0ae1377a0aded681861d2e208aeeb2fff",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fm_04"
+    },
+    {
+      "id": "preset_lofi_fm_05",
+      "type": "preset",
+      "name": "Lo-fi FM 05",
+      "path": "presets/preset_lofi_fm_05.json",
+      "category": "lead",
+      "tags": [
+        "lofi",
+        "lead",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:39cfda6aecaf7e4ff2578c53e383b2652931324ade939d234e590cee79e86129",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fm_05"
+    },
+    {
+      "id": "preset_lofi_fm_06",
+      "type": "preset",
+      "name": "Lo-fi FM 06",
+      "path": "presets/preset_lofi_fm_06.json",
+      "category": "pad",
+      "tags": [
+        "lofi",
+        "pad",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:10eb2b20f54699c9ce0f2855a01896c4d3e560fe3a3480a18f6f01ffd779e5e7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fm_06"
+    },
+    {
+      "id": "preset_lofi_pad_01",
+      "type": "preset",
+      "name": "Lo-fi Pad 01",
+      "path": "presets/preset_lofi_pad_01.json",
+      "category": "pad",
+      "tags": [
+        "lofi",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:495fef3db07c6ca80bbd3d209ebb7a27e4c3849e2b90e8df3eb8a3e2f33ffa2d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_pad_01"
+    },
+    {
+      "id": "preset_lofi_lead_01",
+      "type": "preset",
+      "name": "Lo-fi Lead 01",
+      "path": "presets/preset_lofi_lead_01.json",
+      "category": "lead",
+      "tags": [
+        "lofi",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3d40e862b01d2f9a09eeeb1b3a268e102b076adfa345608ec958647d574f5eee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_lead_01"
+    },
+    {
+      "id": "preset_lofi_pad_02",
+      "type": "preset",
+      "name": "Lo-fi Pad 02",
+      "path": "presets/preset_lofi_pad_02.json",
+      "category": "pad",
+      "tags": [
+        "lofi",
+        "pad",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:01dfe0a2e3d159d065ee92fedbf963deb360477110f3f6101ec0f1c9202802e9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_pad_02"
+    },
+    {
+      "id": "preset_lofi_lead_02",
+      "type": "preset",
+      "name": "Lo-fi Lead 02",
+      "path": "presets/preset_lofi_lead_02.json",
+      "category": "lead",
+      "tags": [
+        "lofi",
+        "lead",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:6e1bd169dc6dea7eb6e621a5f7857dec39b341e36e66edf7dc507be317d16d54",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_lead_02"
+    },
+    {
+      "id": "preset_lofi_pluck_01",
+      "type": "preset",
+      "name": "Lo-fi Pluck 01",
+      "path": "presets/preset_lofi_pluck_01.json",
+      "category": "pluck",
+      "tags": [
+        "lofi",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:7749ab688cd238b5e1ee1750a28acd40ce10fad363eac6c909ebfa08cf2a79c4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_pluck_01"
+    },
+    {
+      "id": "preset_lofi_pluck_02",
+      "type": "preset",
+      "name": "Lo-fi Pluck 02",
+      "path": "presets/preset_lofi_pluck_02.json",
+      "category": "pluck",
+      "tags": [
+        "lofi",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:87a772ec900054a3139d83e4294462e02ef32e82affe2bd96ccbb1223d36820c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_pluck_02"
+    },
+    {
+      "id": "preset_lofi_pluck_03",
+      "type": "preset",
+      "name": "Lo-fi Pluck 03",
+      "path": "presets/preset_lofi_pluck_03.json",
+      "category": "pluck",
+      "tags": [
+        "lofi",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:06c2c2dd10d98aa2b74d3d95c84438d85367b999c541d107a99b37a79f460b36",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_pluck_03"
+    },
+    {
+      "id": "preset_lofi_pluck_04",
+      "type": "preset",
+      "name": "Lo-fi Pluck 04",
+      "path": "presets/preset_lofi_pluck_04.json",
+      "category": "pluck",
+      "tags": [
+        "lofi",
+        "pluck",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:28c885b552553e2f9e93bf8455be07801c21e361e1021df7fab4987a7b11d28a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_pluck_04"
+    },
+    {
+      "id": "preset_lofi_drums_01",
+      "type": "preset",
+      "name": "Lo-fi Drum Kit 01",
+      "path": "presets/preset_lofi_drums_01.json",
+      "category": "drums",
+      "tags": [
+        "lofi",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:b11d9225a16f8f72c856fc35a39e324d37f703d05cb2cecd49fc09011384e6ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_drums_01"
+    },
+    {
+      "id": "preset_lofi_drums_02",
+      "type": "preset",
+      "name": "Lo-fi Drum Kit 02",
+      "path": "presets/preset_lofi_drums_02.json",
+      "category": "drums",
+      "tags": [
+        "lofi",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:f56eebe45d2f87e088d18e048f283460ef75f424fcc93f984ea7c6e908257628",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_drums_02"
+    },
+    {
+      "id": "preset_lofi_drums_03",
+      "type": "preset",
+      "name": "Lo-fi Drum Kit 03",
+      "path": "presets/preset_lofi_drums_03.json",
+      "category": "drums",
+      "tags": [
+        "lofi",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:4bef3e1ccdd9663e7899728f06e281ce27b39890931f026c33905ecc9dd65354",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_drums_03"
+    },
+    {
+      "id": "preset_lofi_drums_04",
+      "type": "preset",
+      "name": "Lo-fi Drum Kit 04",
+      "path": "presets/preset_lofi_drums_04.json",
+      "category": "drums",
+      "tags": [
+        "lofi",
+        "drums",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:5104b07b01564ce87948ea2c79b835d92d1a90094dae1fc29dd43c2435029ead",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_drums_04"
+    },
+    {
+      "id": "preset_lofi_sampler_keys",
+      "type": "preset",
+      "name": "Lo-fi Sampled Keys",
+      "path": "presets/preset_lofi_sampler_keys.json",
+      "category": "sampler",
+      "tags": [
+        "lofi",
+        "sampler",
+        "sampler",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:1d49395f718d4440d42ad4ffef8f9ffb79b60d443c179e0749023eb08e1dc4ca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_sampler_keys"
+    },
+    {
+      "id": "preset_lofi_sampler_pad",
+      "type": "preset",
+      "name": "Lo-fi Sampled Pad",
+      "path": "presets/preset_lofi_sampler_pad.json",
+      "category": "sampler",
+      "tags": [
+        "lofi",
+        "sampler",
+        "sampler",
+        "pad"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:17b8be72b09a969c7c081f3af81a8bff77eeb0d85842a6257170580487ef3a8a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_sampler_pad"
+    },
+    {
+      "id": "preset_lofi_sampler_bass",
+      "type": "preset",
+      "name": "Lo-fi Sampled Bass",
+      "path": "presets/preset_lofi_sampler_bass.json",
+      "category": "sampler",
+      "tags": [
+        "lofi",
+        "sampler",
+        "sampler",
+        "bass"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:52e8de1c3d13d64b67a73e9eba4896243d695cfff4bde851bd56700d58b7e4f5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_sampler_bass"
+    },
+    {
+      "id": "preset_lofi_fx_filter",
+      "type": "preset",
+      "name": "Lo-fi Warm Filter",
+      "path": "presets/preset_lofi_fx_filter.json",
+      "category": "fx",
+      "tags": [
+        "lofi",
+        "fx",
+        "filter"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:1794a522f03179298a31e6e4ec48d6d892bb7e35e0812f690f94c6e56a97049d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fx_filter"
+    },
+    {
+      "id": "preset_lofi_fx_reverb",
+      "type": "preset",
+      "name": "Lo-fi Plate Reverb",
+      "path": "presets/preset_lofi_fx_reverb.json",
+      "category": "fx",
+      "tags": [
+        "lofi",
+        "fx",
+        "reverb"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:1b908f55a30c1f46dc2b6a9af47e66f297c0209eb4cb08da3646a63cd9d07258",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_lofi_fx_reverb"
+    },
+    {
+      "id": "chain_lofi_01_lofi_strip",
+      "type": "fx-chain",
+      "name": "Lo-fi Lo-fi Channel Strip",
+      "path": "chains/chain_lofi_01_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:c2286f5e598f8a78072b0807eaee7eaa35478d73bd7c8bf2bf948cb04d451350",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_01_lofi_strip"
+    },
+    {
+      "id": "chain_lofi_02_vocal",
+      "type": "fx-chain",
+      "name": "Lo-fi Vocal Chain",
+      "path": "chains/chain_lofi_02_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:967de24a55faf78a276003c9826c37ff5cd99ce04630ea46d73b03f3e1c44352",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_02_vocal"
+    },
+    {
+      "id": "chain_lofi_03_edm_drop",
+      "type": "fx-chain",
+      "name": "Lo-fi EDM Drop Chain",
+      "path": "chains/chain_lofi_03_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:59155a4553484c6694fb58636d8edb6d66b7c19969b3100a19431a2ae1ac0751",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_03_edm_drop"
+    },
+    {
+      "id": "chain_lofi_04_master_warm",
+      "type": "fx-chain",
+      "name": "Lo-fi Warm Master Chain",
+      "path": "chains/chain_lofi_04_master_warm.json",
+      "category": "master",
+      "tags": [
+        "lofi",
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:7ff4b428eebbf0f4c7e20e5eebbc924f47077f881977b7f0cd8b124896346e7c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_04_master_warm"
+    },
+    {
+      "id": "chain_lofi_05_master_streaming",
+      "type": "fx-chain",
+      "name": "Lo-fi Streaming Master Chain",
+      "path": "chains/chain_lofi_05_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "lofi",
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:30b6be7f3ce5250d5a75c876fb7ee054cfac797763d93a89466e0c098f3cb79f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_05_master_streaming"
+    },
+    {
+      "id": "chain_lofi_06_house_bus",
+      "type": "fx-chain",
+      "name": "Lo-fi House Bus Glue",
+      "path": "chains/chain_lofi_06_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "lofi",
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:1546acb7b7b4f47517df397ee1faf9385ea889e6831bbef1e603dbd2c7ae7262",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_06_house_bus"
+    },
+    {
+      "id": "chain_lofi_07_808",
+      "type": "fx-chain",
+      "name": "Lo-fi 808 Bass Chain",
+      "path": "chains/chain_lofi_07_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:2292a36b1c7f78b1a0669eb2682bc3fabbb8adc76b9b46214e75e2b20dd93833",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_07_808"
+    },
+    {
+      "id": "chain_lofi_08_synthwave_pad",
+      "type": "fx-chain",
+      "name": "Lo-fi Synthwave Pad Chain",
+      "path": "chains/chain_lofi_08_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:ddf74105e1bc2954bde3fcc3af36456af366d05711aa6bce2f9c7fc4aa8cdf00",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_08_synthwave_pad"
+    },
+    {
+      "id": "chain_lofi_09_drum_punch",
+      "type": "fx-chain",
+      "name": "Lo-fi Drum Punch Chain",
+      "path": "chains/chain_lofi_09_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:de3efa2d397b7aab077be7c0dbc1b5d71bbdc6328684a61aba2933e5019b374a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_09_drum_punch"
+    },
+    {
+      "id": "chain_lofi_10_ambient_space",
+      "type": "fx-chain",
+      "name": "Lo-fi Ambient Space",
+      "path": "chains/chain_lofi_10_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:e37ba42dd525c95155f1407c8db0c53c9b3ba0349140427d835d53475360d154",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_10_ambient_space"
+    },
+    {
+      "id": "chain_lofi_11_tape_wobble",
+      "type": "fx-chain",
+      "name": "Lo-fi Tape Wobble",
+      "path": "chains/chain_lofi_11_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:a944c961ba773cf952593293fdb79f07c72f5f1aef2842dd75b129192cc53db9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_11_tape_wobble"
+    },
+    {
+      "id": "chain_lofi_12_radio",
+      "type": "fx-chain",
+      "name": "Lo-fi Radio Lo-fi",
+      "path": "chains/chain_lofi_12_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:27d7145decc88bf883927d5ed67796fea55e7a11bfe3552b3fd01bdca9532c6d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_lofi_12_radio"
+    },
+    {
+      "id": "lofi_midi_chords_01",
+      "type": "midi",
+      "name": "Lo-fi Chords 01",
+      "path": "midi/lofi_midi_chords_01.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:5bc8596c105fbeefe833d2ae011058fb588d1b010685506ddd564e014cb4d519",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_01"
+    },
+    {
+      "id": "lofi_midi_chords_02",
+      "type": "midi",
+      "name": "Lo-fi Chords 02",
+      "path": "midi/lofi_midi_chords_02.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:c97659e99bfe2153029feb8031daca79642da1ea2d7adcc79b3e8829e48a4aec",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_02"
+    },
+    {
+      "id": "lofi_midi_chords_03",
+      "type": "midi",
+      "name": "Lo-fi Chords 03",
+      "path": "midi/lofi_midi_chords_03.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:e2602d534e11f80a73ac1a64ebd5622878081306223055e21b93acc9a274166a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_03"
+    },
+    {
+      "id": "lofi_midi_chords_04",
+      "type": "midi",
+      "name": "Lo-fi Chords 04",
+      "path": "midi/lofi_midi_chords_04.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:6450424600fb96f9dc4e200654b4adde1996005a2eec927d97fa738b5427d1dc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_04"
+    },
+    {
+      "id": "lofi_midi_chords_05",
+      "type": "midi",
+      "name": "Lo-fi Chords 05",
+      "path": "midi/lofi_midi_chords_05.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:cfce28b024baec78adeceeb6252ec330399a9e564a02231e2c812778280602a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_05"
+    },
+    {
+      "id": "lofi_midi_chords_06",
+      "type": "midi",
+      "name": "Lo-fi Chords 06",
+      "path": "midi/lofi_midi_chords_06.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:2052b180c6d26273e469e1d3c77300d78181536edbfb24157b592aaa95111366",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_06"
+    },
+    {
+      "id": "lofi_midi_chords_07",
+      "type": "midi",
+      "name": "Lo-fi Chords 07",
+      "path": "midi/lofi_midi_chords_07.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:3811c2d1b4179a8cebe918adffdf4cde520c82795d719fb9ffaacff6e2fa930f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_07"
+    },
+    {
+      "id": "lofi_midi_chords_08",
+      "type": "midi",
+      "name": "Lo-fi Chords 08",
+      "path": "midi/lofi_midi_chords_08.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:44f445965746b4b91218dbe5bba5d64f57cccc4d30afa6cd02c8356ac8f35cf2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_08"
+    },
+    {
+      "id": "lofi_midi_chords_09",
+      "type": "midi",
+      "name": "Lo-fi Chords 09",
+      "path": "midi/lofi_midi_chords_09.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:8db7485580eab344c0316c2e660c278b4c6a23c286ce98809e86977d77d1a87d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_09"
+    },
+    {
+      "id": "lofi_midi_chords_10",
+      "type": "midi",
+      "name": "Lo-fi Chords 10",
+      "path": "midi/lofi_midi_chords_10.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:755623bc00024f453644e5504d40e4e5b3956d9833453cd5b60213971b5e901b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_10"
+    },
+    {
+      "id": "lofi_midi_chords_11",
+      "type": "midi",
+      "name": "Lo-fi Chords 11",
+      "path": "midi/lofi_midi_chords_11.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:61406f79bb2052f3de6d9b1063744bf07e208ebb76cc01b9ef7b47867aa9f07a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_11"
+    },
+    {
+      "id": "lofi_midi_chords_12",
+      "type": "midi",
+      "name": "Lo-fi Chords 12",
+      "path": "midi/lofi_midi_chords_12.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:0379c118b2b6ed9eac9337c1a88172855314aa11df3046324e253af7e2a49286",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_12"
+    },
+    {
+      "id": "lofi_midi_chords_13",
+      "type": "midi",
+      "name": "Lo-fi Chords 13",
+      "path": "midi/lofi_midi_chords_13.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:6599e0a029945ca32f994c0cb2529fdd5cc90e76ffa62fdd5c442bc35ddd493f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_13"
+    },
+    {
+      "id": "lofi_midi_chords_14",
+      "type": "midi",
+      "name": "Lo-fi Chords 14",
+      "path": "midi/lofi_midi_chords_14.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:f755524c22b8b8e8a783fda0bde4bc4fb65998b58cb874349ee3af9fc38089a8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_14"
+    },
+    {
+      "id": "lofi_midi_chords_15",
+      "type": "midi",
+      "name": "Lo-fi Chords 15",
+      "path": "midi/lofi_midi_chords_15.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:6ce6889a88d5a961321913a46c5ac03a1a7bd6315ad9d7391a3167b5c4f4f877",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_15"
+    },
+    {
+      "id": "lofi_midi_chords_16",
+      "type": "midi",
+      "name": "Lo-fi Chords 16",
+      "path": "midi/lofi_midi_chords_16.json",
+      "category": "chords",
+      "tags": [
+        "lofi",
+        "midi",
+        "chords"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:63472e5893cac2889434b65787565693da6efcc25fafe13df19bc0ea55fd480d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_chords_16"
+    },
+    {
+      "id": "lofi_midi_drums_01",
+      "type": "midi",
+      "name": "Lo-fi Drums 01",
+      "path": "midi/lofi_midi_drums_01.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:937fe406eb632eb18f84eacc1baba448ccdeb0ad57fd8632e4704a164c6397a5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_01"
+    },
+    {
+      "id": "lofi_midi_drums_02",
+      "type": "midi",
+      "name": "Lo-fi Drums 02",
+      "path": "midi/lofi_midi_drums_02.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:77160d45de14d850371e2e703e3c4e350496eb89602ba472924547b21cdf8502",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_02"
+    },
+    {
+      "id": "lofi_midi_drums_03",
+      "type": "midi",
+      "name": "Lo-fi Drums 03",
+      "path": "midi/lofi_midi_drums_03.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6897770362fec572ef47471bf69805734775ac7d011a419f93e5d4e85d723aea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_03"
+    },
+    {
+      "id": "lofi_midi_drums_04",
+      "type": "midi",
+      "name": "Lo-fi Drums 04",
+      "path": "midi/lofi_midi_drums_04.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:104ea90360169c01a7de3940ad4ff0a3c69f225e77aa77f71861d004940554e2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_04"
+    },
+    {
+      "id": "lofi_midi_drums_05",
+      "type": "midi",
+      "name": "Lo-fi Drums 05",
+      "path": "midi/lofi_midi_drums_05.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a79dd707da3e4ce4d5e6a5d16c30ddb3b6de1b822fbdce5008c164f4b751f188",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_05"
+    },
+    {
+      "id": "lofi_midi_drums_06",
+      "type": "midi",
+      "name": "Lo-fi Drums 06",
+      "path": "midi/lofi_midi_drums_06.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:12e6934385eaf78a18439a8cd4413cebabcc8c79f76a36144d6939575a35331b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_06"
+    },
+    {
+      "id": "lofi_midi_drums_07",
+      "type": "midi",
+      "name": "Lo-fi Drums 07",
+      "path": "midi/lofi_midi_drums_07.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:b6f99d2e83bff9ffbf737e8a81ec37cfaec695a90757a2b55e62f9ba20d9a88d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_07"
+    },
+    {
+      "id": "lofi_midi_drums_08",
+      "type": "midi",
+      "name": "Lo-fi Drums 08",
+      "path": "midi/lofi_midi_drums_08.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:dae11be1cd1fcf38855406ce0bcac5e8a8b224d31015f2dec36db0b954517a38",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_08"
+    },
+    {
+      "id": "lofi_midi_drums_09",
+      "type": "midi",
+      "name": "Lo-fi Drums 09",
+      "path": "midi/lofi_midi_drums_09.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6986d0027f0b90654b0d3e684b71c981af02a942c32e3ae312837c1db05c2afc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_09"
+    },
+    {
+      "id": "lofi_midi_drums_10",
+      "type": "midi",
+      "name": "Lo-fi Drums 10",
+      "path": "midi/lofi_midi_drums_10.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6c255fb9d249471fd9e2b702c051a65789c4d7417fb675c7736af99f1707dfc5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_10"
+    },
+    {
+      "id": "lofi_midi_drums_11",
+      "type": "midi",
+      "name": "Lo-fi Drums 11",
+      "path": "midi/lofi_midi_drums_11.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:73d7267d82e1d728e127d9bc51e3172d75e5eb3dfeb20af9fb186eb083f4304a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_11"
+    },
+    {
+      "id": "lofi_midi_drums_12",
+      "type": "midi",
+      "name": "Lo-fi Drums 12",
+      "path": "midi/lofi_midi_drums_12.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:3a63cec044e12fc02eee86ed8ea6b0a84db985cb0a4b20219142c340265f45c7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_12"
+    },
+    {
+      "id": "lofi_midi_drums_13",
+      "type": "midi",
+      "name": "Lo-fi Drums 13",
+      "path": "midi/lofi_midi_drums_13.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:99856e8487a6c34e1bfeea7c4918785a1310d583bed7fa1a30657f89c203933b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_13"
+    },
+    {
+      "id": "lofi_midi_drums_14",
+      "type": "midi",
+      "name": "Lo-fi Drums 14",
+      "path": "midi/lofi_midi_drums_14.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ccb408126e5d70123310cd69ee6dbfa9a81091d9f41b3f41c1a345c79a09c0b6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_14"
+    },
+    {
+      "id": "lofi_midi_drums_15",
+      "type": "midi",
+      "name": "Lo-fi Drums 15",
+      "path": "midi/lofi_midi_drums_15.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ff3305aad8c1141e16054ac4723865d17f09a287a3e4d62be17a295803b9cca9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_15"
+    },
+    {
+      "id": "lofi_midi_drums_16",
+      "type": "midi",
+      "name": "Lo-fi Drums 16",
+      "path": "midi/lofi_midi_drums_16.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:66fec0816d5e79e25a0e3b74d5dabddaf1733950e737af9a30c510d6f77ea2fb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_16"
+    },
+    {
+      "id": "lofi_midi_drums_17",
+      "type": "midi",
+      "name": "Lo-fi Drums 17",
+      "path": "midi/lofi_midi_drums_17.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:da56eaf3a5f50a815e9a63e5e8401f941a904989ccf0617ff98f69100bc3824e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_17"
+    },
+    {
+      "id": "lofi_midi_drums_18",
+      "type": "midi",
+      "name": "Lo-fi Drums 18",
+      "path": "midi/lofi_midi_drums_18.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ede59676a6677367f292e9f775f1a7592f6ed93d216a3b0ba46772719d76aa4e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_18"
+    },
+    {
+      "id": "lofi_midi_drums_19",
+      "type": "midi",
+      "name": "Lo-fi Drums 19",
+      "path": "midi/lofi_midi_drums_19.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:52677757e6d948faf80e57d357a6570a3193ed8224dfd4ecf280c81c0c3d9b56",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_19"
+    },
+    {
+      "id": "lofi_midi_drums_20",
+      "type": "midi",
+      "name": "Lo-fi Drums 20",
+      "path": "midi/lofi_midi_drums_20.json",
+      "category": "drum-pattern",
+      "tags": [
+        "lofi",
+        "midi",
+        "drum-pattern"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:aea7b6edb0651eaaa02ae8f943ae0a3c11143bab113589d06edbc56c7246900e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_drums_20"
+    },
+    {
+      "id": "lofi_midi_melody_01",
+      "type": "midi",
+      "name": "Lo-fi Melody 01",
+      "path": "midi/lofi_midi_melody_01.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:0af64795c64480c7bf269f985d3fb60ada1d7bae18321e9c3eb503c88e5c2591",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_01"
+    },
+    {
+      "id": "lofi_midi_melody_02",
+      "type": "midi",
+      "name": "Lo-fi Melody 02",
+      "path": "midi/lofi_midi_melody_02.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:061d69235b168cd4ecb4dd947b2c39e448b2792610ae3ced220a3e0ef6836265",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_02"
+    },
+    {
+      "id": "lofi_midi_melody_03",
+      "type": "midi",
+      "name": "Lo-fi Melody 03",
+      "path": "midi/lofi_midi_melody_03.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:7bdcbea13c3697adeada9d3f5b0a5ea2c3f0294fd365b347bd9aedb44f99c3fa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_03"
+    },
+    {
+      "id": "lofi_midi_melody_04",
+      "type": "midi",
+      "name": "Lo-fi Melody 04",
+      "path": "midi/lofi_midi_melody_04.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:5957fc0befaa12b2b3f2d0dc5de0475659ac51215845a0f3ba151330d88b94ba",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_04"
+    },
+    {
+      "id": "lofi_midi_melody_05",
+      "type": "midi",
+      "name": "Lo-fi Melody 05",
+      "path": "midi/lofi_midi_melody_05.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6d23d7a70b834f934a5b83ae2c11584663c40a6783321fac4e24a77167387f80",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_05"
+    },
+    {
+      "id": "lofi_midi_melody_06",
+      "type": "midi",
+      "name": "Lo-fi Melody 06",
+      "path": "midi/lofi_midi_melody_06.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:11d2bd42794eab12db4042893e735589a85009857a8eb9e73ddf8ef7fa925714",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_06"
+    },
+    {
+      "id": "lofi_midi_melody_07",
+      "type": "midi",
+      "name": "Lo-fi Melody 07",
+      "path": "midi/lofi_midi_melody_07.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ff3a2b9d31108058d1a2133fccf86969ea23e92c6149568640faa1b79133f62b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_07"
+    },
+    {
+      "id": "lofi_midi_melody_08",
+      "type": "midi",
+      "name": "Lo-fi Melody 08",
+      "path": "midi/lofi_midi_melody_08.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:e0429bfb3eaaddedd90da3274e74fa4fdcd469c5b1c5dc2045e2704bb1e656e6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_08"
+    },
+    {
+      "id": "lofi_midi_melody_09",
+      "type": "midi",
+      "name": "Lo-fi Melody 09",
+      "path": "midi/lofi_midi_melody_09.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:76b73b6c261ee801b14f614b05e3dc91e012733788c95edbd3a107665ae3e16d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_09"
+    },
+    {
+      "id": "lofi_midi_melody_10",
+      "type": "midi",
+      "name": "Lo-fi Melody 10",
+      "path": "midi/lofi_midi_melody_10.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:06753e7850754b55d35249c0a447de6f80d06c0c3214431e6309b82cafd04146",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_10"
+    },
+    {
+      "id": "lofi_midi_melody_11",
+      "type": "midi",
+      "name": "Lo-fi Melody 11",
+      "path": "midi/lofi_midi_melody_11.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:54a76beb8772038692d046cc30f1d1c95ed9b3e5c5067896524bd32c23d799f9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_11"
+    },
+    {
+      "id": "lofi_midi_melody_12",
+      "type": "midi",
+      "name": "Lo-fi Melody 12",
+      "path": "midi/lofi_midi_melody_12.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:259e4b4eb662d7ada28040793e597914e2b49b4ab6d452b371c6e4ba9b773e0b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_12"
+    },
+    {
+      "id": "lofi_midi_melody_13",
+      "type": "midi",
+      "name": "Lo-fi Melody 13",
+      "path": "midi/lofi_midi_melody_13.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:52c671501731f1ae474e76675bea340a28ae6d2102c2fe91fc53a113d3bd76cb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_13"
+    },
+    {
+      "id": "lofi_midi_melody_14",
+      "type": "midi",
+      "name": "Lo-fi Melody 14",
+      "path": "midi/lofi_midi_melody_14.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:3969cf57d2f43a52c7bd534cf0447257192c6b8900ec91a194759901975fa2f0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_14"
+    },
+    {
+      "id": "lofi_midi_melody_15",
+      "type": "midi",
+      "name": "Lo-fi Melody 15",
+      "path": "midi/lofi_midi_melody_15.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a1bfd1e71219e21d648e22b24ca4eae373438ccfdd21f8e9989ce7ceebc7bd61",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_15"
+    },
+    {
+      "id": "lofi_midi_melody_16",
+      "type": "midi",
+      "name": "Lo-fi Melody 16",
+      "path": "midi/lofi_midi_melody_16.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:5d9d0a1a0f17777933eaea53b2feb0e0eaaa50f6c6931341aa793a56874ba7fc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_16"
+    },
+    {
+      "id": "lofi_midi_melody_17",
+      "type": "midi",
+      "name": "Lo-fi Melody 17",
+      "path": "midi/lofi_midi_melody_17.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:438a2415366b0feb1556d4f2674c55cc2b81caf4ec829356137fa1a0c1869d41",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_17"
+    },
+    {
+      "id": "lofi_midi_melody_18",
+      "type": "midi",
+      "name": "Lo-fi Melody 18",
+      "path": "midi/lofi_midi_melody_18.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:5a8db95d1f8ef90e2144a069fe0b7ffc20fb2c196b6d15f9ed377a7ea4b5dfff",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_18"
+    },
+    {
+      "id": "lofi_midi_melody_19",
+      "type": "midi",
+      "name": "Lo-fi Melody 19",
+      "path": "midi/lofi_midi_melody_19.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:027a58c4078edecd92bb0ab13c1ca1c483f01a53451fc4cc8caa5ba4c55e0933",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_19"
+    },
+    {
+      "id": "lofi_midi_melody_20",
+      "type": "midi",
+      "name": "Lo-fi Melody 20",
+      "path": "midi/lofi_midi_melody_20.json",
+      "category": "melody",
+      "tags": [
+        "lofi",
+        "midi",
+        "melody"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:f32694fc0a07664da0218e5a87cb16f017f3fcfae83df3b71fc11f6709ffc6ec",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_melody_20"
+    },
+    {
+      "id": "lofi_midi_bass_01",
+      "type": "midi",
+      "name": "Lo-fi Bass 01",
+      "path": "midi/lofi_midi_bass_01.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a13d9ad1dc82b14a4419ae430bbb0e65e3ce75ac81ea010c01ca3133f7d14662",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_01"
+    },
+    {
+      "id": "lofi_midi_bass_02",
+      "type": "midi",
+      "name": "Lo-fi Bass 02",
+      "path": "midi/lofi_midi_bass_02.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:0f0f814e2f98a20afaa3c71538213c0591a187de611b4b9e127833ff9a087619",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_02"
+    },
+    {
+      "id": "lofi_midi_bass_03",
+      "type": "midi",
+      "name": "Lo-fi Bass 03",
+      "path": "midi/lofi_midi_bass_03.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:0e31aebbe27d2b2c536581419af33e1b4178caea04435f61b7152481034f9f9a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_03"
+    },
+    {
+      "id": "lofi_midi_bass_04",
+      "type": "midi",
+      "name": "Lo-fi Bass 04",
+      "path": "midi/lofi_midi_bass_04.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:d20094893a87e574302304e3ac311dace11c1fc315008a9afeb7e0115232e04f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_04"
+    },
+    {
+      "id": "lofi_midi_bass_05",
+      "type": "midi",
+      "name": "Lo-fi Bass 05",
+      "path": "midi/lofi_midi_bass_05.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:dd43ce3c61abcd14596ab4a0204bce9c6f835779f3cd840950153c952b781379",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_05"
+    },
+    {
+      "id": "lofi_midi_bass_06",
+      "type": "midi",
+      "name": "Lo-fi Bass 06",
+      "path": "midi/lofi_midi_bass_06.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:42142edd50565e7af23ce4bef2c132bf8ac600b5e5faa71edb227c452b30e52e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_06"
+    },
+    {
+      "id": "lofi_midi_bass_07",
+      "type": "midi",
+      "name": "Lo-fi Bass 07",
+      "path": "midi/lofi_midi_bass_07.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:e4fa9194afe7ec121c2ee3858a2617b7bfaaf763796e2de09fcee612da239d2e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_07"
+    },
+    {
+      "id": "lofi_midi_bass_08",
+      "type": "midi",
+      "name": "Lo-fi Bass 08",
+      "path": "midi/lofi_midi_bass_08.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:83aa5efbe36ad8587cbc56b57860eb9f771c1c5095d4fe1b3130ae070f66e707",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_08"
+    },
+    {
+      "id": "lofi_midi_bass_09",
+      "type": "midi",
+      "name": "Lo-fi Bass 09",
+      "path": "midi/lofi_midi_bass_09.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:e7c4cf3b560f4cd4b28b9124be24317e5420544237962ad2955083b554e38e85",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_09"
+    },
+    {
+      "id": "lofi_midi_bass_10",
+      "type": "midi",
+      "name": "Lo-fi Bass 10",
+      "path": "midi/lofi_midi_bass_10.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:58e93d12050e487b06bf2e375b964c1e71eaaa053086e0e5239a27c3e3ab5551",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_10"
+    },
+    {
+      "id": "lofi_midi_bass_11",
+      "type": "midi",
+      "name": "Lo-fi Bass 11",
+      "path": "midi/lofi_midi_bass_11.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ab6328eb848ed3ac23a9567dcface0af2fc2d5469bf3e6b4bb840666a993b5a3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_11"
+    },
+    {
+      "id": "lofi_midi_bass_12",
+      "type": "midi",
+      "name": "Lo-fi Bass 12",
+      "path": "midi/lofi_midi_bass_12.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:77b9820ec8ce81565e148ff6e7959a1ee65720c2da36623aaaeced9662c32e42",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_12"
+    },
+    {
+      "id": "lofi_midi_bass_13",
+      "type": "midi",
+      "name": "Lo-fi Bass 13",
+      "path": "midi/lofi_midi_bass_13.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:38a752708cdb28c2601326931904d7b22e923dee3e043802a2faf99fe56e2129",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_13"
+    },
+    {
+      "id": "lofi_midi_bass_14",
+      "type": "midi",
+      "name": "Lo-fi Bass 14",
+      "path": "midi/lofi_midi_bass_14.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:4df8e917e3c66312614dc2b58de2e9ab9e96e838e287212469bed249d42c016b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_14"
+    },
+    {
+      "id": "lofi_midi_bass_15",
+      "type": "midi",
+      "name": "Lo-fi Bass 15",
+      "path": "midi/lofi_midi_bass_15.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:2ff93d559c4ac3a7bc588d7c0f8b63956528275f70fa168a46c0b19d5d590a92",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_15"
+    },
+    {
+      "id": "lofi_midi_bass_16",
+      "type": "midi",
+      "name": "Lo-fi Bass 16",
+      "path": "midi/lofi_midi_bass_16.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:d5c42aa8d55c5baf558eea13204a55222afd6ed952e4b4e97431d6115a2cce22",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_16"
+    },
+    {
+      "id": "lofi_midi_bass_17",
+      "type": "midi",
+      "name": "Lo-fi Bass 17",
+      "path": "midi/lofi_midi_bass_17.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:8c94be484ec87f5ea24cb1d7a1f6611eab713ba5e2427b2c88aa565ccc19b4d1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_17"
+    },
+    {
+      "id": "lofi_midi_bass_18",
+      "type": "midi",
+      "name": "Lo-fi Bass 18",
+      "path": "midi/lofi_midi_bass_18.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:2a22de7994f2fa6eb80e1bb00fbe29b15edb88d57d2973a35fd1c1ea21044744",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_18"
+    },
+    {
+      "id": "lofi_midi_bass_19",
+      "type": "midi",
+      "name": "Lo-fi Bass 19",
+      "path": "midi/lofi_midi_bass_19.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:d2a0813410c47f3aa6de840ed80b6baf7320bb490a8da8cf88d1eb9d8f0c464d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_19"
+    },
+    {
+      "id": "lofi_midi_bass_20",
+      "type": "midi",
+      "name": "Lo-fi Bass 20",
+      "path": "midi/lofi_midi_bass_20.json",
+      "category": "bassline",
+      "tags": [
+        "lofi",
+        "midi",
+        "bassline"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:ba86bdd80fc624842457d2e8a4e90f0bddf6926fbd605ba735cc1d320849042f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_midi_bass_20"
+    },
+    {
+      "id": "lofi_template_01",
+      "type": "template",
+      "name": "Lo-fi Template 01",
+      "path": "templates/lofi_template_01.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 8,
+      "key": "C",
+      "checksum": "sha256:46cbc65d5724bcba9c26088f95812f00e493ea0d59f36fac8aa9b469bfc37637",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_01"
+    },
+    {
+      "id": "lofi_template_02",
+      "type": "template",
+      "name": "Lo-fi Template 02",
+      "path": "templates/lofi_template_02.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:1d8bbd21d6dc60cc627d9e3f950375e0f56a926efe3bd768698bbb99bc22f8f7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_02"
+    },
+    {
+      "id": "lofi_template_03",
+      "type": "template",
+      "name": "Lo-fi Template 03",
+      "path": "templates/lofi_template_03.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:3f8ad0334248ff1dc9d6ab7e0b6da9bccdfb715a5dac5ba50aa03fbb29a6177e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_03"
+    },
+    {
+      "id": "lofi_template_04",
+      "type": "template",
+      "name": "Lo-fi Template 04",
+      "path": "templates/lofi_template_04.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:8519a94f53ca05c2056b6aaa2e62938ce50da00ad0271e396ba2386358a927aa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_04"
+    },
+    {
+      "id": "lofi_template_05",
+      "type": "template",
+      "name": "Lo-fi Template 05",
+      "path": "templates/lofi_template_05.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 32,
+      "key": "C",
+      "checksum": "sha256:788d255fbebadb9396e68aaf425dfbc179f1933b79140e0a8b1e225f1b3408c8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_05"
+    },
+    {
+      "id": "lofi_template_06",
+      "type": "template",
+      "name": "Lo-fi Template 06",
+      "path": "templates/lofi_template_06.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:164087fd58e4983728085ed44808aea52d97ba495c3d1e328b099f5b9f1650c2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_06"
+    },
+    {
+      "id": "lofi_template_07",
+      "type": "template",
+      "name": "Lo-fi Template 07",
+      "path": "templates/lofi_template_07.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 8,
+      "key": "C",
+      "checksum": "sha256:b424f2a63ca26c94de7eb20f7ac8d04d4c8fccbf7cac7aa0399501ba2d8f5264",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_07"
+    },
+    {
+      "id": "lofi_template_08",
+      "type": "template",
+      "name": "Lo-fi Template 08",
+      "path": "templates/lofi_template_08.json",
+      "category": "lofi",
+      "tags": [
+        "lofi",
+        "template",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 16,
+      "key": "C",
+      "checksum": "sha256:82ad025566baa260e98e4eee6adf4d0c66e3fee388c087552137115390301c61",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/lofi_template_08"
+    }
+  ]
+}

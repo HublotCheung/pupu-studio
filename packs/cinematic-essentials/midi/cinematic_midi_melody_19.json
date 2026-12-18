@@ -1,0 +1,82 @@
+{
+  "id": "cinematic_midi_melody_19",
+  "name": "Cinematic Melody 19",
+  "bars": 2,
+  "bpm": 80,
+  "key": "Dm",
+  "notes": [
+    {
+      "pitch": 84,
+      "startBeat": 0,
+      "durationBeats": 0.65,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 82,
+      "startBeat": 1,
+      "durationBeats": 0.65,
+      "velocity": 0.69
+    },
+    {
+      "pitch": 82,
+      "startBeat": 1.75,
+      "durationBeats": 0.65,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 82,
+      "startBeat": 2.5,
+      "durationBeats": 0.35,
+      "velocity": 0.81
+    },
+    {
+      "pitch": 84,
+      "startBeat": 3,
+      "durationBeats": 0.35,
+      "velocity": 0.8
+    },
+    {
+      "pitch": 82,
+      "startBeat": 3.5,
+      "durationBeats": 0.35,
+      "velocity": 0.72
+    },
+    {
+      "pitch": 81,
+      "startBeat": 4,
+      "durationBeats": 0.65,
+      "velocity": 0.77
+    },
+    {
+      "pitch": 84,
+      "startBeat": 4.5,
+      "durationBeats": 0.65,
+      "velocity": 0.82
+    },
+    {
+      "pitch": 84,
+      "startBeat": 5.75,
+      "durationBeats": 0.65,
+      "velocity": 0.67
+    },
+    {
+      "pitch": 84,
+      "startBeat": 6.5,
+      "durationBeats": 0.35,
+      "velocity": 0.75
+    },
+    {
+      "pitch": 84,
+      "startBeat": 7,
+      "durationBeats": 0.65,
+      "velocity": 0.77
+    },
+    {
+      "pitch": 84,
+      "startBeat": 7.5,
+      "durationBeats": 0.35,
+      "velocity": 0.73
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

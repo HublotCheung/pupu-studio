@@ -1,0 +1,46 @@
+{
+  "id": "house_midi_bass_05",
+  "name": "House Bass 05",
+  "bars": 2,
+  "bpm": 124,
+  "key": "Am",
+  "notes": [
+    {
+      "pitch": 45,
+      "startBeat": 0,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 52,
+      "startBeat": 2.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 53,
+      "startBeat": 4.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 5.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 6.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 53,
+      "startBeat": 7.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

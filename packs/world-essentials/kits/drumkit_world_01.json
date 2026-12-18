@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_world_01",
+  "name": "World Kit 01",
+  "pads": {
+    "kick": "world_kick_01",
+    "snare": "world_snare_01",
+    "clap": "world_clap_01",
+    "hat": "world_hat_01",
+    "openhat": "world_openhat_01",
+    "perc": "world_perc_01",
+    "tom": "world_tom_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

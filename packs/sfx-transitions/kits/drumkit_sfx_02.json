@@ -1,0 +1,14 @@
+{
+  "id": "drumkit_sfx_02",
+  "name": "SFX Kit 02",
+  "pads": {
+    "kick": "sfx_kick_01",
+    "snare": "sfx_snare_01",
+    "clap": "sfx_clap_01",
+    "hat": "sfx_hat_01",
+    "openhat": "sfx_openhat_01",
+    "perc": "sfx_perc_01",
+    "tom": "sfx_tom_01"
+  },
+  "watermark": "Hublot_Cheung"
+}

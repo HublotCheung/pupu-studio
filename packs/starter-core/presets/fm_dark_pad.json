@@ -1,0 +1,21 @@
+{
+  "id": "fm_dark_pad",
+  "name": "FM Dark Pad",
+  "device": "synth.fm",
+  "category": "pad",
+  "tags": [
+    "fm",
+    "dark"
+  ],
+  "params": {
+    "harmonicity": 1.5,
+    "modulationIndex": 2.2,
+    "oscType": "sine",
+    "attack": 0.75,
+    "decay": 1.4,
+    "sustain": 0.8,
+    "release": 2.2,
+    "volume": 0.78
+  },
+  "watermark": "Hublot_Cheung"
+}

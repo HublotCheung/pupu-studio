@@ -1,0 +1,22 @@
+{
+  "id": "preset_sfx_sampler_keys",
+  "name": "SFX Sampled Keys",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "sfx",
+    "sampler",
+    "sampler",
+    "keys"
+  ],
+  "params": {
+    "instrumentId": "sfx-transitions:inst_sfx_keys",
+    "sampleAssetId": "sfx-transitions:sfx_keys_c4",
+    "rootNote": 60,
+    "attack": 0.01,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

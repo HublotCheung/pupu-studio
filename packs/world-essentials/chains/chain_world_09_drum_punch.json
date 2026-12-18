@@ -1,0 +1,37 @@
+{
+  "id": "chain_world_09_drum_punch",
+  "name": "World Drum Punch Chain",
+  "category": "channel-strip",
+  "tags": [
+    "world",
+    "drums",
+    "punchy"
+  ],
+  "chain": [
+    {
+      "device": "fx.eq3",
+      "params": {
+        "low": 2,
+        "mid": -1,
+        "high": 2.5
+      }
+    },
+    {
+      "device": "fx.saturation",
+      "params": {
+        "distortion": 0.25,
+        "wet": 0.4
+      }
+    },
+    {
+      "device": "fx.compressor",
+      "params": {
+        "threshold": -16,
+        "ratio": 3.5,
+        "attack": 0.003,
+        "release": 0.1
+      }
+    }
+  ],
+  "watermark": "Hublot_Cheung"
+}

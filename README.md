@@ -148,7 +148,7 @@ pupu-studio/
 npm test
 ```
 
-7 test files / 41 test cases cover music theory and scale correction, project mutations/undo/diff, buses/sends/automation, deterministic generators, preset validity, pack manifest lint & watermark checks for all 8 packs, registry/search, user pack zip parsing, Mock Agent end-to-end flows, trilingual dictionary parity, MIDI export/import, WSOLA stretch, MP3 encoding and WAV encoding.
+6 test files / 41 test cases cover music theory and scale correction, project mutations/undo/diff, buses/sends/automation, deterministic generators, preset validity, pack manifest lint & watermark checks for all 8 packs, registry/search, user pack zip parsing, Mock Agent end-to-end flows, trilingual dictionary parity, MIDI export/import, WSOLA stretch, MP3 encoding and WAV encoding.
 
 ## License
 

@@ -31,5 +31,9 @@ Third-party dependencies (installed via npm, not vendored)
 - fflate — MIT
 - @breezystack/lamejs — LGPL-3.0 (used as a dynamically imported MP3 encoder; see its LICENSE)
 - vite / vitest / typescript — MIT / Apache-2.0
+- @wllama/wllama and llama.cpp — MIT; see public/licenses/browser-inference.txt.
+- Optional Qwen2.5-0.5B-Instruct-GGUF (Qwen team) — Apache-2.0. Unmodified
+  Q4_0 weights are fetched directly from the original model repository on first
+  use of browser inference: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF
 
 Use of third-party dependencies is subject to their respective licenses.

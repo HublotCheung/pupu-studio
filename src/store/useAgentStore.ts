@@ -38,7 +38,8 @@ export interface AgentState {
   newThread:()=>void;selectThread:(id:string)=>void;renameThread:(id:string,title:string)=>void;deleteThread:(id:string)=>void;
   messages: AgentChatMessage[];
   busy: boolean;
-  send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string } | { offlineExample: true }) => Promise<void>;
+  phase?:'download'|'load'|'infer';percent?:number;
+  send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string;webMode?:'quick'|'browser' } | { offlineExample: true }) => Promise<void>;
   remove:(id:string,branch?:boolean)=>void;
   apply: (messageId: string) => void;
   discard: (messageId: string) => void;
@@ -66,7 +67,8 @@ export const useAgentStore = create<AgentState>((set, get) => ({
 
   async send(request) {
     const { locale, providerConfig: personal, preferences, setModal, showToast } = useAppStore.getState();
-    const providerConfig = sessionProvider(personal);
+    const selected=sessionProvider(personal);
+    const providerConfig='webMode' in request&&request.webMode&&selected===personal?{provider:request.webMode,model:request.webMode==='quick'?'Quick composer':'Qwen2.5-0.5B',baseUrl:'',apiKey:''}:selected;
     const demo = 'offlineExample' in request;
     const trimmed = demo ? translate(locale, 'ai.quick1') : request.prompt.trim();
     if (!trimmed || get().busy||get().loadingHistory) return;
@@ -87,7 +89,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       .slice(-8)
       .map((m) => ({ role: m.role, content: m.content, attachments:m.attachments?.filter(a=>['text','skill','midi'].includes(a.kind)) }));
     set({
-      busy: true,
+      busy: true,phase:undefined,percent:undefined,
       messages: [...prior, { id: userId,turn:userId, role: 'user',attachments:files,model:providerConfig.model, content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
     });
 
@@ -102,6 +104,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         locale,
         attachments:files, depth:demo?'auto':request.depth,
         signal: run.signal,
+        progress:(phase,percent)=>{if(controller===run)set({phase,percent});},
       });
       if(controller!==run)return;
       const assistantId = makeId('msg');

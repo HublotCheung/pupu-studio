@@ -10,6 +10,7 @@ import { MODEL_CHOICES,capabilities,type Depth } from '../agent/capabilities';
 import {ACCEPT,MAX_FILES,attachment,supported} from '../agent/attachments';
 import type {Attachment,ProviderConfig} from '../agent/types';
 import {VoiceInput} from './VoiceInput';
+import {relayEligible} from '../agent/webRelay';
 
 export function AIPanel(){const active=useAgentStore(s=>s.activeThread);return <Conversation key={active}/>;}
 function Conversation() {
@@ -25,7 +26,9 @@ function Conversation() {
   const setConfig=useAppStore(s=>s.setProviderConfig),remove=useAgentStore(s=>s.remove);
   const profiles=useRef(new Map<string,ProviderConfig>());
   const caps=capabilities(providerConfig);
-  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread}=useAgentStore();
+  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread,phase,percent}=useAgentStore();
+  const web=providerConfig.provider==='quick'||providerConfig.provider==='browser';
+  const webName=(id:string,label:string)=>id==='quick'||id==='browser'?t('web.'+id):label;
   const [depth,setDepth]=useState<Depth>('auto'),[files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
   const [reading,setReading]=useState(false);
   const fileRef=useRef<HTMLInputElement>(null),skillRef=useRef<HTMLInputElement>(null),textRef=useRef<HTMLTextAreaElement>(null);
@@ -66,7 +69,7 @@ function Conversation() {
           <div className="ai-title-row">
             <h2>{t('ai.title')}</h2>
             <span className={`badge ${issue ? '' : 'success'}`}>
-              {issue ? t('setup.unconfigured') : providerConfig.model}
+              {issue ? t('setup.unconfigured') : webName(providerConfig.provider,providerConfig.model)}
             </span>
           </div>
           <p className="muted small">{t('ai.subtitle')}</p>
@@ -108,7 +111,7 @@ function Conversation() {
         {messages.length === 0 && (
           <div className="ai-welcome">
             <div className="ai-welcome-icon">✦</div>
-            <p>{t('ai.welcome')}</p>
+            <p>{t(web?'web.'+providerConfig.provider+'Hint':'ai.welcome')}</p>
             <div className="ai-quick-prompts">
               {quickPrompts.map((prompt) => (
                 <button
@@ -128,7 +131,19 @@ function Conversation() {
           <div key={message.id} className={`ai-msg ${message.role} ${message.isError ? 'error' : ''}`}>
             <div className="ai-bubble">
               <div className="ai-msg-content">{message.content}</div>
-              {message.isError&&<button className="chat-chip" onClick={()=>setModal('modelSettings')}>{t('space.fixLink')}</button>}
+              {message.isError&&<div className="message-tools">
+                {providerConfig===personal&&relayEligible(personal)&&!personal.hostedRelay&&<button disabled={busy} onClick={()=>{
+                  const user=messages.find(m=>m.id===message.turn&&m.role==='user');if(!user||!window.confirm(t('web.relayConfirm')))return;
+                  setConfig({...personal,localBridge:false,hostedRelay:true,routingVersion:2});
+                  void send({prompt:user.content,attachments:user.attachments});
+                }}>{t('web.retryRelay')}</button>}
+                {providerConfig===personal&&(['quick','browser'] as const).filter(mode=>!(mode==='browser'&&message.model==='Qwen2.5-0.5B')).map(mode=><button key={mode} disabled={busy} onClick={()=>{
+                  const user=messages.find(m=>m.id===message.turn&&m.role==='user');if(!user)return;
+                  if(mode==='browser'&&!window.confirm(t('web.browserHint')))return;
+                  void send({prompt:user.content,attachments:user.attachments,webMode:mode});
+                }}>{t(mode==='quick'?'web.retryQuick':'web.retryBrowser')}</button>)}
+                <button onClick={()=>setModal('modelSettings')}>{t('space.fixLink')}</button></div>}
+              {message.role==='assistant'&&message.model&&!message.isError&&<small className="muted">{message.model==='Quick composer'?t('web.quick'):message.model}</small>}
               {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.kind} · {a.name}</span>)}</div>}
               {!!message.toolLog?.length && <details><summary>{t('chat.toolLog')} · {message.toolLog.length}</summary><ul>{message.toolLog.map((s,i)=><li key={i}>{s}</li>)}</ul></details>}
               {message.diff && message.diff.length > 0 && (
@@ -181,7 +196,7 @@ function Conversation() {
         {busy && (
           <div className="ai-msg assistant">
             <div className="ai-bubble ai-thinking">
-              <span className="spinner" /> {t('ai.thinking')}
+              <span className="spinner" /> {phase?t('web.'+phase):t('ai.thinking')} {phase==='download'?`${percent??0}%`:''}
             </div>
           </div>
         )}
@@ -208,10 +223,11 @@ function Conversation() {
           <label>{t('chat.provider')}<select aria-label={t('chat.provider')} disabled={busy||providerConfig!==personal} value={providerConfig.provider} onChange={e=>{
             profiles.current.set(personal.provider,personal);const p=PROVIDER_PRESETS.find(p=>p.id===e.target.value)!;
             setConfig(profiles.current.get(p.id)??{provider:p.id,baseUrl:p.baseUrl,apiKey:'',model:p.model,proxyUrl:''});setDepth('auto');
-          }}>{PROVIDER_PRESETS.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+          }}>{PROVIDER_PRESETS.map(p=><option key={p.id} value={p.id}>{webName(p.id,p.label)}</option>)}</select></label>
           <label>{t('chat.depth')}<select aria-label={t('chat.depth')} value={caps.depths.includes(depth)?depth:'auto'} disabled={busy||caps.depths.length===1} onChange={e=>setDepth(e.target.value as Depth)}>{caps.depths.map(d=><option key={d} value={d}>{t('chat.'+d)}</option>)}</select></label>
-          {providerConfig.provider!=='mock'&&<label className="model-id">{t('chat.model')}<input list="studio-model-ids" aria-label={t('chat.model')} disabled={busy||providerConfig!==personal} value={providerConfig.model} onChange={e=>setConfig({...personal,model:e.target.value})}/><datalist id="studio-model-ids">{[...new Set([...(MODEL_CHOICES[personal.provider]??[]),PROVIDER_PRESETS.find(p=>p.id===personal.provider)?.model].filter(Boolean))].map(m=><option key={m} value={m}/>)}</datalist></label>}
+          {providerConfig.provider!=='mock'&&!web&&<label className="model-id">{t('chat.model')}<input list="studio-model-ids" aria-label={t('chat.model')} disabled={busy||providerConfig!==personal} value={providerConfig.model} onChange={e=>setConfig({...personal,model:e.target.value})}/><datalist id="studio-model-ids">{[...new Set([...(MODEL_CHOICES[personal.provider]??[]),PROVIDER_PRESETS.find(p=>p.id===personal.provider)?.model].filter(Boolean))].map(m=><option key={m} value={m}/>)}</datalist></label>}
         </div>
+        {web&&<small className="muted">{t(providerConfig.provider==='browser'?'web.size':'web.instant')}</small>}
         <div className="composer-tools">
           <input ref={fileRef} hidden type="file" multiple accept={ACCEPT} onChange={e=>{void addFiles(Array.from(e.target.files??[]));e.target.value='';}}/>
           <input ref={skillRef} hidden type="file" accept=".md,.txt,.skill,.zip" onChange={e=>{void addFiles(Array.from(e.target.files??[]),true);e.target.value='';}}/>

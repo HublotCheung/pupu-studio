@@ -1,0 +1,9 @@
+{
+  "name":"pupu-studio-web-relay",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "author":"Hublot_Cheung",
+  "engines":{"node":">=20"},
+  "scripts":{"start":"node relay.mjs"}
+}

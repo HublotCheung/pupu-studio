@@ -1,0 +1,8 @@
+<!doctype html><!-- Hublot_Cheung -->
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pupu Studio · OpenRouter</title></head>
+<body><main><h1>Pupu Studio</h1><p>Return to the studio to test and save your model. 请返回工作室测试并保存模型。</p></main>
+<script>
+const query=new URLSearchParams(location.search),session=query.get('session'),code=query.get('code');
+history.replaceState(null,'',location.pathname);
+if(/^[a-f0-9-]{36}$/.test(session||'')){const channel=new BroadcastChannel('pupu-router-'+session);channel.postMessage({code});channel.close();}
+</script></body></html>

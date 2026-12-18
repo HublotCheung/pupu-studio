@@ -44,7 +44,10 @@ function loadProvider(): ProviderConfig {
           apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
           model: typeof parsed.model === 'string' ? parsed.model : '',
           proxyUrl: typeof parsed.proxyUrl === 'string' ? parsed.proxyUrl : '',
-          localBridge: parsed.localBridge===true,
+          localBridge: parsed.routingVersion===2&&parsed.localBridge===true,
+          routingVersion:2,
+          hostedRelay:parsed.routingVersion===2&&parsed.hostedRelay===true,
+          ...(provider==='mock'?fallback:{}),
         };
       }
     }

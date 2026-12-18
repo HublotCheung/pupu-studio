@@ -5,7 +5,7 @@ import type { ChatProvider, ChatRequest, ChatResponse, ToolCall, ToolResult } fr
 const STYLE_IDS = ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] as const;
 type MockStyle = (typeof STYLE_IDS)[number];
 
-function detectStyle(text: string): MockStyle | undefined {
+export function detectStyle(text: string): MockStyle | undefined {
   if (/\blo-?fi\b/.test(text) || text.includes('洛-fi')) return 'lofi';
   if (text.includes('house')) return 'house';
   if (text.includes('trap')) return 'trap';
@@ -15,7 +15,7 @@ function detectStyle(text: string): MockStyle | undefined {
   return undefined;
 }
 
-function detectBpm(text: string): number | undefined {
+export function detectBpm(text: string): number | undefined {
   const patterns = [/(\d{2,3})\s*bpm/, /bpm\s*[:=]?\s*(\d{2,3})/, /(?:速度|tempo)[^\d]{0,8}(\d{2,3})/];
   for (const pattern of patterns) {
     const match = pattern.exec(text);
@@ -27,7 +27,7 @@ function detectBpm(text: string): number | undefined {
   return undefined;
 }
 
-function detectBars(text: string): number | undefined {
+export function detectBars(text: string): number | undefined {
   const patterns = [/(\d{1,2})\s*(?:小节|小節|bars?)/, /(?:bars?|小节|小節)\s*(\d{1,2})/];
   for (const pattern of patterns) {
     const match = pattern.exec(text);
@@ -43,7 +43,7 @@ function call(id: string, name: string, args: Record<string, unknown>): ToolCall
   return { id, name, arguments: args };
 }
 
-function finalFromToolResult(req: ChatRequest, locale: Locale): ChatResponse | null {
+export function finalFromToolResult(req: ChatRequest, locale: Locale): ChatResponse | null {
   const toolMessages = req.messages.filter((m) => m.role === 'tool');
   if (toolMessages.length === 0) return null;
   const parsed: ToolResult[] = [];
@@ -78,7 +78,7 @@ function finalFromToolResult(req: ChatRequest, locale: Locale): ChatResponse | n
   if (kind === 'arrangement') {
     const style = String(meta.style ?? 'lofi');
     const bars = Number(meta.bars ?? 16);
-    const bpm = Number(meta.bpm ?? 90);
+    const bpm = Number(parsed.find(r=>r.ok&&r.meta?.kind==='tempo')?.meta?.bpm??meta.bpm??90);
     const assets = String(meta.assets ?? '');
     const text = assets
       ? translate(locale, 'mock.arrangementAssets', { style, bars, bpm, assets })

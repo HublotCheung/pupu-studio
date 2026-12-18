@@ -405,7 +405,7 @@ export const zhCN = {
   'onboarding.step1Title': '1. 试听与编辑',
   'onboarding.step1': '点击播放试听示例工程；在编排、钢琴卷帘与混音台里自由修改音符、片段与音色。',
   'onboarding.step2Title': '2. 让 AI 帮忙',
-  'onboarding.step2': '先在「AI 模型」配置自己的模型，再输入指令或选择快捷提示。预览修改后，由你决定是否应用。',
+  'onboarding.step2': '直接输入“写一段 8 小节的海滩伴奏”。用快捷编曲立即起步，也可选择浏览器 Qwen 或自己的云模型。预览后再应用。',
   'onboarding.step3Title': '3. 素材与导出',
   'onboarding.step3': '在素材库安装主题包、试听并拖入工程；完成后导出 WAV、MP3、分轨或 MIDI。',
   'onboarding.start': '开始创作',
@@ -583,7 +583,7 @@ export const zhCN = {
   'accents.graphite': '石墨灰',
 } as const;
 
-export type TranslationKey = keyof typeof zhCN;
+export type TranslationKey = Extract<keyof typeof zhCN,string>;
 
 export const zhTW: Record<TranslationKey, string> = {
   'diff.track.soloOn':'獨奏「{track}」','diff.track.soloOff':'取消獨奏「{track}」',
@@ -988,7 +988,7 @@ export const zhTW: Record<TranslationKey, string> = {
   'onboarding.step1Title': '1. 試聽與編輯',
   'onboarding.step1': '點擊播放試聽範例專案；在編排、鋼琴卷簾與混音台裡自由修改音符、片段與音色。',
   'onboarding.step2Title': '2. 讓 AI 幫忙',
-  'onboarding.step2': '先在「AI 模型」設定自己的模型，再輸入指令或選擇快捷提示。預覽修改後，由你決定是否套用。',
+  'onboarding.step2': '直接輸入「寫一段 8 小節的海灘伴奏」。快速編曲可立即開始，也可選瀏覽器 Qwen 或自己的雲端模型。預覽後再套用。',
   'onboarding.step3Title': '3. 素材與匯出',
   'onboarding.step3': '在素材庫安裝主題包、試聽並拖入專案；完成後匯出 WAV、MP3、分軌或 MIDI。',
   'onboarding.start': '開始創作',
@@ -1569,7 +1569,7 @@ export const en: Record<TranslationKey, string> = {
   'onboarding.step1Title': '1. Listen & edit',
   'onboarding.step1': 'Press Play to hear the demo project, then edit notes, clips and sounds in Arrangement, Piano Roll and Mixer.',
   'onboarding.step2Title': '2. Ask the AI',
-  'onboarding.step2': 'Configure your model in AI Model, then type a request or choose a quick prompt. Review the proposed changes before applying them.',
+  'onboarding.step2': 'Try “Make an 8-bar beach groove”. Start instantly with Quick composer, or select browser Qwen or your cloud model. Review the draft before applying.',
   'onboarding.step3Title': '3. Assets & export',
   'onboarding.step3': 'Install themed packs, audition and add them to your project, then export WAV, MP3, stems or MIDI.',
   'onboarding.start': 'Start creating',

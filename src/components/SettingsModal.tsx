@@ -6,7 +6,7 @@ import {
   subscribeMidiManager,
   type MidiManagerState,
 } from '../audio/midiInput';
-import { PROVIDER_PRESETS, getProviderPreset, providerSetupIssue } from '../agent/providerPresets';
+import { PROVIDER_PRESETS, defaultProviderConfig,getProviderPreset, providerSetupIssue } from '../agent/providerPresets';
 import { testRoomPath } from '../core/testRoom';
 import {checkConnection} from '../agent/checkConnection';
 import type { ProviderConfig } from '../agent/types';
@@ -25,6 +25,8 @@ import { LOCALES,detectLocale } from '../i18n';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
 import {appUrl} from '../core/paths';
+import {authorizeRouter} from '../agent/openRouterAuth';
+import {relayEligible} from '../agent/webRelay';
 
 type SettingsSection = 'general' | 'appearance' | 'layout' | 'audio' | 'ai' | 'shortcuts' | 'data' | 'room';
 
@@ -97,16 +99,27 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
     model: providerConfig.model ?? '',
     proxyUrl: providerConfig.proxyUrl ?? '',
     localBridge:providerConfig.localBridge===true,
+    routingVersion:2,
+    hostedRelay:!!providerConfig.hostedRelay,
   });
   const [outputs, setOutputs] = useState<{ deviceId: string; label: string }[]>([]);
   const [midiState, setMidiState] = useState<MidiManagerState>({ active: false, devices: [], inputCount: 0 });
   const importRef = useRef<HTMLInputElement>(null);
   const layout = preferences.layout;
   const preset = getProviderPreset(draft.provider) ?? PROVIDER_PRESETS[0];
-  const isMock = preset.protocol === 'mock';
+  const isWeb=preset.id==='quick'||preset.id==='browser';
+  const isMock = preset.protocol === 'mock'||isWeb;
+  const auth=useRef<AbortController|null>(null),[authorizing,setAuthorizing]=useState(false);
+  useEffect(()=>{return()=>{auth.current?.abort();};},[draft.provider,draft.baseUrl,section]);
+  const connectRouter=async()=>{
+    const c=new AbortController();auth.current=c;setAuthorizing(true);
+    try{const apiKey=await authorizeRouter(c.signal);if(!c.signal.aborted){setDraft(d=>({...d,apiKey,localBridge:false,proxyUrl:''}));showToast(t('web.authOk'),'info');}}
+    catch(e){if(!c.signal.aborted)showToast(t(e instanceof Error&&e.message==='web.popup'?'web.popup':'web.authFail'),'error');}
+    finally{if(auth.current===c){auth.current=null;setAuthorizing(false);}}
+  };
   const outputSupported = isOutputSelectionSupported();
   const probe=useRef<AbortController|null>(null),[probeText,setProbeText]=useState(''),[probing,setProbing]=useState(false);
-  useEffect(()=>{setProbeText('');setProbing(false);return()=>{probe.current?.abort();probe.current=null;};},[draft.provider,draft.model,draft.baseUrl,draft.apiKey,draft.proxyUrl,draft.localBridge]);
+  useEffect(()=>{setProbeText('');setProbing(false);return()=>{probe.current?.abort();probe.current=null;};},[draft.provider,draft.model,draft.baseUrl,draft.apiKey,draft.proxyUrl,draft.localBridge,draft.hostedRelay]);
   useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();setModal(null);}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[setModal]);
   const testModel=async()=>{
     const c=new AbortController();probe.current=c;setProbing(true);setProbeText('');
@@ -129,6 +142,8 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
       provider: nextPreset.id,
       apiKey: nextPreset.id === draft.provider ? draft.apiKey : '',
       proxyUrl: nextPreset.id === draft.provider ? draft.proxyUrl : '',
+      localBridge:nextPreset.id===draft.provider&&!!draft.localBridge,
+      hostedRelay:nextPreset.id===draft.provider&&!!draft.hostedRelay,
       baseUrl: nextPreset.baseUrl,
       model: nextPreset.model,
     });
@@ -146,6 +161,8 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
       apiKey: (draft.apiKey ?? '').trim(),
       proxyUrl: (draft.proxyUrl ?? '').trim(),
       localBridge:draft.localBridge===true,
+      routingVersion:2,
+      hostedRelay:!!draft.hostedRelay&&relayEligible(draft),
     });
     showToast(t('settings.saved'), 'success');
     setModal(null);
@@ -163,6 +180,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
         model: draft.model,
         proxyUrl: draft.proxyUrl,
         localBridge:draft.localBridge===true,
+        routingVersion:2,
       },
       transport,
     };
@@ -199,7 +217,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
         model: typeof pc.model === 'string' ? pc.model : draft.model,
         apiKey: pc.provider === draft.provider && pc.baseUrl === draft.baseUrl ? draft.apiKey : '',
         proxyUrl: typeof pc.proxyUrl === 'string' ? pc.proxyUrl : draft.proxyUrl,
-        localBridge:pc.localBridge===true,
+        localBridge:pc.routingVersion===2&&pc.localBridge===true,routingVersion:2,
       };
       setDraft(imported);
       if (raw.transport) {
@@ -215,7 +233,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
   const handleResetAll = () => {
     if (!window.confirm(t('settings.resetConfirm'))) return;
     setPreferences(defaultPreferences());setLocale(detectLocale());setTab('arrangement');setTransport({loop:true,metronome:false});
-    const defaults = { provider: 'mock', baseUrl: '', model: '', apiKey: '', proxyUrl: '' };
+    const defaults = defaultProviderConfig();
     setDraft(defaults);
     showToast(t('space.pending'), 'info');
   };
@@ -722,7 +740,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
               <>
                 <section className="settings-section">
                   <h3>{t('setup.configure')}</h3>
-                  <p className="settings-desc" role="status">{t(`setup.${providerSetupIssue(draft) ?? 'ready'}`)}</p>
+                  <p className="settings-desc" role="status">{t(isWeb?'web.'+preset.id+'Hint':`setup.${providerSetupIssue(draft) ?? 'ready'}`)}</p>
                   <label className="reminder-choice"><input type="checkbox" checked={preferences.hideModelReminder}
                     onChange={(e) => updatePreferences({ hideModelReminder: e.target.checked })} />{t('setup.hide')}</label>
                 </section>
@@ -735,7 +753,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
                         className={`provider-card ${draft.provider === item.id ? 'active' : ''}`}
                         onClick={() => selectProvider(item.id)}
                       >
-                        <span className="provider-card-name">{item.label}</span>
+                        <span className="provider-card-name">{item.id==='quick'||item.id==='browser'?t('web.'+item.id):item.label}</span>
                       </button>
                     ))}
                   </div>
@@ -743,6 +761,10 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
 
                 {!isMock && (
                   <section className="settings-section">
+                    {draft.provider==='openrouter'&&draft.baseUrl.trim()===preset.baseUrl&&<div className="link-guide">
+                      <p>{t('web.cloudHint')}</p><button className="btn btn-primary btn-sm" disabled={authorizing} onClick={()=>void connectRouter()}>{t('web.authorize')}</button>
+                      {authorizing&&<button className="btn btn-ghost btn-sm" onClick={()=>auth.current?.abort()}>{t('common.cancel')}</button>}
+                    </div>}
                     <label className="field">
                       <span>{t('settings.baseUrl')}</span>
                       <input
@@ -786,13 +808,14 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
                     <p className="muted small">{t('settings.apiKeyHint')}</p>
                     <p className="muted small">{t('settings.proxyHint')}</p>
                     <div className="link-guide">
-                      <Switch label={t('space.bridge')} checked={!!draft.localBridge} onChange={v=>setDraft({...draft,localBridge:v,...(v?{proxyUrl:''}:{})})}/>
+                      {relayEligible(draft)&&<><Switch label={t('web.relay')} checked={!!draft.hostedRelay} onChange={v=>setDraft({...draft,hostedRelay:v,localBridge:false})}/><p>{t('web.relayHint')}</p></>}
+                      <details><summary>{t('web.advanced')}</summary><Switch label={t('space.bridge')} checked={!!draft.localBridge} onChange={v=>setDraft({...draft,localBridge:v,hostedRelay:false,...(v?{proxyUrl:''}:{})})}/>
                       <p>{t(draft.proxyUrl?'space.proxyPriority':document.querySelector('meta[name=pupu-model-bridge]')?'space.sameOrigin':'space.routeHint')}</p>
                       <details open={draft.localBridge||!!probeText}><summary>{t('space.guide')}</summary>
                         <ol><li><a href={appUrl('connect/pupu-bridge.mjs')} download="pupu-bridge.mjs">{t('space.download')}</a> · Node.js 22+</li>
                         <li><code>node pupu-bridge.mjs</code></li>
                         <li>{t('space.bridgeSteps')} <a href="http://127.0.0.1:8788/pupu-studio/" target="_blank" rel="noreferrer">127.0.0.1:8788</a></li></ol>
-                      </details>
+                      </details></details>
                     </div>
                     <button className="btn btn-ghost btn-sm" disabled={probing||!!providerSetupIssue(draft)} onClick={()=>void testModel()}>{t(probing?'ai.thinking':'chat.check')}</button>
                     {probeText&&<p role="status">{probeText}</p>}

@@ -1,7 +1,7 @@
 /* Hublot_Cheung */
 import type { ProviderConfig } from './types';
 
-export type ProviderProtocol = 'mock' | 'openai-compatible' | 'anthropic' | 'gemini';
+export type ProviderProtocol = 'mock' | 'openai-compatible' | 'anthropic' | 'gemini' | 'quick' | 'browser';
 
 export interface ProviderPreset {
   id: string;
@@ -15,6 +15,10 @@ export interface ProviderPreset {
 
 export const PROVIDER_PRESETS: ProviderPreset[] = [
   { id: 'mock', label: 'Demo (Mock)', protocol: 'mock', baseUrl: '', model: '', keyOptional: true },
+  { id: 'quick', label: 'Quick composer', protocol: 'quick', baseUrl:'',model:'Quick composer',keyOptional:true },
+  { id: 'browser', label: 'Qwen · Web', protocol: 'browser', baseUrl:'',model:'Qwen2.5-0.5B',keyOptional:true },
+  { id: 'openrouter', label: 'OpenRouter', protocol:'openai-compatible', baseUrl:'https://openrouter.ai/api/v1',model:'openrouter/free' },
+  { id: 'ecnu', label:'ChatECNU',protocol:'openai-compatible',baseUrl:'https://chat.ecnu.edu.cn/open/api/v1',model:'ecnu-max' },
   { id: 'openai', label: 'OpenAI', protocol: 'openai-compatible', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
   { id: 'anthropic', label: 'Anthropic Claude', protocol: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-4-5' },
   { id: 'gemini', label: 'Google Gemini', protocol: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-flash' },
@@ -39,10 +43,10 @@ export function getProviderPreset(id: string | undefined): ProviderPreset | unde
 
 export function defaultProviderConfig(): ProviderConfig {
   return {
-    provider: 'mock',
+    provider: 'quick',
     baseUrl: '',
     apiKey: '',
-    model: '',
+    model: 'Quick composer',
     proxyUrl: '',
   };
 }
@@ -51,6 +55,7 @@ export function defaultProviderConfig(): ProviderConfig {
 export function providerSetupIssue(config: ProviderConfig): 'provider' | 'model' | 'url' | 'key' | null {
   const { preset, baseUrl, apiKey, viaProxy } = resolveProviderEndpoint(config);
   if (preset.protocol === 'mock') return 'provider';
+  if(preset.protocol==='quick'||preset.protocol==='browser')return null;
   if (!config.model.trim()) return 'model';
   if (!viaProxy && !config.baseUrl.trim()) return 'url';
   try {

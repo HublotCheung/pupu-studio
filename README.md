@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Arrange a track, edit its notes, and mix it in your browser. Connect your own model to the AI Producer and review its proposed changes before they touch your project. Available in English, Simplified Chinese and Traditional Chinese.
+Type **“Make an 8-bar beach groove at 118 BPM”**, review the four-track draft, apply it and press Play. You can start without an account, key, installer or localhost connector. Available in English, Simplified Chinese and Traditional Chinese.
 
 **[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Press **Play** for **Saltwater Postcard**: 80 bars in G major at 114 BPM (2:48), with syncopated congas, steel pan, electric piano and a flute response over a sunny beach groove. Twelve instrument parts, a drum loop lane and twenty original coastal foley packs make up the editable session. Saved projects still open first. Find this track, Daybreak Arcade and the Lo-fi Demo under **Templates**.
 
@@ -76,8 +76,9 @@ Arrange a track, edit its notes, and mix it in your browser. Connect your own mo
 - Copy, edit and resend, withdraw or delete messages. Editing from an earlier turn replaces later conversation; withdrawing affects this local chat, not the provider's records or edits already applied to a project.
 - Troubleshooting: **Settings → AI Model → Test model and tools** runs a two-request check without editing your project. Try the [example beach-arranger skill](docs/skills/beach-arranger/SKILL.md) using **Skill** in the composer.
 - [See a four-track house arrangement produced and applied with a local Qwen3 model](docs/screenshots/ai-arrangement.png).
-- Opening the studio without a configured model brings up **Configure model** or **Explore the studio**. **Got it, don’t remind me again** is remembered locally; it never enables an unconfigured request. You can play or edit the demo immediately.
-- Extensible provider layer with 14 presets:
+- New sessions start with **Quick composer** (command-based; no language model or download). Choose **Qwen · in-browser** for real on-device inference: first send downloads about 429 MB of pinned multilingual Qwen2.5-0.5B weights from Hugging Face, verifies their checksum and caches them when storage permits. It maps text to arrangements, individual parts, tempo and mix changes. Nothing is uploaded in either mode. Cloud agents still support the larger tool set and provider-specific media.
+- **OpenRouter** offers browser authorization in AI settings. Complete authorization, test the draft, then save. Other cloud profiles continue to use the selected provider or explicit proxy. On a failed request, the original message can be run in Quick composer or browser Qwen without replacing the saved cloud configuration. No automatic retry or paid-provider switch.
+- Extensible provider layer, including ChatECNU and OpenRouter:
   - OpenAI-compatible protocol: OpenAI, DeepSeek, Qwen (通义千问), Kimi (Moonshot), Zhipu GLM, Doubao (Volcengine Ark), MiniMax, xAI Grok, Mistral, Ollama (local), custom OpenAI-compatible
   - Native Anthropic Messages API: Anthropic Claude
   - Native Google Gemini API: Google Gemini
@@ -143,7 +144,9 @@ npm run tauri:build     # optional Tauri desktop build (requires Rust + Tauri CL
 
 ## AI configuration & optional API-key proxy
 
-If a direct request receives no HTTP response (network, DNS or CORS), use **Settings → AI Model → Connector setup**. Download the [single-file local connector](public/connect/pupu-bridge.mjs) and run `node pupu-bridge.mjs` with Node.js 22+. On Pages, select **Use local connector**, **Test model and tools**, then **Save & apply**. If the browser denies local network access from Pages, open `http://127.0.0.1:8788/pupu-studio/` in the same browser; this separate origin has its own projects and settings. Export a project bundle before moving. This mode forwards through your own machine without a public key relay. It does not bypass provider account permissions or upstream outages.
+For **ChatECNU**, select the preset (the same API base and `ecnu-max` default as [Agile SOFL Studio](https://github.com/HublotCheung/agile-sofl-toolchain/blob/66d5414881da9c9dc5bd23c3c8b7bc400bca8075/packages/studio/src/main/services/llm/chatEcnu.ts)), enter your own key, enable **Use studio HTTPS relay**, test, then save. For other supported providers that block browser access, choose **Retry same model via HTTPS relay** on the failed turn. This explicitly authorizes the studio relay to pass your key and request to that provider; it stores neither in the application. The relay accepts only approved API paths, not arbitrary custom servers. Keys, credits and tool support still belong to the selected provider.
+
+No connector is required for those web routes. If you specifically want to relay through your own machine, use **Advanced: local connector** and [download the optional script](public/connect/pupu-bridge.mjs). `node pupu-bridge.mjs` requires Node.js 22+. Previously saved connector preferences no longer cause Pages to contact localhost unless you opt in again.
 
 The standalone connector serves the published frontend; in a repository checkout, `npm run build && npm run studio` serves the local build. Standard provider endpoints and local Ollama are allowed. For another endpoint, set `PUPU_MODEL_BASE` to its exact base URL before starting. Set `PUPU_STUDIO_ORIGIN` only to an additional frontend origin you trust. Explicit managed proxy URLs take precedence and do not receive the personal key from the browser.
 

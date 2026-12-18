@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-在浏览器里编排一首曲子、编辑音符、调整混音。接入自己的大模型后，还可以让 AI 制作人提出修改，先预览差异，再决定是否应用。界面支持简体中文、繁體中文和 English。
+输入“写一段 8 小节的海滩伴奏，118 BPM”，预览四轨编曲，点击应用即可播放。起步不需要账户、密钥或本机连接器。支持简体中文、繁體中文和 English。
 
 **[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 首次进入按播放，即可试听原创海滩曲 **《盐风明信片 / Saltwater Postcard》**：G 大调、114 BPM、80 小节，约 2 分 48 秒。康加鼓的切分节奏衬着钢鼓和电钢，长笛在后半段应答。工程含 12 个乐器声部、鼓循环及 20 个原创海岸拟音包。已有工程优先恢复；新曲、《晴日街机》和经典 Lo-fi 均在「模板」中。
 
@@ -76,8 +76,10 @@
 - 消息可复制、编辑重发、撤回或删除。从较早消息重发会替换后续对话；撤回仅影响本地会话，不会删除服务商记录或回滚已应用的工程修改。
 - 排查连接：在「设置 → AI 模型」点击「测试模型与工具调用」。它发送两轮小请求，不会改工程。可从会话「技能」加载[海岸编曲示例技能](docs/skills/beach-arranger/SKILL.md)。
 - [查看实测截图：本地 Qwen3 通过会话工具生成并应用四轨 House 编曲](docs/screenshots/ai-arrangement.png)。
-- 未配置模型时，打开工作室即弹窗，可直接「配置模型」，也可先试听和手动编辑。「已知晓，不再提醒」保存在本机，只关闭弹窗，不跳过创作请求的配置检查。
-- 可扩展 Provider 适配层，内置 14 个厂商预设：
+- **打开即编曲**：在默认「快捷编曲」输入“写一段 8 小节的海滩伴奏，118 BPM”，确认并播放。不用账户、密钥或本机服务；此模式使用指令规则，不调用大模型。
+- **真实设备内推理**：在输入框下选择「Qwen · 浏览器推理」。首次发送从 Hugging Face 下载约 429 MB 的 Qwen2.5-0.5B 权重，经校验后在空间允许时缓存；不会上传聊天。支持整段编曲、鼓、贝斯、旋律、和弦、速度与混音。更复杂的工具与多媒体任务继续使用云模型。
+- **网页云模型**：设置中选 OpenRouter，通过网页授权，测试后「保存并应用」，也可手动填密钥。原有云模型配置继续可用。请求失败时可以用原提示词在网页重试，不改写原配置、不自动再次调用付费接口。
+- 可扩展的云端和本机服务商适配层：
   - OpenAI 兼容协议：OpenAI、DeepSeek、通义千问 Qwen、Kimi（Moonshot）、智谱 GLM、豆包（火山方舟）、MiniMax、xAI Grok、Mistral、Ollama（本地）、自定义 OpenAI 兼容
   - 原生 Anthropic Messages API：Anthropic Claude
   - 原生 Google Gemini API：Google Gemini
@@ -143,7 +145,9 @@ npm run tauri:build     # 可选 Tauri 桌面构建（需要 Rust 与 Tauri CLI�
 
 ## AI 模型配置与可选 API Key 代理
 
-若直连没有 HTTP 响应（网络、DNS 或跨域受限），打开「设置 → AI 模型 → 连接器使用方法」，[下载单文件本机连接器](public/connect/pupu-bridge.mjs)，用 Node.js 22 或更高版本执行 `node pupu-bridge.mjs`。在 Pages 勾选「使用本机连接器」，先点「测试模型与工具调用」，成功后点「保存并应用」。若浏览器不允许公共网页访问本机，请打开 `http://127.0.0.1:8788/pupu-studio/`，此时网页与代理同源。新地址有自己独立的本机项目库和设置，迁移前可导出项目包。
+**ChatECNU 用户**：选 ChatECNU 预设，填写自己的密钥，勾选「使用工作室 HTTPS 转发」，测试模型后保存。默认 API 地址与 `ecnu-max` 模型来自 [Agile SOFL Studio 的实现](https://github.com/HublotCheung/agile-sofl-toolchain/blob/66d5414881da9c9dc5bd23c3c8b7bc400bca8075/packages/studio/src/main/services/llm/chatEcnu.ts)。其他受支持的服务商直连失败时，点击「用同一模型经网页转发重试」，确认后沿用该模型和密钥，不用安装程序。转发程序只访问允许的厂商接口，不记录密钥与会话；厂商账户权限、额度及工具支持仍然适用。自定义服务地址不会被自动转发。
+
+只有明确希望从自己电脑转发时，才需展开「高级：本机连接器」，[下载脚本](public/connect/pupu-bridge.mjs)并运行 `node pupu-bridge.mjs`（Node.js 22+）。旧版连接器开关不再让网页自动请求本机端口。
 
 独立脚本加载已发布的前端；已有源码时可运行 `npm run build && npm run studio` 使用本地构建。默认支持内置服务商及本机 Ollama。自建模型可在启动前用 `PUPU_MODEL_BASE` 指定准确的 API 基址；如需授权额外的前端来源，用 `PUPU_STUDIO_ORIGIN` 指定。填写自建代理地址时优先使用该代理，不向它发送浏览器中的个人密钥。连接器不能修复服务商停机、额度不足或模型权限问题。
 

@@ -23,6 +23,7 @@ export interface RunnerInput {
   provider: ChatProvider;
   locale: Locale;
   signal?: AbortSignal;
+  progress?:import('./types').ChatRequest['progress'];
 }
 
 export interface RunnerOutput {
@@ -55,6 +56,7 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
       messages,
       tools: TOOL_SPECS,
       signal,
+      progress:input.progress,
       locale,
       depth: input.depth,
     });

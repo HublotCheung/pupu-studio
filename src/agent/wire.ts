@@ -16,13 +16,14 @@ export async function post(url:string,headers:Record<string,string>,body:unknown
     if(!req.bridge&&typeof location!=='undefined'&&location.hostname.endsWith('.github.io')&&url.startsWith('/'))throw Error(translate(req.locale,'space.static'));
     const r=await fetch(req.bridge??url,{method:'POST',headers:req.bridge?{...headers,'x-pupu-target':url}:headers,body:JSON.stringify(body),signal:c.signal});
     if(!r.ok&&[422,502,504].includes(r.status)){const code=await r.clone().json().then(v=>v?.error).catch(()=>null);
+      if(code==='relay_upstream')throw Error(`${r.status} · ${translate(req.locale,'web.relayUpstream')}`);
       if(code==='bridge_target'||code==='bridge_upstream')throw Error(`${r.status} · ${translate(req.locale,'space.'+code)}`);}
     if(!r.ok)throw new Error(`${r.status} · ${translate(req.locale,'chat.'+([401,403].includes(r.status)?'auth':r.status===429?'quota':r.status===404?'endpoint':r.status===400||r.status===422?'params':'service'))}`);
     return await r.json();
   }catch(e){
     if(req.signal?.aborted)throw new DOMException('Cancelled','AbortError');
     if(c.signal.aborted)throw Error(translate(req.locale,'chat.timeout'));
-    if(e instanceof TypeError)throw Error(translate(req.locale,req.bridge?'space.bridgeDown':/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url)?'space.loopback':'space.directFail'));
+    if(e instanceof TypeError)throw Error(translate(req.locale,req.bridge?.startsWith('https://')?'web.relayDown':req.bridge?'space.bridgeDown':/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url)?'space.loopback':'space.directFail'));
     if(e instanceof SyntaxError)throw Error(translate(req.locale,'chat.endpoint'));
     throw e;
   }finally{clearTimeout(timer);req.signal?.removeEventListener('abort',abort);}

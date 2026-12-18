@@ -27,6 +27,7 @@ export interface AgentMessage {
 
 export interface ChatRequest {
   bridge?:string;
+  progress?:(phase:'download'|'load'|'infer',percent?:number)=>void;
   system: string;
   messages: AgentMessage[];
   tools: ToolSpec[];
@@ -73,6 +74,8 @@ export interface ToolResult {
 
 export interface ProviderConfig {
   localBridge?:boolean;
+  hostedRelay?:boolean;
+  routingVersion?:2;
   provider: string;
   baseUrl: string;
   apiKey: string;

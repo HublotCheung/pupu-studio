@@ -7,13 +7,13 @@ const published='https://hublotcheung.github.io', app='/pupu-studio/', port=Numb
 const local=`http://127.0.0.1:${port}`, api='/api/studio-link';
 const sources=new Set([published,local,`http://localhost:${port}`]);
 if(process.env.PUPU_STUDIO_ORIGIN)sources.add(new URL(process.env.PUPU_STUDIO_ORIGIN).origin);
-const bases=['https://api.openai.com/v1','https://api.anthropic.com','https://generativelanguage.googleapis.com/v1beta',
+const bases=['https://api.openai.com/v1','https://api.anthropic.com','https://generativelanguage.googleapis.com/v1beta','https://openrouter.ai/api/v1','https://chat.ecnu.edu.cn/open/api/v1',
   'https://api.deepseek.com/v1','https://dashscope.aliyuncs.com/compatible-mode/v1','https://api.moonshot.cn/v1',
   'https://open.bigmodel.cn/api/paas/v4','https://ark.cn-beijing.volces.com/api/v3','https://api.minimax.chat/v1',
   'https://api.x.ai/v1','https://api.mistral.ai/v1','http://localhost:11434/v1','http://127.0.0.1:11434/v1'];
 if(process.env.PUPU_MODEL_BASE)bases.push(process.env.PUPU_MODEL_BASE.trim().replace(/\/+$/,''));
 const root=process.argv.includes('--local-dist')?await realpath(resolve('dist')):null;
-const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.wav':'audio/wav','.mjs':'text/javascript','.mp3':'audio/mpeg'};
+const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.wav':'audio/wav','.wasm':'application/wasm','.mjs':'text/javascript','.mp3':'audio/mpeg'};
 const keyHeaders=['authorization','x-api-key','x-goog-api-key','anthropic-version'];
 function allowed(target){
   for(const b of bases){

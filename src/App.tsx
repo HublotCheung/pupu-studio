@@ -16,6 +16,7 @@ import { Mixer } from './components/Mixer';
 import { PackBrowser } from './components/PackBrowser';
 import { PianoRoll } from './components/PianoRoll';
 import { SettingsModal } from './components/SettingsModal';
+import {ProjectsModal} from './components/ProjectsModal';
 import { ModelReminder } from './components/ModelReminder';
 import { providerSetupIssue } from './agent/providerPresets';
 import { sessionProvider } from './core/testRoom';
@@ -298,6 +299,7 @@ export default function App() {
       </footer>
 
       {modal === 'packs' && <PackBrowser />}
+      {modal === 'projects' && <ProjectsModal/>}
       {modal === 'library' && <InstrumentLibrary />}
       {modal === 'credits' && <CreditsModal />}
       {(modal === 'settings' || modal === 'modelSettings') && <SettingsModal initialSection={modal === 'modelSettings' ? 'ai' : 'general'} />}

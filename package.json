@@ -24,6 +24,7 @@
     "watermark:apply": "node scripts/watermark.ts",
     "deploy:pages": "node scripts/deploy-pages.ts",
     "proxy": "node server/proxy.mjs",
+    "studio": "node public/connect/pupu-bridge.mjs --local-dist",
     "tauri:dev": "npx @tauri-apps/cli dev",
     "tauri:build": "npx @tauri-apps/cli build"
   },

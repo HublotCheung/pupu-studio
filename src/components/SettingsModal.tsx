@@ -15,14 +15,16 @@ import {
   LAYOUT_PRESETS,
   MATERIALS,
   sanitizePreferences,
+  defaultPreferences,type Preferences,type LayoutPrefs,
   THEMES,
   type AccentId,
   type LayoutPresetId,
   type ThemeId,
 } from '../core/preferences';
-import { LOCALES } from '../i18n';
+import { LOCALES,detectLocale } from '../i18n';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
+import {appUrl} from '../core/paths';
 
 type SettingsSection = 'general' | 'appearance' | 'layout' | 'audio' | 'ai' | 'shortcuts' | 'data' | 'room';
 
@@ -71,19 +73,20 @@ function Switch({
 }
 
 export function SettingsModal({ initialSection = 'general' }: { initialSection?: SettingsSection }) {
-  const { t, locale } = useI18n();
+  const { t, locale:activeLocale } = useI18n();
   const setModal = useAppStore((s) => s.setModal);
-  const setLocale = useAppStore((s) => s.setLocale);
+  const [locale,setLocale]=useState(activeLocale);
   const providerConfig = useAppStore((s) => s.providerConfig);
   const setProviderConfig = useAppStore((s) => s.setProviderConfig);
-  const preferences = useAppStore((s) => s.preferences);
-  const updatePreferences = useAppStore((s) => s.updatePreferences);
-  const updateLayout = useAppStore((s) => s.updateLayout);
-  const applyLayoutPreset = useAppStore((s) => s.applyLayoutPreset);
-  const saveLayout = useAppStore((s) => s.saveLayout);
-  const restoreSavedLayout = useAppStore((s) => s.restoreSavedLayout);
-  const resetLayout = useAppStore((s) => s.resetLayout);
-  const resetPreferences = useAppStore((s) => s.resetPreferences);
+  const [preferences,setPreferences]=useState(()=>structuredClone(useAppStore.getState().preferences));
+  const [transport,setTransport]=useState(()=>({loop:useAppStore.getState().loop,metronome:useAppStore.getState().metronome}));
+  const [tab,setTab]=useState<ReturnType<typeof useAppStore.getState>['activeTab']>();
+  const updatePreferences=(patch:Partial<Preferences>)=>setPreferences(p=>({...p,...patch}));
+  const updateLayout=(patch:Partial<LayoutPrefs>)=>setPreferences(p=>({...p,layout:{...p.layout,...patch,preset:patch.preset??'custom'}}));
+  const applyLayoutPreset=(id:Exclude<LayoutPresetId,'custom'>)=>{const {activeTab,...layout}=LAYOUT_PRESETS[id];updatePreferences({layout});setTab(activeTab);};
+  const saveLayout=()=>updatePreferences({savedLayout:{...preferences.layout}});
+  const restoreSavedLayout=()=>{if(preferences.savedLayout)updatePreferences({layout:{...preferences.savedLayout}});setTab(undefined);};
+  const resetLayout=()=>{updatePreferences({layout:defaultPreferences().layout});setTab('arrangement');};
   const showToast = useAppStore((s) => s.showToast);
 
   const [section, setSection] = useState<SettingsSection>(initialSection);
@@ -93,6 +96,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
     apiKey: providerConfig.apiKey ?? '',
     model: providerConfig.model ?? '',
     proxyUrl: providerConfig.proxyUrl ?? '',
+    localBridge:providerConfig.localBridge===true,
   });
   const [outputs, setOutputs] = useState<{ deviceId: string; label: string }[]>([]);
   const [midiState, setMidiState] = useState<MidiManagerState>({ active: false, devices: [], inputCount: 0 });
@@ -102,7 +106,8 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
   const isMock = preset.protocol === 'mock';
   const outputSupported = isOutputSelectionSupported();
   const probe=useRef<AbortController|null>(null),[probeText,setProbeText]=useState(''),[probing,setProbing]=useState(false);
-  useEffect(()=>{setProbeText('');setProbing(false);return()=>{probe.current?.abort();probe.current=null;};},[draft.provider,draft.model,draft.baseUrl,draft.apiKey,draft.proxyUrl]);
+  useEffect(()=>{setProbeText('');setProbing(false);return()=>{probe.current?.abort();probe.current=null;};},[draft.provider,draft.model,draft.baseUrl,draft.apiKey,draft.proxyUrl,draft.localBridge]);
+  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();setModal(null);}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[setModal]);
   const testModel=async()=>{
     const c=new AbortController();probe.current=c;setProbing(true);setProbeText('');
     try{await checkConnection(draft,locale,c.signal);if(!c.signal.aborted)setProbeText(t('chat.checkOk'));}
@@ -130,12 +135,17 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
   };
 
   const handleSaveAI = () => {
+    const app=useAppStore.getState();
+    app.setPreferences(sanitizePreferences(preferences));app.setLocale(locale);
+    if(tab)app.setActiveTab(tab);
+    app.setLoop(transport.loop);app.setMetronome(transport.metronome);
     setProviderConfig({
       provider: draft.provider,
       baseUrl: (draft.baseUrl ?? '').trim(),
       model: (draft.model ?? '').trim(),
       apiKey: (draft.apiKey ?? '').trim(),
       proxyUrl: (draft.proxyUrl ?? '').trim(),
+      localBridge:draft.localBridge===true,
     });
     showToast(t('settings.saved'), 'success');
     setModal(null);
@@ -152,8 +162,9 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
         baseUrl: draft.baseUrl,
         model: draft.model,
         proxyUrl: draft.proxyUrl,
+        localBridge:draft.localBridge===true,
       },
-      transport: { loop: useAppStore.getState().loop, metronome: useAppStore.getState().metronome },
+      transport,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -179,7 +190,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
         raw.locale === 'zh-CN' || raw.locale === 'zh-TW' || raw.locale === 'en' ? raw.locale : locale;
       setLocale(nextLocale);
       if (raw.preferences) {
-        useAppStore.getState().setPreferences(sanitizePreferences(raw.preferences));
+        setPreferences(sanitizePreferences(raw.preferences));setTab(undefined);
       }
       const pc = raw.providerConfig ?? {};
       const imported: ProviderConfig = {
@@ -188,16 +199,13 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
         model: typeof pc.model === 'string' ? pc.model : draft.model,
         apiKey: pc.provider === draft.provider && pc.baseUrl === draft.baseUrl ? draft.apiKey : '',
         proxyUrl: typeof pc.proxyUrl === 'string' ? pc.proxyUrl : draft.proxyUrl,
+        localBridge:pc.localBridge===true,
       };
       setDraft(imported);
-      setProviderConfig(imported);
       if (raw.transport) {
-        if (typeof raw.transport.loop === 'boolean') useAppStore.getState().setLoop(raw.transport.loop);
-        if (typeof raw.transport.metronome === 'boolean') {
-          useAppStore.getState().setMetronome(raw.transport.metronome);
-        }
+        setTransport({loop:raw.transport.loop??transport.loop,metronome:raw.transport.metronome??transport.metronome});
       }
-      showToast(t('settings.configImported'), 'success');
+      showToast(t('space.pending'), 'info');
     } catch (err) {
       console.error('Settings import failed', err);
       showToast(t('settings.configImportFailed'), 'error');
@@ -206,22 +214,14 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
 
   const handleResetAll = () => {
     if (!window.confirm(t('settings.resetConfirm'))) return;
-    resetPreferences();
+    setPreferences(defaultPreferences());setLocale(detectLocale());setTab('arrangement');setTransport({loop:true,metronome:false});
     const defaults = { provider: 'mock', baseUrl: '', model: '', apiKey: '', proxyUrl: '' };
-    setProviderConfig(defaults);
     setDraft(defaults);
-    showToast(t('settings.resetDone'), 'success');
+    showToast(t('space.pending'), 'info');
   };
 
   const handleMidiEnable = (enabled: boolean) => {
     updatePreferences({ midi: { ...preferences.midi, enabled } });
-    if (enabled) {
-      void refreshMidiDevices().catch((err) => {
-        console.warn('MIDI refresh failed', err);
-        const unsupported = err instanceof Error && err.message.includes('not supported');
-        showToast(unsupported ? t('settings.midiUnsupported') : t('transport.midiNone'), 'error');
-      });
-    }
   };
 
   return (
@@ -558,7 +558,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
                     className="btn btn-primary btn-sm"
                     onClick={() => {
                       saveLayout();
-                      showToast(t('settings.layoutSaved'), 'success');
+                      showToast(t('space.pending'), 'info');
                     }}
                   >
                     {t('settings.layoutSave')}
@@ -785,6 +785,15 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
                     </label>
                     <p className="muted small">{t('settings.apiKeyHint')}</p>
                     <p className="muted small">{t('settings.proxyHint')}</p>
+                    <div className="link-guide">
+                      <Switch label={t('space.bridge')} checked={!!draft.localBridge} onChange={v=>setDraft({...draft,localBridge:v,...(v?{proxyUrl:''}:{})})}/>
+                      <p>{t(draft.proxyUrl?'space.proxyPriority':document.querySelector('meta[name=pupu-model-bridge]')?'space.sameOrigin':'space.routeHint')}</p>
+                      <details open={draft.localBridge||!!probeText}><summary>{t('space.guide')}</summary>
+                        <ol><li><a href={appUrl('connect/pupu-bridge.mjs')} download="pupu-bridge.mjs">{t('space.download')}</a> · Node.js 22+</li>
+                        <li><code>node pupu-bridge.mjs</code></li>
+                        <li>{t('space.bridgeSteps')} <a href="http://127.0.0.1:8788/pupu-studio/" target="_blank" rel="noreferrer">127.0.0.1:8788</a></li></ol>
+                      </details>
+                    </div>
                     <button className="btn btn-ghost btn-sm" disabled={probing||!!providerSetupIssue(draft)} onClick={()=>void testModel()}>{t(probing?'ai.thinking':'chat.check')}</button>
                     {probeText&&<p role="status">{probeText}</p>}
                   </section>
@@ -875,6 +884,7 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
         </div>
 
         <div className="modal-footer">
+          <small className="muted">{t('space.pending')}</small>
           <button className="btn btn-ghost btn-sm" onClick={() => setModal(null)}>
             {t('common.cancel')}
           </button>

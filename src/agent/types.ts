@@ -26,6 +26,7 @@ export interface AgentMessage {
 }
 
 export interface ChatRequest {
+  bridge?:string;
   system: string;
   messages: AgentMessage[];
   tools: ToolSpec[];
@@ -71,6 +72,7 @@ export interface ToolResult {
 }
 
 export interface ProviderConfig {
+  localBridge?:boolean;
   provider: string;
   baseUrl: string;
   apiKey: string;

@@ -44,6 +44,7 @@ function loadProvider(): ProviderConfig {
           apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
           model: typeof parsed.model === 'string' ? parsed.model : '',
           proxyUrl: typeof parsed.proxyUrl === 'string' ? parsed.proxyUrl : '',
+          localBridge: parsed.localBridge===true,
         };
       }
     }
@@ -69,7 +70,7 @@ function loadTransport(): { loop: boolean; metronome: boolean } {
 }
 
 export type ActiveTab = 'arrangement' | 'pianoRoll' | 'mixer' | 'automation';
-export type ModalKind = 'packs' | 'credits' | 'settings' | 'modelSettings' | 'modelReminder' | 'templates' | 'library' | null;
+export type ModalKind = 'projects' | 'packs' | 'credits' | 'settings' | 'modelSettings' | 'modelReminder' | 'templates' | 'library' | null;
 
 export interface ToastState {
   id: number;

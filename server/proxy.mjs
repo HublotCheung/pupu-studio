@@ -38,9 +38,12 @@ const MIME = {
   '.mid': 'audio/midi',
 };
 
-function corsHeaders() {
+const HOST=process.env.HOST||'127.0.0.1';
+const allowedOrigins=new Set([`http://localhost:${PORT}`,`http://127.0.0.1:${PORT}`,'https://hublotcheung.github.io',...(process.env.STUDIO_ORIGINS||'').split(',').map(s=>s.trim()).filter(Boolean)]);
+function corsHeaders(origin) {
   return {
-    'Access-Control-Allow-Origin': '*',
+    ...(allowedOrigins.has(origin)?{'Access-Control-Allow-Origin':origin}:{}),
+    'Vary':'Origin',
     'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-api-key, anthropic-version',
   };
@@ -56,25 +59,29 @@ function readBody(req) {
 }
 
 async function handleProxy(req, res, url) {
+  const origin=req.headers.origin;
+  if(origin&&!allowedOrigins.has(origin)){res.writeHead(403);res.end();return;}
+  const cors=corsHeaders(origin);
   if (req.method === 'OPTIONS') {
-    res.writeHead(204, corsHeaders());
+    res.writeHead(204, {...cors,'Access-Control-Allow-Private-Network':'true'});
     res.end();
     return;
   }
   if (!UPSTREAM_BASE_URL) {
-    res.writeHead(500, { 'Content-Type': 'application/json', ...corsHeaders() });
+    res.writeHead(503, { 'Content-Type': 'application/json', ...cors });
     res.end(JSON.stringify({ error: 'UPSTREAM_BASE_URL is not configured on the proxy server' }));
     return;
   }
   const strippedPath = url.pathname.slice(PREFIX.length) || '/';
-  let target = `${UPSTREAM_BASE_URL}${strippedPath}${url.search}`;
+  if(req.method!=='POST'||(!['/v1/messages','/chat/completions'].includes(strippedPath)&&!/^\/models\/[A-Za-z0-9._-]+:generateContent$/.test(strippedPath))){res.writeHead(404,cors);res.end();return;}
+  let target = UPSTREAM_BASE_URL+(UPSTREAM_BASE_URL.endsWith('/v1')&&strippedPath==='/v1/messages'?'/messages':strippedPath);
   if (AUTH_STYLE === 'query-key' && UPSTREAM_API_KEY) {
     target += `${target.includes('?') ? '&' : '?'}key=${encodeURIComponent(UPSTREAM_API_KEY)}`;
   }
   const headers = {};
   for (const [key, value] of Object.entries(req.headers)) {
     const lower = key.toLowerCase();
-    if (['host', 'connection', 'content-length', 'authorization', 'x-api-key', 'origin', 'referer'].includes(lower)) continue;
+    if (!['content-type','anthropic-version'].includes(lower)) continue;
     if (value !== undefined) headers[key] = value;
   }
   if (AUTH_STYLE === 'bearer' && UPSTREAM_API_KEY) {
@@ -85,17 +92,17 @@ async function handleProxy(req, res, url) {
   }
   try {
     const body = ['GET', 'HEAD'].includes(req.method || 'GET') ? undefined : await readBody(req);
-    const upstream = await fetch(target, { method: req.method, headers, body });
+    const upstream = await fetch(target, { method: req.method, headers, body,redirect:'error',signal:AbortSignal.timeout(115000) });
     const arrayBuffer = await upstream.arrayBuffer();
     const responseHeaders = {
       'Content-Type': upstream.headers.get('content-type') || 'application/json',
-      ...corsHeaders(),
+      ...cors,
     };
     res.writeHead(upstream.status, responseHeaders);
     res.end(Buffer.from(arrayBuffer));
   } catch (err) {
-    res.writeHead(502, { 'Content-Type': 'application/json', ...corsHeaders() });
-    res.end(JSON.stringify({ error: `Proxy request failed: ${err instanceof Error ? err.message : String(err)}` }));
+    res.writeHead(502, { 'Content-Type': 'application/json', ...cors });
+    res.end(JSON.stringify({ error:'bridge_upstream' }));
   }
 }
 
@@ -145,7 +152,7 @@ createServer(async (req, res) => {
     return;
   }
   serveStatic(req, res, url);
-}).listen(PORT, () => {
+}).listen(PORT, HOST, () => {
   console.log(`[proxy] Pupu Studio server (${WATERMARK}) listening on http://localhost:${PORT}/pupu-studio/`);
   console.log(`[proxy] API proxy endpoint: http://localhost:${PORT}${PREFIX} -> ${UPSTREAM_BASE_URL || '(set UPSTREAM_BASE_URL)'}`);
 });

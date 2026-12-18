@@ -22,7 +22,8 @@ Arrange a track, edit its notes, and mix it in your browser. Connect your own mo
 ## Highlights
 
 - **Apple-style design system**: SF-style system typography, 8pt spacing rhythm, generous whitespace, restrained accents, frosted glass materials, unified radii/shadows/controls and subtle micro-motion, with keyboard focus rings, `prefers-reduced-motion` support and responsive layouts.
-- **Themes & appearance**: Light, Dark, System and four artistic skins (Midnight Indigo, Sunset Clay, Forest Sage, Graphite), optional accent colors and motion preference — previewed live, applied instantly and persisted locally.
+- **Settings drafts**: theme, layout, language, devices, provider, imports and resets take effect only after **Save & apply**. Closing, cancelling or pressing Escape discards the draft. A model test uses the unsaved values without committing them.
+- **Projects and conversations**: open **Projects** to organize work into nested folders, search, rename, move, duplicate or import/export. `.pupu.json` stores the arrangement; `.pupu.zip` also embeds referenced user audio. Install custom packs separately. Import always creates a fresh project. Each project has a local conversation list with create, switch, rename and delete. Refresh restores messages and outstanding proposals.
 - **Layout presets**: Classic workstation, Focus arrangement, Mixer first and Minimal, plus panel show/hide, AI panel left/right position, adjustable track/AI panel widths, compact/comfortable density, and save/restore/reset layout.
 - **Practical settings**: language & region format, audio output device / buffer size / latency mode, MIDI input device & channel, autosave interval, default project BPM & quantization, shortcut enable/disable, AI default provider and complete settings export/import.
 - **Fixed project export/import**: the export dropdown is no longer clipped; project JSON downloads reliably and can be re-imported to restore the full project.
@@ -141,6 +142,10 @@ npm run tauri:build     # optional Tauri desktop build (requires Rust + Tauri CL
 > `public/packs` is a generated artifact (not tracked in git); `predev` and `prebuild` regenerate it automatically from `packs-src`.
 
 ## AI configuration & optional API-key proxy
+
+If a direct request receives no HTTP response (network, DNS or CORS), use **Settings → AI Model → Connector setup**. Download the [single-file local connector](public/connect/pupu-bridge.mjs) and run `node pupu-bridge.mjs` with Node.js 22+. On Pages, select **Use local connector**, **Test model and tools**, then **Save & apply**. If the browser denies local network access from Pages, open `http://127.0.0.1:8788/pupu-studio/` in the same browser; this separate origin has its own projects and settings. Export a project bundle before moving. This mode forwards through your own machine without a public key relay. It does not bypass provider account permissions or upstream outages.
+
+The standalone connector serves the published frontend; in a repository checkout, `npm run build && npm run studio` serves the local build. Standard provider endpoints and local Ollama are allowed. For another endpoint, set `PUPU_MODEL_BASE` to its exact base URL before starting. Set `PUPU_STUDIO_ORIGIN` only to an additional frontend origin you trust. Explicit managed proxy URLs take precedence and do not receive the personal key from the browser.
 
 1. Choose **Configure model** in AI Producer (or **Settings → AI Model**) and select your provider.
 2. Base URL and a default model are filled automatically; both remain editable. Enter your API key (stored only in this browser) or leave it empty for Ollama.

@@ -1,0 +1,25 @@
+/* Hublot_Cheung */
+const phrases:Record<string,[string,string,string]>={
+  pending:['更改仅在「保存并应用」后生效。','變更僅在「儲存並套用」後生效。','Changes take effect only after Save & apply.'],
+  offline:['浏览器处于离线状态。请恢复网络，或连接已运行的本机模型。','瀏覽器處於離線狀態。請恢復網路或連接本機模型。','Browser is offline. Restore connectivity or use a running local model.'],
+  mixed:['HTTPS 工作室不能直接访问这个 HTTP 地址。换用 HTTPS 服务或本机连接器。','HTTPS 工作室無法直接連接此 HTTP 位址。請使用 HTTPS 或本機連接器。','An HTTPS studio cannot call this HTTP address. Use HTTPS or the local connector.'],
+  static:['GitHub Pages 没有这个同源 API。请填写已部署的代理完整地址，或启用本机连接器。','GitHub Pages 沒有此同源 API。請填寫代理完整位址或啟用本機連接器。','GitHub Pages has no API at this path. Enter your deployed proxy URL or use the local connector.'],
+  bridge_target:['连接器未授权此模型地址。自定义服务请以 PUPU_MODEL_BASE 指定准确的 API 基址并重启连接器。','連接器未授權此模型位址。自訂服務請以 PUPU_MODEL_BASE 指定 API 基址後重新啟動。','Connector does not recognize this endpoint. Set PUPU_MODEL_BASE to its exact API base and restart.'],
+  bridge_upstream:['已连到本机连接器，但它无法取得模型响应。检查服务是否启动、上游地址和本机网络。','已連到本機連接器，但無法取得模型回應。請檢查上游位址、服務和網路。','The connector answered but the upstream model did not. Check its address, process and network.'],
+  bridgeDown:['浏览器未收到本机连接器的响应。启动下载的脚本；若浏览器限制本地网络，请在 127.0.0.1:8788 打开同源工作室。','瀏覽器未收到連接器回應。啟動下載的腳本；若本機網路受限，請從 127.0.0.1:8788 開啟工作室。','No response from the connector. Start the downloaded script; if local network access is blocked, open the studio at 127.0.0.1:8788.'],
+  loopback:['未收到本机模型服务响应。确认服务端口和模型已启动；如已能从终端访问，请改用本机连接器。','未收到本機模型服務回應。請確認服務和連接埠；若終端可連線，請改用本機連接器。','No response from the local model. Check its process and port. If it works in a terminal, use the connector.'],
+  directFail:['浏览器没有收到 HTTP 响应，不能判断是网络、DNS 还是跨域拦截。请在连接设置中使用本机连接器，再测试模型。','瀏覽器未收到 HTTP 回應，無法判斷是網路、DNS 或跨域限制。請改用本機連接器再測試。','No HTTP response reached the browser. Network, DNS and CORS failures are indistinguishable here. Try the local connector, then test the model.'],
+  bridge:['使用本机连接器','使用本機連接器','Use local connector'],guide:['连接器使用方法','連接器使用方式','Connector setup'],download:['下载本机连接器','下載本機連接器','Download local connector'],
+  bridgeSteps:['回到此页启用连接器并保存。若浏览器限制本机访问，可从这里打开独立工作室并重新配置。','回到本頁啟用並儲存。若瀏覽器限制本機存取，可從這裡開啟獨立工作室並重新設定。','Enable and save here. If local access is blocked, open this separate studio and configure the model there:'],
+  routeHint:['浏览器直连失败时，可由你自己电脑上的连接器转发。密钥仅随请求发送给连接器和所选服务商。','瀏覽器直連失敗時可由自己電腦轉發。金鑰只隨請求交給連接器與選定服務商。','For blocked direct requests, relay through your own computer. Only the connector and selected provider receive the key.'],
+  sameOrigin:['当前工作室由本机连接器提供，模型默认经同源转发。','目前工作室由本機連接器提供，模型預設同源轉發。','This studio is served by the local connector. Model calls use the same origin.'],
+  proxyPriority:['已填写的代理地址优先使用；浏览器不会向该代理发送你的服务商密钥。','使用指定代理；瀏覽器不會將服務商金鑰傳至該代理。','The configured proxy takes priority. Your provider key is not sent to that proxy.'],
+  threads:['会话列表','對話列表','Conversations'],untitledChat:['新会话','新對話','Untitled chat'],newChat:['新建会话','新增對話','New chat'],renameChat:['重命名会话','重新命名對話','Rename chat'],deleteChat:['删除会话','刪除對話','Delete chat'],fixLink:['打开连接设置','開啟連線設定','Open connection settings'],
+  projects:['项目管理','專案管理','Projects'],libraryHint:['项目和目录保存在当前浏览器。跨设备请导出项目包；自装素材包需另行安装。','專案與目錄保存在目前瀏覽器。跨裝置請匯出專案包；自裝素材包須另行安裝。','Projects and folders stay in this browser. Export a bundle to move devices; install any custom packs separately.'],
+  newProject:['新建项目','新增專案','New project'],search:['搜索项目','搜尋專案','Search projects'],all:['全部项目','全部專案','All projects'],root:['根目录','根目錄','Root folder'],folder:['目录名称','目錄名稱','Folder name'],newFolder:['新建子目录','新增子目錄','New folder'],rename:['重命名','重新命名','Rename'],delete:['删除','刪除','Delete'],
+  confirmDelete:['确定从本机删除？','確定從本機刪除？','Delete from this browser?'],noProjects:['此处暂无项目','此處尚無專案','No projects here.'],untitled:['未命名','未命名','Untitled'],current:['当前项目','目前專案','Current'],open:['打开','開啟','Open'],duplicate:['复制项目','複製專案','Duplicate'],copy:['副本','副本','copy'],move:['移动到目录','移至目錄','Move to folder'],json:['导出 JSON','匯出 JSON','Export JSON'],bundle:['导出项目包','匯出專案包','Export bundle'],
+  folderName:['目录名称不可空白、重复或包含斜杠。','目錄名稱不得空白、重複或含斜線。','Folder names must be unique in this folder, nonempty and contain no slash.'],folderNotEmpty:['请先移出项目和子目录。','請先移出專案與子目錄。','Move projects and child folders out before deleting.'],
+  audioMissing:['缺少引用的本地音频，无法生成或恢复完整项目包。','缺少引用的本機音訊，無法建立或還原完整專案包。','Referenced user audio is missing; the bundle cannot be completed.'],bundleSize:['项目包超过 200 MB。','專案包超過 200 MB。','Project bundle exceeds 200 MB.'],
+  operationFailed:['操作失败，请检查文件格式和浏览器剩余空间。','操作失敗，請檢查檔案格式與瀏覽器空間。','Operation failed. Check the file format and available browser storage.'],storageError:['本机存储不可用或空间不足，请及时导出工程。','本機儲存不可用或空間不足，請及時匯出專案。','Local storage is unavailable or full. Export your project to keep a copy.'],
+};
+export const workspaceWords=(i:0|1|2)=>Object.fromEntries(Object.entries(phrases).map(([k,v])=>['space.'+k,v[i]]));

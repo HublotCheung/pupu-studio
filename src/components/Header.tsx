@@ -7,7 +7,7 @@ import {
   downloadStemsZip,
   downloadWav,
 } from '../audio/export';
-import { safeParseProject } from '../core/schema';
+import {importProjectFile} from '../core/projectBundle';
 import { updateProjectMeta } from '../core/project';
 import { createEmptyProject } from '../core/templates';
 import { LOCALES } from '../i18n';
@@ -39,10 +39,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
 
   const handleImport = async (file: File) => {
     try {
-      const text = await file.text();
-      const parsed = safeParseProject(JSON.parse(text));
-      if (!parsed.success) throw new Error('invalid');
-      replaceProject(parsed.data);
+      replaceProject(await importProjectFile(file),{pushHistory:false});
       showToast(t('toast.projectImported'), 'success');
     } catch {
       showToast(t('toast.importFailed'), 'error');
@@ -130,6 +127,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
       </div>
 
       <div className="header-actions">
+        <button className="btn btn-ghost btn-sm" onClick={()=>setModal('projects')}>{t('space.projects')}</button>
         <button className="btn btn-ghost btn-sm" onClick={handleNew}>
           {t('header.new')}
         </button>
@@ -154,7 +152,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
         <input
           ref={importRef}
           type="file"
-          accept=".json,application/json"
+          accept=".json,.zip"
           hidden
           onChange={(e) => {
             const file = e.target.files?.[0];

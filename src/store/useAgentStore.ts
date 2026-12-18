@@ -12,6 +12,8 @@ import type { Project } from '../core/schema';
 import { translate } from '../i18n';
 import { useAppStore } from './useAppStore';
 import { useProjectStore } from './useProjectStore';
+import {makeId} from '../core/id';
+import {readItem,writeItem} from '../core/workspaceDb';
 
 export interface AgentChatMessage {
   id: string;
@@ -28,7 +30,12 @@ export interface AgentChatMessage {
   base?:Project;
 }
 
+interface Thread{id:string;title:string;messages:AgentChatMessage[];updated:number}
+const fresh=():Thread=>({id:makeId('chat'),title:'',messages:[],updated:Date.now()});
+const first=fresh();
 export interface AgentState {
+  threads:Thread[]; activeThread:string; loadingHistory:boolean;
+  newThread:()=>void;selectThread:(id:string)=>void;renameThread:(id:string,title:string)=>void;deleteThread:(id:string)=>void;
   messages: AgentChatMessage[];
   busy: boolean;
   send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string } | { offlineExample: true }) => Promise<void>;
@@ -40,13 +47,20 @@ export interface AgentState {
 }
 
 let controller: AbortController | null = null;
-let messageCounter = 0;
+const snapshot=(s:AgentState)=>s.threads.map(thread=>thread.id===s.activeThread?{...thread,messages:s.messages}:thread);
+export function threadTitle(t:Thread,fallback:string){return t.title||t.messages.find(m=>m.role==='user')?.content.slice(0,42)||fallback;}
 
 function createProvider(config: ProviderConfig): ChatProvider {
   return buildProvider(config);
 }
 
 export const useAgentStore = create<AgentState>((set, get) => ({
+  threads:[first],activeThread:first.id,loadingHistory:false,
+  newThread(){if(get().busy||get().loadingHistory)return;const row=fresh();set({threads:[row,...snapshot(get())],activeThread:row.id,messages:[]});},
+  selectThread(id){if(get().busy||get().loadingHistory)return;const threads=snapshot(get()),row=threads.find(t=>t.id===id);if(row)set({threads,activeThread:id,messages:row.messages});},
+  renameThread(id,title){if(!title.trim())return;set({threads:snapshot(get()).map(t=>t.id===id?{...t,title:title.trim().slice(0,100)}:t)});},
+  deleteThread(id){if(get().busy||get().loadingHistory)return;const threads=snapshot(get()).filter(t=>t.id!==id);if(!threads.length)threads.push(fresh());
+    const row=threads.find(t=>t.id===get().activeThread)??threads[0];set({threads,activeThread:row.id,messages:row.messages});},
   messages: [],
   busy: false,
 
@@ -55,7 +69,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     const providerConfig = sessionProvider(personal);
     const demo = 'offlineExample' in request;
     const trimmed = demo ? translate(locale, 'ai.quick1') : request.prompt.trim();
-    if (!trimmed || get().busy) return;
+    if (!trimmed || get().busy||get().loadingHistory) return;
     if (demo && providerConfig.provider !== 'mock') return;
     const issue = providerSetupIssue(providerConfig);
     const caps=capabilities(providerConfig),files=demo?[]:(request.attachments??[]);
@@ -65,7 +79,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       else setModal('modelReminder');
       return;
     }
-    const userId = `msg_${++messageCounter}`;
+    const userId = makeId('msg');
     const existing=get().messages;
     const edit=demo||!request.editId?-1:existing.findIndex(m=>m.id===request.editId&&m.role==='user');
     const prior=edit<0?existing:existing.slice(0,edit);
@@ -90,7 +104,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         signal: run.signal,
       });
       if(controller!==run)return;
-      const assistantId = `msg_${++messageCounter}`;
+      const assistantId = makeId('msg');
       const assistantMessage: AgentChatMessage = {
         id: assistantId,
         role: 'assistant',
@@ -107,11 +121,11 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       set({ messages: [...get().messages, assistantMessage], busy: false });
     } catch (err) {
       if(controller!==run)return;
-      const assistantId = `msg_${++messageCounter}`;
+      const assistantId = makeId('msg');
       const aborted = err instanceof DOMException && err.name === 'AbortError';
       const content = aborted
         ? translate(locale, 'ai.cancelled')
-        : `${translate(locale, 'ai.error')}${err instanceof Error && err.message ? ` (${err.message})` : ''}`;
+        : err instanceof Error&&err.message?err.message:translate(locale,'ai.error');
       set({
         busy: false,
         messages: [
@@ -127,7 +141,8 @@ export const useAgentStore = create<AgentState>((set, get) => ({
   apply(messageId) {
     const message = get().messages.find((m) => m.id === messageId);
     if (!message?.draft || message.status !== 'pending') return;
-    if(message.base!==useProjectStore.getState().project){useAppStore.getState().showToast(translate(useAppStore.getState().locale,'chat.stale'),'info');return;}
+    const current=useProjectStore.getState().project;
+    if(message.base!==current && (message.base?.id!==current.id||JSON.stringify(message.base)!==JSON.stringify(current))){useAppStore.getState().showToast(translate(useAppStore.getState().locale,'chat.stale'),'info');return;}
     useProjectStore.getState().applyDraft(message.draft);
     set({
       messages: get().messages.map((m) =>
@@ -162,3 +177,24 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     set({ busy: false });
   },
 }));
+
+let scope='',loadVersion=0,started=false;
+export async function initializeThreads(){
+  if(started)return;started=true;
+  const load=async(id:string)=>{
+    const version=++loadVersion;
+    scope='';useAgentStore.getState().cancel();const blank=fresh();
+    useAgentStore.setState({threads:[blank],messages:[],activeThread:blank.id,loadingHistory:true});
+    let stored:{threads:Thread[];activeThread:string}|undefined;
+    try{stored=await readItem('threads:'+id);}catch{if(typeof window!=='undefined')window.dispatchEvent(new Event('pupu-storage-error'));}
+    if(version!==loadVersion)return;
+    const threads=stored?.threads?.length?stored.threads:[blank],active=threads.find(t=>t.id===stored?.activeThread)??threads[0];
+    scope=id;useAgentStore.setState({threads,activeThread:active.id,messages:active.messages,loadingHistory:false});
+  };
+  useAgentStore.subscribe((s,prev)=>{
+    if(!scope||s.loadingHistory||(s.messages===prev.messages&&s.threads===prev.threads&&s.activeThread===prev.activeThread))return;
+    void writeItem('threads:'+scope,{threads:snapshot(s),activeThread:s.activeThread}).catch(()=>window.dispatchEvent(new Event('pupu-storage-error')));
+  });
+  useProjectStore.subscribe((s,p)=>{if(s.project.id!==p.project.id)void load(s.project.id);});
+  await load(useProjectStore.getState().project.id);
+}

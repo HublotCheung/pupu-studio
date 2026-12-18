@@ -44,6 +44,7 @@ export async function saveUserAsset(
   name: string,
   arrayBuffer: ArrayBuffer,
   info: { sampleRate: number; channels: number; durationSec: number },
+  requirePersistence=false,
 ): Promise<UserAssetRecord> {
   const record: UserAssetRecord = {
     id: `user:${makeId('a')}`,
@@ -57,6 +58,7 @@ export async function saveUserAsset(
   try {
     await idbPut(DB_NAME, STORE, record);
   } catch (err) {
+    if(requirePersistence)throw err;
     console.warn('Unable to persist user asset to IndexedDB; keeping it in memory', err);
   }
   metaCache.set(record.id, record);

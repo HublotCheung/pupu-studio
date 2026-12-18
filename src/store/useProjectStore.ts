@@ -3,11 +3,15 @@ import { create } from 'zustand';
 import { getAutosaveIntervalSec } from '../core/preferences';
 import { ProjectSchema, safeParseProject, type Project } from '../core/schema';
 import { createDemoProject } from '../core/templates';
+import {archiveProject,getArchive} from '../core/projectLibrary';
 
 const STORAGE_KEY = 'pupu.project.v1';
 const MAX_HISTORY = 50;
 let pendingProject: Project | null = null;
 let persistTimer: ReturnType<typeof setTimeout> | null = null;
+const ACTIVE_KEY='pupu.workspace.activeProject';
+function storageError(){if(typeof window!=='undefined')window.dispatchEvent(new Event('pupu-storage-error'));}
+function archive(p:Project){if(typeof indexedDB!=='undefined')void archiveProject(p).catch(storageError);}
 
 export function flushProjectPersistence(): void {
   if (persistTimer) {
@@ -15,12 +19,14 @@ export function flushProjectPersistence(): void {
     persistTimer = null;
   }
   if (!pendingProject) return;
+  archive(pendingProject);
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(pendingProject));
     }
   } catch {
-    // storage unavailable
+    // 独立的 IndexedDB 项目副本仍可用于恢复。
+    try{localStorage.removeItem(STORAGE_KEY);}catch{/* 存储被禁用 */}
   }
   pendingProject = null;
 }
@@ -53,7 +59,7 @@ function persistProject(project: Project): void {
 
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeunload', flushProjectPersistence);
-  window.addEventListener('visibilitychange', () => {
+  document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushProjectPersistence();
   });
 }
@@ -76,6 +82,20 @@ export interface ProjectState {
 }
 
 const initial = loadInitialProject();
+/** 首次打开先迁移旧工程；若上次卸载时 IndexedDB 尚在写，优先使用同步检查点。 */
+export async function restoreWorkspace(){
+  if(typeof indexedDB==='undefined')return;
+  try{
+    const active=localStorage.getItem(ACTIVE_KEY);
+    const checkpoint=localStorage.getItem(STORAGE_KEY);
+    if(active&&(!checkpoint||initial.id!==active)){
+      const row=await getArchive(active);
+      if(row){const p=ProjectSchema.parse(row.project);useProjectStore.setState({project:p,past:[],future:[],selectedTrackId:p.tracks[0]?.id??null,selectedClipId:p.tracks[0]?.clips[0]?.id??null});return;}
+    }
+    await archiveProject(initial);localStorage.setItem(ACTIVE_KEY,initial.id);
+    if(!checkpoint)localStorage.setItem(STORAGE_KEY,JSON.stringify(initial));
+  }catch{storageError();}
+}
 
 export const useProjectStore = create<ProjectState>((set, get) => ({
   project: initial,
@@ -127,14 +147,17 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
     const { project: current, past } = get();
     const validated = ProjectSchema.parse(project);
     const push = options?.pushHistory !== false;
+    const switching=current.id!==validated.id;
+    if(switching){archive(current);try{localStorage.setItem(ACTIVE_KEY,validated.id);}catch{/* 存储不可用 */}}
     set({
       project: validated,
-      past: push ? [...past.slice(-(MAX_HISTORY - 1)), current] : past,
+      past: switching?[]:push ? [...past.slice(-(MAX_HISTORY - 1)), current] : past,
       future: [],
       selectedTrackId: validated.tracks[0]?.id ?? null,
       selectedClipId: validated.tracks[0]?.clips[0]?.id ?? null,
     });
     persistProject(validated);
+    if(switching)flushProjectPersistence();
   },
 
   undo() {

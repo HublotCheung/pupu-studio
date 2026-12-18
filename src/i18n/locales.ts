@@ -1,9 +1,11 @@
 import {chatWords} from './conversation';
+import {workspaceWords} from './workspace';
 export type Locale = 'zh-CN' | 'zh-TW' | 'en';
 
 export const zhCN = {
   'diff.track.soloOn':'独奏「{track}」','diff.track.soloOff':'取消独奏「{track}」',
   ...chatWords(0),
+  ...workspaceWords(0),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音乐制作工作室',
 
@@ -258,7 +260,7 @@ export const zhCN = {
   'settings.apiKey': 'API Key',
   'settings.model': '模型名称',
   'settings.apiKeyHint': '配置仅保存在本机浏览器，不会上传或写入代码仓库。',
-  'settings.save': '保存设置',
+  'settings.save': '保存并应用',
   'settings.close': '关闭',
   'settings.saved': '设置已保存',
 
@@ -493,7 +495,7 @@ export const zhCN = {
   'settings.navShortcuts': '快捷键',
   'settings.navData': '数据与关于',
   'settings.theme': '主题皮肤',
-  'settings.themeSubtitle': '选择整体外观与艺术化配色皮肤，点击即时生效并自动保存',
+  'settings.themeSubtitle': '选择皮肤，保存后应用到工作室。',
   'settings.accent': '强调色',
   'settings.motion': '动态效果',
   'settings.motionSystem': '跟随系统',
@@ -558,7 +560,7 @@ export const zhCN = {
   'settings.midiRefresh': '刷新设备',
   'settings.midiUnsupported': '当前浏览器不支持 Web MIDI',
   'settings.dataSection': '设置数据',
-  'settings.dataHint': '导出内容包含主题、布局、语言、地区、音频、MIDI 与 AI 厂商配置（不包含 API Key）。导入后立即生效并保存到本地。',
+  'settings.dataHint': '导出不含密钥。导入会填入草稿，保存后应用。',
   'settings.about': '关于',
   'settings.aboutText': '版权所有 © 2026 Hublot_Cheung。本项目仅供互相学习交流，不可用于商业用途，侵权必究。欢迎更多软件开发者一起加入开发。',
   'settings.version': '版本',
@@ -586,6 +588,7 @@ export type TranslationKey = keyof typeof zhCN;
 export const zhTW: Record<TranslationKey, string> = {
   'diff.track.soloOn':'獨奏「{track}」','diff.track.soloOff':'取消獨奏「{track}」',
   ...chatWords(1),
+  ...workspaceWords(1),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音樂製作工作室',
 
@@ -840,7 +843,7 @@ export const zhTW: Record<TranslationKey, string> = {
   'settings.apiKey': 'API Key',
   'settings.model': '模型名稱',
   'settings.apiKeyHint': '設定僅儲存在本機瀏覽器，不會上傳或寫入程式碼倉庫。',
-  'settings.save': '儲存設定',
+  'settings.save': '儲存並套用',
   'settings.close': '關閉',
   'settings.saved': '設定已儲存',
 
@@ -1075,7 +1078,7 @@ export const zhTW: Record<TranslationKey, string> = {
   'settings.navShortcuts': '快速鍵',
   'settings.navData': '資料與關於',
   'settings.theme': '主題面板',
-  'settings.themeSubtitle': '選擇整體外觀與藝術化配色面板，點擊即時生效並自動儲存',
+  'settings.themeSubtitle': '選擇外觀，儲存後套用至工作室。',
   'settings.accent': '強調色',
   'settings.motion': '動態效果',
   'settings.motionSystem': '跟隨系統',
@@ -1140,7 +1143,7 @@ export const zhTW: Record<TranslationKey, string> = {
   'settings.midiRefresh': '重新整理裝置',
   'settings.midiUnsupported': '目前瀏覽器不支援 Web MIDI',
   'settings.dataSection': '設定資料',
-  'settings.dataHint': '匯出內容包含主題、佈局、語言、地區、音訊、MIDI 與 AI 廠商設定（不包含 API Key）。匯入後立即生效並儲存到本機。',
+  'settings.dataHint': '匯出不含金鑰。匯入只會填入草稿，儲存後套用。',
   'settings.about': '關於',
   'settings.aboutText': '版權所有 © 2026 Hublot_Cheung。本專案僅供互相學習交流，不可用於商業用途，侵權必究。歡迎更多軟體開發者一起加入開發。',
   'settings.version': '版本',
@@ -1166,6 +1169,7 @@ export const zhTW: Record<TranslationKey, string> = {
 export const en: Record<TranslationKey, string> = {
   'diff.track.soloOn':'Solo “{track}”','diff.track.soloOff':'Unsolo “{track}”',
   ...chatWords(2),
+  ...workspaceWords(2),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI Music Production Studio',
 
@@ -1420,7 +1424,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.apiKey': 'API Key',
   'settings.model': 'Model name',
   'settings.apiKeyHint': 'Settings are stored only in this browser and are never uploaded or committed.',
-  'settings.save': 'Save settings',
+  'settings.save': 'Save & apply',
   'settings.close': 'Close',
   'settings.saved': 'Settings saved',
 
@@ -1655,7 +1659,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.navShortcuts': 'Shortcuts',
   'settings.navData': 'Data & About',
   'settings.theme': 'Theme',
-  'settings.themeSubtitle': 'Choose an overall appearance or artistic color skin. Changes preview instantly and are saved automatically.',
+  'settings.themeSubtitle': 'Choose a skin, then save to apply it to the studio.',
   'settings.accent': 'Accent color',
   'settings.motion': 'Motion',
   'settings.motionSystem': 'Follow system',
@@ -1720,7 +1724,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.midiRefresh': 'Refresh devices',
   'settings.midiUnsupported': 'Web MIDI is not supported in this browser',
   'settings.dataSection': 'Settings data',
-  'settings.dataHint': 'Exports include theme, layout, language, region, audio, MIDI and AI provider configuration (API key excluded). Imports apply and persist immediately.',
+  'settings.dataHint': 'Exports exclude API keys. Import fills in a draft; save to apply it.',
   'settings.about': 'About',
   'settings.aboutText': 'Copyright © 2026 Hublot_Cheung. All rights reserved. This project is for mutual learning and exchange only and may not be used commercially. Infringement will be pursued. More software developers are welcome to join the development.',
   'settings.version': 'Version',

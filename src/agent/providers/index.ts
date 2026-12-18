@@ -15,11 +15,12 @@ export { OpenAICompatibleProvider } from './openaiCompatible';
 export function createProvider(config: ProviderConfig): ChatProvider {
   const { preset, baseUrl, apiKey, model } = resolveProviderEndpoint(config);
   if (preset.protocol === 'mock') return new MockProvider();
-  if (preset.protocol === 'anthropic') {
-    return new AnthropicProvider({ baseUrl, apiKey, model });
+  const provider=preset.protocol==='anthropic'?new AnthropicProvider({baseUrl,apiKey,model}):
+    preset.protocol==='gemini'?new GeminiProvider({baseUrl,apiKey,model}):new OpenAICompatibleProvider({ baseUrl, apiKey, model,provider:preset.id });
+  const hosted=typeof document!=='undefined'&&!!document.querySelector('meta[name="pupu-model-bridge"][content="same-origin"]');
+  if(!config.proxyUrl?.trim()&&(hosted||config.localBridge)){
+    const chat=provider.chat.bind(provider);
+    provider.chat=req=>chat({...req,bridge:hosted?'/api/studio-link':'http://127.0.0.1:8788/api/studio-link'});
   }
-  if (preset.protocol === 'gemini') {
-    return new GeminiProvider({ baseUrl, apiKey, model });
-  }
-  return new OpenAICompatibleProvider({ baseUrl, apiKey, model,provider:preset.id });
+  return provider;
 }

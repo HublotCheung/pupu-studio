@@ -1,7 +1,7 @@
 /* Hublot_Cheung */
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/useI18n';
-import { useAgentStore } from '../store/useAgentStore';
+import { useAgentStore,threadTitle } from '../store/useAgentStore';
 import { useAppStore } from '../store/useAppStore';
 import { DiffList } from './DiffList';
 import { PROVIDER_PRESETS,providerSetupIssue } from '../agent/providerPresets';
@@ -11,7 +11,8 @@ import {ACCEPT,MAX_FILES,attachment,supported} from '../agent/attachments';
 import type {Attachment,ProviderConfig} from '../agent/types';
 import {VoiceInput} from './VoiceInput';
 
-export function AIPanel() {
+export function AIPanel(){const active=useAgentStore(s=>s.activeThread);return <Conversation key={active}/>;}
+function Conversation() {
   const { t } = useI18n();
   const messages = useAgentStore((s) => s.messages);
   const busy = useAgentStore((s) => s.busy);
@@ -24,6 +25,7 @@ export function AIPanel() {
   const setConfig=useAppStore(s=>s.setProviderConfig),remove=useAgentStore(s=>s.remove);
   const profiles=useRef(new Map<string,ProviderConfig>());
   const caps=capabilities(providerConfig);
+  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread}=useAgentStore();
   const [depth,setDepth]=useState<Depth>('auto'),[files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
   const [reading,setReading]=useState(false);
   const fileRef=useRef<HTMLInputElement>(null),skillRef=useRef<HTMLInputElement>(null),textRef=useRef<HTMLTextAreaElement>(null);
@@ -39,7 +41,7 @@ export function AIPanel() {
 
   const issue = providerSetupIssue(providerConfig);
   const submit = (text = input.trim()) => {
-    if ((!text && !files.length) || busy||reading) return;
+    if ((!text && !files.length) || busy||reading||loadingHistory) return;
     if(files.some(a=>!supported(a,caps))){showToast(t('chat.unsupported'),'error');return;}
     void send({ prompt:text||t('chat.attachPrompt'),attachments:files,depth:caps.depths.includes(depth)?depth:'auto',editId:edit });
     if(!issue){setInput('');setFiles(files.filter(a=>a.kind==='skill'));setEdit('');}
@@ -79,6 +81,14 @@ export function AIPanel() {
         </div>
       </div>
 
+      <div className="thread-strip">
+        <label>{t('space.threads')}<select aria-label={t('space.threads')} value={activeThread} disabled={busy||loadingHistory} onChange={e=>selectThread(e.target.value)}>
+          {threads.map(row=><option key={row.id} value={row.id}>{threadTitle(row.id===activeThread?{...row,messages}:row,t('space.untitledChat'))}</option>)}
+        </select></label>
+        <button className="chat-chip" disabled={busy||loadingHistory} onClick={newThread} aria-label={t('space.newChat')} title={t('space.newChat')}>＋</button>
+        <button className="chat-chip" disabled={busy||loadingHistory} aria-label={t('space.renameChat')} title={t('space.renameChat')} onClick={()=>{const n=window.prompt(t('space.renameChat'));if(n)renameThread(activeThread,n);}}>✎</button>
+        <button className="chat-chip" disabled={busy||loadingHistory} aria-label={t('space.deleteChat')} title={t('space.deleteChat')} onClick={()=>{if(window.confirm(t('space.deleteChat')+'?'))deleteThread(activeThread);}}>×</button>
+      </div>
       <div className="ai-messages" ref={scrollRef}>
         {issue && (
           <div className="model-setup-card">
@@ -118,6 +128,7 @@ export function AIPanel() {
           <div key={message.id} className={`ai-msg ${message.role} ${message.isError ? 'error' : ''}`}>
             <div className="ai-bubble">
               <div className="ai-msg-content">{message.content}</div>
+              {message.isError&&<button className="chat-chip" onClick={()=>setModal('modelSettings')}>{t('space.fixLink')}</button>}
               {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.kind} · {a.name}</span>)}</div>}
               {!!message.toolLog?.length && <details><summary>{t('chat.toolLog')} · {message.toolLog.length}</summary><ul>{message.toolLog.map((s,i)=><li key={i}>{s}</li>)}</ul></details>}
               {message.diff && message.diff.length > 0 && (

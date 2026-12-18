@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-boardwalk",
+  "name": "Coast / Boardwalk",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/boardwalk",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Boardwalk · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "boardwalk",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.4,
+      "peakDb": -0.86,
+      "checksum": "9552fb869e4bf336e4e7ded1640d63f3d225230a3b560f2bbbfddcffbbaef21c",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/boardwalk"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Boardwalk · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "boardwalk",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.5120181405895692,
+      "peakDb": -0.83,
+      "checksum": "dedbd30b702bea13125630657dfa30fab991b0be6c31ffdfc75d209c1e5b3da2",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/boardwalk"
+    }
+  ]
+}

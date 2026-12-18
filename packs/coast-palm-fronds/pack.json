@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-palm-fronds",
+  "name": "Coast / Palm Fronds",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/palm-fronds",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Palm Fronds · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "palm-fronds",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.9,
+      "peakDb": -7.77,
+      "checksum": "b8601ee7fb7405c8b5667b49ad07d0adec2e4b38079425de2b628af8ff5a8abb",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/palm-fronds"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Palm Fronds · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "palm-fronds",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.052018140589569,
+      "peakDb": -7.48,
+      "checksum": "842ece2ccb661e14b9986df8c08072942677710afc83f12b5b5cd03088385d8c",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/palm-fronds"
+    }
+  ]
+}

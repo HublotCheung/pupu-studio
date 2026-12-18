@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-sand-steps",
+  "name": "Coast / Footprints",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/sand-steps",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Footprints · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sand-steps",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.8,
+      "peakDb": -6.94,
+      "checksum": "c1fff4b07b9bb252e946e6759b09c28bf040e089f577f92f0624d1699c098c08",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sand-steps"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Footprints · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sand-steps",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.9439909297052154,
+      "peakDb": -7.27,
+      "checksum": "323b9aa633ce60d722db38fcd53318257dd48edcc22d27ec51b752b09ac38ca9",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sand-steps"
+    }
+  ]
+}

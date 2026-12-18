@@ -1,7 +1,307 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T13:49:03.732Z",
+  "updatedAt": "2026-12-18T15:25:46.795Z",
   "packs": [
+    {
+      "id": "coast-backwash",
+      "name": "Coast / Pebble Backwash",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 267901,
+      "manifestUrl": "packs/coast-backwash/pack.json"
+    },
+    {
+      "id": "coast-beach-ball",
+      "name": "Coast / Beach Ball",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 98210,
+      "manifestUrl": "packs/coast-beach-ball/pack.json"
+    },
+    {
+      "id": "coast-boardwalk",
+      "name": "Coast / Boardwalk",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 130291,
+      "manifestUrl": "packs/coast-boardwalk/pack.json"
+    },
+    {
+      "id": "coast-bubbles",
+      "name": "Coast / Tide Pool",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 139437,
+      "manifestUrl": "packs/coast-bubbles/pack.json"
+    },
+    {
+      "id": "coast-deck-knock",
+      "name": "Coast / Deck Knock",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 66091,
+      "manifestUrl": "packs/coast-deck-knock/pack.json"
+    },
+    {
+      "id": "coast-glass-buoy",
+      "name": "Coast / Glass Buoys",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 194513,
+      "manifestUrl": "packs/coast-glass-buoy/pack.json"
+    },
+    {
+      "id": "coast-gull",
+      "name": "Coast / Gull Calls",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 157783,
+      "manifestUrl": "packs/coast-gull/pack.json"
+    },
+    {
+      "id": "coast-harbour-bell",
+      "name": "Coast / Harbour Bell",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 249567,
+      "manifestUrl": "packs/coast-harbour-bell/pack.json"
+    },
+    {
+      "id": "coast-paddle",
+      "name": "Coast / Paddle Splash",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 107370,
+      "manifestUrl": "packs/coast-paddle/pack.json"
+    },
+    {
+      "id": "coast-palm-fronds",
+      "name": "Coast / Palm Fronds",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 176174,
+      "manifestUrl": "packs/coast-palm-fronds/pack.json"
+    },
+    {
+      "id": "coast-rigging",
+      "name": "Coast / Rigging Ticks",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 116550,
+      "manifestUrl": "packs/coast-rigging/pack.json"
+    },
+    {
+      "id": "coast-sailcloth",
+      "name": "Coast / Canvas Sail",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 107380,
+      "manifestUrl": "packs/coast-sailcloth/pack.json"
+    },
+    {
+      "id": "coast-sand-shaker",
+      "name": "Coast / Sand Shaker",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 93605,
+      "manifestUrl": "packs/coast-sand-shaker/pack.json"
+    },
+    {
+      "id": "coast-sand-steps",
+      "name": "Coast / Footprints",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 166991,
+      "manifestUrl": "packs/coast-sand-steps/pack.json"
+    },
+    {
+      "id": "coast-sea-breeze",
+      "name": "Coast / Sea Breeze",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 332101,
+      "manifestUrl": "packs/coast-sea-breeze/pack.json"
+    },
+    {
+      "id": "coast-seafoam",
+      "name": "Coast / Sea Foam",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 212831,
+      "manifestUrl": "packs/coast-seafoam/pack.json"
+    },
+    {
+      "id": "coast-shell-chimes",
+      "name": "Coast / Shell Chimes",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 148664,
+      "manifestUrl": "packs/coast-shell-chimes/pack.json"
+    },
+    {
+      "id": "coast-shorebreak",
+      "name": "Coast / Shore Break",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 350451,
+      "manifestUrl": "packs/coast-shorebreak/pack.json"
+    },
+    {
+      "id": "coast-tern",
+      "name": "Coast / Tern Calls",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 102745,
+      "manifestUrl": "packs/coast-tern/pack.json"
+    },
+    {
+      "id": "coast-waterdrops",
+      "name": "Coast / Dripping Paddle",
+      "version": "1.0.0",
+      "description": "Two original synthesized coastal foley takes.",
+      "builtIn": true,
+      "license": "Owned",
+      "tags": [
+        "coast",
+        "foley"
+      ],
+      "assetCount": 2,
+      "sizeBytes": 157839,
+      "manifestUrl": "packs/coast-waterdrops/pack.json"
+    },
     {
       "id": "starter-core",
       "name": "Starter Core",

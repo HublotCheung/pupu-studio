@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-sea-breeze",
+  "name": "Coast / Sea Breeze",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/sea-breeze",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Sea Breeze · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sea-breeze",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 3.6,
+      "peakDb": -4.38,
+      "checksum": "0f8d2fefae042ffddeda4e82faeb1eb5e5294f52a45f528708629196167147ba",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sea-breeze"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Sea Breeze · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sea-breeze",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 3.8879818594104307,
+      "peakDb": -4.34,
+      "checksum": "92f1f077af67a44c8b3f3e07e51e66c9a286634ca8b0c80a55717ee72933661a",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sea-breeze"
+    }
+  ]
+}

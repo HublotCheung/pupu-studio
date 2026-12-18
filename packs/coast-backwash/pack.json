@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-backwash",
+  "name": "Coast / Pebble Backwash",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/backwash",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Pebble Backwash · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "backwash",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.9,
+      "peakDb": -6.44,
+      "checksum": "df3679f5772efc970751009348321f3ff7c03218a6faa6d3383c068c03bc9929",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/backwash"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Pebble Backwash · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "backwash",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 3.1320181405895693,
+      "peakDb": -5.45,
+      "checksum": "55383a330051deac011f3cebb8a85ed54c94f2298cbffbc551a155d81b53a9d1",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/backwash"
+    }
+  ]
+}

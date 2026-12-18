@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-seafoam",
+  "name": "Coast / Sea Foam",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/seafoam",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Sea Foam · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "seafoam",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.3,
+      "peakDb": -12.78,
+      "checksum": "2108a720dfbc01ea2ff7e0d2dab6cf64c4e8975afefb04e2d97e3636b436ed1d",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/seafoam"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Sea Foam · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "seafoam",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.4839909297052154,
+      "peakDb": -12.51,
+      "checksum": "6fc21dbc4dc145c0018108c0cb6d1513be24d0bb989d6fc1f7a85a65533ebadc",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/seafoam"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-sand-shaker",
+  "name": "Coast / Sand Shaker",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/sand-shaker",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Sand Shaker · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sand-shaker",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.0,
+      "peakDb": -8.11,
+      "checksum": "5916d604ebeef1d2fad6576b72ec4b90e7e28b1c08fe8e0a8efd0868d3f70ecd",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sand-shaker"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Sand Shaker · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sand-shaker",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.08,
+      "peakDb": -8.17,
+      "checksum": "65ac9844929b6e6203988bf2a23a1e925973cb11ac5353266a1af140d993a887",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sand-shaker"
+    }
+  ]
+}

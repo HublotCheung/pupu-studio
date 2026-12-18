@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-bubbles",
+  "name": "Coast / Tide Pool",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/bubbles",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Tide Pool · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "bubbles",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.5,
+      "peakDb": -2.91,
+      "checksum": "013fba3b9037aa4efedc78a9539b16af5bdcb7e1f7d7f4fef8d073098bdf2994",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/bubbles"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Tide Pool · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "bubbles",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.62,
+      "peakDb": -2.88,
+      "checksum": "166125be14784a1d6f0e419e6846c25cb63497a2ace91526382cd697472ab2d6",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/bubbles"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-deck-knock",
+  "name": "Coast / Deck Knock",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/deck-knock",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Deck Knock · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "deck-knock",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 0.7,
+      "peakDb": -0.82,
+      "checksum": "e1f667bf133fa48a8dc6835e303486382e12e114bc358cc6b7a808f6c12a6841",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/deck-knock"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Deck Knock · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "deck-knock",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 0.7560090702947846,
+      "peakDb": -0.82,
+      "checksum": "30b9d65a6b1b58eb766a04aa40b5df000c880b10c6ab43f651551c9a95749708",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/deck-knock"
+    }
+  ]
+}

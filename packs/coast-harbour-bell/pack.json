@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-harbour-bell",
+  "name": "Coast / Harbour Bell",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/harbour-bell",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Harbour Bell · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "harbour-bell",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.7,
+      "peakDb": -3.29,
+      "checksum": "43e157429213f80462219741690e9b248f78c0671e3420933b1be659837294f4",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/harbour-bell"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Harbour Bell · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "harbour-bell",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 2.9160090702947845,
+      "peakDb": -3.27,
+      "checksum": "9dd6fc8227c231c72c1104b0f1f29f393f23bc2f24a3ab7915a2d89b24139e56",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/harbour-bell"
+    }
+  ]
+}

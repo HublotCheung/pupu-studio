@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-sailcloth",
+  "name": "Coast / Canvas Sail",
+  "version": "1.0.0",
+  "description": "Two original synthesized coastal foley takes.",
+  "author": "Hublot_Cheung",
+  "license": "Owned",
+  "sourceUrl": "local:procedural-coast/sailcloth",
+  "tags": [
+    "coast",
+    "foley"
+  ],
+  "builtIn": true,
+  "preview": "near.wav",
+  "items": [
+    {
+      "id": "near",
+      "type": "sfx",
+      "name": "Canvas Sail · near",
+      "path": "near.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sailcloth",
+        "near"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.1499773242630384,
+      "peakDb": -8.47,
+      "checksum": "1d854cd6ca7893fd75f15012b2fbc83081a5fb5cfd87103d156f221b5706279d",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sailcloth"
+    },
+    {
+      "id": "far",
+      "type": "sfx",
+      "name": "Canvas Sail · far",
+      "path": "far.wav",
+      "category": "foley",
+      "tags": [
+        "coast",
+        "sailcloth",
+        "far"
+      ],
+      "format": "wav",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationSec": 1.2419954648526077,
+      "peakDb": -8.11,
+      "checksum": "af9d18ff1566958e93782d488173bada1e10c5a1818804b770a1539fd20d5494",
+      "license": "Owned",
+      "author": "Hublot_Cheung",
+      "sourceUrl": "local:procedural-coast/sailcloth"
+    }
+  ]
+}

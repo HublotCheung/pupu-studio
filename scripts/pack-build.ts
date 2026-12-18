@@ -1,5 +1,5 @@
 /* Hublot_Cheung */
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lintPackDir } from './pack-utils.ts';
 import { CatalogSchema } from '../src/packs/manifest.ts';
@@ -56,6 +56,9 @@ for (const dir of packDirs) {
   const manifest = result.manifest!;
   const dest = join(PUBLIC_PACKS, manifest.id);
   cpSync(dir, dest, { recursive: true });
+  const definitions = Object.fromEntries(manifest.items.filter((item) => item.path.endsWith('.json'))
+    .map((item) => [item.id, JSON.parse(readFileSync(join(dir, item.path), 'utf8'))]));
+  writeFileSync(join(dest, 'definitions.json'), JSON.stringify({ watermark: WATERMARK, definitions }));
   const sizeBytes = computeDirSize(dest);
   totalAssets += manifest.items.length;
   totalBytes += sizeBytes;

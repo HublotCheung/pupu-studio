@@ -4,9 +4,11 @@
 
 在浏览器里编排一首曲子、编辑音符、调整混音。接入自己的大模型后，还可以让 AI 制作人提出修改，先预览差异，再决定是否应用。界面支持简体中文、繁體中文和 English。
 
-**[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 第一次体验，打开内置 **Lo-fi Demo**，按下播放即可。
+**[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 首次进入按播放，即可试听原创开场曲 **《晴日街机 / Daybreak Arcade》**：D 大调，124 BPM，112 小节，约 3 分 37 秒。九条可编辑音轨调用六个素材包，从采样电钢与手打击乐，逐步加入 FM 铃音、切片鼓循环和转场音效。已有工程优先恢复；新曲与下图的经典 Lo-fi 示例均可从「模板」打开。
 
 ## 跟着一个工程看制作过程
+
+[试听《晴日街机》完整 MP3](docs/audio/daybreak-arcade.mp3) · [对比工作室实际界面的玻璃、金属与纸面](docs/screenshots/studio-finishes.png)
 
 [![八小节 Lo-fi 工程正在播放，四条音轨与段落对齐，右侧显示离线示例提出的编曲修改](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
 
@@ -68,7 +70,7 @@
 - 应用内「许可与致谢」页：按 Pack 展示许可证、作者、来源与逐项资产清单
 
 ### AI 制作人与多厂商模型
-- 发送自己的创作指令前，先点击 AI 面板的「配置模型」。配置不完整时会保留输入；「不再提醒」只关闭弹窗，仍会检查配置。「查看离线示例」可以运行一个固定示范，不调用大模型。
+- 未配置模型时，打开工作室即弹窗，可直接「配置模型」，也可先试听和手动编辑。「已知晓，不再提醒」保存在本机，只关闭弹窗，不跳过创作请求的配置检查。
 - 可扩展 Provider 适配层，内置 14 个厂商预设：
   - OpenAI 兼容协议：OpenAI、DeepSeek、通义千问 Qwen、Kimi（Moonshot）、智谱 GLM、豆包（火山方舟）、MiniMax、xAI Grok、Mistral、Ollama（本地）、自定义 OpenAI 兼容
   - 原生 Anthropic Messages API：Anthropic Claude
@@ -114,7 +116,7 @@ Vite 5 · React 18 · TypeScript 5 · Tone.js 14 · Zustand 4 · Zod 3 · Vitest
 npm install
 npm run dev          # predev 自动发布素材包，然后启动 Vite：http://localhost:5173/pupu-studio/
 npm run build        # prebuild 自动发布素材包，然后类型检查 + 生产构建
-npm test             # pretest 自动校验素材包，然后运行 53 个测试
+npm test             # 先校验素材包，再运行测试
 ```
 
 素材与维护脚本：
@@ -201,7 +203,7 @@ pupu-studio/
 npm test
 ```
 
-9 个测试文件、57 个用例，覆盖工程编辑与撤销、生成器与预设、音频及 MIDI 导入导出、模型协议与配置检查、关闭提醒后的拦截、材质偏好兼容、离线示例、三语词典一致性及全部 8 个素材包的校验。
+测试覆盖示范曲段落与素材引用、长曲离线渲染的片段边界、工程编辑与撤销、生成器与预设、音频及 MIDI、模型配置、关闭提醒后的拦截、材质偏好、离线示例、三语词典及全部 8 个素材包的校验。
 
 ## 版权与许可
 

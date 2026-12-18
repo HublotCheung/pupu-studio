@@ -21,11 +21,11 @@ export function ModelReminder() {
       onCancel={(e) => { e.preventDefault(); setModal(null); }}>
       <span className="setup-symbol" aria-hidden="true">✦</span>
       <h2 id="model-title">{t('setup.title')}</h2>
-      <p id="model-help">{t(`setup.${issue ?? 'provider'}`)} {t('setup.help')}</p>
+      <p id="model-help">{t(`setup.${issue ?? 'provider'}`)} {t('setup.startHelp')}</p>
       <label className="reminder-choice"><input type="checkbox" checked={hide}
         onChange={(e) => update({ hideModelReminder: e.target.checked })} />{t('setup.hide')}</label>
       <div className="settings-actions-row">
-        <button className="btn btn-ghost" onClick={() => setModal(null)}>{t('common.cancel')}</button>
+        <button className="btn btn-ghost" onClick={() => setModal(null)}>{t('setup.explore')}</button>
         <button className="btn btn-primary" autoFocus onClick={() => setModal('modelSettings')}>{t('setup.configure')}</button>
       </div>
     </dialog>

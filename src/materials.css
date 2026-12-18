@@ -3,18 +3,24 @@
   --finish-grain: none;
   --finish-filter: none;
   --finish-rim: inset 0 1px 0 var(--border);
-  --metal-lines: repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, var(--text) 2.6%, transparent) 2px 3px);
-  --paper-grain: radial-gradient(ellipse at 1px 2px, color-mix(in srgb, var(--text) 6%, transparent) .6px, transparent 1px) 0 0 / 5px 7px;
+  /* 无缝程序纹理：拉丝沿横向延伸，纸浆含多个尺度的不定向纤维。 */
+  --metal-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .83' numOctaves='2' stitchTiles='stitch' seed='19'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.7' intercept='-.85'/%3E%3CfeFuncG type='linear' slope='2.7' intercept='-.85'/%3E%3CfeFuncB type='linear' slope='2.7' intercept='-.85'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23888' opacity='.36' filter='url(%23g)' d='M0 0h320v128H0z'/%3E%3C/svg%3E") 0 0 / 320px 128px;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.24 .45' numOctaves='3' stitchTiles='stitch' seed='7'/%3E%3CfeDiffuseLighting surfaceScale='2.4' diffuseConstant='1' lighting-color='%23d7c6a8'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cpath opacity='.29' filter='url(%23f)' d='M0 0h192v192H0z'/%3E%3C/svg%3E") 0 0 / 152px 152px;
 }
 :root[data-material='glass'] {
-  --finish-filter: saturate(155%) blur(20px);
-  --finish-rim: inset 0 1px 0 #ffffff70, inset 1px 0 0 #ffffff1a;
-  --finish-grain: linear-gradient(118deg, #ffffff21, transparent 40%, var(--accent-soft));
+  --frost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath opacity='.085' filter='url(%23n)' d='M0 0h128v128H0z'/%3E%3C/svg%3E") 0 0 / 96px 96px;
+  --glass-panel: color-mix(in srgb, var(--surface) 45%, transparent);
+  --glass-strong: color-mix(in srgb, var(--surface) 81%, transparent);
+  --finish-filter: blur(24px) saturate(155%);
+  --finish-rim: inset 0 1px 0 #ffffffae, inset 1px 0 0 #ffffff64, inset -1px -1px 0 #59668e30, 0 3px 12px #16345b16;
+  --finish-grain: var(--frost), linear-gradient(138deg, #ffffff46, transparent 28% 66%, #ffffff30);
 }
 [data-material='glass'] .app-shell {
   background:
-    radial-gradient(ellipse at 0% 12%, color-mix(in srgb, var(--accent-2) 23%, transparent), transparent 47%),
-    radial-gradient(ellipse at 96% 80%, color-mix(in srgb, var(--purple) 19%, transparent), transparent 53%), var(--bg);
+    radial-gradient(ellipse 27% 30% at 6% 24%, color-mix(in srgb, var(--accent-2) 67%, transparent), transparent),
+    radial-gradient(ellipse 32% 27% at 92% 6%, #78c5c994, transparent),
+    radial-gradient(ellipse 42% 38% at 97% 68%, color-mix(in srgb, var(--purple) 60%, transparent), transparent),
+    radial-gradient(ellipse 29% 20% at 15% 96%, #ecac8a70, transparent), var(--bg);
 }
 :root:is([data-material='metal'], [data-material='paper'], [data-material='solid']) {
   --glass-header: var(--surface-2);
@@ -24,12 +30,13 @@
   --glass-footer: var(--surface-2);
 }
 :root[data-material='metal'] {
-  --finish-grain: var(--metal-lines), linear-gradient(105deg, transparent, var(--surface-3) 34%, var(--surface) 59%, transparent);
-  --finish-rim: inset 0 1px 0 #ffffff55, inset 0 -1px 0 var(--border);
+  --finish-grain: var(--metal-lines), linear-gradient(103deg, #4f606c46, #fff6 16%, #68788540 36%, #f2f9ff60 49%, #929fa82d 56%, #4f5c6b49 78%, #ffffff42);
+  --finish-rim: inset 0 1px 0 #ffffffad, inset 0 -1px 0 #34465468;
 }
 :root[data-material='paper'] {
-  --finish-grain: var(--paper-grain), linear-gradient(110deg, #b88f5314, transparent);
-  --finish-rim: inset 0 -1px 0 var(--border);
+  --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='123' height='97' fill='none' stroke='%238e775f' stroke-opacity='.19' stroke-width='.7'%3E%3Cpath d='M9 11q3 1 5 0m56 20 4-2m-54 29q4-1 7 1m44 18 3 1m29-70-4 2m-59 76 2-2m65-55q2 2 5 2'/%3E%3C/svg%3E") 0 0 / 112px 88px;
+  --finish-grain: var(--paper-fibers), var(--paper-grain), radial-gradient(ellipse at 23% 12%, #f9e5bc64, transparent 62%), linear-gradient(120deg, #b7935e26, #eacda626 65%, #a2885c28);
+  --finish-rim: inset 0 1px 0 #fff8, inset -1px -2px 0 #79664023, 1px 2px 4px #70592f19;
 }
 :root[data-material='solid'] { --finish-rim: none; }
 [data-material]:not([data-material='glass']) .app-shell { background: var(--bg); }
@@ -40,6 +47,10 @@
   backdrop-filter: var(--finish-filter);
 }
 [data-material] .workspace-tabs { border-bottom: 1px solid var(--border); }
+[data-material='glass'] :is(.modal-card,.palette-card,.dropdown-menu,.model-reminder) { -webkit-backdrop-filter: var(--finish-filter); backdrop-filter: var(--finish-filter); }
+[data-material='glass'] .main-layout { gap: 4px; padding: 4px; }
+[data-material='glass'] :is(.track-panel,.workspace,.ai-panel) { border-radius: 13px; overflow: hidden; }
+[data-material='glass'] .workspace-content { border-radius: 0 0 13px 13px; }
 .session-brief {
   height: var(--session-brief-h, 120px);
   flex: none; display: flex; flex-direction: column; justify-content: center;
@@ -80,8 +91,8 @@
 .material-card:focus-visible { outline-offset: 2px; }
 .material-sample { display: grid; place-items: center; height: 46px; overflow: hidden; border-radius: 7px; }
 .material-sample i { width: 44%; height: 54%; border-radius: 4px; border: 1px solid var(--border-strong); }
-.sample-glass { background: linear-gradient(125deg, #9ab6e6 10%, #becee9 38%, #a19bbf 58%, #ddcbd6 80%); }
-.sample-glass i { background: #ffffff50; border-color: #ffffffa6; box-shadow: 0 3px 8px #303b5d22; backdrop-filter: blur(4px); }
+.sample-glass { background: radial-gradient(at 18% 16%, #22a8ca, transparent 47%), radial-gradient(at 78% 88%, #975dd7, transparent 58%), #b4cae6; }
+.sample-glass i { background: linear-gradient(140deg,#fffa,#ffffff39); border-color: #ffffffb8; box-shadow: 0 3px 7px #46345d40, inset 0 1px 0 white; backdrop-filter: blur(6px); }
 .sample-metal { background: var(--metal-lines), linear-gradient(110deg, #8f959b, #dfe3e6 40%, #a1a6ad 76%, #bfc4c8); }
 .sample-metal i { background: var(--metal-lines), linear-gradient(95deg, #a9b0b7, #dce0e4); }
 .sample-paper { background: var(--paper-grain), #e5d9c6; }

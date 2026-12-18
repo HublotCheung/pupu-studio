@@ -4,9 +4,11 @@
 
 Arrange a track, edit its notes, and mix it in your browser. Connect your own model to the AI Producer and review its proposed changes before they touch your project. Available in English, Simplified Chinese and Traditional Chinese.
 
-**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Start with the built-in **Lo-fi Demo** and press **Play**.
+**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Press **Play** to hear **Daybreak Arcade**, the new opening track: 112 bars of upbeat house in D major at 124 BPM (3:37). Nine editable tracks draw on six packs, from sampled electric piano and hand percussion to FM bells, drum breaks and transition effects. Existing sessions reopen as saved. Both Daybreak Arcade and the original Lo-fi Demo are available under **Templates**.
 
 ## Inside a session
+
+[Listen to the opening track (MP3)](docs/audio/daybreak-arcade.mp3) · [Compare glass, metal and paper in the running studio](docs/screenshots/studio-finishes.png)
 
 [![The eight-bar Lo-fi Demo playing on four tracks. The right panel shows proposed changes from the offline example.](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
 
@@ -68,7 +70,7 @@ Arrange a track, edit its notes, and mix it in your browser. Connect your own mo
 - In-app "Licenses & Credits" page with per-pack license, author, source and item-level tables
 
 ### AI Producer & multi-vendor providers
-- Before sending your own prompt, choose **Configure model** in AI Producer. An incomplete configuration keeps the prompt in the composer. **Don’t remind me again** suppresses the dialog only. **Try offline example** runs a fixed local preview without calling a model.
+- Opening the studio without a configured model brings up **Configure model** or **Explore the studio**. **Got it, don’t remind me again** is remembered locally; it never enables an unconfigured request. You can play or edit the demo immediately.
 - Extensible provider layer with 14 presets:
   - OpenAI-compatible protocol: OpenAI, DeepSeek, Qwen (通义千问), Kimi (Moonshot), Zhipu GLM, Doubao (Volcengine Ark), MiniMax, xAI Grok, Mistral, Ollama (local), custom OpenAI-compatible
   - Native Anthropic Messages API: Anthropic Claude
@@ -114,7 +116,7 @@ Requirements: Node.js 24 (or Node 22.18+ with native TypeScript execution), npm.
 npm install
 npm run dev          # predev publishes packs, then starts Vite at http://localhost:5173/pupu-studio/
 npm run build        # prebuild publishes packs, then typecheck + production build
-npm test             # pretest lints packs, then runs 53 tests
+npm test             # validate packs, then run the test suite
 ```
 
 Asset & maintenance scripts:
@@ -201,7 +203,7 @@ pupu-studio/
 npm test
 ```
 
-9 test files / 57 cases cover project editing and undo, generators and presets, audio/MIDI import and export, provider protocols and setup requirements, reminder suppression, material preferences, offline agent previews, trilingual dictionary parity and asset validation for all 8 packs.
+The test suite covers the demo arrangement, sample references, offline rendering boundaries, project edits and undo, generators, presets, audio/MIDI, provider setup, reminder suppression, material preferences, offline agent previews, localization and validation for all eight packs.
 
 ## Copyright & license
 

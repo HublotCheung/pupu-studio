@@ -3,7 +3,7 @@ import * as Tone from 'tone';
 import { resolvePreset } from '../core/presets';
 import type { Project, Track } from '../core/schema';
 import { beatsToSeconds, midiToFreq, secondsToBeats } from '../core/theory';
-import { getAssetById, getRegistry } from '../packs/registry';
+import { getAssetById, getRegistry, loadRegistryFromNetwork } from '../packs/registry';
 import {
   buildEffectChain,
   collectAssetIds,
@@ -14,6 +14,7 @@ import {
 } from './devices';
 import { ensureProjectBuffers } from './loader';
 import { stretchAudioBuffer } from './stretch';
+import { renderWindow } from './renderWindow';
 
 interface AudioClipPlayback {
   trackId: string;
@@ -291,7 +292,8 @@ function scheduleProject(
     transport.schedule((scheduledTime) => {
       try {
         if (playback.loop) {
-          playback.player.start(scheduledTime, offset);
+          playback.player.start(scheduledTime, offset % playback.player.buffer.duration);
+          playback.player.stop(scheduledTime + beatsToSeconds(playback.lengthBeats, bpm));
         } else {
           playback.player.start(scheduledTime, offset, duration);
         }
@@ -348,6 +350,7 @@ export async function startPlayback(
   options: { loop: boolean; metronome: boolean },
 ): Promise<void> {
   await Tone.start();
+  if (project.usedPacks.length && !getRegistry()) await loadRegistryFromNetwork();
   stopPlayback();
   const assetIds = collectAssetIds(project);
   const buffers = await ensureProjectBuffers(assetIds);
@@ -425,29 +428,48 @@ export async function renderProject(
   project: Project,
   options: { sampleRate?: number } = {},
 ): Promise<AudioBuffer> {
+  if (project.usedPacks.length && !getRegistry()) await loadRegistryFromNetwork();
   const assetIds = collectAssetIds(project);
   const buffers = await ensureProjectBuffers(assetIds);
   const ctx = createDeviceContext(buffers, project.bpm);
   const totalSeconds = beatsToSeconds(project.lengthBeats, project.bpm);
   const tailSeconds = 2;
-  const duration = totalSeconds + tailSeconds;
+  const rate=options.sampleRate ?? 44100;
+  const render=async(part:Project,tail:number)=>{
+    let graph: BuiltGraph | undefined;
+    try {
+      const buffer=await Tone.Offline(({transport})=>{
+        graph=buildGraph(part,ctx,{metering:false});
+        transport.bpm.value=part.bpm;
+        scheduleProject(part,graph,transport,{loop:false,metronome:false});
+        transport.loop=false;transport.start(0);
+      },beatsToSeconds(part.lengthBeats,part.bpm)+tail,2,rate);
+      const audio=buffer.get();
+      if(!audio)throw Error('Offline render produced no audio buffer');
+      return audio;
+    } finally { graph?.dispose(); }
+  };
+  if(totalSeconds<=35)return render(project,tailSeconds);
 
-  const toneBuffer = await Tone.Offline(
-    ({ transport }) => {
-      const graph = buildGraph(project, ctx, { metering: false });
-      scheduleProject(project, graph, transport, { loop: false, metronome: false });
-      transport.bpm.value = project.bpm;
-      transport.loop = false;
-      transport.start(0);
-    },
-    duration,
-    2,
-    options.sampleRate ?? 44100,
-  );
-
-  const audioBuffer = toneBuffer.get();
-  if (!audioBuffer) throw new Error('Offline render produced no audio buffer');
-  return audioBuffer;
+  // 长工程一次性排入数千个 Web Audio 节点会让 Chromium 的离线计算急剧变慢。
+  // 每次渲染八小节；预滚恢复效果器状态，并在接缝用短交叉淡化消除跳变。
+  const frame=(beat:number)=>Math.round(beatsToSeconds(beat,project.bpm)*rate);
+  const result=new AudioBuffer({length:frame(project.lengthBeats)+tailSeconds*rate,numberOfChannels:2,sampleRate:rate});
+  const crossBeats=secondsToBeats(.025,project.bpm);
+  for(let start=0;start<project.lengthBeats;start+=32){
+    const next=Math.min(project.lengthBeats,start+32), last=next===project.lengthBeats;
+    const from=Math.max(0,start-8),to=Math.min(project.lengthBeats,next+(last?0:crossBeats));
+    const audio=await render(renderWindow(project,from,to),last?tailSeconds:1/rate);
+    const pos=frame(start), skip=pos-frame(from);
+    const size=Math.min(audio.length-skip,result.length-pos,last?result.length-pos:frame(to)-pos);
+    const overlap=start===0?0:Math.min(size,frame(start+crossBeats)-pos);
+    for(let ch=0;ch<2;ch++){
+      const src=audio.getChannelData(ch),dest=result.getChannelData(ch);
+      for(let i=0;i<overlap;i++){const w=i/overlap;dest[pos+i]=dest[pos+i]*(1-w)+src[skip+i]*w;}
+      dest.set(src.subarray(skip+overlap,skip+size),pos+overlap);
+    }
+  }
+  return result;
 }
 
 export interface RenderedStem {

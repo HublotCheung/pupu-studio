@@ -5,6 +5,7 @@ import { useAgentStore } from '../store/useAgentStore';
 import { useAppStore } from '../store/useAppStore';
 import { DiffList } from './DiffList';
 import { providerSetupIssue } from '../agent/providerPresets';
+import { sessionProvider } from '../core/testRoom';
 
 export function AIPanel() {
   const { t } = useI18n();
@@ -15,7 +16,7 @@ export function AIPanel() {
   const discard = useAgentStore((s) => s.discard);
   const clear = useAgentStore((s) => s.clear);
   const cancel = useAgentStore((s) => s.cancel);
-  const providerConfig = useAppStore((s) => s.providerConfig);
+  const providerConfig = sessionProvider(useAppStore((s) => s.providerConfig));
   const setModal = useAppStore((s) => s.setModal);
   const showToast = useAppStore((s) => s.showToast);
   const [input, setInput] = useState('');

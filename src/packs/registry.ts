@@ -260,7 +260,11 @@ async function fetchJson(url: string): Promise<unknown> {
  * Load catalog + all pack manifests and JSON item contents, then build the
  * in-memory registry. Built-in packs are always marked installed.
  */
-export async function loadRegistryFromNetwork(): Promise<RegistrySnapshot> {
+let loadingCatalog: Promise<RegistrySnapshot> | null = null;
+export function loadRegistryFromNetwork(): Promise<RegistrySnapshot> {
+  return loadingCatalog ??= readCatalog().finally(() => { loadingCatalog = null; });
+}
+async function readCatalog(): Promise<RegistrySnapshot> {
   const catalog = parseCatalog(await fetchJson('packs/catalog.json'));
   const manifests: PackManifest[] = [];
   const jsonContents = new Map<string, unknown>();
@@ -272,16 +276,8 @@ export async function loadRegistryFromNetwork(): Promise<RegistrySnapshot> {
         const manifest = parsePackManifest(await fetchJson(entry.manifestUrl));
         manifests.push(manifest);
         const jsonItems = manifest.items.filter((item) => jsonTypes.has(item.type));
-        await Promise.all(
-          jsonItems.map(async (item) => {
-            try {
-              const content = await fetchJson(assetUrl(manifest.id, item.path));
-              jsonContents.set(fullAssetId(manifest.id, item.id), content);
-            } catch (err) {
-              console.warn(`Skipping unreadable item ${manifest.id}:${item.id}`, err);
-            }
-          }),
-        );
+        const { definitions } = await fetchJson(assetUrl(manifest.id, 'definitions.json')) as { definitions: Record<string, unknown> };
+        for (const item of jsonItems) jsonContents.set(fullAssetId(manifest.id, item.id), definitions[item.id]);
       } catch (err) {
         console.warn(`Skipping unreadable pack ${entry.id}`, err);
       }

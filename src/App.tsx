@@ -17,6 +17,8 @@ import { PackBrowser } from './components/PackBrowser';
 import { PianoRoll } from './components/PianoRoll';
 import { SettingsModal } from './components/SettingsModal';
 import { ModelReminder } from './components/ModelReminder';
+import { providerSetupIssue } from './agent/providerPresets';
+import { sessionProvider } from './core/testRoom';
 import { TemplatesModal } from './components/TemplatesModal';
 import { Toast } from './components/Toast';
 import { TrackPanel } from './components/TrackPanel';
@@ -60,6 +62,10 @@ export default function App() {
 
   useEffect(() => {
     void usePackStore.getState().load();
+    const app = useAppStore.getState();
+    if (!app.preferences.hideModelReminder && providerSetupIssue(sessionProvider(app.providerConfig))) {
+      app.setModal('modelReminder');
+    }
     try {
       if (localStorage.getItem(ONBOARDING_KEY) !== '1') setShowOnboarding(true);
     } catch {
@@ -298,7 +304,7 @@ export default function App() {
       {modal === 'modelReminder' && <ModelReminder />}
       {modal === 'templates' && <TemplatesModal />}
 
-      {showOnboarding && (
+      {showOnboarding && !modal && (
         <div className="modal-overlay">
           <div className="modal-card onboarding-modal">
             <div className="onboarding-head">

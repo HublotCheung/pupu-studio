@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { createProvider as buildProvider } from '../agent/providers';
 import { runAgentTurn } from '../agent/runner';
 import { providerSetupIssue } from '../agent/providerPresets';
+import { sessionProvider } from '../core/testRoom';
 import type { ChatProvider, ProviderConfig } from '../agent/types';
 import type { DiffEntry } from '../core/project';
 import type { Project } from '../core/schema';
@@ -43,7 +44,8 @@ export const useAgentStore = create<AgentState>((set, get) => ({
   busy: false,
 
   async send(request) {
-    const { locale, providerConfig, preferences, setModal, showToast } = useAppStore.getState();
+    const { locale, providerConfig: personal, preferences, setModal, showToast } = useAppStore.getState();
+    const providerConfig = sessionProvider(personal);
     const demo = 'offlineExample' in request;
     const trimmed = demo ? translate(locale, 'ai.quick1') : request.prompt.trim();
     if (!trimmed || get().busy) return;

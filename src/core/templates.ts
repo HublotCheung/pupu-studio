@@ -4,6 +4,7 @@ import { buildArrangement, type StyleId } from './generators';
 import type { Project, Track } from './schema';
 import { PROJECT_VERSION } from './schema';
 import { createMidiClip } from './project';
+export { createDaybreak as createDemoProject } from './daybreak';
 
 function blankTrack(
   name: string,
@@ -49,7 +50,7 @@ export function createEmptyProject(name = 'Untitled', bpm = 100): Project {
   };
 }
 
-export function createDemoProject(): Project {
+export function createLofiProject(): Project {
   const result = buildArrangement({ style: 'lofi', bars: 8, seed: 7 });
   return {
     id: makeId('proj'),

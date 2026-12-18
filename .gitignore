@@ -8,3 +8,4 @@ dist
 coverage
 .trae/attachments
 /public/packs
+/.private/

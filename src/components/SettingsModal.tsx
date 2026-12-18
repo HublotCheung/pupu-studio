@@ -6,7 +6,8 @@ import {
   subscribeMidiManager,
   type MidiManagerState,
 } from '../audio/midiInput';
-import { PROVIDER_PRESETS, getProviderPreset, providerSetupIssue, type ProviderProtocol } from '../agent/providerPresets';
+import { PROVIDER_PRESETS, getProviderPreset, providerSetupIssue } from '../agent/providerPresets';
+import { testRoomPath } from '../core/testRoom';
 import type { ProviderConfig } from '../agent/types';
 import {
   ACCENTS,
@@ -22,7 +23,7 @@ import { LOCALES } from '../i18n';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
 
-type SettingsSection = 'general' | 'appearance' | 'layout' | 'audio' | 'ai' | 'shortcuts' | 'data';
+type SettingsSection = 'general' | 'appearance' | 'layout' | 'audio' | 'ai' | 'shortcuts' | 'data' | 'room';
 
 const SECTIONS: { id: SettingsSection; labelKey: string; icon: string }[] = [
   { id: 'general', labelKey: 'settings.navGeneral', icon: '◉' },
@@ -32,6 +33,7 @@ const SECTIONS: { id: SettingsSection; labelKey: string; icon: string }[] = [
   { id: 'ai', labelKey: 'settings.navAI', icon: '✦' },
   { id: 'shortcuts', labelKey: 'settings.navShortcuts', icon: '⌘' },
   { id: 'data', labelKey: 'settings.navData', icon: '⇩' },
+  { id: 'room', labelKey: 'room.title', icon: '◇' },
 ];
 
 const LAYOUT_PRESET_LABELS: Record<Exclude<LayoutPresetId, 'custom'>, { label: string; desc: string }> = {
@@ -40,13 +42,6 @@ const LAYOUT_PRESET_LABELS: Record<Exclude<LayoutPresetId, 'custom'>, { label: s
   mixer: { label: 'settings.layoutPresetMixer', desc: 'settings.layoutPresetMixerDesc' },
   minimal: { label: 'settings.layoutPresetMinimal', desc: 'settings.layoutPresetMinimalDesc' },
 };
-
-function protocolLabel(protocol: ProviderProtocol, t: (key: string) => string): string {
-  if (protocol === 'anthropic') return t('settings.protocolAnthropic');
-  if (protocol === 'gemini') return t('settings.protocolGemini');
-  if (protocol === 'mock') return t('settings.protocolMock');
-  return t('settings.protocolOpenAI');
-}
 
 function Switch({
   checked,
@@ -731,7 +726,6 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
                         onClick={() => selectProvider(item.id)}
                       >
                         <span className="provider-card-name">{item.label}</span>
-                        <span className="provider-card-proto">{protocolLabel(item.protocol, t)}</span>
                       </button>
                     ))}
                   </div>
@@ -739,19 +733,6 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
 
                 {!isMock && (
                   <section className="settings-section">
-                    <div className="provider-presets">
-                      {PROVIDER_PRESETS.filter((item) => item.protocol !== 'mock')
-                        .slice(0, 6)
-                        .map((item) => (
-                          <button
-                            key={item.id}
-                            className="btn btn-ghost btn-xs"
-                            onClick={() => selectProvider(item.id)}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                    </div>
                     <label className="field">
                       <span>{t('settings.baseUrl')}</span>
                       <input
@@ -799,6 +780,13 @@ export function SettingsModal({ initialSection = 'general' }: { initialSection?:
               </>
             )}
 
+            {section === 'room' && (
+              <section className="settings-section">
+                <h3>{t('room.title')}</h3>
+                <p>{t(testRoomPath() ? 'room.hosted' : 'room.unavailable')}</p>
+                {testRoomPath() && <a className="btn btn-primary" href={testRoomPath()!}>{t('room.enter')}</a>}
+              </section>
+            )}
             {section === 'shortcuts' && (
               <section className="settings-section">
                 <h3>{t('settings.shortcuts')}</h3>

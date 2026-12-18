@@ -40,7 +40,7 @@ import { createDemoProject, createEmptyProject, createStyleTemplate } from './te
 import { buildArrangement, generateDrumNotes, styleConfigFor } from './generators';
 import { BUILTIN_PRESETS, resolvePreset } from './presets';
 import { DEVICE_METAS, getDeviceMeta, mergeParams } from './devices';
-import { ProjectSchema } from './schema';
+import { ProjectSchema, safeParseProject } from './schema';
 
 describe('theory', () => {
   it('converts midi notes and frequencies', () => {
@@ -147,12 +147,50 @@ describe('project operations', () => {
     expect(replaced.sections.length).toBeGreaterThan(0);
   });
 
+  it('validates a 16-track × 32-bar stress project', () => {
+    let project = createEmptyProject('Stress Test');
+    project = updateProjectMeta(project, { lengthBeats: 128, bpm: 120 });
+    for (let i = 0; i < 14; i += 1) {
+      project = addTrack(project, {
+        name: `Stress ${i + 1}`,
+        kind: 'instrument',
+        device: i % 2 === 0 ? 'synth.subtractive' : 'synth.fm',
+        preset: i % 2 === 0 ? 'builtin:warm-keys' : 'builtin:fm-keys',
+      });
+      const track = project.tracks[project.tracks.length - 1];
+      const notes = Array.from({ length: 64 }, (_, n) => ({
+        id: `sn_${i}_${n}`,
+        pitch: 48 + (n % 24),
+        startBeat: n * 2,
+        durationBeats: 1,
+        velocity: 0.7,
+      }));
+      project = addClip(project, track.id, createMidiClip(0, 128, notes));
+    }
+    expect(project.tracks.length).toBe(16);
+    expect(ProjectSchema.safeParse(project).success).toBe(true);
+  });
+
   it('clones projects deeply', () => {
     const demo = createDemoProject();
     const copy = cloneProject(demo);
     copy.name = 'Changed';
     expect(demo.name).not.toBe('Changed');
     expect(ProjectSchema.safeParse(demo).success).toBe(true);
+  });
+
+  it('round-trips exported project JSON for import restore', () => {
+    const project = createDemoProject();
+    const json = JSON.stringify(project, null, 2);
+    const parsed = safeParseProject(JSON.parse(json));
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.name).toBe(project.name);
+      expect(parsed.data.bpm).toBe(project.bpm);
+      expect(parsed.data.tracks.length).toBe(project.tracks.length);
+      expect(parsed.data.sections.length).toBe(project.sections.length);
+    }
+    expect(safeParseProject({ invalid: true }).success).toBe(false);
   });
 
   it('supports buses, sends and automation lanes', () => {
@@ -231,7 +269,7 @@ describe('generators', () => {
 
 describe('presets and devices', () => {
   it('provides at least 40 valid built-in presets', () => {
-    expect(BUILTIN_PRESETS.length).toBeGreaterThanOrEqual(40);
+    expect(BUILTIN_PRESETS.length).toBeGreaterThanOrEqual(150);
     const ids = new Set(BUILTIN_PRESETS.map((p) => p.id));
     expect(ids.size).toBe(BUILTIN_PRESETS.length);
     for (const preset of BUILTIN_PRESETS) {

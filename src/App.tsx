@@ -8,6 +8,7 @@ import { Automation } from './components/Automation';
 import { CommandPalette } from './components/CommandPalette';
 import { CreditsModal } from './components/CreditsModal';
 import { Header } from './components/Header';
+import { InstrumentLibrary } from './components/InstrumentLibrary';
 import { Mixer } from './components/Mixer';
 import { PackBrowser } from './components/PackBrowser';
 import { PianoRoll } from './components/PianoRoll';
@@ -226,12 +227,21 @@ export default function App() {
       </div>
 
       <footer className="app-footer">
-        <span className="footer-watermark">© {t('footer.watermark')}</span>
+        <span className="footer-watermark">© 2026 {t('footer.watermark')}</span>
         <span className="footer-notice">{t('footer.notice')}</span>
+        <a
+          className="footer-link"
+          href="https://github.com/HublotCheung/pupu-studio/issues"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t('footer.feedback')}
+        </a>
         <span className="footer-hint">{t('palette.hint')}</span>
       </footer>
 
       {modal === 'packs' && <PackBrowser />}
+      {modal === 'library' && <InstrumentLibrary />}
       {modal === 'credits' && <CreditsModal />}
       {modal === 'settings' && <SettingsModal />}
       {modal === 'templates' && <TemplatesModal />}

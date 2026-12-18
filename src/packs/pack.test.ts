@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { strToU8, zipSync } from 'fflate';
 import { lintPackDir } from '../../scripts/pack-utils.ts';
-import { parseUserPackZip } from './userPacks';
+import { parseUserPackFiles, parseUserPackZip } from './userPacks';
 import {
   PackItemSchema,
   PackManifestSchema,
@@ -115,11 +115,11 @@ describe('registry snapshot and asset search', () => {
   );
 
   it('builds presets, chains, kits, instruments and midi from pack contents', () => {
-    expect(snapshot.presets.length).toBeGreaterThanOrEqual(60);
+    expect(snapshot.presets.length).toBeGreaterThanOrEqual(61);
     expect(snapshot.chains.size).toBeGreaterThanOrEqual(24);
     expect(snapshot.kits.size).toBe(6);
-    expect(snapshot.instruments.size).toBe(3);
-    expect(snapshot.midiPatterns.size).toBeGreaterThanOrEqual(90);
+    expect(snapshot.instruments.size).toBe(4);
+    expect(snapshot.midiPatterns.size).toBeGreaterThanOrEqual(92);
     expect(snapshot.templates.size).toBe(12);
     expect(snapshot.assetIndex.has('starter-core:drumkit_lofi_01')).toBe(true);
     const kit = snapshot.kits.get('starter-core:drumkit_lofi_01');
@@ -127,6 +127,9 @@ describe('registry snapshot and asset search', () => {
     const pad = snapshot.instruments.get('lofi-essentials:inst_lofi_pad');
     expect(pad?.zones?.length).toBe(4);
     expect(pad?.zones?.[0].sampleAssetId).toBe('lofi-essentials:lofi_pad_c3_soft');
+    const bass = snapshot.instruments.get('lofi-essentials:inst_lofi_bass');
+    expect(bass?.zones?.length).toBe(3);
+    expect(bass?.zones?.[1].sampleAssetId).toBe('lofi-essentials:lofi_bass_c3');
     const installed = snapshot.assets.filter((a) => a.installed);
     const notInstalled = snapshot.assets.filter((a) => !a.installed);
     expect(installed.every((a) => a.packId === 'starter-core')).toBe(true);
@@ -204,5 +207,40 @@ describe('user local pack zip parsing', () => {
 
     const missing = zipSync({ 'pack.json': strToU8(JSON.stringify(manifest)) });
     expect(() => parseUserPackZip(missing)).toThrow(/Missing file/);
+  });
+
+  it('parses a folder-style user pack selection', () => {
+    const manifest = {
+      schemaVersion: 1,
+      id: 'folder-pack',
+      name: 'Folder Pack',
+      version: '1.0.0',
+      description: 'folder import test',
+      author: 'Tester',
+      license: 'User-Provided',
+      sourceUrl: 'local://folder',
+      tags: ['local'],
+      builtIn: false,
+      items: [
+        {
+          id: 'hat_local',
+          type: 'one-shot',
+          name: 'Local Hat',
+          path: 'samples/hat.wav',
+          category: 'hat',
+          tags: ['hat'],
+          checksum: 'local',
+          license: 'User-Provided',
+          author: 'Tester',
+          sourceUrl: 'local://folder',
+        },
+      ],
+    };
+    const parsed = parseUserPackFiles([
+      { path: 'my-pack/pack.json', data: strToU8(JSON.stringify(manifest)) },
+      { path: 'my-pack/samples/hat.wav', data: strToU8('hat-Hublot_Cheung') },
+    ]);
+    expect(parsed.manifest.id).toBe('folder-pack');
+    expect(parsed.files['samples/hat.wav']).toBeTruthy();
   });
 });

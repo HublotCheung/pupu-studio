@@ -1,7 +1,10 @@
 /* Hublot_Cheung */
 import { useState } from 'react';
 import { effectDevices, getDeviceMeta, mergeParams, type DeviceMeta } from '../core/devices';
-import { resolvePreset } from '../core/presets';
+import { resolvePreset, type PresetCategory } from '../core/presets';
+import { saveUserPreset } from '../core/userPresets';
+import { addUserPresetToSnapshot } from '../packs/registry';
+import { usePackStore } from '../store/usePackStore';
 import {
   addBus,
   addEffect,
@@ -294,17 +297,34 @@ function InstrumentPanel({
   mutate: (updater: (p: Project) => Project) => void;
 }) {
   const { t } = useI18n();
+  const showToast = useAppStore((s) => s.showToast);
   const preset = resolvePreset(track.instrument.preset, getRegistry()?.presets ?? []);
   const deviceId = track.instrument.device || preset?.device || 'synth.subtractive';
   const meta: DeviceMeta | undefined = getDeviceMeta(deviceId);
   if (!meta) return null;
   const values = mergeParams(deviceId, { ...(preset?.params ?? {}), ...(track.instrument.params ?? {}) });
+  const handleSavePreset = () => {
+    const name = window.prompt(t('presets.savePrompt'), preset ? `${preset.name} Custom` : 'My Preset');
+    if (!name || !name.trim()) return;
+    const saved = saveUserPreset({
+      name: name.trim(),
+      device: deviceId,
+      category: (preset?.category ?? 'other') as PresetCategory,
+      params: values,
+    });
+    addUserPresetToSnapshot(saved);
+    usePackStore.getState().refresh();
+    showToast(t('presets.saved'), 'success');
+  };
   return (
     <div className="instrument-panel">
       <div className="instrument-panel-head">
         <span className="panel-title">{t('track.preset')}</span>
         <span className="badge">{preset?.name ?? track.instrument.preset}</span>
         <span className="muted small">{t(meta.nameKey)}</span>
+        <button className="btn btn-ghost btn-xs" onClick={handleSavePreset}>
+          + {t('presets.saveAs')}
+        </button>
       </div>
       <div className="instrument-params">
         {meta.params.map((spec) => (

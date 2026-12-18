@@ -5,7 +5,7 @@
 - Pack: House Essentials (house-essentials v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | house_pad_c3_loud — House Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/house_pad_c3_loud |
 | house_pad_c4_soft — House Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/house_pad_c4_soft |
 | house_pad_c4_loud — House Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/house_pad_c4_loud |
+| house_bass_c2 — House Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/house_bass_c2 |
+| house_bass_c3 — House Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/house_bass_c3 |
+| house_bass_c4 — House Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/house_bass_c4 |
 | drumkit_house_01 — House Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/drumkit_house_01 |
 | drumkit_house_02 — House Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/drumkit_house_02 |
 | inst_house_keys — House Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/inst_house_keys |
 | inst_house_pad — House Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/inst_house_pad |
+| inst_house_bass — House Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/inst_house_bass |
 | preset_house_bass_01 — House Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_bass_01 |
 | preset_house_bass_02 — House Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_bass_02 |
 | preset_house_bass_03 — House Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_bass_03 |
@@ -66,6 +70,7 @@
 | preset_house_drums_04 — House Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_drums_04 |
 | preset_house_sampler_keys — House Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_sampler_keys |
 | preset_house_sampler_pad — House Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_sampler_pad |
+| preset_house_sampler_bass — House Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_sampler_bass |
 | preset_house_fx_filter — House Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_fx_filter |
 | preset_house_fx_reverb — House Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/preset_house_fx_reverb |
 | chain_house_01_lofi_strip — House Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://house-essentials/chain_house_01_lofi_strip |

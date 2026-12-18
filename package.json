@@ -22,7 +22,10 @@
     "assets:build": "node scripts/asset-factory/run.ts",
     "examples:build": "node scripts/make-example-pack.ts",
     "watermark:apply": "node scripts/watermark.ts",
-    "deploy:pages": "node scripts/deploy-pages.ts"
+    "deploy:pages": "node scripts/deploy-pages.ts",
+    "proxy": "node server/proxy.mjs",
+    "tauri:dev": "npx @tauri-apps/cli dev",
+    "tauri:build": "npx @tauri-apps/cli build"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

@@ -1,6 +1,7 @@
 /* Hublot_Cheung */
 import { useEffect, useRef, useState } from 'react';
 import { addAudioBufferToProject, addMidiFileToProject } from '../audio/audioImport';
+import { normalizeAudioClip, reverseAudioClip, sliceAudioClip } from '../audio/audioClipOps';
 import { getUserAssetName } from '../audio/userAssets';
 import {
   addSection,
@@ -9,6 +10,7 @@ import {
   removeClip,
   splitClip,
   trimClip,
+  updateAudioClip,
 } from '../core/project';
 import type { Clip, Project, Track } from '../core/schema';
 import { getAssetById } from '../packs/registry';
@@ -161,6 +163,7 @@ export function Arrangement() {
   const dragRef = useRef<DragState | null>(null);
   dragRef.current = drag;
   const [recording, setRecording] = useState(false);
+  const [processingClip, setProcessingClip] = useState(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const audioInputRef = useRef<HTMLInputElement>(null);
@@ -284,6 +287,27 @@ export function Arrangement() {
     }
   };
 
+  const handleAudioClipOp = async (op: 'normalize' | 'reverse' | 'slice') => {
+    if (!selectedClip || !selectedClipTrack || selectedClip.kind !== 'audio') return;
+    setProcessingClip(true);
+    try {
+      const current = useProjectStore.getState().project;
+      const next =
+        op === 'normalize'
+          ? await normalizeAudioClip(current, selectedClipTrack.id, selectedClip.id)
+          : op === 'reverse'
+            ? await reverseAudioClip(current, selectedClipTrack.id, selectedClip.id)
+            : await sliceAudioClip(current, selectedClipTrack.id, selectedClip.id);
+      useProjectStore.getState().applyDraft(next);
+      showToast(t('toast.clipProcessed'), 'success');
+    } catch (err) {
+      console.error('Audio clip operation failed', err);
+      showToast(t('toast.clipProcessFailed'), 'error');
+    } finally {
+      setProcessingClip(false);
+    }
+  };
+
   const handleImportMidi = async (file: File) => {
     try {
       const arrayBuffer = await file.arrayBuffer();
@@ -343,6 +367,55 @@ export function Arrangement() {
               e.target.value = '';
             }}
           />
+          {selectedClip && selectedClipTrack && selectedClip.kind === 'audio' && (
+            <>
+              <label className="clip-fade-input">
+                <span>{t('clip.fadeIn')}</span>
+                <input
+                  className="input input-sm"
+                  type="number"
+                  min={0}
+                  max={selectedClip.lengthBeats}
+                  step={0.25}
+                  value={selectedClip.fadeInBeats}
+                  onChange={(e) =>
+                    mutate((p) =>
+                      updateAudioClip(p, selectedClipTrack.id, selectedClip.id, {
+                        fadeInBeats: Math.max(0, Math.min(selectedClip.lengthBeats, Number(e.target.value) || 0)),
+                      }),
+                    )
+                  }
+                />
+              </label>
+              <label className="clip-fade-input">
+                <span>{t('clip.fadeOut')}</span>
+                <input
+                  className="input input-sm"
+                  type="number"
+                  min={0}
+                  max={selectedClip.lengthBeats}
+                  step={0.25}
+                  value={selectedClip.fadeOutBeats}
+                  onChange={(e) =>
+                    mutate((p) =>
+                      updateAudioClip(p, selectedClipTrack.id, selectedClip.id, {
+                        fadeOutBeats: Math.max(0, Math.min(selectedClip.lengthBeats, Number(e.target.value) || 0)),
+                      }),
+                    )
+                  }
+                />
+              </label>
+              <button className="btn btn-ghost btn-xs" disabled={processingClip} onClick={() => void handleAudioClipOp('normalize')}>
+                {t('clip.normalize')}
+              </button>
+              <button className="btn btn-ghost btn-xs" disabled={processingClip} onClick={() => void handleAudioClipOp('reverse')}>
+                {t('clip.reverse')}
+              </button>
+              <button className="btn btn-ghost btn-xs" disabled={processingClip} onClick={() => void handleAudioClipOp('slice')}>
+                {t('clip.slice')}
+              </button>
+            </>
+          )}
           {selectedClip && selectedClipTrack && (
             <>
               <button

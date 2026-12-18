@@ -5,7 +5,7 @@
 - Pack: Trap Essentials (trap-essentials v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | trap_pad_c3_loud — Trap Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/trap_pad_c3_loud |
 | trap_pad_c4_soft — Trap Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/trap_pad_c4_soft |
 | trap_pad_c4_loud — Trap Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/trap_pad_c4_loud |
+| trap_bass_c2 — Trap Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/trap_bass_c2 |
+| trap_bass_c3 — Trap Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/trap_bass_c3 |
+| trap_bass_c4 — Trap Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/trap_bass_c4 |
 | drumkit_trap_01 — Trap Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/drumkit_trap_01 |
 | drumkit_trap_02 — Trap Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/drumkit_trap_02 |
 | inst_trap_keys — Trap Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/inst_trap_keys |
 | inst_trap_pad — Trap Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/inst_trap_pad |
+| inst_trap_bass — Trap Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/inst_trap_bass |
 | preset_trap_bass_01 — Trap Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_bass_01 |
 | preset_trap_bass_02 — Trap Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_bass_02 |
 | preset_trap_bass_03 — Trap Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_bass_03 |
@@ -66,6 +70,7 @@
 | preset_trap_drums_04 — Trap Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_drums_04 |
 | preset_trap_sampler_keys — Trap Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_sampler_keys |
 | preset_trap_sampler_pad — Trap Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_sampler_pad |
+| preset_trap_sampler_bass — Trap Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_sampler_bass |
 | preset_trap_fx_filter — Trap Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_fx_filter |
 | preset_trap_fx_reverb — Trap Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/preset_trap_fx_reverb |
 | chain_trap_01_lofi_strip — Trap Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://trap-essentials/chain_trap_01_lofi_strip |

@@ -1,6 +1,7 @@
 /* Hublot_Cheung */
 import type { Preset } from '../core/presets';
 import { appUrl } from '../core/paths';
+import { loadUserPresets } from '../core/userPresets';
 import {
   assetUrl,
   parseCatalog,
@@ -333,7 +334,15 @@ export async function loadRegistryFromNetwork(): Promise<RegistrySnapshot> {
 
   snapshot = buildSnapshot(catalog, manifests, jsonContents, installed);
   snapshot.userPackIds = userPackIds;
+  for (const preset of loadUserPresets()) {
+    if (!snapshot.presets.some((existing) => existing.id === preset.id)) snapshot.presets.push(preset);
+  }
   return snapshot;
+}
+
+export function addUserPresetToSnapshot(preset: Preset): void {
+  if (!snapshot) return;
+  if (!snapshot.presets.some((existing) => existing.id === preset.id)) snapshot.presets.push(preset);
 }
 
 async function cacheAsset(url: string): Promise<void> {

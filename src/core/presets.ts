@@ -92,7 +92,7 @@ function drumPreset(
   };
 }
 
-export const BUILTIN_PRESETS: Preset[] = [
+const BASE_PRESETS: Preset[] = [
   // ---------- Bass (8) ----------
   subPreset('sub-bass', 'Sub Bass', 'bass', ['sub', 'deep'], { osc1: 'sine', osc2: 'sine', cutoff: 420, envAmount: 200, attack: 0.005, decay: 0.2, sustain: 0.8, release: 0.25, resonance: 0.5 }),
   subPreset('lofi-bass', 'Lo-fi Bass', 'bass', ['lofi', 'warm'], { osc1: 'triangle', osc2: 'saw', cutoff: 780, envAmount: 500, attack: 0.01, decay: 0.3, sustain: 0.6, release: 0.35, resonance: 0.8 }),
@@ -158,6 +158,109 @@ export const BUILTIN_PRESETS: Preset[] = [
     source: 'builtin',
   },
 ];
+
+/** Deterministic built-in preset series to give the instrument library a rich, categorized sound set. */
+function generateBuiltinSeries(): Preset[] {
+  const series: Preset[] = [];
+  const styles = ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'];
+  const oscs = ['saw', 'square', 'triangle', 'sine', 'pulse'] as const;
+
+  const bassNames = ['Velvet Sub', 'Analog Bass', 'Rubber Bass', 'Deep House Bass', 'Sub Punch', 'Acid Line', 'Midnight Bass', 'Warm Tube Bass', 'Neon Bass', 'Dark Sub', 'Funk Bass', 'Pluck Bass', 'Round Bass', 'Synth Bass 84', 'Growl Bass', 'FM Sub', 'Soft Bass', 'Club Bass', 'Detroit Bass', 'Dub Bass', 'Retro Bass 2', 'Modern 808', 'Glass Bass', 'Cinematic Bass'];
+  bassNames.forEach((name, i) => {
+    series.push(subPreset(`series-bass-${i + 1}`, name, 'bass', ['bass', styles[i % styles.length]], {
+      osc1: oscs[i % 5], osc2: i % 2 ? 'sine' : 'triangle', detune: 4 + (i % 4) * 4,
+      cutoff: 360 + (i % 8) * 190, resonance: 0.5 + (i % 6) * 0.4,
+      attack: 0.004 + (i % 4) * 0.005, decay: 0.16 + (i % 5) * 0.06, sustain: 0.3 + (i % 4) * 0.14, release: 0.18 + (i % 5) * 0.08,
+      envAmount: 300 + (i % 7) * 420, lfoRate: 2, lfoDepth: 0, glide: i % 6 === 0 ? 0.08 : 0,
+    }));
+  });
+
+  const keysNames = ['Studio Piano', 'Dusty Rhodes', 'Warm Wurli', 'Glass Keys', 'Neon Keys', 'Soft Clav', 'Tape Keys', 'FM Bell Keys', 'Electric Grand', 'Velvet Keys', 'City Pop Keys', 'Lofi Rhodes', 'Bright EP', 'Mellow Organ', 'Dream Keys', 'Jazz Chords', 'House Stab Keys', 'Ambient Keys', 'Retro EP', 'Wide Keys', 'Hollow Keys', 'Tape Organ', 'Pluck Keys', 'Velvet EP'];
+  keysNames.forEach((name, i) => {
+    if (i % 4 === 3) {
+      series.push(fmPreset(`series-keys-${i + 1}`, name, 'keys', ['keys', 'fm', styles[i % styles.length]], {
+        harmonicity: 2 + (i % 5) * 0.5, modulationIndex: 2.5 + (i % 4) * 1.2,
+        attack: 0.006 + (i % 3) * 0.006, decay: 0.5 + (i % 4) * 0.12, sustain: 0.3 + (i % 3) * 0.1, release: 0.7 + (i % 3) * 0.15,
+      }));
+    } else {
+      series.push(subPreset(`series-keys-${i + 1}`, name, 'keys', ['keys', styles[i % styles.length]], {
+        osc1: oscs[i % 5], osc2: oscs[(i + 2) % 5], detune: 5 + (i % 4) * 4,
+        cutoff: 1400 + (i % 8) * 320, resonance: 0.6 + (i % 4) * 0.25,
+        attack: 0.01 + (i % 4) * 0.006, decay: 0.42 + (i % 5) * 0.09, sustain: 0.35 + (i % 3) * 0.1, release: 0.65 + (i % 4) * 0.15,
+        envAmount: 600 + (i % 5) * 240,
+      }));
+    }
+  });
+
+  const padNames = ['Aurora Pad', 'Velvet Pad', 'Cloud Pad', 'Neon Horizon', 'Warm Strings', 'Slow Bloom', 'Deep Space', 'Air Pad', 'Glass Pad', 'Cinematic Swell', 'Lofi Haze', 'Choir Pad', 'Analog Drift', 'Night Sky', 'Soft Strings', 'Dust Pad', 'Tape Pad', 'Wide Ambient', 'Mystic Pad', 'Frozen Pad', 'Sunrise Pad', 'Dream Choir', 'Analog Warmth', 'Ocean Pad'];
+  padNames.forEach((name, i) => {
+    if (i % 5 === 4) {
+      series.push(fmPreset(`series-pad-${i + 1}`, name, 'pad', ['pad', 'fm', styles[i % styles.length]], {
+        harmonicity: 1.5 + (i % 4) * 0.5, modulationIndex: 2 + (i % 4) * 0.8,
+        attack: 0.7 + (i % 4) * 0.2, decay: 1.3 + (i % 3) * 0.2, sustain: 0.78 + (i % 3) * 0.05, release: 2.0 + (i % 4) * 0.25,
+      }));
+    } else {
+      series.push(subPreset(`series-pad-${i + 1}`, name, 'pad', ['pad', styles[i % styles.length]], {
+        osc1: oscs[(i + 1) % 5], osc2: oscs[i % 5], detune: 10 + (i % 5) * 4,
+        cutoff: 1100 + (i % 8) * 260, resonance: 0.6 + (i % 4) * 0.2,
+        attack: 0.4 + (i % 5) * 0.18, decay: 0.9 + (i % 4) * 0.2, sustain: 0.72 + (i % 3) * 0.08, release: 1.4 + (i % 5) * 0.3,
+        envAmount: 300 + (i % 5) * 180,
+      }));
+    }
+  });
+
+  const leadNames = ['Neon Lead', 'Analog Lead', 'Crystal Lead', 'Soft Flute', 'Synth Brass', 'Retro Solo', 'Bright Pluck Lead', 'FM Bell Lead', 'Vocal-ish Lead', 'Arp Lead', 'Rave Lead', 'Dream Lead', 'Mono Wire', 'Glass Lead', 'City Pop Lead', 'Warm Oboe', 'Square Hero', 'Fifth Lead', 'Sine Lead', 'Tape Lead', 'Bright Saw', 'Mellow Lead', 'Space Lead', 'Midnight Lead'];
+  leadNames.forEach((name, i) => {
+    if (i % 4 === 1) {
+      series.push(fmPreset(`series-lead-${i + 1}`, name, 'lead', ['lead', 'fm', styles[i % styles.length]], {
+        harmonicity: 1.5 + (i % 5) * 0.5, modulationIndex: 4 + (i % 5) * 1.2,
+        attack: 0.005 + (i % 3) * 0.004, decay: 0.18 + (i % 4) * 0.05, sustain: 0.5 + (i % 3) * 0.08, release: 0.28 + (i % 4) * 0.08,
+      }));
+    } else {
+      series.push(subPreset(`series-lead-${i + 1}`, name, 'lead', ['lead', styles[i % styles.length]], {
+        osc1: oscs[i % 5], osc2: oscs[(i + 1) % 5], detune: 6 + (i % 4) * 4,
+        cutoff: 2400 + (i % 8) * 280, resonance: 1.0 + (i % 5) * 0.25,
+        attack: 0.004 + (i % 4) * 0.005, decay: 0.16 + (i % 5) * 0.05, sustain: 0.45 + (i % 4) * 0.1, release: 0.22 + (i % 4) * 0.1,
+        envAmount: 1000 + (i % 6) * 380, glide: i % 5 === 0 ? 0.1 : 0,
+      }));
+    }
+  });
+
+  const pluckNames = ['Nylon Pluck', 'Glass Drop', 'Neon Pluck', 'Dust Pluck', 'Bell Pluck', 'Harp Pluck', 'Kalimba', 'Marimba', 'Soft Pluck', 'Acid Pluck', 'Arp Sparkle', 'Tape Pluck', 'Wood Pluck', 'Digital Pluck', 'FM Chime', 'Lofi Harp', 'Pixel Pluck', 'Water Drop', 'Bright Stab', 'Short Pluck', 'Echo Pluck', 'Dream Pluck', 'Synth Zither', 'Crystal Drop'];
+  pluckNames.forEach((name, i) => {
+    if (i % 6 === 5) {
+      series.push(fmPreset(`series-pluck-${i + 1}`, name, 'pluck', ['pluck', 'fm', styles[i % styles.length]], {
+        harmonicity: 2.5 + (i % 4) * 0.6, modulationIndex: 4 + (i % 4) * 1.2,
+        attack: 0.002, decay: 0.14 + (i % 4) * 0.05, sustain: 0.08, release: 0.22 + (i % 3) * 0.08,
+      }));
+    } else {
+      series.push(subPreset(`series-pluck-${i + 1}`, name, 'pluck', ['pluck', styles[i % styles.length]], {
+        osc1: oscs[(i + 2) % 5], osc2: oscs[i % 5], detune: 6 + (i % 4) * 5,
+        cutoff: 1700 + (i % 8) * 300, resonance: 1.1 + (i % 5) * 0.25,
+        attack: 0.002 + (i % 3) * 0.002, decay: 0.11 + (i % 5) * 0.035, sustain: 0.07 + (i % 3) * 0.03, release: 0.16 + (i % 4) * 0.06,
+        envAmount: 1600 + (i % 5) * 300,
+      }));
+    }
+  });
+
+  const extraDrums: [string, string, string][] = [
+    ['lofi-dust-kit', 'Lo-fi Dust Kit', 'lofi'],
+    ['house-club-kit', 'House Club Kit', 'house'],
+    ['trap-808-kit', 'Trap 808 Kit', 'trap'],
+    ['synthwave-retro-kit', 'Synthwave Retro Kit', 'synthwave'],
+    ['cinematic-kit', 'Cinematic Kit', 'cinematic'],
+    ['world-perc-kit', 'World Percussion Kit', 'world'],
+    ['dusty-breaks-kit', 'Dusty Breaks Kit', 'lofi'],
+    ['deep-house-kit', 'Deep House Kit', 'house'],
+  ];
+  extraDrums.forEach(([id, name, style], i) => {
+    series.push(drumPreset(id, name, [style, 'drums'], { kit: 'builtin:synth-kit', tune: -3 + (i % 5), decay: 0.85 + (i % 4) * 0.1 }));
+  });
+
+  return series;
+}
+
+export const BUILTIN_PRESETS: Preset[] = [...BASE_PRESETS, ...generateBuiltinSeries()];
 
 export const BUILTIN_PRESET_MAP: Map<string, Preset> = new Map(BUILTIN_PRESETS.map((p) => [p.id, p]));
 

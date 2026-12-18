@@ -4,9 +4,10 @@ import { executeTool } from '../agent/tools';
 import { formatBytes } from '../i18n';
 import { useI18n } from '../i18n/useI18n';
 import { getPreviewingId, togglePreview, stopPreview } from '../audio/preview';
+import { appUrl } from '../core/paths';
 import { AUDIO_ITEM_TYPES } from '../packs/manifest';
 import { getRegistry, isInstalled } from '../packs/registry';
-import { importUserPackFromZip } from '../packs/userPacks';
+import { importUserPackFromFiles, importUserPackFromZip } from '../packs/userPacks';
 import { useAppStore } from '../store/useAppStore';
 import { usePackStore } from '../store/usePackStore';
 import { useProjectStore } from '../store/useProjectStore';
@@ -39,6 +40,7 @@ export function PackBrowser() {
   const [previewing, setPreviewing] = useState<string | null>(getPreviewingId());
   const [importing, setImporting] = useState(false);
   const zipInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
 
   const activePack = packs.find((p) => p.id === selectedPackId) ?? packs[0];
   const manifest = activePack ? registry?.packs.get(activePack.id) : undefined;
@@ -97,6 +99,28 @@ export function PackBrowser() {
     const wasLocal = registry?.userPackIds.has(packId);
     await uninstall(packId);
     showToast(t(wasLocal ? 'toast.userPackRemoved' : 'toast.packUninstalled'), 'info');
+  };
+
+  const handleImportFolder = async (fileList: FileList) => {
+    setImporting(true);
+    try {
+      const entries: { path: string; data: Uint8Array }[] = [];
+      for (const file of Array.from(fileList)) {
+        const path = (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name;
+        entries.push({ path, data: new Uint8Array(await file.arrayBuffer()) });
+      }
+      const existing = new Set(registry?.packs.keys() ?? []);
+      const manifest = await importUserPackFromFiles(entries, existing);
+      await usePackStore.getState().load();
+      setSelectedPackId(manifest.id);
+      showToast(t('packs.imported'), 'success');
+    } catch (err) {
+      console.error('Local folder pack import failed', err);
+      const reason = err instanceof Error ? err.message : String(err);
+      showToast(t('packs.importFailed', { reason }), 'error');
+    } finally {
+      setImporting(false);
+    }
   };
 
   const handleImportZip = async (file: File) => {
@@ -175,6 +199,26 @@ export function PackBrowser() {
                     e.target.value = '';
                   }}
                 />
+                <button
+                  className="btn btn-ghost btn-xs"
+                  disabled={importing}
+                  onClick={() => folderInputRef.current?.click()}
+                >
+                  + {t('packs.importFolder')}
+                </button>
+                <input
+                  ref={folderInputRef}
+                  type="file"
+                  hidden
+                  multiple
+                  // @ts-expect-error non-standard directory picker attribute
+                  webkitdirectory=""
+                  onChange={(e) => {
+                    const files = e.target.files;
+                    if (files && files.length > 0) void handleImportFolder(files);
+                    e.target.value = '';
+                  }}
+                />
               </div>
               {packs.map((pack) => {
                 const packInstalled = isInstalled(pack.id);
@@ -208,7 +252,14 @@ export function PackBrowser() {
 
             <div className="pack-content">
               <div className="pack-detail-head">
-                <div>
+                {manifest?.cover && (
+                  <img
+                    className="pack-cover"
+                    src={appUrl(`packs/${activePack.id}/${manifest.cover}`)}
+                    alt={manifest.name}
+                  />
+                )}
+                <div className="pack-detail-main">
                   <h3>
                     {manifest?.name ?? activePack.name}{' '}
                     {registry.userPackIds.has(activePack.id) && (

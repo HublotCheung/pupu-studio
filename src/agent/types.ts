@@ -65,8 +65,9 @@ export interface ToolResult {
 }
 
 export interface ProviderConfig {
-  provider: 'mock' | 'openai-compatible';
+  provider: string;
   baseUrl: string;
   apiKey: string;
   model: string;
+  proxyUrl?: string;
 }

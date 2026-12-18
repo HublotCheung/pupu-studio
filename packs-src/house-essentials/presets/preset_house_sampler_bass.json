@@ -1,0 +1,22 @@
+{
+  "id": "preset_house_sampler_bass",
+  "name": "House Sampled Bass",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "house",
+    "sampler",
+    "sampler",
+    "bass"
+  ],
+  "params": {
+    "instrumentId": "house-essentials:inst_house_bass",
+    "sampleAssetId": "house-essentials:house_bass_c3",
+    "rootNote": 48,
+    "attack": 0.005,
+    "release": 0.3,
+    "cutoff": 3600,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

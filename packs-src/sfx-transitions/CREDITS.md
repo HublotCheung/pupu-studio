@@ -5,7 +5,7 @@
 - Pack: SFX & Transitions (sfx-transitions v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | sfx_pad_c3_loud — SFX Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/sfx_pad_c3_loud |
 | sfx_pad_c4_soft — SFX Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/sfx_pad_c4_soft |
 | sfx_pad_c4_loud — SFX Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/sfx_pad_c4_loud |
+| sfx_bass_c2 — SFX Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/sfx_bass_c2 |
+| sfx_bass_c3 — SFX Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/sfx_bass_c3 |
+| sfx_bass_c4 — SFX Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/sfx_bass_c4 |
 | drumkit_sfx_01 — SFX Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/drumkit_sfx_01 |
 | drumkit_sfx_02 — SFX Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/drumkit_sfx_02 |
 | inst_sfx_keys — SFX Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/inst_sfx_keys |
 | inst_sfx_pad — SFX Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/inst_sfx_pad |
+| inst_sfx_bass — SFX Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/inst_sfx_bass |
 | preset_sfx_bass_01 — SFX Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_bass_01 |
 | preset_sfx_bass_02 — SFX Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_bass_02 |
 | preset_sfx_bass_03 — SFX Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_bass_03 |
@@ -66,6 +70,7 @@
 | preset_sfx_drums_04 — SFX Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_drums_04 |
 | preset_sfx_sampler_keys — SFX Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_sampler_keys |
 | preset_sfx_sampler_pad — SFX Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_sampler_pad |
+| preset_sfx_sampler_bass — SFX Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_sampler_bass |
 | preset_sfx_fx_filter — SFX Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_fx_filter |
 | preset_sfx_fx_reverb — SFX Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/preset_sfx_fx_reverb |
 | chain_sfx_01_lofi_strip — SFX Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://sfx-transitions/chain_sfx_01_lofi_strip |

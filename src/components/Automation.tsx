@@ -72,6 +72,7 @@ export function Automation() {
   const paramLabel = (value: string): string => {
     if (value === 'volume') return t('automation.volume');
     if (value === 'pan') return t('automation.pan');
+    if (value === 'filter') return t('automation.filter');
     if (value.startsWith('send:')) {
       const busId = value.slice(5);
       const bus = project.buses.find((b) => b.id === busId);
@@ -149,6 +150,7 @@ export function Automation() {
           >
             <option value="volume">{t('automation.volume')}</option>
             <option value="pan">{t('automation.pan')}</option>
+            <option value="filter">{t('automation.filter')}</option>
             {project.buses.map((bus) => (
               <option key={bus.id} value={`send:${bus.id}`}>
                 {t('automation.send', { name: bus.name })}

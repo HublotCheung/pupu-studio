@@ -5,7 +5,7 @@
 - Pack: Lo-fi Essentials (lofi-essentials v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | lofi_pad_c3_loud — Lo-fi Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/lofi_pad_c3_loud |
 | lofi_pad_c4_soft — Lo-fi Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/lofi_pad_c4_soft |
 | lofi_pad_c4_loud — Lo-fi Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/lofi_pad_c4_loud |
+| lofi_bass_c2 — Lo-fi Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/lofi_bass_c2 |
+| lofi_bass_c3 — Lo-fi Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/lofi_bass_c3 |
+| lofi_bass_c4 — Lo-fi Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/lofi_bass_c4 |
 | drumkit_lofi_01 — Lo-fi Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/drumkit_lofi_01 |
 | drumkit_lofi_02 — Lo-fi Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/drumkit_lofi_02 |
 | inst_lofi_keys — Lo-fi Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/inst_lofi_keys |
 | inst_lofi_pad — Lo-fi Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/inst_lofi_pad |
+| inst_lofi_bass — Lo-fi Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/inst_lofi_bass |
 | preset_lofi_bass_01 — Lo-fi Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_bass_01 |
 | preset_lofi_bass_02 — Lo-fi Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_bass_02 |
 | preset_lofi_bass_03 — Lo-fi Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_bass_03 |
@@ -66,6 +70,7 @@
 | preset_lofi_drums_04 — Lo-fi Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_drums_04 |
 | preset_lofi_sampler_keys — Lo-fi Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_sampler_keys |
 | preset_lofi_sampler_pad — Lo-fi Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_sampler_pad |
+| preset_lofi_sampler_bass — Lo-fi Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_sampler_bass |
 | preset_lofi_fx_filter — Lo-fi Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_fx_filter |
 | preset_lofi_fx_reverb — Lo-fi Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/preset_lofi_fx_reverb |
 | chain_lofi_01_lofi_strip — Lo-fi Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://lofi-essentials/chain_lofi_01_lofi_strip |

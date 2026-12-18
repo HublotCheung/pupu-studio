@@ -1,0 +1,22 @@
+{
+  "id": "preset_synthwave_sampler_bass",
+  "name": "Synthwave Sampled Bass",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "synthwave",
+    "sampler",
+    "sampler",
+    "bass"
+  ],
+  "params": {
+    "instrumentId": "synthwave-essentials:inst_synthwave_bass",
+    "sampleAssetId": "synthwave-essentials:synthwave_bass_c3",
+    "rootNote": 48,
+    "attack": 0.005,
+    "release": 0.3,
+    "cutoff": 3600,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

@@ -479,6 +479,7 @@ export function addUsedPacks(project: Project, packIds: string[]): Project {
 
 export function packIdOfAsset(assetId: string | undefined): string | undefined {
   if (!assetId) return undefined;
+  if (assetId.startsWith('builtin:') || assetId.startsWith('user:')) return undefined;
   const idx = assetId.indexOf(':');
   return idx > 0 ? assetId.slice(0, idx) : undefined;
 }

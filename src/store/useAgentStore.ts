@@ -1,7 +1,6 @@
 /* Hublot_Cheung */
 import { create } from 'zustand';
-import { MockProvider } from '../agent/providers/mock';
-import { OpenAICompatibleProvider } from '../agent/providers/openaiCompatible';
+import { createProvider as buildProvider } from '../agent/providers';
 import { runAgentTurn } from '../agent/runner';
 import type { ChatProvider, ProviderConfig } from '../agent/types';
 import type { DiffEntry } from '../core/project';
@@ -35,14 +34,7 @@ let controller: AbortController | null = null;
 let messageCounter = 0;
 
 function createProvider(config: ProviderConfig): ChatProvider {
-  if (config.provider === 'openai-compatible') {
-    return new OpenAICompatibleProvider({
-      baseUrl: config.baseUrl,
-      apiKey: config.apiKey,
-      model: config.model,
-    });
-  }
-  return new MockProvider();
+  return buildProvider(config);
 }
 
 export const useAgentStore = create<AgentState>((set, get) => ({

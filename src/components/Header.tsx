@@ -43,7 +43,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
       const parsed = safeParseProject(JSON.parse(text));
       if (!parsed.success) throw new Error('invalid');
       replaceProject(parsed.data);
-      showToast(t('toast.imported'), 'success');
+      showToast(t('toast.projectImported'), 'success');
     } catch {
       showToast(t('toast.importFailed'), 'error');
     }
@@ -105,7 +105,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
   const handleExportProject = () => {
     setExportOpen(false);
     downloadProjectJson(project);
-    showToast(t('toast.exported'), 'success');
+    showToast(t('toast.projectExported'), 'success');
   };
 
   return (
@@ -209,6 +209,9 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
 
         <div className="divider-v" />
 
+        <button className="btn btn-ghost btn-sm" onClick={() => setModal('library')}>
+          {t('header.library')}
+        </button>
         <button className="btn btn-ghost btn-sm" onClick={() => setModal('packs')}>
           {t('header.packs')}
         </button>

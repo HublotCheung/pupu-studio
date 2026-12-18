@@ -1,23 +1,43 @@
-Hublot_Cheung Non-Commercial Learning License
+Copyright (c) 2026 Hublot_Cheung. All rights reserved.
 
-Copyright (c) 2026 Hublot_Cheung
-Watermark: Hublot_Cheung
+Pupu Studio — Non-Commercial Learning License
+============================================
 
-本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。
-This project is for non-commercial use only, for mutual learning and exchange.
-Infringement will be pursued. More software developers are welcome to join the development.
+本项目版权归 Hublot_Cheung 所有。本项目仅供互相学习交流，不可用于商业用途，侵权必究。欢迎更多软件开发者一起加入开发。
+Copyright in this project is owned by Hublot_Cheung. This project is provided solely for mutual learning and exchange. It may not be used for commercial purposes. Infringement will be pursued. More software developers are welcome to join the development.
 
-Terms
------
-1. You may view, study, copy, modify and share this project for non-commercial
-   learning and exchange purposes only.
-2. Commercial use of any part of this project, its code, assets, presets,
-   templates, documentation or derivatives is strictly prohibited without the
-   prior written permission of Hublot_Cheung.
-3. The watermark "Hublot_Cheung" and this notice must be retained in all copies
-   and derivative works.
-4. Any infringement will be pursued to the fullest extent permitted by law.
-5. Software developers are welcome to contribute and join the development.
-6. This project is provided "AS IS", without warranty of any kind.
+1. Copyright and ownership
+   All source code, documentation, user-interface designs, presets, templates,
+   project structure and original assets in this repository are copyright
+   (c) 2026 Hublot_Cheung, unless otherwise stated in NOTICE or in a specific
+   asset pack's LICENSE.txt. Third-party dependencies remain under their own
+   licenses as listed in NOTICE.
 
-Third-party dependencies and generated assets are listed in NOTICE.
+2. Non-commercial use only
+   You may view, study, copy, modify and share this project for personal,
+   educational and other non-commercial learning and exchange purposes only.
+   Commercial use, resale, paid distribution, commercial SaaS deployment or
+   inclusion in commercial products of any part of this project is prohibited
+   without prior written permission from Hublot_Cheung.
+
+3. Attribution
+   The name "Hublot_Cheung" is the author attribution mark of this project.
+   All copies and derivative works must retain the copyright notice and the
+   attribution mark "Hublot_Cheung".
+
+4. Enforcement
+   Any unauthorized commercial use or infringement will be pursued to the
+   fullest extent permitted by law.
+
+5. Contributions
+   Software developers are welcome to contribute and join the development.
+   By contributing you agree that your contributions are provided under the
+   same non-commercial learning terms.
+
+6. No warranty
+   This project is provided "AS IS", without warranty of any kind, express or
+   implied, including but not limited to warranties of merchantability,
+   fitness for a particular purpose and non-infringement.
+
+See NOTICE for attribution details, generated asset licensing and third-party
+dependency licenses.

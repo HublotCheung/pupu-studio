@@ -5,7 +5,7 @@
 - Pack: Synthwave Essentials (synthwave-essentials v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | synthwave_pad_c3_loud — Synthwave Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/synthwave_pad_c3_loud |
 | synthwave_pad_c4_soft — Synthwave Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/synthwave_pad_c4_soft |
 | synthwave_pad_c4_loud — Synthwave Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/synthwave_pad_c4_loud |
+| synthwave_bass_c2 — Synthwave Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/synthwave_bass_c2 |
+| synthwave_bass_c3 — Synthwave Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/synthwave_bass_c3 |
+| synthwave_bass_c4 — Synthwave Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/synthwave_bass_c4 |
 | drumkit_synthwave_01 — Synthwave Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/drumkit_synthwave_01 |
 | drumkit_synthwave_02 — Synthwave Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/drumkit_synthwave_02 |
 | inst_synthwave_keys — Synthwave Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/inst_synthwave_keys |
 | inst_synthwave_pad — Synthwave Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/inst_synthwave_pad |
+| inst_synthwave_bass — Synthwave Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/inst_synthwave_bass |
 | preset_synthwave_bass_01 — Synthwave Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_bass_01 |
 | preset_synthwave_bass_02 — Synthwave Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_bass_02 |
 | preset_synthwave_bass_03 — Synthwave Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_bass_03 |
@@ -66,6 +70,7 @@
 | preset_synthwave_drums_04 — Synthwave Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_drums_04 |
 | preset_synthwave_sampler_keys — Synthwave Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_sampler_keys |
 | preset_synthwave_sampler_pad — Synthwave Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_sampler_pad |
+| preset_synthwave_sampler_bass — Synthwave Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_sampler_bass |
 | preset_synthwave_fx_filter — Synthwave Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_fx_filter |
 | preset_synthwave_fx_reverb — Synthwave Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/preset_synthwave_fx_reverb |
 | chain_synthwave_01_lofi_strip — Synthwave Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://synthwave-essentials/chain_synthwave_01_lofi_strip |

@@ -13,6 +13,7 @@ import {
 } from './dsp.ts';
 import {
   makeBassHit,
+  makeBassSample,
   makeClap,
   makeCrash,
   makeDownlifter,
@@ -182,6 +183,29 @@ function createPackContext(packId: string) {
     tags: string[];
     builtIn: boolean;
   }) {
+    const safeTitle = manifestBase.name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const coverSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/>
+      <stop offset="0.5" stop-color="#f5f5f7"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" rx="36" fill="url(#g)"/>
+  <circle cx="360" cy="120" r="92" fill="#0071e3" opacity="0.10"/>
+  <circle cx="110" cy="380" r="120" fill="#af52de" opacity="0.08"/>
+  <text x="48" y="230" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1d1d1f">${safeTitle}</text>
+  <text x="48" y="266" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#6e6e73">Pupu Studio Asset Pack</text>
+  <text x="48" y="432" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#6e6e73">${WATERMARK} · CC0-1.0</text>
+</svg>
+`;
+    writeFileSync(join(dir, 'cover.svg'), coverSvg, 'utf8');
+    files.push('cover.svg');
+    const previewItem =
+      items.find((item) => item.type === 'loop') ??
+      items.find((item) => item.type === 'sfx') ??
+      items.find((item) => item.type === 'one-shot');
     const sizeBytes = files.reduce((sum, rel) => sum + statSync(join(dir, rel)).size, 0);
     const manifest = {
       schemaVersion: 1,
@@ -196,6 +220,8 @@ function createPackContext(packId: string) {
       tags: manifestBase.tags,
       builtIn: manifestBase.builtIn,
       minAppVersion: '1.0.0',
+      cover: 'cover.svg',
+      preview: previewItem?.path,
       sizeBytes,
       watermark: WATERMARK,
       notice: NOTICE,
@@ -651,6 +677,9 @@ function buildThemePack(theme: ThemeConfig) {
   instSample('pad_c3_loud', `${shortName} Pad C3 Loud`, makePadSample(48, seed + 43, 0.8));
   instSample('pad_c4_soft', `${shortName} Pad C4 Soft`, makePadSample(60, seed + 44, 0.25));
   instSample('pad_c4_loud', `${shortName} Pad C4 Loud`, makePadSample(60, seed + 45, 0.8));
+  instSample('bass_c2', `${shortName} Bass C2`, makeBassSample(36, seed + 46));
+  instSample('bass_c3', `${shortName} Bass C3`, makeBassSample(48, seed + 47));
+  instSample('bass_c4', `${shortName} Bass C4`, makeBassSample(60, seed + 48));
 
   // --- kits (2) ---
   const kitPads = {
@@ -669,9 +698,10 @@ function buildThemePack(theme: ThemeConfig) {
     });
   }
 
-  // --- instruments (2, multi-zone / velocity layers) ---
+  // --- instruments (3, multi-zone / velocity layers) ---
   const keysInstrumentId = `inst_${prefix}_keys`;
   const padInstrumentId = `inst_${prefix}_pad`;
+  const bassInstrumentId = `inst_${prefix}_bass`;
   pack.addJson(
     keysInstrumentId,
     `${shortName} Electric Keys (3 zones)`,
@@ -708,6 +738,24 @@ function buildThemePack(theme: ThemeConfig) {
       params: { attack: 0.05, release: 0.6, cutoff: 8000, volume: 0.85 },
     },
     { type: 'instrument', category: 'pad', tags: [prefix, 'pad', 'sampled', 'multi-sample'] },
+  );
+  pack.addJson(
+    bassInstrumentId,
+    `${shortName} Bass (3 zones)`,
+    `instruments/${bassInstrumentId}.json`,
+    {
+      id: bassInstrumentId,
+      name: `${shortName} Bass`,
+      rootNote: 48,
+      sample: `${prefix}_bass_c3`,
+      zones: [
+        { sample: `${prefix}_bass_c2`, rootNote: 36, lowNote: 0, highNote: 42, velocityLow: 0, velocityHigh: 127 },
+        { sample: `${prefix}_bass_c3`, rootNote: 48, lowNote: 43, highNote: 54, velocityLow: 0, velocityHigh: 127 },
+        { sample: `${prefix}_bass_c4`, rootNote: 60, lowNote: 55, highNote: 127, velocityLow: 0, velocityHigh: 127 },
+      ],
+      params: { attack: 0.005, release: 0.3, cutoff: 3600, volume: 0.9 },
+    },
+    { type: 'instrument', category: 'bass', tags: [prefix, 'bass', 'sampled', 'multi-sample'] },
   );
 
   // --- presets (30) ---
@@ -809,6 +857,11 @@ function buildThemePack(theme: ThemeConfig) {
     instrumentId: `${theme.id}:${padInstrumentId}`,
     sampleAssetId: `${theme.id}:${prefix}_pad_c4_loud`,
     rootNote: 60, attack: 0.05, release: 0.6, cutoff: 8000, volume: 0.85,
+  });
+  addPreset('sampler_bass', `${shortName} Sampled Bass`, 'sampler.multi', 'sampler', ['sampler', 'bass'], {
+    instrumentId: `${theme.id}:${bassInstrumentId}`,
+    sampleAssetId: `${theme.id}:${prefix}_bass_c3`,
+    rootNote: 48, attack: 0.005, release: 0.3, cutoff: 3600, volume: 0.9,
   });
   addPreset('fx_filter', `${shortName} Warm Filter`, 'fx.filter', 'fx', ['filter'], {
     type: 'lowpass', cutoff: 3200, resonance: 0.8,

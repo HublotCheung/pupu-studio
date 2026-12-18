@@ -1,5 +1,6 @@
 /* Hublot_Cheung */
 import { create } from 'zustand';
+import { defaultProviderConfig } from '../agent/providerPresets';
 import type { ProviderConfig } from '../agent/types';
 import { detectLocale, isLocale, type Locale } from '../i18n';
 
@@ -20,22 +21,19 @@ function loadLocale(): Locale {
 }
 
 function loadProvider(): ProviderConfig {
-  const fallback: ProviderConfig = {
-    provider: 'mock',
-    baseUrl: 'https://api.deepseek.com/v1',
-    apiKey: '',
-    model: 'deepseek-chat',
-  };
+  const fallback = defaultProviderConfig();
   try {
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem(PROVIDER_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<ProviderConfig>;
+        const provider = typeof parsed.provider === 'string' ? parsed.provider : 'mock';
         return {
-          provider: parsed.provider === 'openai-compatible' ? 'openai-compatible' : 'mock',
-          baseUrl: typeof parsed.baseUrl === 'string' ? parsed.baseUrl : fallback.baseUrl,
+          provider,
+          baseUrl: typeof parsed.baseUrl === 'string' ? parsed.baseUrl : '',
           apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
-          model: typeof parsed.model === 'string' ? parsed.model : fallback.model,
+          model: typeof parsed.model === 'string' ? parsed.model : '',
+          proxyUrl: typeof parsed.proxyUrl === 'string' ? parsed.proxyUrl : '',
         };
       }
     }
@@ -61,7 +59,7 @@ function loadTransport(): { loop: boolean; metronome: boolean } {
 }
 
 export type ActiveTab = 'arrangement' | 'pianoRoll' | 'mixer' | 'automation';
-export type ModalKind = 'packs' | 'credits' | 'settings' | 'templates' | null;
+export type ModalKind = 'packs' | 'credits' | 'settings' | 'templates' | 'library' | null;
 
 export interface ToastState {
   id: number;

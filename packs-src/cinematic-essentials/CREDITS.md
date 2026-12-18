@@ -5,7 +5,7 @@
 - Pack: Cinematic Essentials (cinematic-essentials v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | cinematic_pad_c3_loud — Cinematic Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/cinematic_pad_c3_loud |
 | cinematic_pad_c4_soft — Cinematic Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/cinematic_pad_c4_soft |
 | cinematic_pad_c4_loud — Cinematic Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/cinematic_pad_c4_loud |
+| cinematic_bass_c2 — Cinematic Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/cinematic_bass_c2 |
+| cinematic_bass_c3 — Cinematic Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/cinematic_bass_c3 |
+| cinematic_bass_c4 — Cinematic Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/cinematic_bass_c4 |
 | drumkit_cinematic_01 — Cinematic Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/drumkit_cinematic_01 |
 | drumkit_cinematic_02 — Cinematic Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/drumkit_cinematic_02 |
 | inst_cinematic_keys — Cinematic Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/inst_cinematic_keys |
 | inst_cinematic_pad — Cinematic Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/inst_cinematic_pad |
+| inst_cinematic_bass — Cinematic Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/inst_cinematic_bass |
 | preset_cinematic_bass_01 — Cinematic Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_bass_01 |
 | preset_cinematic_bass_02 — Cinematic Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_bass_02 |
 | preset_cinematic_bass_03 — Cinematic Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_bass_03 |
@@ -66,6 +70,7 @@
 | preset_cinematic_drums_04 — Cinematic Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_drums_04 |
 | preset_cinematic_sampler_keys — Cinematic Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_sampler_keys |
 | preset_cinematic_sampler_pad — Cinematic Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_sampler_pad |
+| preset_cinematic_sampler_bass — Cinematic Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_sampler_bass |
 | preset_cinematic_fx_filter — Cinematic Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_fx_filter |
 | preset_cinematic_fx_reverb — Cinematic Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/preset_cinematic_fx_reverb |
 | chain_cinematic_01_lofi_strip — Cinematic Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://cinematic-essentials/chain_cinematic_01_lofi_strip |

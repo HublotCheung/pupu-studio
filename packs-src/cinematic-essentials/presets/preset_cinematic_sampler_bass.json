@@ -1,0 +1,22 @@
+{
+  "id": "preset_cinematic_sampler_bass",
+  "name": "Cinematic Sampled Bass",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "cinematic",
+    "sampler",
+    "sampler",
+    "bass"
+  ],
+  "params": {
+    "instrumentId": "cinematic-essentials:inst_cinematic_bass",
+    "sampleAssetId": "cinematic-essentials:cinematic_bass_c3",
+    "rootNote": 48,
+    "attack": 0.005,
+    "release": 0.3,
+    "cutoff": 3600,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

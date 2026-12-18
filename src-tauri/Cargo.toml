@@ -1,0 +1,15 @@
+# Hublot_Cheung
+[package]
+name = "pupu-studio"
+version = "1.1.0"
+description = "Pupu Studio — AI Music Production Studio (Hublot_Cheung)"
+authors = ["Hublot_Cheung"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

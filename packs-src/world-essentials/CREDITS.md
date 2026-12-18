@@ -5,7 +5,7 @@
 - Pack: World Essentials (world-essentials v1.0.0)
 - Author: Pupu Studio
 - License: CC0-1.0
-- Assets: 155
+- Assets: 160
 
 | Item | Type | License | Author | Source |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,14 @@
 | world_pad_c3_loud — World Pad C3 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/world_pad_c3_loud |
 | world_pad_c4_soft — World Pad C4 Soft | one-shot | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/world_pad_c4_soft |
 | world_pad_c4_loud — World Pad C4 Loud | one-shot | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/world_pad_c4_loud |
+| world_bass_c2 — World Bass C2 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/world_bass_c2 |
+| world_bass_c3 — World Bass C3 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/world_bass_c3 |
+| world_bass_c4 — World Bass C4 | one-shot | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/world_bass_c4 |
 | drumkit_world_01 — World Kit 01 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/drumkit_world_01 |
 | drumkit_world_02 — World Kit 02 | drum-kit | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/drumkit_world_02 |
 | inst_world_keys — World Electric Keys (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/inst_world_keys |
 | inst_world_pad — World Pad (zones + velocity layers) | instrument | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/inst_world_pad |
+| inst_world_bass — World Bass (3 zones) | instrument | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/inst_world_bass |
 | preset_world_bass_01 — World Bass 01 | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_bass_01 |
 | preset_world_bass_02 — World Bass 02 | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_bass_02 |
 | preset_world_bass_03 — World Bass 03 | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_bass_03 |
@@ -66,6 +70,7 @@
 | preset_world_drums_04 — World Drum Kit 04 | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_drums_04 |
 | preset_world_sampler_keys — World Sampled Keys | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_sampler_keys |
 | preset_world_sampler_pad — World Sampled Pad | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_sampler_pad |
+| preset_world_sampler_bass — World Sampled Bass | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_sampler_bass |
 | preset_world_fx_filter — World Warm Filter | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_fx_filter |
 | preset_world_fx_reverb — World Plate Reverb | preset | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/preset_world_fx_reverb |
 | chain_world_01_lofi_strip — World Lo-fi Channel Strip | fx-chain | CC0-1.0 | Pupu Studio | asset-factory://world-essentials/chain_world_01_lofi_strip |

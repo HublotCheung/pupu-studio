@@ -1,0 +1,39 @@
+{
+  "id": "inst_synthwave_bass",
+  "name": "Synthwave Bass",
+  "rootNote": 48,
+  "sample": "synthwave_bass_c3",
+  "zones": [
+    {
+      "sample": "synthwave_bass_c2",
+      "rootNote": 36,
+      "lowNote": 0,
+      "highNote": 42,
+      "velocityLow": 0,
+      "velocityHigh": 127
+    },
+    {
+      "sample": "synthwave_bass_c3",
+      "rootNote": 48,
+      "lowNote": 43,
+      "highNote": 54,
+      "velocityLow": 0,
+      "velocityHigh": 127
+    },
+    {
+      "sample": "synthwave_bass_c4",
+      "rootNote": 60,
+      "lowNote": 55,
+      "highNote": 127,
+      "velocityLow": 0,
+      "velocityHigh": 127
+    }
+  ],
+  "params": {
+    "attack": 0.005,
+    "release": 0.3,
+    "cutoff": 3600,
+    "volume": 0.9
+  },
+  "watermark": "Hublot_Cheung"
+}

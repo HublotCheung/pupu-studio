@@ -17,7 +17,9 @@
   ],
   "builtIn": false,
   "minAppVersion": "1.0.0",
-  "sizeBytes": 5185941,
+  "cover": "cover.svg",
+  "preview": "loops/world_loop_drums_01.wav",
+  "sizeBytes": 5532304,
   "watermark": "Hublot_Cheung",
   "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
   "items": [
@@ -594,6 +596,69 @@
       "sourceUrl": "asset-factory://world-essentials/world_pad_c4_loud"
     },
     {
+      "id": "world_bass_c2",
+      "type": "one-shot",
+      "name": "World Bass C2",
+      "path": "samples/world_bass_c2.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.55,
+      "checksum": "sha256:65f65ae8942940f96d04353e48749317af3a66e75c3f1c70356a8e7d54a7783f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_bass_c2"
+    },
+    {
+      "id": "world_bass_c3",
+      "type": "one-shot",
+      "name": "World Bass C3",
+      "path": "samples/world_bass_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.42,
+      "checksum": "sha256:2d70de230470392fc852ae9beb906eda147fba5c9098baf265edca26e0411c33",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_bass_c3"
+    },
+    {
+      "id": "world_bass_c4",
+      "type": "one-shot",
+      "name": "World Bass C4",
+      "path": "samples/world_bass_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "world",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.58,
+      "checksum": "sha256:fdc05f192eb88f68b614108dc23c1215718a9106ff560c705d3ed017ecbc1574",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/world_bass_c4"
+    },
+    {
       "id": "drumkit_world_01",
       "type": "drum-kit",
       "name": "World Kit 01",
@@ -658,6 +723,23 @@
       "license": "CC0-1.0",
       "author": "Pupu Studio",
       "sourceUrl": "asset-factory://world-essentials/inst_world_pad"
+    },
+    {
+      "id": "inst_world_bass",
+      "type": "instrument",
+      "name": "World Bass (3 zones)",
+      "path": "instruments/inst_world_bass.json",
+      "category": "bass",
+      "tags": [
+        "world",
+        "bass",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:8a47a033651029a37ee45e4033aff7f14d888a9551ea0794c974e0681e766e89",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/inst_world_bass"
     },
     {
       "id": "preset_world_bass_01",
@@ -1136,6 +1218,24 @@
       "license": "CC0-1.0",
       "author": "Pupu Studio",
       "sourceUrl": "asset-factory://world-essentials/preset_world_sampler_pad"
+    },
+    {
+      "id": "preset_world_sampler_bass",
+      "type": "preset",
+      "name": "World Sampled Bass",
+      "path": "presets/preset_world_sampler_bass.json",
+      "category": "sampler",
+      "tags": [
+        "world",
+        "sampler",
+        "sampler",
+        "bass"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:0f37b8618ce8eee2999b41e1a0c58f0978212d3cc675b0e3e0815f60d58a605a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://world-essentials/preset_world_sampler_bass"
     },
     {
       "id": "preset_world_fx_filter",

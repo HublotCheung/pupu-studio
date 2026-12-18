@@ -17,7 +17,9 @@
   ],
   "builtIn": false,
   "minAppVersion": "1.0.0",
-  "sizeBytes": 4958111,
+  "cover": "cover.svg",
+  "preview": "loops/synthwave_loop_drums_01.wav",
+  "sizeBytes": 5304530,
   "watermark": "Hublot_Cheung",
   "notice": "Hublot_Cheung — 本项目非商业用途，仅供互相学习交流，侵权必究，欢迎更多软件开发者一起加入开发。",
   "items": [
@@ -594,6 +596,69 @@
       "sourceUrl": "asset-factory://synthwave-essentials/synthwave_pad_c4_loud"
     },
     {
+      "id": "synthwave_bass_c2",
+      "type": "one-shot",
+      "name": "Synthwave Bass C2",
+      "path": "samples/synthwave_bass_c2.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.56,
+      "checksum": "sha256:ab637c05b566a60438bb44f0295c24e5ad1be330a2e675dc274b8a626e1d8324",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_c2"
+    },
+    {
+      "id": "synthwave_bass_c3",
+      "type": "one-shot",
+      "name": "Synthwave Bass C3",
+      "path": "samples/synthwave_bass_c3.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.43,
+      "checksum": "sha256:233ca282799348170d05a55f13c8f839b8c5268a1045ed21ffac2103d9fa9a49",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_c3"
+    },
+    {
+      "id": "synthwave_bass_c4",
+      "type": "one-shot",
+      "name": "Synthwave Bass C4",
+      "path": "samples/synthwave_bass_c4.wav",
+      "category": "instrument-sample",
+      "tags": [
+        "synthwave",
+        "instrument-sample"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.3,
+      "peakDb": -2,
+      "loudnessLufs": -11.6,
+      "checksum": "sha256:4d00bbd0d46ae024da5b0669ec4a0293882bfd755d478a4e6ec4d2ac094619a1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/synthwave_bass_c4"
+    },
+    {
       "id": "drumkit_synthwave_01",
       "type": "drum-kit",
       "name": "Synthwave Kit 01",
@@ -658,6 +723,23 @@
       "license": "CC0-1.0",
       "author": "Pupu Studio",
       "sourceUrl": "asset-factory://synthwave-essentials/inst_synthwave_pad"
+    },
+    {
+      "id": "inst_synthwave_bass",
+      "type": "instrument",
+      "name": "Synthwave Bass (3 zones)",
+      "path": "instruments/inst_synthwave_bass.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "bass",
+        "sampled",
+        "multi-sample"
+      ],
+      "checksum": "sha256:7cba9ecede49d9dee75da61ae5292b46ea3b477cf97c37e15838e3248abcfd10",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/inst_synthwave_bass"
     },
     {
       "id": "preset_synthwave_bass_01",
@@ -1136,6 +1218,24 @@
       "license": "CC0-1.0",
       "author": "Pupu Studio",
       "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_sampler_pad"
+    },
+    {
+      "id": "preset_synthwave_sampler_bass",
+      "type": "preset",
+      "name": "Synthwave Sampled Bass",
+      "path": "presets/preset_synthwave_sampler_bass.json",
+      "category": "sampler",
+      "tags": [
+        "synthwave",
+        "sampler",
+        "sampler",
+        "bass"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:0bef163a91f30e1d874699b4630f581daab78394321e80e5d364f0104d67e5bf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://synthwave-essentials/preset_synthwave_sampler_bass"
     },
     {
       "id": "preset_synthwave_fx_filter",

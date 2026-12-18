@@ -537,6 +537,29 @@ export function makePadSample(midi = 60, seed = 900, bright = 0.5): AudioData {
   return audio;
 }
 
+export function makeBassSample(midi = 36, seed = 950): AudioData {
+  const duration = 1.3;
+  const audio = makeAudio(duration, 1);
+  const data = audio.channels[0];
+  const freq = midiToFreq(midi);
+  const rng = createRng(seed);
+  addTone(data, freq, 'saw', 0.5);
+  addTone(data, freq * 0.5, 'square', 0.22);
+  addTone(data, freq * 1.004, 'triangle', 0.2);
+  const filtered = svfFilter(data, 520 + (seed % 220), 'lowpass', 1.4);
+  for (let i = 0; i < data.length; i += 1) {
+    const t = i / SR;
+    const attack = Math.min(1, t / 0.006);
+    const decay = Math.exp(-t / 0.9);
+    const wobble = 0.95 + 0.05 * Math.sin(2 * Math.PI * (0.8 + rng() * 0.02) * t);
+    data[i] = filtered[i] * attack * decay * wobble;
+  }
+  softClip(data, 1.25);
+  fadeEdges(audio, 8);
+  normalizePeak(audio, -2);
+  return audio;
+}
+
 export function chordNotes(rootMidi: number, intervals: number[]): number[] {
   return intervals.map((i) => rootMidi + i);
 }

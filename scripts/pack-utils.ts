@@ -65,6 +65,14 @@ export function lintPackDir(dir: string): LintResult {
   } else if (!readFileSync(join(dir, 'CREDITS.md'), 'utf8').includes('Hublot_Cheung')) {
     result.errors.push('CREDITS.md is missing the Hublot_Cheung watermark');
   }
+  if (manifest.cover) {
+    const coverPath = join(dir, manifest.cover);
+    if (!existsSync(coverPath)) result.errors.push(`Missing cover: ${manifest.cover}`);
+  }
+  if (manifest.preview) {
+    const previewPath = join(dir, manifest.preview);
+    if (!existsSync(previewPath)) result.errors.push(`Missing preview: ${manifest.preview}`);
+  }
 
   const seenIds = new Set<string>();
   const seenAudioHashes = new Map<string, string>();

@@ -51,23 +51,26 @@ export function getPlayableUserPackUrl(packId: string, path: string): string | n
   return url;
 }
 
-export function parseUserPackZip(bytes: Uint8Array): {
+export function parseUserPackFiles(entries: { path: string; data: Uint8Array }[]): {
   manifest: PackManifest;
   files: Record<string, Uint8Array>;
 } {
-  const unzipped = unzipSync(bytes);
-  const manifestPath = Object.keys(unzipped).find(
-    (path) => path === 'pack.json' || path.endsWith('/pack.json'),
+  const normalized = entries
+    .map((entry) => ({ path: entry.path.replace(/^\.?\//, ''), data: entry.data }))
+    .filter((entry) => entry.path && !entry.path.endsWith('/'));
+  const manifestEntry = normalized.find(
+    (entry) => entry.path === 'pack.json' || entry.path.endsWith('/pack.json'),
   );
-  if (!manifestPath) throw new Error('pack.json not found in zip');
-  const prefix = manifestPath === 'pack.json' ? '' : manifestPath.slice(0, -'pack.json'.length);
-  const manifestRaw = JSON.parse(strFromU8(unzipped[manifestPath])) as unknown;
+  if (!manifestEntry) throw new Error('pack.json not found in pack files');
+  const prefix =
+    manifestEntry.path === 'pack.json' ? '' : manifestEntry.path.slice(0, -'pack.json'.length);
+  const manifestRaw = JSON.parse(strFromU8(manifestEntry.data)) as unknown;
   const manifest = PackManifestSchema.parse(manifestRaw);
   const files: Record<string, Uint8Array> = {};
-  for (const [path, data] of Object.entries(unzipped)) {
-    if (path === manifestPath || path.endsWith('/')) continue;
-    const rel = prefix && path.startsWith(prefix) ? path.slice(prefix.length) : path;
-    files[rel] = data;
+  for (const entry of normalized) {
+    if (entry === manifestEntry) continue;
+    const rel = prefix && entry.path.startsWith(prefix) ? entry.path.slice(prefix.length) : entry.path;
+    files[rel] = entry.data;
   }
   for (const item of manifest.items) {
     const clean = item.path.replace(/^\/+/, '');
@@ -76,17 +79,27 @@ export function parseUserPackZip(bytes: Uint8Array): {
   return { manifest: { ...manifest, builtIn: false }, files };
 }
 
+export function parseUserPackZip(bytes: Uint8Array): {
+  manifest: PackManifest;
+  files: Record<string, Uint8Array>;
+} {
+  const unzipped = unzipSync(bytes);
+  return parseUserPackFiles(
+    Object.entries(unzipped).map(([path, data]) => ({ path, data })),
+  );
+}
+
 export async function loadUserPacksFromDb(): Promise<StoredUserPack[]> {
   const records = await idbGetAll<StoredUserPack>(DB_NAME, STORE);
   userPacks = new Map(records.map((record) => [record.id, record]));
   return records;
 }
 
-export async function importUserPackFromZip(
-  bytes: Uint8Array,
+async function persistImportedPack(
+  manifest: PackManifest,
+  files: Record<string, Uint8Array>,
   existingPackIds: Set<string>,
 ): Promise<PackManifest> {
-  const { manifest, files } = parseUserPackZip(bytes);
   let id = manifest.id;
   if (existingPackIds.has(id) || userPacks.has(id)) {
     let index = 1;
@@ -105,6 +118,22 @@ export async function importUserPackFromZip(
   await idbPut(DB_NAME, STORE, stored);
   userPacks.set(id, stored);
   return stored.manifest;
+}
+
+export async function importUserPackFromZip(
+  bytes: Uint8Array,
+  existingPackIds: Set<string>,
+): Promise<PackManifest> {
+  const { manifest, files } = parseUserPackZip(bytes);
+  return persistImportedPack(manifest, files, existingPackIds);
+}
+
+export async function importUserPackFromFiles(
+  entries: { path: string; data: Uint8Array }[],
+  existingPackIds: Set<string>,
+): Promise<PackManifest> {
+  const { manifest, files } = parseUserPackFiles(entries);
+  return persistImportedPack(manifest, files, existingPackIds);
 }
 
 export async function deleteUserPack(packId: string): Promise<void> {

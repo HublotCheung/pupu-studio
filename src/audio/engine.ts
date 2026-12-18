@@ -28,6 +28,7 @@ interface AudioClipPlayback {
 
 interface TrackParamTargets {
   panVol: Tone.PanVol;
+  filter: Tone.Filter;
   sendGains: Map<string, Tone.Gain>;
 }
 
@@ -104,15 +105,22 @@ function buildGraph(
   for (const track of project.tracks) {
     if (!isTrackAudible(track, anySolo)) continue;
     const trackInput = new Tone.Gain(1);
+    const trackFilter = new Tone.Filter({ type: 'lowpass', frequency: 18000, Q: 0.5 });
     const insertChain = buildEffectChain(track.inserts, ctx);
     const panVol = new Tone.PanVol({
       pan: track.pan,
       volume: Tone.gainToDb(Math.max(0.0001, track.volume)),
     });
-    trackInput.connect(insertChain.input);
+    trackInput.connect(trackFilter);
+    trackFilter.connect(insertChain.input);
     insertChain.output.connect(panVol);
     panVol.connect(masterGain);
-    disposables.push(() => panVol.dispose(), () => insertChain.dispose(), () => trackInput.dispose());
+    disposables.push(
+      () => panVol.dispose(),
+      () => insertChain.dispose(),
+      () => trackFilter.dispose(),
+      () => trackInput.dispose(),
+    );
 
     // sends
     const sendGains = new Map<string, Tone.Gain>();
@@ -125,7 +133,7 @@ function buildGraph(
       sendGains.set(send.busId, sendGain);
       disposables.push(() => sendGain.dispose());
     }
-    trackParams.set(track.id, { panVol, sendGains });
+    trackParams.set(track.id, { panVol, filter: trackFilter, sendGains });
 
     const instrument = createInstrumentForTrack(track, ctx);
     instrument.output.connect(trackInput);
@@ -216,6 +224,9 @@ function scheduleAutomation(
     } else if (lane.target.param === 'pan') {
       param = target.panVol.pan as unknown as AutomationParamLike;
       mapValue = (value) => value * 2 - 1;
+    } else if (lane.target.param === 'filter') {
+      param = target.filter.frequency as unknown as AutomationParamLike;
+      mapValue = (value) => 120 * Math.pow(18000 / 120, value);
     } else if (lane.target.param.startsWith('send:')) {
       const busId = lane.target.param.slice('send:'.length);
       const sendGain = target.sendGains.get(busId);

@@ -7,6 +7,7 @@ interface OpenAIMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
   content: string | null | Record<string,unknown>[];
   reasoning_content?: string;
+  reasoning_details?:Record<string,unknown>[];
   tool_calls?: { id: string; type: 'function'; function: { name: string; arguments: string } }[];
   tool_call_id?: string;
 }
@@ -23,6 +24,7 @@ function toOpenAIMessages(system: string, messages: AgentMessage[]): OpenAIMessa
           role: 'assistant',
           content: message.content || null,
           ...(message.replay?.reasoning!==undefined?{reasoning_content:message.replay.reasoning}:{}),
+          ...(message.replay?.details?{reasoning_details:message.replay.details}:{}),
           tool_calls: message.toolCalls.map((tc) => ({
             id: tc.id,
             type: 'function',
@@ -87,6 +89,7 @@ export class OpenAICompatibleProvider implements ChatProvider {
         message?: {
           content?: string | null;
           reasoning_content?:string;
+          reasoning_details?:Record<string,unknown>[];
           tool_calls?: {
             id?: string;
             type?: string;
@@ -118,7 +121,7 @@ export class OpenAICompatibleProvider implements ChatProvider {
 
     if(!message?.content?.trim()&&!toolCalls.length)invalid(req.locale);
     return {
-      replay:typeof message?.reasoning_content==='string'?{reasoning:message.reasoning_content}:undefined,
+      replay:{reasoning:message?.reasoning_content,details:message?.reasoning_details},
       text: typeof message?.content === 'string' && message.content.trim() ? message.content : undefined,
       toolCalls,
     };

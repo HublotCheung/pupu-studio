@@ -27,6 +27,7 @@ export interface AgentChatMessage {
   attachments?:Attachment[];
   model?:string;
   turn?:string;
+  depth?:Depth;
   base?:Project;
 }
 
@@ -39,6 +40,7 @@ export interface AgentState {
   messages: AgentChatMessage[];
   busy: boolean;
   phase?:'download'|'load'|'infer';percent?:number;
+  toolsDone?:number;currentTool?:string;
   send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string;webMode?:'quick'|'browser' } | { offlineExample: true }) => Promise<void>;
   remove:(id:string,branch?:boolean)=>void;
   apply: (messageId: string) => void;
@@ -89,7 +91,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       .slice(-8)
       .map((m) => ({ role: m.role, content: m.content, attachments:m.attachments?.filter(a=>['text','skill','midi'].includes(a.kind)) }));
     set({
-      busy: true,phase:undefined,percent:undefined,
+      busy: true,phase:undefined,percent:undefined,toolsDone:0,currentTool:undefined,
       messages: [...prior, { id: userId,turn:userId, role: 'user',attachments:files,model:providerConfig.model, content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
     });
 
@@ -105,6 +107,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         attachments:files, depth:demo?'auto':request.depth,
         signal: run.signal,
         progress:(phase,percent)=>{if(controller===run)set({phase,percent});},
+        onTools:(toolsDone,currentTool)=>{if(controller===run)set({toolsDone,currentTool,phase:undefined});},
       });
       if(controller!==run)return;
       const assistantId = makeId('msg');
@@ -113,6 +116,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         role: 'assistant',
         content: result.finalText,
         turn:userId,model:providerConfig.model,
+        depth:demo?'auto':request.depth,
         toolLog: result.toolLog,
       };
       if (result.diff.length > 0) {
@@ -173,11 +177,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
   },
 
   cancel() {
-    if (controller) {
-      controller.abort();
-      controller = null;
-    }
-    set({ busy: false });
+    controller?.abort();
   },
 }));
 
@@ -186,8 +186,8 @@ export async function initializeThreads(){
   if(started)return;started=true;
   const load=async(id:string)=>{
     const version=++loadVersion;
-    scope='';useAgentStore.getState().cancel();const blank=fresh();
-    useAgentStore.setState({threads:[blank],messages:[],activeThread:blank.id,loadingHistory:true});
+    scope='';useAgentStore.getState().cancel();controller=null;const blank=fresh();
+    useAgentStore.setState({threads:[blank],messages:[],activeThread:blank.id,loadingHistory:true,busy:false});
     let stored:{threads:Thread[];activeThread:string}|undefined;
     try{stored=await readItem('threads:'+id);}catch{if(typeof window!=='undefined')window.dispatchEvent(new Event('pupu-storage-error'));}
     if(version!==loadVersion)return;

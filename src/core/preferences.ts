@@ -1,4 +1,5 @@
 /* Hublot_Cheung */
+import {DEPTHS,type Depth} from '../agent/capabilities';
 export type ThemeId = 'light' | 'dark' | 'system' | 'midnight' | 'sunset' | 'forest' | 'graphite';
 export const MATERIALS = ['glass', 'metal', 'paper', 'solid'] as const;
 export type Material = (typeof MATERIALS)[number];
@@ -107,6 +108,7 @@ export interface MidiPrefs {
 }
 
 export interface Preferences {
+  modelDepths:Record<string,Depth>;
   theme: ThemeId;
   material: Material;
   hideModelReminder: boolean;
@@ -127,6 +129,7 @@ export const PREFS_KEY = 'pupu.preferences.v1';
 
 export function defaultPreferences(): Preferences {
   return {
+    modelDepths:{},
     theme: 'system',
     material: 'glass',
     hideModelReminder: false,
@@ -182,6 +185,7 @@ export function sanitizePreferences(input: unknown): Preferences {
   if (!input || typeof input !== 'object') return defaults;
   const parsed = input as Partial<Preferences>;
   return {
+    modelDepths:Object.fromEntries(Object.entries(parsed.modelDepths??{}).filter(([k,v])=>k.startsWith('[')&&DEPTHS.includes(v))),
     theme: isThemeId(parsed.theme) ? parsed.theme : defaults.theme,
     material: MATERIALS.find((id) => id === parsed.material) ?? defaults.material,
     hideModelReminder: parsed.hideModelReminder === true,

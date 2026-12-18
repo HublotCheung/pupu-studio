@@ -6,7 +6,7 @@ import { useAppStore } from '../store/useAppStore';
 import { DiffList } from './DiffList';
 import { PROVIDER_PRESETS,providerSetupIssue } from '../agent/providerPresets';
 import { sessionProvider } from '../core/testRoom';
-import { MODEL_CHOICES,capabilities,type Depth } from '../agent/capabilities';
+import { MODEL_CHOICES,capabilities,depthKey,depthVendor,loadRouterLevels,tokenBudget,type Depth } from '../agent/capabilities';
 import {ACCEPT,MAX_FILES,attachment,supported} from '../agent/attachments';
 import type {Attachment,ProviderConfig} from '../agent/types';
 import {VoiceInput} from './VoiceInput';
@@ -25,11 +25,21 @@ function Conversation() {
   const personal=useAppStore(s=>s.providerConfig),providerConfig = sessionProvider(personal);
   const setConfig=useAppStore(s=>s.setProviderConfig),remove=useAgentStore(s=>s.remove);
   const profiles=useRef(new Map<string,ProviderConfig>());
+  const vendor=depthVendor(providerConfig),key=depthKey(providerConfig);
+  const [,refreshCatalog]=useState(0);
+  useEffect(()=>{let active=true;if(vendor==='openrouter')void loadRouterLevels().then(()=>{if(active)refreshCatalog(n=>n+1);}).catch(()=>{});
+    return ()=>{active=false;};},[vendor]);
   const caps=capabilities(providerConfig);
-  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread,phase,percent}=useAgentStore();
+  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread,phase,percent,toolsDone,currentTool}=useAgentStore();
   const web=providerConfig.provider==='quick'||providerConfig.provider==='browser';
   const webName=(id:string,label:string)=>id==='quick'||id==='browser'?t('web.'+id):label;
-  const [depth,setDepth]=useState<Depth>('auto'),[files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
+  const saved=useAppStore(s=>s.preferences.modelDepths[key])??'auto';
+  const depth=caps.depths.includes(saved)?saved:'auto';
+  const setDepth=(choice:Depth)=>{
+    const app=useAppStore.getState();app.updatePreferences({modelDepths:{...app.preferences.modelDepths,[key]:choice}});
+  };
+  const budgetMode=['gemini-budget','qwen-budget','budget'].includes(caps.mode);
+  const [files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
   const [reading,setReading]=useState(false);
   const fileRef=useRef<HTMLInputElement>(null),skillRef=useRef<HTMLInputElement>(null),textRef=useRef<HTMLTextAreaElement>(null);
   const setModal = useAppStore((s) => s.setModal);
@@ -135,7 +145,7 @@ function Conversation() {
                 {providerConfig===personal&&relayEligible(personal)&&!personal.hostedRelay&&<button disabled={busy} onClick={()=>{
                   const user=messages.find(m=>m.id===message.turn&&m.role==='user');if(!user||!window.confirm(t('web.relayConfirm')))return;
                   setConfig({...personal,localBridge:false,hostedRelay:true,routingVersion:2});
-                  void send({prompt:user.content,attachments:user.attachments});
+                  void send({prompt:user.content,attachments:user.attachments,depth});
                 }}>{t('web.retryRelay')}</button>}
                 {providerConfig===personal&&(['quick','browser'] as const).filter(mode=>!(mode==='browser'&&message.model==='Qwen2.5-0.5B')).map(mode=><button key={mode} disabled={busy} onClick={()=>{
                   const user=messages.find(m=>m.id===message.turn&&m.role==='user');if(!user)return;
@@ -143,7 +153,7 @@ function Conversation() {
                   void send({prompt:user.content,attachments:user.attachments,webMode:mode});
                 }}>{t(mode==='quick'?'web.retryQuick':'web.retryBrowser')}</button>)}
                 <button onClick={()=>setModal('modelSettings')}>{t('space.fixLink')}</button></div>}
-              {message.role==='assistant'&&message.model&&!message.isError&&<small className="muted">{message.model==='Quick composer'?t('web.quick'):message.model}</small>}
+              {message.role==='assistant'&&message.model&&!message.isError&&<small className="muted">{message.model==='Quick composer'?t('web.quick'):message.model}{message.depth&&message.depth!=='auto'?` · ${t('chat.depth')}: ${t('chat.'+message.depth)}`:''}</small>}
               {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.kind} · {a.name}</span>)}</div>}
               {!!message.toolLog?.length && <details><summary>{t('chat.toolLog')} · {message.toolLog.length}</summary><ul>{message.toolLog.map((s,i)=><li key={i}>{s}</li>)}</ul></details>}
               {message.diff && message.diff.length > 0 && (
@@ -197,6 +207,7 @@ function Conversation() {
           <div className="ai-msg assistant">
             <div className="ai-bubble ai-thinking">
               <span className="spinner" /> {phase?t('web.'+phase):t('ai.thinking')} {phase==='download'?`${percent??0}%`:''}
+              {!!toolsDone&&<small role="status"> · {t('chat.working')}: {toolsDone} · {currentTool}</small>}
             </div>
           </div>
         )}
@@ -222,12 +233,13 @@ function Conversation() {
         <div className="composer-models">
           <label>{t('chat.provider')}<select aria-label={t('chat.provider')} disabled={busy||providerConfig!==personal} value={providerConfig.provider} onChange={e=>{
             profiles.current.set(personal.provider,personal);const p=PROVIDER_PRESETS.find(p=>p.id===e.target.value)!;
-            setConfig(profiles.current.get(p.id)??{provider:p.id,baseUrl:p.baseUrl,apiKey:'',model:p.model,proxyUrl:''});setDepth('auto');
+            setConfig(profiles.current.get(p.id)??{provider:p.id,baseUrl:p.baseUrl,apiKey:'',model:p.model,proxyUrl:''});
           }}>{PROVIDER_PRESETS.map(p=><option key={p.id} value={p.id}>{webName(p.id,p.label)}</option>)}</select></label>
-          <label>{t('chat.depth')}<select aria-label={t('chat.depth')} value={caps.depths.includes(depth)?depth:'auto'} disabled={busy||caps.depths.length===1} onChange={e=>setDepth(e.target.value as Depth)}>{caps.depths.map(d=><option key={d} value={d}>{t('chat.'+d)}</option>)}</select></label>
+          <label>{t('chat.depth')}<select aria-label={t('chat.depth')} aria-describedby={caps.depths.length===1?'depth-note':undefined} value={depth} disabled={busy||caps.depths.length===1} onChange={e=>setDepth(e.target.value as Depth)}>{caps.depths.map(d=><option key={d} value={d}>{t('chat.'+d)}{budgetMode&&d!=='auto'&&d!=='none'?` · ${tokenBudget(d)} tokens`:''}</option>)}</select></label>
           {providerConfig.provider!=='mock'&&!web&&<label className="model-id">{t('chat.model')}<input list="studio-model-ids" aria-label={t('chat.model')} disabled={busy||providerConfig!==personal} value={providerConfig.model} onChange={e=>setConfig({...personal,model:e.target.value})}/><datalist id="studio-model-ids">{[...new Set([...(MODEL_CHOICES[personal.provider]??[]),PROVIDER_PRESETS.find(p=>p.id===personal.provider)?.model].filter(Boolean))].map(m=><option key={m} value={m}/>)}</datalist></label>}
         </div>
-        {web&&<small className="muted">{t(providerConfig.provider==='browser'?'web.size':'web.instant')}</small>}
+        {caps.depths.length===1&&<small id="depth-note" className="muted">{web?t(providerConfig.provider==='browser'?'chat.browserDepth':'web.instant'):t('chat.fixedDepth')}</small>}
+        {providerConfig.provider==='browser'&&<small className="muted">{t('web.size')}</small>}
         <div className="composer-tools">
           <input ref={fileRef} hidden type="file" multiple accept={ACCEPT} onChange={e=>{void addFiles(Array.from(e.target.files??[]));e.target.value='';}}/>
           <input ref={skillRef} hidden type="file" accept=".md,.txt,.skill,.zip" onChange={e=>{void addFiles(Array.from(e.target.files??[]),true);e.target.value='';}}/>

@@ -1,6 +1,13 @@
 /* Hublot_Cheung */
 const words:Record<string,[string,string,string]>={
-  limit:['已达到本轮工具上限。请检查当前草稿；如需继续，请缩小指令范围。','已達本輪工具上限。請檢查目前草稿；若要繼續，請縮小指令範圍。','Tool limit reached. Review the current draft or retry with a narrower request.'],
+  stalled:['模型反复执行相同操作，没有新的结果，已暂停。你可以查看工具记录和草稿。','模型重複執行相同操作，沒有新結果，已暫停。可查看工具紀錄和草稿。','Paused: the model repeated the same operation with no new result. Review the tool log and draft.'],
+  stoppedDraft:['已停止创作。已完成的修改可预览，尚未应用。','已停止創作。已完成的修改可預覽，尚未套用。','Stopped. Completed edits are available for review and have not been applied.'],
+  interrupted:['服务中断，已保留工具记录和本轮草稿。','服務中斷，已保留工具紀錄與本輪草稿。','Service interrupted. The tool log and draft were kept.'],
+  working:['已执行工具','已執行工具','Tools completed'],
+  none:['关闭思考','關閉思考','Off'],minimal:['极轻','極輕','Minimal'],xhigh:['超高','超高','Extra high'],max:['最高','最高','Maximum'],
+  fixedDepth:['当前模型未提供已确认的手动档位。','目前模型未提供已確認的手動層級。','No verified manual levels for this model.'],
+  browserDepth:['浏览器版 Qwen2.5 不支持调节思考深度。需要手选时，请切换到支持该功能的模型。','瀏覽器版 Qwen2.5 不支援調整思考深度。需要手選時請切換到支援的模型。','Browser Qwen2.5 has no adjustable reasoning level. Select a supported model to choose a depth.'],
+  on:['开启思考','開啟思考','On'],
   preview:['工程草稿已就绪，请预览后应用。','專案草稿已就緒，請預覽後套用。','Draft ready for review.'],noChanges:['本轮没有工程改动。','本輪沒有專案變更。','No project changes this turn.'],
   check:['测试模型与工具调用','測試模型與工具呼叫','Test model and tools'],checkOk:['模型回复和工具结果回传均成功。','模型回覆與工具結果回傳均成功。','Model response and tool round trip succeeded.'],
   checkText:['模型可响应，但未完成本次工具测试。请核对工具支持或选择其他模型。','模型可回覆，但未完成工具測試。請確認工具支援或更換模型。','The model replied but did not complete the tool check. Verify tool support or try another model.'],

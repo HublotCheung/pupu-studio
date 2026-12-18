@@ -22,7 +22,7 @@ export interface AgentMessage {
   toolName?: string;
   toolCalls?: ToolCall[];
   attachments?: Attachment[];
-  replay?: {blocks?:Record<string,unknown>[];reasoning?:string};
+  replay?: {blocks?:Record<string,unknown>[];reasoning?:string;details?:Record<string,unknown>[]};
 }
 
 export interface ChatRequest {

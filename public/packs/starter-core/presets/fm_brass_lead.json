@@ -1,0 +1,20 @@
+{
+  "id": "fm_brass_lead",
+  "name": "FM Brass Lead",
+  "device": "synth.fm",
+  "category": "lead",
+  "tags": [
+    "fm",
+    "lead"
+  ],
+  "params": {
+    "harmonicity": 2,
+    "modulationIndex": 8,
+    "oscType": "sawtooth",
+    "attack": 0.01,
+    "decay": 0.25,
+    "sustain": 0.6,
+    "release": 0.4,
+    "volume": 0.72
+  }
+}

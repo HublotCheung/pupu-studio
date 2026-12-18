@@ -1,0 +1,21 @@
+{
+  "id": "dust_keys",
+  "name": "Dusty Keys",
+  "device": "synth.subtractive",
+  "category": "keys",
+  "tags": [
+    "lofi",
+    "keys"
+  ],
+  "params": {
+    "osc1": "triangle",
+    "osc2": "saw",
+    "cutoff": 1500,
+    "envAmount": 700,
+    "attack": 0.018,
+    "decay": 0.55,
+    "sustain": 0.42,
+    "release": 0.9,
+    "resonance": 1
+  }
+}

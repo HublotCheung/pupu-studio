@@ -1,0 +1,28 @@
+{
+  "id": "chain_ambient_space",
+  "name": "Ambient Space",
+  "category": "channel-strip",
+  "tags": [
+    "ambient",
+    "space"
+  ],
+  "chain": [
+    {
+      "device": "fx.phaser",
+      "params": {
+        "frequency": 0.25,
+        "octaves": 2,
+        "baseFrequency": 300,
+        "wet": 0.35
+      }
+    },
+    {
+      "device": "fx.reverb",
+      "params": {
+        "roomSize": 0.92,
+        "dampening": 5200,
+        "wet": 0.42
+      }
+    }
+  ]
+}

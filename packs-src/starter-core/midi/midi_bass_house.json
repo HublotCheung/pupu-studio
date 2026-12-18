@@ -1,0 +1,57 @@
+{
+  "id": "midi_bass_house",
+  "name": "House Offbeat Bass (Am)",
+  "bars": 2,
+  "bpm": 124,
+  "key": "Am",
+  "notes": [
+    {
+      "pitch": 33,
+      "startBeat": 0.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 1.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 2.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 3.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 4.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 5.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 6.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 33,
+      "startBeat": 7.5,
+      "durationBeats": 0.4,
+      "velocity": 0.85
+    }
+  ]
+}

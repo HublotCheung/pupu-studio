@@ -1,0 +1,81 @@
+{
+  "id": "midi_chords_house",
+  "name": "House Chords (Am)",
+  "bars": 4,
+  "bpm": 124,
+  "key": "Am",
+  "notes": [
+    {
+      "pitch": 57,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 60,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 64,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 53,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 57,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 60,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 60,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 64,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 67,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 55,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 59,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    },
+    {
+      "pitch": 62,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.62
+    }
+  ]
+}

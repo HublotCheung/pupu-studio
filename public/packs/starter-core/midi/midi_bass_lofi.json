@@ -1,0 +1,33 @@
+{
+  "id": "midi_bass_lofi",
+  "name": "Lo-fi Bass Line (Cm)",
+  "bars": 2,
+  "bpm": 90,
+  "key": "Cm",
+  "notes": [
+    {
+      "pitch": 36,
+      "startBeat": 0,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 43,
+      "startBeat": 2.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    },
+    {
+      "pitch": 36,
+      "startBeat": 4,
+      "durationBeats": 2.4,
+      "velocity": 0.85
+    },
+    {
+      "pitch": 43,
+      "startBeat": 6.5,
+      "durationBeats": 1.2,
+      "velocity": 0.7
+    }
+  ]
+}

@@ -1,0 +1,3303 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-core",
+  "name": "Starter Core",
+  "version": "1.0.0",
+  "description": "Built-in starter pack: 60 one-shots, 12 SFX, 20 loops, 6 IRs, 4 drum kits, 30 presets, 12 FX chains, 16 MIDI patterns, 1 multi-sample instrument and 4 templates.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://starter-core",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "starter",
+    "lofi",
+    "house",
+    "trap",
+    "synthwave",
+    "drums",
+    "loops",
+    "presets",
+    "sfx"
+  ],
+  "builtIn": true,
+  "minAppVersion": "1.0.0",
+  "sizeBytes": 18971410,
+  "items": [
+    {
+      "id": "kick_soft_01",
+      "type": "one-shot",
+      "name": "Soft Kick 01",
+      "path": "samples/kick_soft_01.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "soft",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.325,
+      "peakDb": -1,
+      "loudnessLufs": -12.62,
+      "checksum": "sha256:6fdc8d5b286a9d6fc344cefd887c82911cb1c41af345977f73b9ba5b9016c647",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_soft_01"
+    },
+    {
+      "id": "kick_soft_02",
+      "type": "one-shot",
+      "name": "Soft Kick 02",
+      "path": "samples/kick_soft_02.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "soft",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.4,
+      "peakDb": -1,
+      "loudnessLufs": -12.52,
+      "checksum": "sha256:3eb2de9dbaea05ee31eff9230c65ad909fac78b28e5dcca2589a6778425711e5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_soft_02"
+    },
+    {
+      "id": "kick_soft_03",
+      "type": "one-shot",
+      "name": "Soft Kick 03",
+      "path": "samples/kick_soft_03.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "soft",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.475,
+      "peakDb": -1,
+      "loudnessLufs": -12.59,
+      "checksum": "sha256:0d1acc7dd3eaa8c95c892b8491ab4f0c7c178913ba53d7e4a0c6a1ee1155bbd5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_soft_03"
+    },
+    {
+      "id": "kick_soft_04",
+      "type": "one-shot",
+      "name": "Soft Kick 04",
+      "path": "samples/kick_soft_04.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "soft",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.55,
+      "peakDb": -1,
+      "loudnessLufs": -12.53,
+      "checksum": "sha256:d3fe0813264f5e7d8610835d63a02a4cf401ec932c50da2eae76538277ae1e7f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_soft_04"
+    },
+    {
+      "id": "kick_punch_01",
+      "type": "one-shot",
+      "name": "Punch Kick 01",
+      "path": "samples/kick_punch_01.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "punchy",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.95,
+      "peakDb": -1,
+      "loudnessLufs": -11.15,
+      "checksum": "sha256:e74f47428ed911248ee57ee789b06f927c15d04e55edd06ef40890ce2f81d452",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_punch_01"
+    },
+    {
+      "id": "kick_punch_02",
+      "type": "one-shot",
+      "name": "Punch Kick 02",
+      "path": "samples/kick_punch_02.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "punchy",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1,
+      "peakDb": -1,
+      "loudnessLufs": -11.15,
+      "checksum": "sha256:7186a978b851848bbefc4c09c957d0b1718219d0a1cb589c368c97e4a66b06cc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_punch_02"
+    },
+    {
+      "id": "kick_punch_03",
+      "type": "one-shot",
+      "name": "Punch Kick 03",
+      "path": "samples/kick_punch_03.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "punchy",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.05,
+      "peakDb": -1,
+      "loudnessLufs": -11.14,
+      "checksum": "sha256:15675481b9ff60668677f21a05f8852fd5263d98b3be2a2508fae3f391f660d6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_punch_03"
+    },
+    {
+      "id": "kick_sub_01",
+      "type": "one-shot",
+      "name": "Sub Kick 01",
+      "path": "samples/kick_sub_01.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "sub",
+        "trap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2,
+      "peakDb": -1,
+      "loudnessLufs": -12.79,
+      "checksum": "sha256:c9f24fc6d2207bab30c06a12f3b990a63c8c87ba43208f12725bf212bc8d6040",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_sub_01"
+    },
+    {
+      "id": "kick_sub_02",
+      "type": "one-shot",
+      "name": "Sub Kick 02",
+      "path": "samples/kick_sub_02.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "sub",
+        "trap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.15,
+      "peakDb": -1,
+      "loudnessLufs": -12.78,
+      "checksum": "sha256:21b959449f4708b85a7e95631594b6263178d184e323920779034e88d31abdbe",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_sub_02"
+    },
+    {
+      "id": "kick_sub_03",
+      "type": "one-shot",
+      "name": "Sub Kick 03",
+      "path": "samples/kick_sub_03.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "sub",
+        "trap"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.3,
+      "peakDb": -1,
+      "loudnessLufs": -12.75,
+      "checksum": "sha256:03b62a8eec11d3ea2ac46ca1ba424c1d28b1b7057515620d558c099c41a75ce8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/kick_sub_03"
+    },
+    {
+      "id": "snare_dusty_01",
+      "type": "one-shot",
+      "name": "Dusty Snare 01",
+      "path": "samples/snare_dusty_01.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "dusty",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.93,
+      "peakDb": -1,
+      "loudnessLufs": -17.75,
+      "checksum": "sha256:9756f6e7fc7f4ff47f0aeea9b6afd0db8134e8c889d3252819c7b2865c1ca03a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_dusty_01"
+    },
+    {
+      "id": "snare_dusty_02",
+      "type": "one-shot",
+      "name": "Dusty Snare 02",
+      "path": "samples/snare_dusty_02.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "dusty",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.98,
+      "peakDb": -1,
+      "loudnessLufs": -17.9,
+      "checksum": "sha256:8e387c2d65b3df1fd96af6157a90dd36a72ed9345bb1947fad77ca99934ee3cd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_dusty_02"
+    },
+    {
+      "id": "snare_dusty_03",
+      "type": "one-shot",
+      "name": "Dusty Snare 03",
+      "path": "samples/snare_dusty_03.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "dusty",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.03,
+      "peakDb": -1,
+      "loudnessLufs": -17.69,
+      "checksum": "sha256:4e4fa42ca760a362d07857660abaf65ed0bcda373412e3e3786c0597b6bffebd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_dusty_03"
+    },
+    {
+      "id": "snare_tight_01",
+      "type": "one-shot",
+      "name": "Tight Snare 01",
+      "path": "samples/snare_tight_01.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "tight",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1,
+      "loudnessLufs": -16.98,
+      "checksum": "sha256:9266952b9363dacd8d82782326c8225767fb7e03e3b940eae45e4d2afe18b49a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_tight_01"
+    },
+    {
+      "id": "snare_tight_02",
+      "type": "one-shot",
+      "name": "Tight Snare 02",
+      "path": "samples/snare_tight_02.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "tight",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1,
+      "loudnessLufs": -16.93,
+      "checksum": "sha256:da8c9ca5c136c77b860f875d69b8f4af003bb66b4baca980741b66cdbd240fee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_tight_02"
+    },
+    {
+      "id": "snare_tight_03",
+      "type": "one-shot",
+      "name": "Tight Snare 03",
+      "path": "samples/snare_tight_03.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "tight",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.53,
+      "peakDb": -1,
+      "loudnessLufs": -16.89,
+      "checksum": "sha256:6278ebbf2158f5dcdec208caf51b7042bf4ce3d0e87afe587504d356c5e298d5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_tight_03"
+    },
+    {
+      "id": "snare_fat_01",
+      "type": "one-shot",
+      "name": "Fat Snare 01",
+      "path": "samples/snare_fat_01.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "fat",
+        "synthwave"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.98,
+      "peakDb": -1,
+      "loudnessLufs": -16.99,
+      "checksum": "sha256:dfed8a1a42c2222c8d87d9b627146f520257b01da247a9eda58d68f3d4a1ea06",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_fat_01"
+    },
+    {
+      "id": "snare_fat_02",
+      "type": "one-shot",
+      "name": "Fat Snare 02",
+      "path": "samples/snare_fat_02.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "fat",
+        "synthwave"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.98,
+      "peakDb": -1,
+      "loudnessLufs": -17.28,
+      "checksum": "sha256:1177c27388b4472eca57df4d94032d43ce5b85b2cc3b297124a64c7e097fac95",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/snare_fat_02"
+    },
+    {
+      "id": "clap_wide_01",
+      "type": "one-shot",
+      "name": "Wide Clap 01",
+      "path": "samples/clap_wide_01.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "wide"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.85,
+      "peakDb": -1,
+      "loudnessLufs": -20.36,
+      "checksum": "sha256:ba38ba515683b6d81e6a1bf8abc9af665be0229d69f53d2e9aad298b5da1cd7d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/clap_wide_01"
+    },
+    {
+      "id": "clap_wide_02",
+      "type": "one-shot",
+      "name": "Wide Clap 02",
+      "path": "samples/clap_wide_02.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "wide"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.9,
+      "peakDb": -1,
+      "loudnessLufs": -20.1,
+      "checksum": "sha256:30ecc4a0f491e2bb434a93c4337c09504b22a09bac8cc546c818000d344ed33c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/clap_wide_02"
+    },
+    {
+      "id": "clap_wide_03",
+      "type": "one-shot",
+      "name": "Wide Clap 03",
+      "path": "samples/clap_wide_03.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "wide"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.95,
+      "peakDb": -1,
+      "loudnessLufs": -20.62,
+      "checksum": "sha256:7e07376b6edd2b09746fa1fbe426d214d590f21c93bb0f1a0fe770f76b9f9dc4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/clap_wide_03"
+    },
+    {
+      "id": "clap_tight_01",
+      "type": "one-shot",
+      "name": "Tight Clap 01",
+      "path": "samples/clap_tight_01.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "tight",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.55,
+      "peakDb": -1,
+      "loudnessLufs": -18.91,
+      "checksum": "sha256:b05b6598d31e701daecd307369a853365b2d1636a717a18e0141cd157c6e7af1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/clap_tight_01"
+    },
+    {
+      "id": "clap_tight_02",
+      "type": "one-shot",
+      "name": "Tight Clap 02",
+      "path": "samples/clap_tight_02.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "tight",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.575,
+      "peakDb": -1,
+      "loudnessLufs": -19.23,
+      "checksum": "sha256:215e7a31d87a8c4bd96595862d56a941738f0f85ab3f675a796a49a6df3e8b05",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/clap_tight_02"
+    },
+    {
+      "id": "clap_tight_03",
+      "type": "one-shot",
+      "name": "Tight Clap 03",
+      "path": "samples/clap_tight_03.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "tight",
+        "house"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.6,
+      "peakDb": -1,
+      "loudnessLufs": -19.03,
+      "checksum": "sha256:d6dfcaf3c8fab9e0bd53895e0ea72965cab87c360e0e24166ce806198bda7186",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/clap_tight_03"
+    },
+    {
+      "id": "hat_closed_01",
+      "type": "one-shot",
+      "name": "Closed Hat 01",
+      "path": "samples/hat_closed_01.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.218,
+      "peakDb": -2,
+      "loudnessLufs": -12.11,
+      "checksum": "sha256:86fb3dc03914486f8339fc9bb8cba24742db055cc6875aab49cb73e10456cef7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_01"
+    },
+    {
+      "id": "hat_closed_02",
+      "type": "one-shot",
+      "name": "Closed Hat 02",
+      "path": "samples/hat_closed_02.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.242,
+      "peakDb": -2,
+      "loudnessLufs": -11.94,
+      "checksum": "sha256:b095ab287a0d3026e7ae0ec94b0f0a7b4b18ac4889326a9c02fb6e1651555e7e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_02"
+    },
+    {
+      "id": "hat_closed_03",
+      "type": "one-shot",
+      "name": "Closed Hat 03",
+      "path": "samples/hat_closed_03.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.266,
+      "peakDb": -2,
+      "loudnessLufs": -11.93,
+      "checksum": "sha256:537cd598350fd6cfe071f50fe5c20866ff0f28d36d092088b41ad4a3a4a6b0fa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_03"
+    },
+    {
+      "id": "hat_closed_04",
+      "type": "one-shot",
+      "name": "Closed Hat 04",
+      "path": "samples/hat_closed_04.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.194,
+      "peakDb": -2,
+      "loudnessLufs": -12.28,
+      "checksum": "sha256:57473c7faf8aa42b399bfb1247342aa9ce5ca36d8a5f3e92d1443102bff48678",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_04"
+    },
+    {
+      "id": "hat_closed_05",
+      "type": "one-shot",
+      "name": "Closed Hat 05",
+      "path": "samples/hat_closed_05.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.218,
+      "peakDb": -2,
+      "loudnessLufs": -12.14,
+      "checksum": "sha256:281c59af66bc57c715e59e7d9f50e22e0c17b9030029af1f243c1c8cec652fca",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_05"
+    },
+    {
+      "id": "hat_closed_06",
+      "type": "one-shot",
+      "name": "Closed Hat 06",
+      "path": "samples/hat_closed_06.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.242,
+      "peakDb": -2,
+      "loudnessLufs": -11.94,
+      "checksum": "sha256:b5b3df8419520f05cc9ab1217d8e300614d173ad1ceb662b3405d5b01ca5cfc6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_06"
+    },
+    {
+      "id": "hat_closed_07",
+      "type": "one-shot",
+      "name": "Closed Hat 07",
+      "path": "samples/hat_closed_07.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.266,
+      "peakDb": -2,
+      "loudnessLufs": -11.96,
+      "checksum": "sha256:9be79fc888a9c13328789b1b218c6347cadfa37988af864db5e288f7f7e12c55",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_07"
+    },
+    {
+      "id": "hat_closed_08",
+      "type": "one-shot",
+      "name": "Closed Hat 08",
+      "path": "samples/hat_closed_08.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "closed"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.194,
+      "peakDb": -2,
+      "loudnessLufs": -12.14,
+      "checksum": "sha256:78e53798b9d34a35d24d4581d9201d2fa2dd395e4501abdd2a57ca50b744516d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_closed_08"
+    },
+    {
+      "id": "hat_open_01",
+      "type": "one-shot",
+      "name": "Open Hat 01",
+      "path": "samples/hat_open_01.wav",
+      "category": "openhat",
+      "tags": [
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.04,
+      "peakDb": -2,
+      "loudnessLufs": -11.06,
+      "checksum": "sha256:b8a32299581138d254e3596b6e8730028487d82a6c9cdd00f558ca63af92895e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_open_01"
+    },
+    {
+      "id": "hat_open_02",
+      "type": "one-shot",
+      "name": "Open Hat 02",
+      "path": "samples/hat_open_02.wav",
+      "category": "openhat",
+      "tags": [
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.19,
+      "peakDb": -2,
+      "loudnessLufs": -11.06,
+      "checksum": "sha256:67929e83563da133767e4a6bc99ce6f3dc5ff8b5646e02e591487e66c31b5002",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_open_02"
+    },
+    {
+      "id": "hat_open_03",
+      "type": "one-shot",
+      "name": "Open Hat 03",
+      "path": "samples/hat_open_03.wav",
+      "category": "openhat",
+      "tags": [
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.34,
+      "peakDb": -2,
+      "loudnessLufs": -10.99,
+      "checksum": "sha256:cce00f39633812536ef41bc01e6f54721d68ebaf8f482070a7845a7cd772ada1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_open_03"
+    },
+    {
+      "id": "hat_open_04",
+      "type": "one-shot",
+      "name": "Open Hat 04",
+      "path": "samples/hat_open_04.wav",
+      "category": "openhat",
+      "tags": [
+        "hat",
+        "open"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -2,
+      "loudnessLufs": -11,
+      "checksum": "sha256:bb46d4787b620f60e88ba634eecc9731f2645c1758afa866cd3f24387a16799e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/hat_open_04"
+    },
+    {
+      "id": "perc_click_01",
+      "type": "one-shot",
+      "name": "Perc Click 01",
+      "path": "samples/perc_click_01.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "click"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.35,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.55,
+      "checksum": "sha256:abe55772687c7f664f54af90a632e38dace2537c6bc4bf00e34ab776defe5461",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_click_01"
+    },
+    {
+      "id": "perc_click_02",
+      "type": "one-shot",
+      "name": "Perc Click 02",
+      "path": "samples/perc_click_02.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "click"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.35,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.67,
+      "checksum": "sha256:3e552298db6ec5fb908b1f2e0e36dba919ce8567f0f59cf1e3dcf5bd65e46c2d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_click_02"
+    },
+    {
+      "id": "perc_click_03",
+      "type": "one-shot",
+      "name": "Perc Click 03",
+      "path": "samples/perc_click_03.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "click"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.35,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.8,
+      "checksum": "sha256:ad13045356af7cff07821d385188d56c91058c952f3f39c7a867205ff390a91d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_click_03"
+    },
+    {
+      "id": "perc_tom_01",
+      "type": "one-shot",
+      "name": "Perc Tom 01",
+      "path": "samples/perc_tom_01.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.96,
+      "checksum": "sha256:54d0a7b02024de3d77006de2b89f3b0c9b1b81d19c6e4a53638376f7e97c1f5c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_tom_01"
+    },
+    {
+      "id": "perc_tom_02",
+      "type": "one-shot",
+      "name": "Perc Tom 02",
+      "path": "samples/perc_tom_02.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.28,
+      "checksum": "sha256:bf89cc2046710b8d98cd0de213fe2da2093dd9d427031c6938f0c6d409fae4ea",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_tom_02"
+    },
+    {
+      "id": "perc_tom_03",
+      "type": "one-shot",
+      "name": "Perc Tom 03",
+      "path": "samples/perc_tom_03.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "tom"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.01,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.96,
+      "checksum": "sha256:152aa007aff9563854340bc1d29279baa5f890462b8cef21bee16d260944f056",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_tom_03"
+    },
+    {
+      "id": "perc_shaker_01",
+      "type": "one-shot",
+      "name": "Shaker 01",
+      "path": "samples/perc_shaker_01.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "shaker"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.26,
+      "peakDb": -1.5,
+      "loudnessLufs": -16.04,
+      "checksum": "sha256:23859ecb390d8ecd3c9753f322772d4cc444cb5097ebd495040c1703ff5b0f4c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_shaker_01"
+    },
+    {
+      "id": "perc_shaker_02",
+      "type": "one-shot",
+      "name": "Shaker 02",
+      "path": "samples/perc_shaker_02.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "shaker"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.26,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.77,
+      "checksum": "sha256:6cafef490c7170e078da7fd1ad8fd9289f6ebbdd0215bc8426a37749d3fe4137",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/perc_shaker_02"
+    },
+    {
+      "id": "tom_low_01",
+      "type": "one-shot",
+      "name": "Low Tom 01",
+      "path": "samples/tom_low_01.wav",
+      "category": "tom",
+      "tags": [
+        "tom",
+        "low"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.99,
+      "checksum": "sha256:6be07dc37c9bb05c7989493fec75630b50974e79aacd2a02ef0665fe21123456",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/tom_low_01"
+    },
+    {
+      "id": "tom_low_02",
+      "type": "one-shot",
+      "name": "Low Tom 02",
+      "path": "samples/tom_low_02.wav",
+      "category": "tom",
+      "tags": [
+        "tom",
+        "low"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.97,
+      "checksum": "sha256:9b70dc76f6442c1dd59664d38739894d447d4d49ba13cfb85b7fbf07838640d3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/tom_low_02"
+    },
+    {
+      "id": "tom_high_01",
+      "type": "one-shot",
+      "name": "High Tom 01",
+      "path": "samples/tom_high_01.wav",
+      "category": "tom",
+      "tags": [
+        "tom",
+        "high"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.09,
+      "checksum": "sha256:da801941e507bcc0c2d7370213b1f77c854cc05c5244917d47704e867f4c3042",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/tom_high_01"
+    },
+    {
+      "id": "tom_high_02",
+      "type": "one-shot",
+      "name": "High Tom 02",
+      "path": "samples/tom_high_02.wav",
+      "category": "tom",
+      "tags": [
+        "tom",
+        "high"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.49,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.19,
+      "checksum": "sha256:cc6a7caac6f6c8b693e4f13a7b922207508b2656e027d2230e31ac976cbe79eb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/tom_high_02"
+    },
+    {
+      "id": "bass_hit_01",
+      "type": "one-shot",
+      "name": "Bass Hit 1",
+      "path": "samples/bass_hit_01.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -14.3,
+      "checksum": "sha256:ae2d7c52f35d8f4d310c3d88d2a9b3ade13a2d76c0af0a34ec8e5ed7d3cecb72",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_01"
+    },
+    {
+      "id": "bass_hit_02",
+      "type": "one-shot",
+      "name": "Bass Hit 2",
+      "path": "samples/bass_hit_02.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.45,
+      "peakDb": -1,
+      "loudnessLufs": -14.27,
+      "checksum": "sha256:5f1f68f5de950cbdde79cb4a937337e8ae70bfe45b8986249da8cd0cd8cbf7b6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_02"
+    },
+    {
+      "id": "bass_hit_03",
+      "type": "one-shot",
+      "name": "Bass Hit 3",
+      "path": "samples/bass_hit_03.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.65,
+      "peakDb": -1,
+      "loudnessLufs": -14.24,
+      "checksum": "sha256:bd85ebea458972c976900f13ea022aa7741d1e02544be85628b20bfdf9d9062e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_03"
+    },
+    {
+      "id": "bass_hit_04",
+      "type": "one-shot",
+      "name": "Bass Hit 4",
+      "path": "samples/bass_hit_04.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -14.28,
+      "checksum": "sha256:6f50cb83c4e00aa5bf01206dcdb0eb46a2cc2ac662d9d643f550306ffb08f2be",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_04"
+    },
+    {
+      "id": "bass_hit_05",
+      "type": "one-shot",
+      "name": "Bass Hit 5",
+      "path": "samples/bass_hit_05.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.45,
+      "peakDb": -1,
+      "loudnessLufs": -14.25,
+      "checksum": "sha256:d3a6732941b98608013cd1f69698ec55e07e6cc0310a2bf10814c1352bced875",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_05"
+    },
+    {
+      "id": "bass_hit_06",
+      "type": "one-shot",
+      "name": "Bass Hit 6",
+      "path": "samples/bass_hit_06.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.65,
+      "peakDb": -1,
+      "loudnessLufs": -14.22,
+      "checksum": "sha256:099bf20c2e4f098da3c7d9527dc886bb4920dad3bcdbeb3d3180eeb558fafa5c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_06"
+    },
+    {
+      "id": "bass_hit_07",
+      "type": "one-shot",
+      "name": "Bass Hit 7",
+      "path": "samples/bass_hit_07.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "loudnessLufs": -14.32,
+      "checksum": "sha256:53a81bcd72b5a36b39c45227630521da4ba15f1ce840ee6ca5eac087e44bb5e8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_07"
+    },
+    {
+      "id": "bass_hit_08",
+      "type": "one-shot",
+      "name": "Bass Hit 8",
+      "path": "samples/bass_hit_08.wav",
+      "category": "bass",
+      "tags": [
+        "bass",
+        "one-shot"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.45,
+      "peakDb": -1,
+      "loudnessLufs": -14.21,
+      "checksum": "sha256:955340b075b05d9911dfd80199751f908e00ba5898c197061b159f3c24bf224d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/bass_hit_08"
+    },
+    {
+      "id": "keys_ep_c4",
+      "type": "one-shot",
+      "name": "Electric Piano C4",
+      "path": "samples/keys_ep_c4.wav",
+      "category": "keys",
+      "tags": [
+        "keys",
+        "ep",
+        "sampled"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 2.2,
+      "peakDb": -2,
+      "loudnessLufs": -12.61,
+      "checksum": "sha256:2e55f32fa14e516e5f8549b9d58da9d11b94435c184fa7ec7c1f42cf7fa3366e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/keys_ep_c4"
+    },
+    {
+      "id": "rim_01",
+      "type": "one-shot",
+      "name": "Rim Shot",
+      "path": "samples/rim_01.wav",
+      "category": "perc",
+      "tags": [
+        "rim",
+        "perc"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.12,
+      "peakDb": -2,
+      "loudnessLufs": -20.2,
+      "checksum": "sha256:960d585aa136eecd136425e6d277246a3fbfff7bed7e24e37734bc5cd9795823",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/rim_01"
+    },
+    {
+      "id": "crash_01",
+      "type": "one-shot",
+      "name": "Crash Cymbal",
+      "path": "samples/crash_01.wav",
+      "category": "cymbal",
+      "tags": [
+        "crash",
+        "cymbal"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.1,
+      "peakDb": -2,
+      "loudnessLufs": -10.98,
+      "checksum": "sha256:9729e8ab4de801eb36f5fbd711353fca913881769c390f5bb7de45eddc11a15d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/crash_01"
+    },
+    {
+      "id": "sub_drop_01",
+      "type": "one-shot",
+      "name": "Sub Drop",
+      "path": "samples/sub_drop_01.wav",
+      "category": "fx",
+      "tags": [
+        "sub",
+        "drop"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.2,
+      "peakDb": -1,
+      "loudnessLufs": -10.38,
+      "checksum": "sha256:a50fa9e56da88c416555802b01a2b0d9d3369eb8d0754c8caac017014b60a64d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sub_drop_01"
+    },
+    {
+      "id": "sfx_riser_01",
+      "type": "sfx",
+      "name": "Riser 01",
+      "path": "sfx/sfx_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.2,
+      "peakDb": -1,
+      "loudnessLufs": -17.18,
+      "checksum": "sha256:0f3db60fc56ec475f4ac1a162e884948056a95dd5e5022e64cfbbcd03e443029",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_riser_01"
+    },
+    {
+      "id": "sfx_riser_02",
+      "type": "sfx",
+      "name": "Riser 02",
+      "path": "sfx/sfx_riser_02.wav",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.6,
+      "peakDb": -1,
+      "loudnessLufs": -16.96,
+      "checksum": "sha256:b09b444d12d0757e2d6c582ddc03aa965a85cc405461c253a70653bd6c4e0d62",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_riser_02"
+    },
+    {
+      "id": "sfx_riser_03",
+      "type": "sfx",
+      "name": "Riser 03",
+      "path": "sfx/sfx_riser_03.wav",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 2,
+      "peakDb": -1,
+      "loudnessLufs": -17.06,
+      "checksum": "sha256:182ef12a1b6d6c79bb698512dbca7392c1a6319e088007f79f11b11945e39341",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_riser_03"
+    },
+    {
+      "id": "sfx_riser_04",
+      "type": "sfx",
+      "name": "Riser 04",
+      "path": "sfx/sfx_riser_04.wav",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "transition",
+        "build"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 2.4,
+      "peakDb": -1,
+      "loudnessLufs": -17.11,
+      "checksum": "sha256:92dee71d4057e035fe9ec54ce7c207a33eb782602bea166038f530c5c2ae0d14",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_riser_04"
+    },
+    {
+      "id": "sfx_impact_01",
+      "type": "sfx",
+      "name": "Impact 01",
+      "path": "sfx/sfx_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.4,
+      "peakDb": -1,
+      "loudnessLufs": -10.88,
+      "checksum": "sha256:64e5a57a66db85dc51c27c9e988e9bd026400b36cb06cba59b6210c67cecf8aa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_impact_01"
+    },
+    {
+      "id": "sfx_impact_02",
+      "type": "sfx",
+      "name": "Impact 02",
+      "path": "sfx/sfx_impact_02.wav",
+      "category": "impact",
+      "tags": [
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.8,
+      "peakDb": -1,
+      "loudnessLufs": -12.02,
+      "checksum": "sha256:228dcea6a712795adcefb110bb2bcfa3ddfe009d8b0079573b140add30f32dd7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_impact_02"
+    },
+    {
+      "id": "sfx_impact_03",
+      "type": "sfx",
+      "name": "Impact 03",
+      "path": "sfx/sfx_impact_03.wav",
+      "category": "impact",
+      "tags": [
+        "impact",
+        "transition",
+        "hit"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 2.2,
+      "peakDb": -1,
+      "loudnessLufs": -12.82,
+      "checksum": "sha256:aa5ee08b555035d5965ba3c2b938121531d6c8572320c344d1336eebfb3e84ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_impact_03"
+    },
+    {
+      "id": "sfx_downlifter_01",
+      "type": "sfx",
+      "name": "Downlifter 01",
+      "path": "sfx/sfx_downlifter_01.wav",
+      "category": "downlifter",
+      "tags": [
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.1,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.44,
+      "checksum": "sha256:39640bc80b1b60b4a134ffaa5256892ad5079f3ab500773adcce91482b43bd56",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_downlifter_01"
+    },
+    {
+      "id": "sfx_downlifter_02",
+      "type": "sfx",
+      "name": "Downlifter 02",
+      "path": "sfx/sfx_downlifter_02.wav",
+      "category": "downlifter",
+      "tags": [
+        "downlifter",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.4,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.88,
+      "checksum": "sha256:a149a13d11364b4f161bfb0ecd3edb7bbcca72c7e29f91a2c83621fbfa87e4e0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_downlifter_02"
+    },
+    {
+      "id": "sfx_whoosh_01",
+      "type": "sfx",
+      "name": "Whoosh 01",
+      "path": "sfx/sfx_whoosh_01.wav",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.8,
+      "peakDb": -2,
+      "loudnessLufs": -17.46,
+      "checksum": "sha256:fbe7037bd5b36d5bbccbb0b73b77d335b09c1f6650d17c2ecf64f987e4c00145",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_whoosh_01"
+    },
+    {
+      "id": "sfx_whoosh_02",
+      "type": "sfx",
+      "name": "Whoosh 02",
+      "path": "sfx/sfx_whoosh_02.wav",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1,
+      "peakDb": -2,
+      "loudnessLufs": -17.15,
+      "checksum": "sha256:803ce616c935d7d743eae5768d3cbb52f262490eab42424888730b1a538e5e3e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_whoosh_02"
+    },
+    {
+      "id": "sfx_vinyl_noise_01",
+      "type": "sfx",
+      "name": "Vinyl Noise Loop",
+      "path": "sfx/sfx_vinyl_noise_01.wav",
+      "category": "ambience",
+      "tags": [
+        "vinyl",
+        "noise",
+        "lofi",
+        "ambience"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4,
+      "peakDb": -8,
+      "loudnessLufs": -32.26,
+      "checksum": "sha256:75655e0bf4f334d0487d4de895fd81c7c9d7451ff704ccad81e6cedbb1d79386",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/sfx_vinyl_noise_01"
+    },
+    {
+      "id": "ir_small_room",
+      "type": "ir",
+      "name": "Small Room IR",
+      "path": "ir/ir_small_room.wav",
+      "category": "reverb",
+      "tags": [
+        "ir",
+        "reverb",
+        "space"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.63,
+      "peakDb": -1,
+      "loudnessLufs": -21.42,
+      "checksum": "sha256:3d5a584b9022863b9e2613912d294f52bb6bc84ef7ca39cfc5c7cb93fee415b0",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/ir_small_room"
+    },
+    {
+      "id": "ir_plate",
+      "type": "ir",
+      "name": "Plate IR",
+      "path": "ir/ir_plate.wav",
+      "category": "reverb",
+      "tags": [
+        "ir",
+        "reverb",
+        "space"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.26,
+      "peakDb": -1,
+      "loudnessLufs": -20.29,
+      "checksum": "sha256:023df39b422e24b474e4187a2438a29a65928a7bff2125acf1d180e971f6e6c3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/ir_plate"
+    },
+    {
+      "id": "ir_hall",
+      "type": "ir",
+      "name": "Hall IR",
+      "path": "ir/ir_hall.wav",
+      "category": "reverb",
+      "tags": [
+        "ir",
+        "reverb",
+        "space"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.82,
+      "peakDb": -1,
+      "loudnessLufs": -22.81,
+      "checksum": "sha256:90c12ee38c39ab7c3da61d3f24753e3c91d53d7a740182ba72eab6281a7c16b5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/ir_hall"
+    },
+    {
+      "id": "ir_cathedral",
+      "type": "ir",
+      "name": "Cathedral IR",
+      "path": "ir/ir_cathedral.wav",
+      "category": "reverb",
+      "tags": [
+        "ir",
+        "reverb",
+        "space"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 2.38,
+      "peakDb": -1,
+      "loudnessLufs": -23.45,
+      "checksum": "sha256:b763d415c5b495aae62c2a8627df16aadb497498ff6d9d6747e08c902eeaf3d7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/ir_cathedral"
+    },
+    {
+      "id": "ir_tape",
+      "type": "ir",
+      "name": "Tape Space IR",
+      "path": "ir/ir_tape.wav",
+      "category": "reverb",
+      "tags": [
+        "ir",
+        "reverb",
+        "space"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.98,
+      "peakDb": -1,
+      "loudnessLufs": -22.16,
+      "checksum": "sha256:5f6e3b8df8f3dbce7fef83ae5ff9217b2a3b33a8ae34278f96974e81fbf896ec",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/ir_tape"
+    },
+    {
+      "id": "ir_cabinet",
+      "type": "ir",
+      "name": "Cabinet IR",
+      "path": "ir/ir_cabinet.wav",
+      "category": "reverb",
+      "tags": [
+        "ir",
+        "reverb",
+        "space"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 0.49,
+      "peakDb": -1,
+      "loudnessLufs": -21.08,
+      "checksum": "sha256:2062623c2d6089abac0dd01dadad76d5ea7556951a59dbcbdd0c4d261365e4e4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/ir_cabinet"
+    },
+    {
+      "id": "loop_lofi_drums_01",
+      "type": "loop",
+      "name": "Lo-fi Drums 01 (90 BPM)",
+      "path": "loops/loop_lofi_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drums",
+        "swing"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.333,
+      "peakDb": -1,
+      "loudnessLufs": -15.13,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:c27093f14a2f44c1fc07c24c3f57550ccdb354e8d4cebd8c4594110452004f3c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_lofi_drums_01"
+    },
+    {
+      "id": "loop_lofi_drums_02",
+      "type": "loop",
+      "name": "Lo-fi Drums 02 (90 BPM)",
+      "path": "loops/loop_lofi_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drums",
+        "swing"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.333,
+      "peakDb": -1,
+      "loudnessLufs": -14.87,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:29e6e77cf10d1c85c480c4cf1d71d8c46eda87109ca0091f18c5b4b01b89983a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_lofi_drums_02"
+    },
+    {
+      "id": "loop_lofi_drums_03",
+      "type": "loop",
+      "name": "Lo-fi Drums 03 (90 BPM)",
+      "path": "loops/loop_lofi_drums_03.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drums",
+        "swing"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.333,
+      "peakDb": -1,
+      "loudnessLufs": -15.41,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:193bb9ef0ae46b32a31640212024e5a6e5c10197f2ece3f7e1957b59f83f961c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_lofi_drums_03"
+    },
+    {
+      "id": "loop_house_drums_01",
+      "type": "loop",
+      "name": "House Drums 01 (124 BPM)",
+      "path": "loops/loop_house_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "house",
+        "drums",
+        "groove"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1,
+      "loudnessLufs": -14.03,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:a620187467cb8650d1be6fe1c235c8a59614644d763cc25acb00b24c0ea3ddaa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_house_drums_01"
+    },
+    {
+      "id": "loop_house_drums_02",
+      "type": "loop",
+      "name": "House Drums 02 (124 BPM)",
+      "path": "loops/loop_house_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "house",
+        "drums",
+        "groove"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1,
+      "loudnessLufs": -14.51,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:58ae1027ef3cbcdd9336b67fd7d7fa584a4e762678851d5214cce118e5a13b01",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_house_drums_02"
+    },
+    {
+      "id": "loop_house_drums_03",
+      "type": "loop",
+      "name": "House Drums 03 (124 BPM)",
+      "path": "loops/loop_house_drums_03.wav",
+      "category": "drum-loop",
+      "tags": [
+        "house",
+        "drums",
+        "groove"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1,
+      "loudnessLufs": -15.31,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:69ce1df87f2b558bc36a0e8bc96d9a59aeeb4b13fc40e0cb519e9ffb0197f92e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_house_drums_03"
+    },
+    {
+      "id": "loop_trap_drums_01",
+      "type": "loop",
+      "name": "Trap Drums 01 (140 BPM)",
+      "path": "loops/loop_trap_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "trap",
+        "drums",
+        "808"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1,
+      "loudnessLufs": -13.47,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:7b2ebc4a8c74a5cbdc2376e4fd016cc254ac05c84e90bb200585633294076d7c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_trap_drums_01"
+    },
+    {
+      "id": "loop_trap_drums_02",
+      "type": "loop",
+      "name": "Trap Drums 02 (140 BPM)",
+      "path": "loops/loop_trap_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "trap",
+        "drums",
+        "808"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1,
+      "loudnessLufs": -13.4,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:b6baf29ab853b2d23d964e7eec990c198678cbe9e8131b7b29ba6868b1269a56",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_trap_drums_02"
+    },
+    {
+      "id": "loop_trap_drums_03",
+      "type": "loop",
+      "name": "Trap Drums 03 (140 BPM)",
+      "path": "loops/loop_trap_drums_03.wav",
+      "category": "drum-loop",
+      "tags": [
+        "trap",
+        "drums",
+        "808"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1,
+      "loudnessLufs": -12.98,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:bb9bb600139ca9594757abb1ab2fcfc93679a5dba939cab0203ca509fc372d0d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_trap_drums_03"
+    },
+    {
+      "id": "loop_synthwave_drums_01",
+      "type": "loop",
+      "name": "Synthwave Drums 01 (110 BPM)",
+      "path": "loops/loop_synthwave_drums_01.wav",
+      "category": "drum-loop",
+      "tags": [
+        "synthwave",
+        "drums",
+        "retro"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1,
+      "loudnessLufs": -14.5,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:065981d5f61d56e3e1fa0fdcda5d13d633f56a69cfabdbde3c2b59bb449dffd2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_synthwave_drums_01"
+    },
+    {
+      "id": "loop_synthwave_drums_02",
+      "type": "loop",
+      "name": "Synthwave Drums 02 (110 BPM)",
+      "path": "loops/loop_synthwave_drums_02.wav",
+      "category": "drum-loop",
+      "tags": [
+        "synthwave",
+        "drums",
+        "retro"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1,
+      "loudnessLufs": -14.22,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:ce9c5daf19d5d47d5fc2d86abcb3a5f1e44f4b1b7feb800e79c1c2cdeec1a5b8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_synthwave_drums_02"
+    },
+    {
+      "id": "loop_synthwave_drums_03",
+      "type": "loop",
+      "name": "Synthwave Drums 03 (110 BPM)",
+      "path": "loops/loop_synthwave_drums_03.wav",
+      "category": "drum-loop",
+      "tags": [
+        "synthwave",
+        "drums",
+        "retro"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1,
+      "loudnessLufs": -14.14,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:c00690e2eccac7a07216f7f52a721b7b69545eb79f13c690781df6d3e9d07ec1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_synthwave_drums_03"
+    },
+    {
+      "id": "loop_lofi_chords_90",
+      "type": "loop",
+      "name": "Lo-fi Chords (90 BPM, Cm)",
+      "path": "loops/loop_lofi_chords_90.wav",
+      "category": "chord-loop",
+      "tags": [
+        "lofi",
+        "chords",
+        "warm"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 5.333,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.11,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:7e370da546b28ddd1499a22faa629348f82300acf73154fec44b3cafe81607e7",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_lofi_chords_90"
+    },
+    {
+      "id": "loop_house_chords_124",
+      "type": "loop",
+      "name": "House Chords (124 BPM, Am)",
+      "path": "loops/loop_house_chords_124.wav",
+      "category": "chord-loop",
+      "tags": [
+        "house",
+        "chords",
+        "bright"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 3.871,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.06,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:26c4fff44be1600e41db884eb627745cc2eee53277c7062ae11905df8141ea3d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_house_chords_124"
+    },
+    {
+      "id": "loop_trap_chords_140",
+      "type": "loop",
+      "name": "Trap Chords (140 BPM, Fm)",
+      "path": "loops/loop_trap_chords_140.wav",
+      "category": "chord-loop",
+      "tags": [
+        "trap",
+        "chords",
+        "dark"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 3.429,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.13,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:fdef8e0e60c061224e202da89c5e2ec6240a41508abbd9c971fb214c53431bee",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_trap_chords_140"
+    },
+    {
+      "id": "loop_synthwave_chords_110",
+      "type": "loop",
+      "name": "Synthwave Chords (110 BPM, Dm)",
+      "path": "loops/loop_synthwave_chords_110.wav",
+      "category": "chord-loop",
+      "tags": [
+        "synthwave",
+        "chords",
+        "retro"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 4.364,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.22,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:fb7ef833732b3d45af9f215e1313cf1043a9901bc6a03d277762f9c52ede72e9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_synthwave_chords_110"
+    },
+    {
+      "id": "loop_lofi_bass_90",
+      "type": "loop",
+      "name": "Lo-fi Bass (90 BPM, Cm)",
+      "path": "loops/loop_lofi_bass_90.wav",
+      "category": "bass-loop",
+      "tags": [
+        "lofi",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.333,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.43,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:3c7fdd0a5c4d511be42d15305471075117821445336ecc7272b67b60a6807b6b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_lofi_bass_90"
+    },
+    {
+      "id": "loop_house_bass_124",
+      "type": "loop",
+      "name": "House Bass (124 BPM, Am)",
+      "path": "loops/loop_house_bass_124.wav",
+      "category": "bass-loop",
+      "tags": [
+        "house",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.871,
+      "peakDb": -1.5,
+      "loudnessLufs": -16.06,
+      "bpm": 124,
+      "key": "Am",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:b0ddf365c5e9c7633c27ca5bde6ca4eb3c1d1b19ea2b942fc3affe611ec06060",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_house_bass_124"
+    },
+    {
+      "id": "loop_trap_bass_140",
+      "type": "loop",
+      "name": "Trap Bass (140 BPM, Fm)",
+      "path": "loops/loop_trap_bass_140.wav",
+      "category": "bass-loop",
+      "tags": [
+        "trap",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 3.429,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.46,
+      "bpm": 140,
+      "key": "Fm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:cda954a201bc644120e7b125520ec83583bfae858dc5c3e591d4dd6d4c73d0af",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_trap_bass_140"
+    },
+    {
+      "id": "loop_synthwave_bass_110",
+      "type": "loop",
+      "name": "Synthwave Bass (110 BPM, Dm)",
+      "path": "loops/loop_synthwave_bass_110.wav",
+      "category": "bass-loop",
+      "tags": [
+        "synthwave",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4.364,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.73,
+      "bpm": 110,
+      "key": "Dm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:cc224a6459d4c28682f50426bed013068998dd42a0d4fc5db07a4eded8ea812e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/loop_synthwave_bass_110"
+    },
+    {
+      "id": "preset_velvet_bass",
+      "type": "preset",
+      "name": "Velvet Bass",
+      "path": "presets/velvet_bass.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "warm"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:87d1b0e105aff705612f46d4d737db6da2a4f8449e20dbb8ce759127c74c8298",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_velvet_bass"
+    },
+    {
+      "id": "preset_deep_sub",
+      "type": "preset",
+      "name": "Deep Sub",
+      "path": "presets/deep_sub.json",
+      "category": "bass",
+      "tags": [
+        "sub",
+        "deep"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:bc6d598bff6b99bbf5515761bb19e642b35f8fafd2fead8b5ef9eb08df6779e6",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_deep_sub"
+    },
+    {
+      "id": "preset_wobble_bass",
+      "type": "preset",
+      "name": "Wobble Bass",
+      "path": "presets/wobble_bass.json",
+      "category": "bass",
+      "tags": [
+        "house",
+        "punchy"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:68b6dc7ab03c0506e789cdf910f08bf3bdfcad013f3cba4a16a77d6b6037a5fa",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_wobble_bass"
+    },
+    {
+      "id": "preset_retro_bass",
+      "type": "preset",
+      "name": "Retro Bass",
+      "path": "presets/retro_bass.json",
+      "category": "bass",
+      "tags": [
+        "synthwave",
+        "retro"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:c0b447cd6ced9f77ae85db75f0ae007812802f95d6c9d86e71f87aca05d1d5a5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_retro_bass"
+    },
+    {
+      "id": "preset_dust_keys",
+      "type": "preset",
+      "name": "Dusty Keys",
+      "path": "presets/dust_keys.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "keys"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:ed34486e16b444c26c20208d4ceb262b908599b29cade213908aece7587da9c3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_dust_keys"
+    },
+    {
+      "id": "preset_studio_ep",
+      "type": "preset",
+      "name": "Studio EP",
+      "path": "presets/studio_ep.json",
+      "category": "keys",
+      "tags": [
+        "ep",
+        "soft"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:1bfbb913ffc747aea9e5de4643458addd9a5b299e87fc16cdbebe3ac7d0ef2de",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_studio_ep"
+    },
+    {
+      "id": "preset_stab_keys",
+      "type": "preset",
+      "name": "Stab Keys",
+      "path": "presets/stab_keys.json",
+      "category": "keys",
+      "tags": [
+        "house",
+        "stab"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b5a39a4e4b5f5962df179f1629a2fe4b970a6b0c6885ae9ed47774e3e93b2f10",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_stab_keys"
+    },
+    {
+      "id": "preset_dream_pad",
+      "type": "preset",
+      "name": "Dream Pad",
+      "path": "presets/dream_pad.json",
+      "category": "pad",
+      "tags": [
+        "pad",
+        "ambient"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:225ab0f7faa237d487e747b1363658e23a09866cde67c164d74350f7d46f5349",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_dream_pad"
+    },
+    {
+      "id": "preset_neon_pad",
+      "type": "preset",
+      "name": "Neon Pad",
+      "path": "presets/neon_pad.json",
+      "category": "pad",
+      "tags": [
+        "synthwave",
+        "pad"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:3c49a03531624624a0c58c15e494a513212409e1e1ddd0fecf3ebb964c0507f2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_neon_pad"
+    },
+    {
+      "id": "preset_wide_pad",
+      "type": "preset",
+      "name": "Wide Pad",
+      "path": "presets/wide_pad.json",
+      "category": "pad",
+      "tags": [
+        "cinematic",
+        "wide"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:8a5233c194fcbca09ea0864715a0afe4e756c45f10dc4706b09866e7dae59d70",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_wide_pad"
+    },
+    {
+      "id": "preset_retro_lead",
+      "type": "preset",
+      "name": "Retro Lead",
+      "path": "presets/retro_lead.json",
+      "category": "lead",
+      "tags": [
+        "synthwave",
+        "lead"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:bffd72aa1451f417a9419b2b09829dcfc0c4c0ea0942f65d87e75561ba974c5d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_retro_lead"
+    },
+    {
+      "id": "preset_air_lead",
+      "type": "preset",
+      "name": "Air Lead",
+      "path": "presets/air_lead.json",
+      "category": "lead",
+      "tags": [
+        "soft",
+        "melodic"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:12fd05a2e89e17713abc91c1ea344d7fd989200bdcb352a91a83fbe2912701ce",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_air_lead"
+    },
+    {
+      "id": "preset_dust_pluck",
+      "type": "preset",
+      "name": "Dusty Pluck",
+      "path": "presets/dust_pluck.json",
+      "category": "pluck",
+      "tags": [
+        "lofi",
+        "pluck"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:fec55de3142fdbb7d23edb7c30ba934b6f43d34d5f950f0944895aed94264fe9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_dust_pluck"
+    },
+    {
+      "id": "preset_arp_pluck",
+      "type": "preset",
+      "name": "Arp Pluck",
+      "path": "presets/arp_pluck.json",
+      "category": "pluck",
+      "tags": [
+        "arp",
+        "short"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:6f364078765daf808b859637a779abc0e2c493a98bfd8f4715ad9017a05a5ff4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_arp_pluck"
+    },
+    {
+      "id": "preset_fm_bell_keys",
+      "type": "preset",
+      "name": "FM Bell Keys",
+      "path": "presets/fm_bell_keys.json",
+      "category": "keys",
+      "tags": [
+        "fm",
+        "bell"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:7828e89d399fb6dd0a67cc23dbc9b0c547764460de7e29314126a57d2eedc63a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fm_bell_keys"
+    },
+    {
+      "id": "preset_fm_dark_pad",
+      "type": "preset",
+      "name": "FM Dark Pad",
+      "path": "presets/fm_dark_pad.json",
+      "category": "pad",
+      "tags": [
+        "fm",
+        "dark"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:620e5e2343e16b38848ee97d1a21adf2d6aef1312b1cb4315a132a30b25a2ac1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fm_dark_pad"
+    },
+    {
+      "id": "preset_fm_brass_lead",
+      "type": "preset",
+      "name": "FM Brass Lead",
+      "path": "presets/fm_brass_lead.json",
+      "category": "lead",
+      "tags": [
+        "fm",
+        "lead"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:a1b735acc67a58c9b7a6e7ee0cdb595a6afd0fa385848f019fe22e065df5801e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fm_brass_lead"
+    },
+    {
+      "id": "preset_fm_pluck",
+      "type": "preset",
+      "name": "FM Pluck",
+      "path": "presets/fm_pluck.json",
+      "category": "pluck",
+      "tags": [
+        "fm",
+        "pluck"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:6839dc0a564fdf733f46bd8288c7b7fbc3a17d2ab63a70d38b61e0ebaa51c324",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fm_pluck"
+    },
+    {
+      "id": "preset_fm_808_bass",
+      "type": "preset",
+      "name": "FM 808 Bass",
+      "path": "presets/fm_808_bass.json",
+      "category": "bass",
+      "tags": [
+        "trap",
+        "fm"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:83052e65a1e966585d71d60cffec93ee81e2b8d7649c5f5a9d83c2b505cc0e05",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fm_808_bass"
+    },
+    {
+      "id": "preset_fm_glass",
+      "type": "preset",
+      "name": "FM Glass",
+      "path": "presets/fm_glass.json",
+      "category": "pluck",
+      "tags": [
+        "fm",
+        "glass"
+      ],
+      "device": "synth.fm",
+      "checksum": "sha256:5901fe933ef468bfc8f87be8ef258a94f1485762b2fc550328a70c87af9e2ef4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fm_glass"
+    },
+    {
+      "id": "preset_kit_lofi",
+      "type": "preset",
+      "name": "Lo-fi Kit (Sampled)",
+      "path": "presets/kit_lofi.json",
+      "category": "drums",
+      "tags": [
+        "lofi",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:374ce4b7afaa916d7f5a8a901a6799da3ab9758ed5d15d32213a10f371b3b7cd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_kit_lofi"
+    },
+    {
+      "id": "preset_kit_house",
+      "type": "preset",
+      "name": "House Kit (Sampled)",
+      "path": "presets/kit_house.json",
+      "category": "drums",
+      "tags": [
+        "house",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:8f07c7b635b8098599129dc86c068a305396c7015692c3f21afb846804b9b608",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_kit_house"
+    },
+    {
+      "id": "preset_kit_trap",
+      "type": "preset",
+      "name": "Trap Kit (Sampled)",
+      "path": "presets/kit_trap.json",
+      "category": "drums",
+      "tags": [
+        "trap",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:98cc654d02a9a402469a51ddff710aead818c3fca45242cfe0924bfcdcad8a19",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_kit_trap"
+    },
+    {
+      "id": "preset_kit_synthwave",
+      "type": "preset",
+      "name": "Synthwave Kit (Sampled)",
+      "path": "presets/kit_synthwave.json",
+      "category": "drums",
+      "tags": [
+        "synthwave",
+        "drums"
+      ],
+      "device": "drum.sampler",
+      "checksum": "sha256:69dc6514bc8a02eb69ba67c722b8330484967c98ba27ce5f8937cbcb509bce9c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_kit_synthwave"
+    },
+    {
+      "id": "preset_ep_warm",
+      "type": "preset",
+      "name": "Warm EP (Sampled)",
+      "path": "presets/ep_warm.json",
+      "category": "sampler",
+      "tags": [
+        "ep",
+        "sampled",
+        "keys"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:8ca9534b70c446a4c1ca647029ab93a241124e6471da87567e5205d63d03ca46",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_ep_warm"
+    },
+    {
+      "id": "preset_ep_soft",
+      "type": "preset",
+      "name": "Soft EP (Sampled)",
+      "path": "presets/ep_soft.json",
+      "category": "sampler",
+      "tags": [
+        "ep",
+        "soft"
+      ],
+      "device": "sampler.multi",
+      "checksum": "sha256:50570d5842dbd4b177592dd5dd48f54cd9a66cd01f3d685dc4edf5deb5620678",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_ep_soft"
+    },
+    {
+      "id": "preset_fx_warm_filter",
+      "type": "preset",
+      "name": "Warm Lowpass",
+      "path": "presets/fx_warm_filter.json",
+      "category": "fx",
+      "tags": [
+        "filter",
+        "warm"
+      ],
+      "device": "fx.filter",
+      "checksum": "sha256:a6b285164ef11be2f9f0d2af0452bed8bbe23dd8cc3dbba80eb7e041b829b6e3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fx_warm_filter"
+    },
+    {
+      "id": "preset_fx_plate_reverb",
+      "type": "preset",
+      "name": "Plate Reverb",
+      "path": "presets/fx_plate_reverb.json",
+      "category": "fx",
+      "tags": [
+        "reverb",
+        "space"
+      ],
+      "device": "fx.reverb",
+      "checksum": "sha256:7c01f23218b79067fc47d480bebe6ba2e715e43971149bb18df6cbd446578501",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fx_plate_reverb"
+    },
+    {
+      "id": "preset_fx_dotted_delay",
+      "type": "preset",
+      "name": "Dotted Delay",
+      "path": "presets/fx_dotted_delay.json",
+      "category": "fx",
+      "tags": [
+        "delay",
+        "synthwave"
+      ],
+      "device": "fx.delay",
+      "checksum": "sha256:9c3cd7d5b1a7d7a3ad10a2e312645f4fbb0ba70dcb7881cd901594cf88a86d97",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fx_dotted_delay"
+    },
+    {
+      "id": "preset_fx_glue_comp",
+      "type": "preset",
+      "name": "Glue Compressor",
+      "path": "presets/fx_glue_comp.json",
+      "category": "fx",
+      "tags": [
+        "compressor",
+        "master"
+      ],
+      "device": "fx.compressor",
+      "checksum": "sha256:5e5ec3531d162e1a3e37e6e36a4cf30dfd9e536ee5f341d9d07ae36a8fff7911",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/preset_fx_glue_comp"
+    },
+    {
+      "id": "chain_lofi_strip",
+      "type": "fx-chain",
+      "name": "Lo-fi Channel Strip",
+      "path": "chains/chain_lofi_strip.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "warm"
+      ],
+      "checksum": "sha256:84bd960a39ca4e2f746461898db7bc7f201c00c82a8fdecfd467ea85d507bdd8",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_lofi_strip"
+    },
+    {
+      "id": "chain_vocal",
+      "type": "fx-chain",
+      "name": "Vocal Chain",
+      "path": "chains/chain_vocal.json",
+      "category": "channel-strip",
+      "tags": [
+        "vocal",
+        "clean"
+      ],
+      "checksum": "sha256:f9965450ab594d3e88363f29ada785d60bb144c352b90e833e7c979ab35b1cc9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_vocal"
+    },
+    {
+      "id": "chain_edm_drop",
+      "type": "fx-chain",
+      "name": "EDM Drop Chain",
+      "path": "chains/chain_edm_drop.json",
+      "category": "channel-strip",
+      "tags": [
+        "edm",
+        "drop"
+      ],
+      "checksum": "sha256:c2a1dfd748a955ba856e29cc9caf52927ab681bbaa6ca113d68a312c40b3c7b1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_edm_drop"
+    },
+    {
+      "id": "chain_master_warm",
+      "type": "fx-chain",
+      "name": "Warm Master Chain",
+      "path": "chains/chain_master_warm.json",
+      "category": "master",
+      "tags": [
+        "master",
+        "warm"
+      ],
+      "checksum": "sha256:044b56890484b396f158ef0a05dfd4cf77c58b98b5e348986645608be908ae69",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_master_warm"
+    },
+    {
+      "id": "chain_master_streaming",
+      "type": "fx-chain",
+      "name": "Streaming Master Chain",
+      "path": "chains/chain_master_streaming.json",
+      "category": "master",
+      "tags": [
+        "master",
+        "loud"
+      ],
+      "checksum": "sha256:89ce91bc16ed361cb35eb9d143a5d5040b22f56f68daa8a7d5d5d78fcbd1c324",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_master_streaming"
+    },
+    {
+      "id": "chain_house_bus",
+      "type": "fx-chain",
+      "name": "House Bus Glue",
+      "path": "chains/chain_house_bus.json",
+      "category": "bus",
+      "tags": [
+        "house",
+        "bus"
+      ],
+      "checksum": "sha256:91252f0e8ffe38dd843e440d1f6f45e639425bc4f4b5d0ff9ded05f898079340",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_house_bus"
+    },
+    {
+      "id": "chain_808",
+      "type": "fx-chain",
+      "name": "808 Bass Chain",
+      "path": "chains/chain_808.json",
+      "category": "channel-strip",
+      "tags": [
+        "trap",
+        "808"
+      ],
+      "checksum": "sha256:3e2b79631394e4267a447f11695c36f09938303de700620af6742593aa53e19d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_808"
+    },
+    {
+      "id": "chain_synthwave_pad",
+      "type": "fx-chain",
+      "name": "Synthwave Pad Chain",
+      "path": "chains/chain_synthwave_pad.json",
+      "category": "channel-strip",
+      "tags": [
+        "synthwave",
+        "pad"
+      ],
+      "checksum": "sha256:54af8800d0f2555ec872820d05e529aa3db5d8e25dfdbf5af8816db6bf0ede1f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_synthwave_pad"
+    },
+    {
+      "id": "chain_drum_punch",
+      "type": "fx-chain",
+      "name": "Drum Punch Chain",
+      "path": "chains/chain_drum_punch.json",
+      "category": "channel-strip",
+      "tags": [
+        "drums",
+        "punchy"
+      ],
+      "checksum": "sha256:5617084aeee7507d5281d1ea74a44a44b4235b5b276c6f96c2b2dc0236a15d61",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_drum_punch"
+    },
+    {
+      "id": "chain_ambient_space",
+      "type": "fx-chain",
+      "name": "Ambient Space",
+      "path": "chains/chain_ambient_space.json",
+      "category": "channel-strip",
+      "tags": [
+        "ambient",
+        "space"
+      ],
+      "checksum": "sha256:28dcbe314386b8bc2b14bd2a60495777fce0163d7c1b2694a0f7fb61b3639ccb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_ambient_space"
+    },
+    {
+      "id": "chain_tape_wobble",
+      "type": "fx-chain",
+      "name": "Tape Wobble",
+      "path": "chains/chain_tape_wobble.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "tape"
+      ],
+      "checksum": "sha256:a55bc7a7e29cb6b08362108e52b66e4287c3ca4fc86ff2399cee3344d075af1e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_tape_wobble"
+    },
+    {
+      "id": "chain_radio",
+      "type": "fx-chain",
+      "name": "Radio Lo-fi",
+      "path": "chains/chain_radio.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "radio"
+      ],
+      "checksum": "sha256:97b07de36f717c10ef074468ba8bc452cc6956e4da1c8013de53ab4d14e434c5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/chain_radio"
+    },
+    {
+      "id": "drumkit_lofi_01",
+      "type": "drum-kit",
+      "name": "Lo-fi Kit 01",
+      "path": "kits/drumkit_lofi_01.json",
+      "category": "kit",
+      "tags": [
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:484ee76125f7c889bffe938cd525563d2961d83c0260dc66c160c2962f007d5b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/drumkit_lofi_01"
+    },
+    {
+      "id": "drumkit_house_01",
+      "type": "drum-kit",
+      "name": "House Kit 01",
+      "path": "kits/drumkit_house_01.json",
+      "category": "kit",
+      "tags": [
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:2dc88d6ffcb656a3c8b6212278d90c8d8f844950b171b10f5a480f1722ca40f3",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/drumkit_house_01"
+    },
+    {
+      "id": "drumkit_trap_01",
+      "type": "drum-kit",
+      "name": "Trap Kit 01",
+      "path": "kits/drumkit_trap_01.json",
+      "category": "kit",
+      "tags": [
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:81b468433ac3183dad8f781706ae7796a7c3b7f73c56b4574fc7bdb7f11a6bb5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/drumkit_trap_01"
+    },
+    {
+      "id": "drumkit_synthwave_01",
+      "type": "drum-kit",
+      "name": "Synthwave Kit 01",
+      "path": "kits/drumkit_synthwave_01.json",
+      "category": "kit",
+      "tags": [
+        "drums",
+        "kit"
+      ],
+      "checksum": "sha256:171744e48e17783a8336315ce19a8fef8e65244833699947ce252a0b8ddeca0a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/drumkit_synthwave_01"
+    },
+    {
+      "id": "inst_ep_warm",
+      "type": "instrument",
+      "name": "Warm Electric Piano (Multi-sample)",
+      "path": "instruments/ep_warm.json",
+      "category": "keys",
+      "tags": [
+        "ep",
+        "keys",
+        "sampled"
+      ],
+      "checksum": "sha256:97fb978ddd1b9fb761929e9938a1caf9eee69907505e1262e9b66c8e0ba88470",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/inst_ep_warm"
+    },
+    {
+      "id": "midi_chords_lofi",
+      "type": "midi",
+      "name": "Lo-fi 7th Chords (Cm)",
+      "path": "midi/midi_chords_lofi.json",
+      "category": "chords",
+      "tags": [
+        "midi",
+        "cm"
+      ],
+      "bpm": 90,
+      "bars": 4,
+      "key": "Cm",
+      "checksum": "sha256:33021fa29879b02bdcc43e1a8d836fcf2a68c25b1033e161289de929582aeed1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_chords_lofi"
+    },
+    {
+      "id": "midi_chords_house",
+      "type": "midi",
+      "name": "House Chords (Am)",
+      "path": "midi/midi_chords_house.json",
+      "category": "chords",
+      "tags": [
+        "midi",
+        "am"
+      ],
+      "bpm": 124,
+      "bars": 4,
+      "key": "Am",
+      "checksum": "sha256:9062660091b2416de366c8d1d5af1d12f4931da388b343ada831e55b39557f3b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_chords_house"
+    },
+    {
+      "id": "midi_chords_trap",
+      "type": "midi",
+      "name": "Trap Chords (Fm)",
+      "path": "midi/midi_chords_trap.json",
+      "category": "chords",
+      "tags": [
+        "midi",
+        "fm"
+      ],
+      "bpm": 140,
+      "bars": 4,
+      "key": "Fm",
+      "checksum": "sha256:4cfae975bdf4f2537274de152f5d659d3be2728889193d4097f1e4404818d0e4",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_chords_trap"
+    },
+    {
+      "id": "midi_chords_synthwave",
+      "type": "midi",
+      "name": "Synthwave Chords (Dm)",
+      "path": "midi/midi_chords_synthwave.json",
+      "category": "chords",
+      "tags": [
+        "midi",
+        "dm"
+      ],
+      "bpm": 110,
+      "bars": 4,
+      "key": "Dm",
+      "checksum": "sha256:8305c1fea492c1a4a4dea7faa544f994f69147e9a00e0da3857da05eaaf6eae5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_chords_synthwave"
+    },
+    {
+      "id": "midi_drums_lofi",
+      "type": "midi",
+      "name": "Lo-fi Drum Pattern",
+      "path": "midi/midi_drums_lofi.json",
+      "category": "drum-pattern",
+      "tags": [
+        "midi",
+        "general"
+      ],
+      "bpm": 90,
+      "bars": 2,
+      "checksum": "sha256:3a93be236bea93b5c7c393692826c768b06a02cc5c5f80ccccf84fe100e15ebf",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_drums_lofi"
+    },
+    {
+      "id": "midi_drums_house",
+      "type": "midi",
+      "name": "House Drum Pattern",
+      "path": "midi/midi_drums_house.json",
+      "category": "drum-pattern",
+      "tags": [
+        "midi",
+        "general"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "checksum": "sha256:8aa3dc3be62f827efb95b43b35f3b77a30840064a33cf9b2711c6381dd0995b1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_drums_house"
+    },
+    {
+      "id": "midi_drums_trap",
+      "type": "midi",
+      "name": "Trap Drum Pattern",
+      "path": "midi/midi_drums_trap.json",
+      "category": "drum-pattern",
+      "tags": [
+        "midi",
+        "general"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "checksum": "sha256:aacc1f5ddf6d31533cd1b233f3e3cd9fdc53e0144013482cf05dda8e196f65da",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_drums_trap"
+    },
+    {
+      "id": "midi_drums_synthwave",
+      "type": "midi",
+      "name": "Synthwave Drum Pattern",
+      "path": "midi/midi_drums_synthwave.json",
+      "category": "drum-pattern",
+      "tags": [
+        "midi",
+        "general"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "checksum": "sha256:6704c7ff4d5c0805e3cebb21edac0dd5f4649d09fb19f19c1b8eef968566cb6a",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_drums_synthwave"
+    },
+    {
+      "id": "midi_melody_lofi",
+      "type": "midi",
+      "name": "Lo-fi Melody (Cm)",
+      "path": "midi/midi_melody_lofi.json",
+      "category": "melody",
+      "tags": [
+        "midi",
+        "cm"
+      ],
+      "bpm": 90,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:6c83b76ebf1ef20af010b81b303aeffd39c7a3373a0475a6c9abfc124715c37c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_melody_lofi"
+    },
+    {
+      "id": "midi_melody_house",
+      "type": "midi",
+      "name": "House Hook (Am)",
+      "path": "midi/midi_melody_house.json",
+      "category": "melody",
+      "tags": [
+        "midi",
+        "am"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:81cff485baf610d4d4deb1c47e52e93781ac1796491fd48cd6dcf133b9ec5c32",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_melody_house"
+    },
+    {
+      "id": "midi_melody_trap",
+      "type": "midi",
+      "name": "Trap Bell Line (Fm)",
+      "path": "midi/midi_melody_trap.json",
+      "category": "melody",
+      "tags": [
+        "midi",
+        "fm"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:88785c7b3653d1d6187e9e2e0d8e310ff3d5fb3d88f5cca8f59fd201cc5637f9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_melody_trap"
+    },
+    {
+      "id": "midi_melody_synthwave",
+      "type": "midi",
+      "name": "Synthwave Arp Lead (Dm)",
+      "path": "midi/midi_melody_synthwave.json",
+      "category": "melody",
+      "tags": [
+        "midi",
+        "dm"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:52ac5624da5015d19b3e6b8f1f723b6923fc3a068a0882d5cd800e0b5fc8c35d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_melody_synthwave"
+    },
+    {
+      "id": "midi_bass_lofi",
+      "type": "midi",
+      "name": "Lo-fi Bass Line (Cm)",
+      "path": "midi/midi_bass_lofi.json",
+      "category": "bassline",
+      "tags": [
+        "midi",
+        "cm"
+      ],
+      "bpm": 90,
+      "bars": 2,
+      "key": "Cm",
+      "checksum": "sha256:a5bb56078ef45af3511743bed94e35c202ad43c776689602e2e102900dd3d433",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_bass_lofi"
+    },
+    {
+      "id": "midi_bass_house",
+      "type": "midi",
+      "name": "House Offbeat Bass (Am)",
+      "path": "midi/midi_bass_house.json",
+      "category": "bassline",
+      "tags": [
+        "midi",
+        "am"
+      ],
+      "bpm": 124,
+      "bars": 2,
+      "key": "Am",
+      "checksum": "sha256:cef94d5c818968d6c2c4a9e06b388dc590aa5657d22ad382ccc381c2cf06ac6d",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_bass_house"
+    },
+    {
+      "id": "midi_bass_trap",
+      "type": "midi",
+      "name": "Trap 808 Line (Fm)",
+      "path": "midi/midi_bass_trap.json",
+      "category": "bassline",
+      "tags": [
+        "midi",
+        "fm"
+      ],
+      "bpm": 140,
+      "bars": 2,
+      "key": "Fm",
+      "checksum": "sha256:62c6c4bc3723b45496eff55003c7534f486d749afbb207a0a48c69dbb4888a08",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_bass_trap"
+    },
+    {
+      "id": "midi_bass_synthwave",
+      "type": "midi",
+      "name": "Synthwave Eighth Bass (Dm)",
+      "path": "midi/midi_bass_synthwave.json",
+      "category": "bassline",
+      "tags": [
+        "midi",
+        "dm"
+      ],
+      "bpm": 110,
+      "bars": 2,
+      "key": "Dm",
+      "checksum": "sha256:41487d6d809a0bda3cc7b21397091e414aacbe94a34f1f3af4f4734c52b23e75",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/midi_bass_synthwave"
+    },
+    {
+      "id": "template_lofi",
+      "type": "template",
+      "name": "Lo-fi Starter (16 bars)",
+      "path": "templates/template_lofi.json",
+      "category": "lofi",
+      "tags": [
+        "template",
+        "lofi"
+      ],
+      "bars": 16,
+      "checksum": "sha256:6e2d5f15b35c84777ab535742566abbb3473dd982cbab772b247bbc8608071cd",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/template_lofi"
+    },
+    {
+      "id": "template_house",
+      "type": "template",
+      "name": "House Starter (16 bars)",
+      "path": "templates/template_house.json",
+      "category": "house",
+      "tags": [
+        "template",
+        "house"
+      ],
+      "bars": 16,
+      "checksum": "sha256:77781c45e2962da8613e1c1ffcff23cac7472c43a0d5d26fa86df768d8c81111",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/template_house"
+    },
+    {
+      "id": "template_trap",
+      "type": "template",
+      "name": "Trap Starter (16 bars)",
+      "path": "templates/template_trap.json",
+      "category": "trap",
+      "tags": [
+        "template",
+        "trap"
+      ],
+      "bars": 16,
+      "checksum": "sha256:55fecc012c3e9111a86f5a9f3c2ce75e93f82bb8b3c7fb12dd231437a29b90ac",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/template_trap"
+    },
+    {
+      "id": "template_synthwave",
+      "type": "template",
+      "name": "Synthwave Starter (16 bars)",
+      "path": "templates/template_synthwave.json",
+      "category": "synthwave",
+      "tags": [
+        "template",
+        "synthwave"
+      ],
+      "bars": 16,
+      "checksum": "sha256:35b555fa5e2ee187aa8c9cf73d14d7726f5238808a2050b44b4a34fc2079d1dc",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://starter-core/template_synthwave"
+    }
+  ]
+}

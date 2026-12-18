@@ -1,0 +1,34 @@
+{
+  "id": "chain_tape_wobble",
+  "name": "Tape Wobble",
+  "category": "channel-strip",
+  "tags": [
+    "lofi",
+    "tape"
+  ],
+  "chain": [
+    {
+      "device": "fx.tremolo",
+      "params": {
+        "frequency": 0.8,
+        "depth": 0.25,
+        "wet": 0.5
+      }
+    },
+    {
+      "device": "fx.saturation",
+      "params": {
+        "distortion": 0.22,
+        "wet": 0.4
+      }
+    },
+    {
+      "device": "fx.filter",
+      "params": {
+        "type": "lowpass",
+        "cutoff": 5200,
+        "resonance": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "retro_lead",
+  "name": "Retro Lead",
+  "device": "synth.subtractive",
+  "category": "lead",
+  "tags": [
+    "synthwave",
+    "lead"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "square",
+    "detune": 12,
+    "cutoff": 3600,
+    "envAmount": 2100,
+    "attack": 0.008,
+    "decay": 0.28,
+    "sustain": 0.58,
+    "release": 0.45,
+    "resonance": 1.7
+  }
+}

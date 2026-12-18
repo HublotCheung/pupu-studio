@@ -1,0 +1,21 @@
+{
+  "id": "deep_sub",
+  "name": "Deep Sub",
+  "device": "synth.subtractive",
+  "category": "bass",
+  "tags": [
+    "sub",
+    "deep"
+  ],
+  "params": {
+    "osc1": "sine",
+    "osc2": "sine",
+    "cutoff": 380,
+    "envAmount": 180,
+    "attack": 0.006,
+    "decay": 0.24,
+    "sustain": 0.85,
+    "release": 0.3,
+    "resonance": 0.4
+  }
+}

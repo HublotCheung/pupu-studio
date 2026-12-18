@@ -1,0 +1,190 @@
+import { useRef, useState } from 'react';
+import { downloadMidi, downloadProjectJson, downloadWav } from '../audio/export';
+import { safeParseProject } from '../core/schema';
+import { updateProjectMeta } from '../core/project';
+import { createEmptyProject } from '../core/templates';
+import { LOCALES } from '../i18n';
+import { useI18n } from '../i18n/useI18n';
+import { useAppStore } from '../store/useAppStore';
+import { useProjectStore } from '../store/useProjectStore';
+
+export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: () => void }) {
+  const { t, locale } = useI18n();
+  const project = useProjectStore((s) => s.project);
+  const pastCount = useProjectStore((s) => s.past.length);
+  const futureCount = useProjectStore((s) => s.future.length);
+  const mutate = useProjectStore((s) => s.mutate);
+  const replaceProject = useProjectStore((s) => s.replaceProject);
+  const undo = useProjectStore((s) => s.undo);
+  const redo = useProjectStore((s) => s.redo);
+  const setLocale = useAppStore((s) => s.setLocale);
+  const setModal = useAppStore((s) => s.setModal);
+  const showToast = useAppStore((s) => s.showToast);
+
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const importRef = useRef<HTMLInputElement>(null);
+
+  const handleNew = () => {
+    if (!window.confirm(t('templates.confirmReplace'))) return;
+    replaceProject(createEmptyProject());
+  };
+
+  const handleImport = async (file: File) => {
+    try {
+      const text = await file.text();
+      const parsed = safeParseProject(JSON.parse(text));
+      if (!parsed.success) throw new Error('invalid');
+      replaceProject(parsed.data);
+      showToast(t('toast.imported'), 'success');
+    } catch {
+      showToast(t('toast.importFailed'), 'error');
+    }
+  };
+
+  const handleExportWav = async () => {
+    setExportOpen(false);
+    setExporting(true);
+    try {
+      await downloadWav(project);
+      showToast(t('toast.exported'), 'success');
+    } catch (err) {
+      console.error(err);
+      showToast(t('toast.exportFailed'), 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleExportMidi = () => {
+    setExportOpen(false);
+    try {
+      downloadMidi(project);
+      showToast(t('toast.exported'), 'success');
+    } catch (err) {
+      console.error(err);
+      showToast(t('toast.exportFailed'), 'error');
+    }
+  };
+
+  const handleExportProject = () => {
+    setExportOpen(false);
+    downloadProjectJson(project);
+    showToast(t('toast.exported'), 'success');
+  };
+
+  return (
+    <header className="app-header">
+      <div className="brand">
+        <div className="brand-mark">P</div>
+        <div className="brand-text">
+          <span className="brand-name">{t('app.name')}</span>
+          <span className="brand-tagline">{t('app.tagline')}</span>
+        </div>
+      </div>
+
+      <div className="project-name-wrap">
+        <input
+          className="input project-name-input"
+          value={project.name}
+          aria-label={t('header.projectName')}
+          onChange={(e) => mutate((p) => updateProjectMeta(p, { name: e.target.value }))}
+          spellCheck={false}
+        />
+        <span className="autosave-badge">● {t('header.saved')}</span>
+      </div>
+
+      <div className="header-actions">
+        <button className="btn btn-ghost btn-sm" onClick={handleNew}>
+          {t('header.new')}
+        </button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setModal('templates')}>
+          {t('header.templates')}
+        </button>
+
+        <div className="divider-v" />
+
+        <button className="btn btn-icon" disabled={pastCount === 0} onClick={undo} title={t('header.undo')}>
+          ↶
+        </button>
+        <button className="btn btn-icon" disabled={futureCount === 0} onClick={redo} title={t('header.redo')}>
+          ↷
+        </button>
+
+        <div className="divider-v" />
+
+        <button className="btn btn-ghost btn-sm" onClick={() => importRef.current?.click()}>
+          {t('header.import')}
+        </button>
+        <input
+          ref={importRef}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void handleImport(file);
+            e.target.value = '';
+          }}
+        />
+
+        <div className="dropdown">
+          <button
+            className="btn btn-ghost btn-sm"
+            disabled={exporting}
+            onClick={() => setExportOpen((v) => !v)}
+          >
+            {exporting ? t('common.loading') : t('header.exportProject')} ▾
+          </button>
+          {exportOpen && (
+            <div className="dropdown-menu" onMouseLeave={() => setExportOpen(false)}>
+              <button
+                className="dropdown-item"
+                onClick={() => {
+                  void handleExportWav();
+                }}
+              >
+                {t('header.exportWav')}
+              </button>
+              <button className="dropdown-item" onClick={handleExportMidi}>
+                MIDI (.mid)
+              </button>
+              <button className="dropdown-item" onClick={handleExportProject}>
+                {t('header.exportProject')} (.json)
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="divider-v" />
+
+        <button className="btn btn-ghost btn-sm" onClick={() => setModal('packs')}>
+          {t('header.packs')}
+        </button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setModal('credits')}>
+          {t('header.credits')}
+        </button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setModal('settings')}>
+          {t('header.settings')}
+        </button>
+
+        <select
+          className="input input-sm lang-select"
+          value={locale}
+          aria-label={t('settings.language')}
+          onChange={(e) => setLocale(e.target.value as typeof locale)}
+        >
+          {LOCALES.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+
+        <button className={`btn btn-sm ${aiOpen ? 'btn-primary' : 'btn-ghost'}`} onClick={onToggleAi}>
+          ✦ AI
+        </button>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,16 @@
+{
+  "id": "kit_lofi",
+  "name": "Lo-fi Kit (Sampled)",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "lofi",
+    "drums"
+  ],
+  "params": {
+    "kit": "starter-core:drumkit_lofi_01",
+    "tune": -1,
+    "decay": 1,
+    "volume": 0.92
+  }
+}

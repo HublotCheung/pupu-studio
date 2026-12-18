@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-18T08:13:57.101Z",
+  "packs": [
+    {
+      "id": "lofi-essentials",
+      "name": "Lo-fi Essentials",
+      "version": "1.0.0",
+      "description": "Optional downloadable lo-fi pack: dusty one-shots, loops, SFX, presets, FX chains, a drum kit and a template.",
+      "builtIn": false,
+      "license": "CC0-1.0",
+      "tags": [
+        "lofi",
+        "optional",
+        "loops",
+        "sfx",
+        "presets"
+      ],
+      "assetCount": 21,
+      "sizeBytes": 3866566,
+      "manifestUrl": "/packs/lofi-essentials/pack.json"
+    },
+    {
+      "id": "starter-core",
+      "name": "Starter Core",
+      "version": "1.0.0",
+      "description": "Built-in starter pack: 60 one-shots, 12 SFX, 20 loops, 6 IRs, 4 drum kits, 30 presets, 12 FX chains, 16 MIDI patterns, 1 multi-sample instrument and 4 templates.",
+      "builtIn": true,
+      "license": "CC0-1.0",
+      "tags": [
+        "starter",
+        "lofi",
+        "house",
+        "trap",
+        "synthwave",
+        "drums",
+        "loops",
+        "presets",
+        "sfx"
+      ],
+      "assetCount": 165,
+      "sizeBytes": 19084886,
+      "manifestUrl": "/packs/starter-core/pack.json"
+    }
+  ]
+}

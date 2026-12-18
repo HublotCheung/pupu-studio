@@ -1,0 +1,15 @@
+{
+  "id": "fx_plate_reverb",
+  "name": "Plate Reverb",
+  "device": "fx.reverb",
+  "category": "fx",
+  "tags": [
+    "reverb",
+    "space"
+  ],
+  "params": {
+    "roomSize": 0.82,
+    "dampening": 4200,
+    "wet": 0.28
+  }
+}

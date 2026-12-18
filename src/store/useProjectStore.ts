@@ -1,0 +1,146 @@
+import { create } from 'zustand';
+import { ProjectSchema, safeParseProject, type Project } from '../core/schema';
+import { createDemoProject } from '../core/templates';
+
+const STORAGE_KEY = 'pupu.project.v1';
+const MAX_HISTORY = 50;
+
+function loadInitialProject(): Project {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = safeParseProject(JSON.parse(raw));
+        if (parsed.success) return parsed.data;
+      }
+    }
+  } catch {
+    // fall through to demo project
+  }
+  return createDemoProject();
+}
+
+function persistProject(project: Project): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(project));
+    }
+  } catch {
+    // storage unavailable
+  }
+}
+
+export interface ProjectState {
+  project: Project;
+  past: Project[];
+  future: Project[];
+  selectedTrackId: string | null;
+  selectedClipId: string | null;
+  mutate: (updater: (project: Project) => Project) => void;
+  applyDraft: (draft: Project) => void;
+  replaceProject: (project: Project, options?: { pushHistory?: boolean }) => void;
+  undo: () => void;
+  redo: () => void;
+  selectClip: (trackId: string | null, clipId: string | null) => void;
+  selectTrack: (trackId: string | null) => void;
+  canUndo: () => boolean;
+  canRedo: () => boolean;
+}
+
+const initial = loadInitialProject();
+
+export const useProjectStore = create<ProjectState>((set, get) => ({
+  project: initial,
+  past: [],
+  future: [],
+  selectedTrackId: initial.tracks[0]?.id ?? null,
+  selectedClipId: initial.tracks[0]?.clips[0]?.id ?? null,
+
+  mutate(updater) {
+    const { project, past } = get();
+    let next: Project;
+    try {
+      next = ProjectSchema.parse(updater(project));
+    } catch (err) {
+      console.error('Invalid project mutation rejected', err);
+      return;
+    }
+    if (JSON.stringify(next) === JSON.stringify(project)) return;
+    set({
+      project: next,
+      past: [...past.slice(-(MAX_HISTORY - 1)), project],
+      future: [],
+    });
+    persistProject(next);
+  },
+
+  applyDraft(draft) {
+    const { project, past } = get();
+    let next: Project;
+    try {
+      next = ProjectSchema.parse(draft);
+    } catch (err) {
+      console.error('Invalid draft rejected', err);
+      return;
+    }
+    set({
+      project: next,
+      past: [...past.slice(-(MAX_HISTORY - 1)), project],
+      future: [],
+    });
+    persistProject(next);
+    const selectedTrack = next.tracks.find((t) => t.id === get().selectedTrackId);
+    if (!selectedTrack) {
+      set({ selectedTrackId: next.tracks[0]?.id ?? null, selectedClipId: null });
+    }
+  },
+
+  replaceProject(project, options) {
+    const { project: current, past } = get();
+    const validated = ProjectSchema.parse(project);
+    const push = options?.pushHistory !== false;
+    set({
+      project: validated,
+      past: push ? [...past.slice(-(MAX_HISTORY - 1)), current] : past,
+      future: [],
+      selectedTrackId: validated.tracks[0]?.id ?? null,
+      selectedClipId: validated.tracks[0]?.clips[0]?.id ?? null,
+    });
+    persistProject(validated);
+  },
+
+  undo() {
+    const { past, project, future } = get();
+    if (past.length === 0) return;
+    const previous = past[past.length - 1];
+    set({
+      project: previous,
+      past: past.slice(0, -1),
+      future: [project, ...future],
+    });
+    persistProject(previous);
+  },
+
+  redo() {
+    const { future, project, past } = get();
+    if (future.length === 0) return;
+    const next = future[0];
+    set({
+      project: next,
+      past: [...past, project],
+      future: future.slice(1),
+    });
+    persistProject(next);
+  },
+
+  selectClip(trackId, clipId) {
+    set({ selectedTrackId: trackId, selectedClipId: clipId });
+  },
+
+  selectTrack(trackId) {
+    set({ selectedTrackId: trackId });
+  },
+
+  canUndo: () => get().past.length > 0,
+  canRedo: () => get().future.length > 0,
+}));

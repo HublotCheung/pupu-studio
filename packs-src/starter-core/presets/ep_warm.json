@@ -1,0 +1,19 @@
+{
+  "id": "ep_warm",
+  "name": "Warm EP (Sampled)",
+  "device": "sampler.multi",
+  "category": "sampler",
+  "tags": [
+    "ep",
+    "sampled",
+    "keys"
+  ],
+  "params": {
+    "sampleAssetId": "starter-core:keys_ep_c4",
+    "rootNote": 60,
+    "attack": 0.005,
+    "release": 0.45,
+    "cutoff": 9000,
+    "volume": 0.9
+  }
+}

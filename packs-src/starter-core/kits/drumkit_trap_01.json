@@ -1,0 +1,13 @@
+{
+  "id": "drumkit_trap_01",
+  "name": "Trap Kit 01",
+  "pads": {
+    "kick": "kick_sub_01",
+    "snare": "snare_tight_02",
+    "clap": "clap_tight_02",
+    "hat": "hat_closed_03",
+    "openhat": "hat_open_03",
+    "perc": "perc_click_02",
+    "tom": "tom_low_02"
+  }
+}

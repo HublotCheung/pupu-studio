@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "id": "lofi-essentials",
+  "name": "Lo-fi Essentials",
+  "version": "1.0.0",
+  "description": "Optional downloadable lo-fi pack: dusty one-shots, loops, SFX, presets, FX chains, a drum kit and a template.",
+  "author": "Pupu Studio",
+  "license": "CC0-1.0",
+  "sourceUrl": "asset-factory://lofi-essentials",
+  "attribution": "Pupu Studio Asset Factory",
+  "tags": [
+    "lofi",
+    "optional",
+    "loops",
+    "sfx",
+    "presets"
+  ],
+  "builtIn": false,
+  "minAppVersion": "1.0.0",
+  "sizeBytes": 3850768,
+  "items": [
+    {
+      "id": "ess_kick_01",
+      "type": "one-shot",
+      "name": "Dust Kick 01",
+      "path": "samples/ess_kick_01.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "lofi",
+        "dusty"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.55,
+      "peakDb": -1,
+      "loudnessLufs": -12.41,
+      "checksum": "sha256:80543c89f01dcbdf2c59be912755e374ca71af2ba1d5501ebfdea30813a3fd88",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_kick_01"
+    },
+    {
+      "id": "ess_kick_02",
+      "type": "one-shot",
+      "name": "Dust Kick 02",
+      "path": "samples/ess_kick_02.wav",
+      "category": "kick",
+      "tags": [
+        "kick",
+        "lofi",
+        "soft"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.75,
+      "peakDb": -1,
+      "loudnessLufs": -12.7,
+      "checksum": "sha256:8ee39edf727122086b88c095d2f7a5b2c5221ad0b50111d689285d5df8bff3fb",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_kick_02"
+    },
+    {
+      "id": "ess_snare_01",
+      "type": "one-shot",
+      "name": "Dust Snare 01",
+      "path": "samples/ess_snare_01.wav",
+      "category": "snare",
+      "tags": [
+        "snare",
+        "lofi",
+        "dusty"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.03,
+      "peakDb": -1,
+      "loudnessLufs": -17.65,
+      "checksum": "sha256:3f1f32d98539a2897b63564162491e280f68446a80ea6ae9a65521a5c22bd7d1",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_snare_01"
+    },
+    {
+      "id": "ess_clap_01",
+      "type": "one-shot",
+      "name": "Dust Clap 01",
+      "path": "samples/ess_clap_01.wav",
+      "category": "clap",
+      "tags": [
+        "clap",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.85,
+      "peakDb": -1,
+      "loudnessLufs": -19.86,
+      "checksum": "sha256:9e66b9eb455c1d06258261e67d1186bc7f28e14e10b73e993d465add13043bd9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_clap_01"
+    },
+    {
+      "id": "ess_hat_01",
+      "type": "one-shot",
+      "name": "Dust Hat 01",
+      "path": "samples/ess_hat_01.wav",
+      "category": "hat",
+      "tags": [
+        "hat",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.23,
+      "peakDb": -2,
+      "loudnessLufs": -12.06,
+      "checksum": "sha256:0d1510dbe2d2577145475a58759987e32552e2673977917b8a1d1f58798cbd58",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_hat_01"
+    },
+    {
+      "id": "ess_openhat_01",
+      "type": "one-shot",
+      "name": "Dust Open Hat 01",
+      "path": "samples/ess_openhat_01.wav",
+      "category": "openhat",
+      "tags": [
+        "hat",
+        "open",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 1.13,
+      "peakDb": -2,
+      "loudnessLufs": -11.01,
+      "checksum": "sha256:9c7242eae733a196b9b5a45e8301c4579a0f4b0641582eb437196e14b56694df",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_openhat_01"
+    },
+    {
+      "id": "ess_perc_01",
+      "type": "one-shot",
+      "name": "Dust Perc 01",
+      "path": "samples/ess_perc_01.wav",
+      "category": "perc",
+      "tags": [
+        "perc",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 0.47,
+      "peakDb": -1.5,
+      "loudnessLufs": -15.66,
+      "checksum": "sha256:d227c6a744c25fcbfa29b63eb5dd083437f13777c63995009b2762960ae96044",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_perc_01"
+    },
+    {
+      "id": "ess_riser_01",
+      "type": "sfx",
+      "name": "Dust Riser",
+      "path": "sfx/ess_riser_01.wav",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "lofi",
+        "transition"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.4,
+      "peakDb": -1,
+      "loudnessLufs": -16.89,
+      "checksum": "sha256:43d101b35c996d6fd0fc7aa28c736a96d1b28c6334d181282580a4c62dda4ed9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_riser_01"
+    },
+    {
+      "id": "ess_vinyl_01",
+      "type": "sfx",
+      "name": "Dust Vinyl Noise",
+      "path": "sfx/ess_vinyl_01.wav",
+      "category": "ambience",
+      "tags": [
+        "vinyl",
+        "lofi",
+        "ambience"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 4,
+      "peakDb": -8,
+      "loudnessLufs": -31.98,
+      "checksum": "sha256:625165e7d31e2db38dee33cd8b816126021161bde7dfd58db3ab8037a1a67d5e",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_vinyl_01"
+    },
+    {
+      "id": "ess_impact_01",
+      "type": "sfx",
+      "name": "Dust Impact",
+      "path": "sfx/ess_impact_01.wav",
+      "category": "impact",
+      "tags": [
+        "impact",
+        "lofi"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 1.5,
+      "peakDb": -1,
+      "loudnessLufs": -11.14,
+      "checksum": "sha256:b64cb9dbccdac8e975e678f31777aeb92f2b0a385cb1be6552e63f99f33c580c",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_impact_01"
+    },
+    {
+      "id": "ess_loop_drums_88",
+      "type": "loop",
+      "name": "Dust Drums 88 BPM",
+      "path": "loops/ess_loop_drums_88.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drums",
+        "swing"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.455,
+      "peakDb": -1,
+      "loudnessLufs": -15.32,
+      "bpm": 88,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:caa1c2a13fd92fe7fae9f07729c836126a5c5e1a33a2bec6c25689eeab951d7b",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_loop_drums_88"
+    },
+    {
+      "id": "ess_loop_drums_90",
+      "type": "loop",
+      "name": "Dust Drums 90 BPM",
+      "path": "loops/ess_loop_drums_90.wav",
+      "category": "drum-loop",
+      "tags": [
+        "lofi",
+        "drums",
+        "dusty"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.333,
+      "peakDb": -1,
+      "loudnessLufs": -14.7,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:1c29c601c1ccbc8a7da7ae72c0099cf8d48faaaa8a5cecc344b8eda043d07f0f",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_loop_drums_90"
+    },
+    {
+      "id": "ess_loop_chords_90",
+      "type": "loop",
+      "name": "Dust Chords 90 BPM",
+      "path": "loops/ess_loop_chords_90.wav",
+      "category": "chord-loop",
+      "tags": [
+        "lofi",
+        "chords",
+        "tape"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 5.333,
+      "peakDb": -1.5,
+      "loudnessLufs": -14.17,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:0b040a5b439e5e801bdcf4f4628da6597aa1e71f34adaf0cdc304401d2509613",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_loop_chords_90"
+    },
+    {
+      "id": "ess_loop_bass_90",
+      "type": "loop",
+      "name": "Dust Bass 90 BPM",
+      "path": "loops/ess_loop_bass_90.wav",
+      "category": "bass-loop",
+      "tags": [
+        "lofi",
+        "bass"
+      ],
+      "format": "wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSec": 5.333,
+      "peakDb": -1.5,
+      "loudnessLufs": -13.43,
+      "bpm": 90,
+      "key": "Cm",
+      "bars": 2,
+      "loopable": true,
+      "checksum": "sha256:0e58ef4f4a0568c63655db4afeffe6c5a7cae262975151cbb4ac2dc21610cf15",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_loop_bass_90"
+    },
+    {
+      "id": "preset_ess_tape_keys",
+      "type": "preset",
+      "name": "Tape Keys",
+      "path": "presets/ess_tape_keys.json",
+      "category": "keys",
+      "tags": [
+        "lofi",
+        "tape"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:29c2884d29905c45ef6003fef26aa8769bfec8e50814456915515a64252124e9",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_ess_tape_keys"
+    },
+    {
+      "id": "preset_ess_dusty_bass",
+      "type": "preset",
+      "name": "Dusty Bass",
+      "path": "presets/ess_dusty_bass.json",
+      "category": "bass",
+      "tags": [
+        "lofi",
+        "bass"
+      ],
+      "device": "synth.subtractive",
+      "checksum": "sha256:b68e9ec305b3804c5fa56a2b95b401e6142f5d0e52c0c23008b3f29124e649ce",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/preset_ess_dusty_bass"
+    },
+    {
+      "id": "chain_ess_lofi_room",
+      "type": "fx-chain",
+      "name": "Lo-fi Room",
+      "path": "chains/ess_lofi_room.json",
+      "category": "channel-strip",
+      "tags": [
+        "lofi",
+        "space"
+      ],
+      "checksum": "sha256:69bbc33a2e1023b0b0470b3d4b646419bdcabf280df4d3147ddcef4c5cb6d781",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_ess_lofi_room"
+    },
+    {
+      "id": "chain_ess_warm_master",
+      "type": "fx-chain",
+      "name": "Warm Lo-fi Master",
+      "path": "chains/ess_warm_master.json",
+      "category": "master",
+      "tags": [
+        "lofi",
+        "master"
+      ],
+      "checksum": "sha256:e1602be22f86074a14f8f000e32b4b189e6ded922fa8907713bbfbae4257d567",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/chain_ess_warm_master"
+    },
+    {
+      "id": "ess_drumkit_02",
+      "type": "drum-kit",
+      "name": "Lo-fi Dust Kit 02",
+      "path": "kits/ess_drumkit_02.json",
+      "category": "kit",
+      "tags": [
+        "drums",
+        "kit",
+        "lofi"
+      ],
+      "checksum": "sha256:6c4ae089dc7d87bcbeb9c361b3cfd38961f9269d59ff385ae6156479b21035a2",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_drumkit_02"
+    },
+    {
+      "id": "ess_midi_drums",
+      "type": "midi",
+      "name": "Dusty Drum Loop",
+      "path": "midi/ess_midi_drums.json",
+      "category": "drum-pattern",
+      "tags": [
+        "midi",
+        "lofi"
+      ],
+      "bpm": 88,
+      "bars": 2,
+      "checksum": "sha256:bda1c9e031d6221cbd1b89e3b1ad40f23b4d0c41713db2d624ce21859bd46660",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_midi_drums"
+    },
+    {
+      "id": "ess_template_lofi",
+      "type": "template",
+      "name": "Lo-fi Essentials (8 bars)",
+      "path": "templates/ess_template_lofi.json",
+      "category": "lofi",
+      "tags": [
+        "template",
+        "lofi"
+      ],
+      "bars": 8,
+      "checksum": "sha256:b5bb28ed83bb1a3f7756ccb3c77e559ff90b3a1676211ef16f43c826b08820a5",
+      "license": "CC0-1.0",
+      "author": "Pupu Studio",
+      "sourceUrl": "asset-factory://lofi-essentials/ess_template_lofi"
+    }
+  ]
+}

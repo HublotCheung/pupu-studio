@@ -1,0 +1,20 @@
+{
+  "id": "fm_808_bass",
+  "name": "FM 808 Bass",
+  "device": "synth.fm",
+  "category": "bass",
+  "tags": [
+    "trap",
+    "fm"
+  ],
+  "params": {
+    "harmonicity": 1,
+    "modulationIndex": 3.5,
+    "oscType": "sine",
+    "attack": 0.004,
+    "decay": 0.7,
+    "sustain": 0.7,
+    "release": 0.5,
+    "volume": 0.85
+  }
+}

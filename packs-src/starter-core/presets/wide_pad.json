@@ -1,0 +1,22 @@
+{
+  "id": "wide_pad",
+  "name": "Wide Pad",
+  "device": "synth.subtractive",
+  "category": "pad",
+  "tags": [
+    "cinematic",
+    "wide"
+  ],
+  "params": {
+    "osc1": "saw",
+    "osc2": "saw",
+    "detune": 24,
+    "cutoff": 2100,
+    "envAmount": 650,
+    "attack": 0.85,
+    "decay": 1.5,
+    "sustain": 0.85,
+    "release": 2.4,
+    "resonance": 1
+  }
+}

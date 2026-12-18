@@ -1,0 +1,366 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  addSection,
+  duplicateClip,
+  moveClip,
+  removeClip,
+  splitClip,
+  trimClip,
+} from '../core/project';
+import type { Clip, Project, Track } from '../core/schema';
+import { getAssetById } from '../packs/registry';
+import { waveformFromId } from '../packs/search';
+import { useI18n } from '../i18n/useI18n';
+import { useAppStore } from '../store/useAppStore';
+import { useProjectStore } from '../store/useProjectStore';
+import { TRACK_COLORS } from './TrackPanel';
+
+export const PX_PER_BEAT = 28;
+const RULER_H = 28;
+const SECTION_H = 24;
+const LANE_H = 84;
+const DRUM_PADS = ['kick', 'snare', 'clap', 'hat', 'openhat', 'perc', 'tom'];
+
+interface DragState {
+  trackId: string;
+  clipId: string;
+  mode: 'move' | 'resize';
+  startX: number;
+  originalStart: number;
+  originalLength: number;
+  deltaBeats: number;
+}
+
+function snapBeat(value: number): number {
+  return Math.round(value * 4) / 4;
+}
+
+function noteTopPercent(pitch: number | string): number {
+  if (typeof pitch === 'number') {
+    const clamped = Math.min(88, Math.max(48, pitch));
+    return (1 - (clamped - 48) / 40) * 100;
+  }
+  const index = DRUM_PADS.indexOf(pitch);
+  return ((index < 0 ? 0 : index) / DRUM_PADS.length) * 100;
+}
+
+function clipLabel(clip: Clip): string {
+  if (clip.kind === 'audio') {
+    const asset = getAssetById(clip.assetId);
+    return asset?.item.name ?? clip.assetId;
+  }
+  return '';
+}
+
+function ClipBlock({
+  clip,
+  track,
+  project,
+  selected,
+  preview,
+  onPointerDownMove,
+  onPointerDownResize,
+  onSelect,
+  onOpen,
+}: {
+  clip: Clip;
+  track: Track;
+  project: Project;
+  selected: boolean;
+  preview: { startBeat: number; lengthBeats: number } | null;
+  onPointerDownMove: (e: React.PointerEvent) => void;
+  onPointerDownResize: (e: React.PointerEvent) => void;
+  onSelect: () => void;
+  onOpen: () => void;
+}) {
+  const trackIndex = project.tracks.findIndex((t) => t.id === track.id);
+  const color = TRACK_COLORS[(trackIndex < 0 ? 0 : trackIndex) % TRACK_COLORS.length];
+  const startBeat = preview ? preview.startBeat : clip.startBeat;
+  const lengthBeats = preview ? preview.lengthBeats : clip.lengthBeats;
+  const width = Math.max(18, lengthBeats * PX_PER_BEAT);
+  const left = startBeat * PX_PER_BEAT;
+  const waveform = clip.kind === 'audio' ? waveformFromId(clip.assetId, 36) : null;
+
+  return (
+    <div
+      className={`clip-block ${clip.kind} ${selected ? 'selected' : ''}`}
+      style={{
+        left,
+        width,
+        background: `linear-gradient(180deg, ${color}33, ${color}1a)`,
+        borderColor: color,
+      }}
+      onPointerDown={onPointerDownMove}
+      onClick={(e) => {
+        e.stopPropagation();
+        onSelect();
+      }}
+      onDoubleClick={(e) => {
+        e.stopPropagation();
+        onOpen();
+      }}
+      title={clip.kind === 'midi' ? `${clip.notes.length} notes` : clip.assetId}
+    >
+      <div className="clip-head">
+        <span className="clip-name">
+          {clip.kind === 'audio' ? clipLabel(clip) : `${clip.notes.length} ${clip.kind}`}
+        </span>
+        <span className="clip-len">{lengthBeats}b</span>
+      </div>
+      {clip.kind === 'midi' ? (
+        <div className="clip-notes">
+          {clip.notes.slice(0, 90).map((note) => {
+            const leftPct = Math.max(0, (note.startBeat / Math.max(clip.lengthBeats, 0.25)) * 100);
+            const widthPct = Math.max(1.2, (note.durationBeats / Math.max(clip.lengthBeats, 0.25)) * 100);
+            return (
+              <span
+                key={note.id}
+                className="clip-note"
+                style={{
+                  left: `${Math.min(98, leftPct)}%`,
+                  width: `${Math.min(100 - leftPct, widthPct)}%`,
+                  top: `${Math.min(88, noteTopPercent(note.pitch))}%`,
+                  opacity: 0.55 + note.velocity * 0.45,
+                }}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <div className="clip-waveform">
+          {(waveform ?? []).map((v, i) => (
+            <span key={i} style={{ height: `${Math.max(8, v * 100)}%` }} />
+          ))}
+        </div>
+      )}
+      <div
+        className="clip-resize-handle"
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          onPointerDownResize(e);
+        }}
+      />
+    </div>
+  );
+}
+
+export function Arrangement() {
+  const { t } = useI18n();
+  const project = useProjectStore((s) => s.project);
+  const mutate = useProjectStore((s) => s.mutate);
+  const selectedTrackId = useProjectStore((s) => s.selectedTrackId);
+  const selectedClipId = useProjectStore((s) => s.selectedClipId);
+  const selectClip = useProjectStore((s) => s.selectClip);
+  const setActiveTab = useAppStore((s) => s.setActiveTab);
+  const positionBeats = useAppStore((s) => s.positionBeats);
+  const [drag, setDrag] = useState<DragState | null>(null);
+  const dragRef = useRef<DragState | null>(null);
+  dragRef.current = drag;
+
+  useEffect(() => {
+    if (!drag) return;
+    const handleMove = (e: PointerEvent) => {
+      const current = dragRef.current;
+      if (!current) return;
+      const deltaPx = e.clientX - current.startX;
+      const deltaBeats = snapBeat(deltaPx / PX_PER_BEAT);
+      setDrag({ ...current, deltaBeats });
+    };
+    const handleUp = () => {
+      const current = dragRef.current;
+      if (!current) return;
+      if (current.mode === 'move') {
+        const nextStart = Math.max(0, current.originalStart + current.deltaBeats);
+        if (Math.abs(nextStart - current.originalStart) > 0.001) {
+          mutate((p) => moveClip(p, current.trackId, current.clipId, nextStart));
+        }
+      } else {
+        const nextLength = Math.max(0.25, current.originalLength + current.deltaBeats);
+        if (Math.abs(nextLength - current.originalLength) > 0.001) {
+          mutate((p) => trimClip(p, current.trackId, current.clipId, nextLength));
+        }
+      }
+      setDrag(null);
+    };
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+    };
+  }, [drag !== null, mutate]);
+
+  const totalBeats = Math.max(project.lengthBeats, 16);
+  const bars = Math.ceil(totalBeats / 4);
+  const timelineWidth = totalBeats * PX_PER_BEAT + 80;
+  const playheadLeft = positionBeats * PX_PER_BEAT;
+
+  const selectedTrack = project.tracks.find((tr) => tr.id === selectedTrackId) ?? null;
+  const selectedClip =
+    selectedTrack?.clips.find((c) => c.id === selectedClipId) ??
+    project.tracks.flatMap((tr) => tr.clips.map((c) => ({ tr, c }))).find((x) => x.c.id === selectedClipId)
+      ?.c ??
+    null;
+  const selectedClipTrack =
+    project.tracks.find((tr) => tr.clips.some((c) => c.id === selectedClipId)) ?? selectedTrack;
+
+  const handleAddSection = () => {
+    const names = ['intro', 'verse', 'chorus', 'bridge', 'outro'] as const;
+    const lastEnd = project.sections.reduce((max, s) => Math.max(max, s.startBeat + s.lengthBeats), 0);
+    const name = names[project.sections.length % names.length];
+    mutate((p) => addSection(p, name, lastEnd, 4));
+  };
+
+  return (
+    <div className="arrangement-view">
+      <div className="workspace-toolbar">
+        <div>
+          <h2 className="workspace-title">{t('arrangement.title')}</h2>
+          <p className="workspace-hint">{t('arrangement.hint')}</p>
+        </div>
+        <div className="toolbar-actions">
+          {selectedClip && selectedClipTrack && (
+            <>
+              <button
+                className="btn btn-ghost btn-xs"
+                onClick={() =>
+                  mutate((p) =>
+                    duplicateClip(p, selectedClipTrack.id, selectedClip.id, selectedClip.lengthBeats),
+                  )
+                }
+              >
+                {t('clip.duplicate')}
+              </button>
+              <button
+                className="btn btn-ghost btn-xs"
+                onClick={() => {
+                  const at = positionBeats;
+                  if (
+                    at > selectedClip.startBeat + 0.05 &&
+                    at < selectedClip.startBeat + selectedClip.lengthBeats - 0.05
+                  ) {
+                    mutate((p) => splitClip(p, selectedClipTrack.id, selectedClip.id, at));
+                  }
+                }}
+              >
+                {t('clip.split')}
+              </button>
+              <button
+                className="btn btn-ghost btn-xs danger-text"
+                onClick={() => {
+                  mutate((p) => removeClip(p, selectedClipTrack.id, selectedClip.id));
+                  selectClip(selectedTrackId, null);
+                }}
+              >
+                {t('clip.delete')}
+              </button>
+            </>
+          )}
+          <button className="btn btn-ghost btn-xs" onClick={handleAddSection}>
+            + {t('arrangement.addSection')}
+          </button>
+        </div>
+      </div>
+
+      <div className="arrangement-scroll">
+        <div className="timeline-inner" style={{ width: timelineWidth }}>
+          <div className="ruler" style={{ height: RULER_H }}>
+            {Array.from({ length: bars }).map((_, bar) => (
+              <div
+                key={bar}
+                className="ruler-bar"
+                style={{ left: bar * 4 * PX_PER_BEAT, width: 4 * PX_PER_BEAT }}
+              >
+                <span>{bar + 1}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="sections-lane" style={{ height: SECTION_H }}>
+            {project.sections.map((section) => (
+              <div
+                key={section.id}
+                className={`section-block section-${section.name}`}
+                style={{
+                  left: section.startBeat * PX_PER_BEAT,
+                  width: Math.max(30, section.lengthBeats * PX_PER_BEAT),
+                }}
+              >
+                {t(`section.${section.name}`)}
+              </div>
+            ))}
+          </div>
+
+          {project.tracks.map((track) => (
+            <div
+              key={track.id}
+              className={`lane ${track.id === selectedTrackId ? 'selected' : ''}`}
+              style={{ height: LANE_H }}
+            >
+              {track.clips.map((clip) => {
+                const preview =
+                  drag && drag.clipId === clip.id
+                    ? drag.mode === 'move'
+                      ? {
+                          startBeat: Math.max(0, drag.originalStart + drag.deltaBeats),
+                          lengthBeats: drag.originalLength,
+                        }
+                      : {
+                          startBeat: drag.originalStart,
+                          lengthBeats: Math.max(0.25, drag.originalLength + drag.deltaBeats),
+                        }
+                    : null;
+                return (
+                  <ClipBlock
+                    key={clip.id}
+                    clip={clip}
+                    track={track}
+                    project={project}
+                    selected={clip.id === selectedClipId}
+                    preview={preview}
+                    onSelect={() => selectClip(track.id, clip.id)}
+                    onOpen={() => {
+                      selectClip(track.id, clip.id);
+                      if (clip.kind === 'midi') setActiveTab('pianoRoll');
+                    }}
+                    onPointerDownMove={(e) => {
+                      if (e.button !== 0) return;
+                      e.stopPropagation();
+                      selectClip(track.id, clip.id);
+                      setDrag({
+                        trackId: track.id,
+                        clipId: clip.id,
+                        mode: 'move',
+                        startX: e.clientX,
+                        originalStart: clip.startBeat,
+                        originalLength: clip.lengthBeats,
+                        deltaBeats: 0,
+                      });
+                    }}
+                    onPointerDownResize={(e) => {
+                      if (e.button !== 0) return;
+                      selectClip(track.id, clip.id);
+                      setDrag({
+                        trackId: track.id,
+                        clipId: clip.id,
+                        mode: 'resize',
+                        startX: e.clientX,
+                        originalStart: clip.startBeat,
+                        originalLength: clip.lengthBeats,
+                        deltaBeats: 0,
+                      });
+                    }}
+                  />
+                );
+              })}
+            </div>
+          ))}
+
+          <div className="playhead" style={{ left: playheadLeft }}>
+            <div className="playhead-cap" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

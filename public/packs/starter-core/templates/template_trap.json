@@ -1,0 +1,7 @@
+{
+  "id": "template_trap",
+  "name": "Trap Starter (16 bars)",
+  "style": "trap",
+  "bars": 16,
+  "seed": 42
+}

@@ -1,0 +1,16 @@
+{
+  "id": "kit_house",
+  "name": "House Kit (Sampled)",
+  "device": "drum.sampler",
+  "category": "drums",
+  "tags": [
+    "house",
+    "drums"
+  ],
+  "params": {
+    "kit": "starter-core:drumkit_house_01",
+    "tune": 0,
+    "decay": 0.9,
+    "volume": 0.92
+  }
+}

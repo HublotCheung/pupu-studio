@@ -1,0 +1,27 @@
+{
+  "id": "ess_lofi_room",
+  "name": "Lo-fi Room",
+  "category": "channel-strip",
+  "tags": [
+    "lofi",
+    "space"
+  ],
+  "chain": [
+    {
+      "device": "fx.reverb",
+      "params": {
+        "roomSize": 0.62,
+        "dampening": 2800,
+        "wet": 0.22
+      }
+    },
+    {
+      "device": "fx.delay",
+      "params": {
+        "delayTime": 0.33,
+        "feedback": 0.2,
+        "wet": 0.12
+      }
+    }
+  ]
+}

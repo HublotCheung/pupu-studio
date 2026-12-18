@@ -1,0 +1,81 @@
+{
+  "id": "midi_chords_synthwave",
+  "name": "Synthwave Chords (Dm)",
+  "bars": 4,
+  "bpm": 110,
+  "key": "Dm",
+  "notes": [
+    {
+      "pitch": 62,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 65,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 69,
+      "startBeat": 0,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 58,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 62,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 65,
+      "startBeat": 4,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 65,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 69,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 72,
+      "startBeat": 8,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 60,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 64,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    },
+    {
+      "pitch": 67,
+      "startBeat": 12,
+      "durationBeats": 3.8,
+      "velocity": 0.68
+    }
+  ]
+}

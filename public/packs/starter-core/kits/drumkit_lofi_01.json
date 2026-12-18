@@ -1,0 +1,13 @@
+{
+  "id": "drumkit_lofi_01",
+  "name": "Lo-fi Kit 01",
+  "pads": {
+    "kick": "kick_soft_01",
+    "snare": "snare_dusty_01",
+    "clap": "clap_wide_01",
+    "hat": "hat_closed_01",
+    "openhat": "hat_open_01",
+    "perc": "perc_click_01",
+    "tom": "tom_low_01"
+  }
+}

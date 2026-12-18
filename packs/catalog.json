@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T13:04:54.178Z",
+  "updatedAt": "2026-12-18T13:49:03.732Z",
   "packs": [
     {
       "id": "starter-core",
@@ -21,7 +21,7 @@
         "sfx"
       ],
       "assetCount": 165,
-      "sizeBytes": 19091920,
+      "sizeBytes": 19126682,
       "manifestUrl": "packs/starter-core/pack.json"
     },
     {
@@ -39,7 +39,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 6136402,
+      "sizeBytes": 6242679,
       "manifestUrl": "packs/cinematic-essentials/pack.json"
     },
     {
@@ -57,7 +57,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 5213969,
+      "sizeBytes": 5333428,
       "manifestUrl": "packs/house-essentials/pack.json"
     },
     {
@@ -75,7 +75,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 5902502,
+      "sizeBytes": 6016537,
       "manifestUrl": "packs/lofi-essentials/pack.json"
     },
     {
@@ -94,7 +94,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 5241120,
+      "sizeBytes": 5343210,
       "manifestUrl": "packs/sfx-transitions/pack.json"
     },
     {
@@ -112,7 +112,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 5421588,
+      "sizeBytes": 5531985,
       "manifestUrl": "packs/synthwave-essentials/pack.json"
     },
     {
@@ -130,7 +130,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 5037357,
+      "sizeBytes": 5169198,
       "manifestUrl": "packs/trap-essentials/pack.json"
     },
     {
@@ -148,7 +148,7 @@
         "presets"
       ],
       "assetCount": 160,
-      "sizeBytes": 5642782,
+      "sizeBytes": 5774465,
       "manifestUrl": "packs/world-essentials/pack.json"
     }
   ],

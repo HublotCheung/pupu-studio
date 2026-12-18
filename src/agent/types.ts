@@ -1,7 +1,8 @@
 /* Hublot_Cheung */
 import type { Locale } from '../i18n';
 import type { Depth, MediaKind } from './capabilities';
-export interface Attachment { name:string; kind:MediaKind|'text'|'skill'|'midi'; mime:string; data:string }
+export interface Attachment { name:string; kind:MediaKind|'text'|'skill'|'midi'|'reference'; mime:string; data:string; sourceId?:string; size?:number; delivery?:'excerpt'|'metadata'|'remote';remote?:{uri:string;mime:string;expires:number} }
+export type RunStep={kind:'create'|'advice'|'brief'|'plan'|'tool'|'retry'|'fallback'|'verify';detail?:string;ok?:boolean};
 
 export interface ToolSpec {
   name: string;

@@ -7,14 +7,21 @@ import { DiffList } from './DiffList';
 import { PROVIDER_PRESETS,providerSetupIssue } from '../agent/providerPresets';
 import { sessionProvider } from '../core/testRoom';
 import { MODEL_CHOICES,capabilities,depthKey,depthVendor,loadRouterLevels,tokenBudget,type Depth } from '../agent/capabilities';
-import {ACCEPT,MAX_FILES,attachment,supported} from '../agent/attachments';
+import {ACCEPT,MAX_FILES,attachment,supported,reuseSource} from '../agent/attachments';
+import {CreativeProcess} from './CreativeProcess';
+import {SourceShelf} from './SourceShelf';
+import {useProjectStore} from '../store/useProjectStore';
+import {formatBytes} from '../i18n';
+import {canUploadOriginal,uploadOriginal} from '../agent/geminiFiles';
 import type {Attachment,ProviderConfig} from '../agent/types';
 import {VoiceInput} from './VoiceInput';
 import {relayEligible} from '../agent/webRelay';
 
 export function AIPanel(){const active=useAgentStore(s=>s.activeThread);return <Conversation key={active}/>;}
 function Conversation() {
-  const { t } = useI18n();
+  const { t,locale } = useI18n();
+  const direct=useAppStore(s=>s.preferences.directCreate),updatePreferences=useAppStore(s=>s.updatePreferences);
+  const project=useProjectStore(s=>s.project);
   const messages = useAgentStore((s) => s.messages);
   const busy = useAgentStore((s) => s.busy);
   const send = useAgentStore((s) => s.send);
@@ -30,7 +37,7 @@ function Conversation() {
   useEffect(()=>{let active=true;if(vendor==='openrouter')void loadRouterLevels().then(()=>{if(active)refreshCatalog(n=>n+1);}).catch(()=>{});
     return ()=>{active=false;};},[vendor]);
   const caps=capabilities(providerConfig);
-  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread,phase,percent,toolsDone,currentTool}=useAgentStore();
+  const {threads,activeThread,loadingHistory,newThread,selectThread,renameThread,deleteThread,phase,percent,toolsDone,currentTool,liveSteps}=useAgentStore();
   const web=providerConfig.provider==='quick'||providerConfig.provider==='browser';
   const webName=(id:string,label:string)=>id==='quick'||id==='browser'?t('web.'+id):label;
   const saved=useAppStore(s=>s.preferences.modelDepths[key])??'auto';
@@ -41,6 +48,9 @@ function Conversation() {
   const budgetMode=['gemini-budget','qwen-budget','budget'].includes(caps.mode);
   const [files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
   const [reading,setReading]=useState(false);
+  const [shelf,setShelf]=useState(false),[fileProgress,setFileProgress]=useState('');
+  const readingTask=useRef<AbortController|null>(null);
+  useEffect(()=>()=>{readingTask.current?.abort();},[]);
   const fileRef=useRef<HTMLInputElement>(null),skillRef=useRef<HTMLInputElement>(null),textRef=useRef<HTMLTextAreaElement>(null);
   const setModal = useAppStore((s) => s.setModal);
   const showToast = useAppStore((s) => s.showToast);
@@ -50,7 +60,7 @@ function Conversation() {
   useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages, busy]);
+  }, [messages, busy,toolsDone]);
 
   const issue = providerSetupIssue(providerConfig);
   const submit = (text = input.trim()) => {
@@ -62,12 +72,20 @@ function Conversation() {
   async function addFiles(items:File[],skill=false){
     if(!items.length||reading)return;
     if(items.length+files.length>MAX_FILES){showToast(t('chat.size'),'error');return;}
-    setReading(true);try{
-      const added=await Promise.all(items.map(item=>attachment(item,skill)));
+    const c=new AbortController();readingTask.current=c;setReading(true);try{
+      const added:Attachment[]=[];for(const item of items){setFileProgress(item.name);added.push(await attachment(item,skill,{caps,signal:c.signal,progress:n=>setFileProgress(`${item.name} · ${n}%`)}));}
+      c.signal.throwIfAborted();
       if(added.some(a=>!supported(a,caps)))throw Error('chat.unsupported');
       setFiles(old=>[...old,...added].slice(0,MAX_FILES));
-    }catch(e){const key=e instanceof Error&&e.message.startsWith('chat.')?e.message:'chat.fileError';showToast(t(key),'error');}
-    finally{setReading(false);}
+    }catch(e){if(!c.signal.aborted){const key=e instanceof Error&&e.message.startsWith('chat.')?e.message:'chat.fileError';showToast(t(key),'error');}}
+    finally{readingTask.current=null;setReading(false);setFileProgress('');}
+  }
+  async function upload(a:Attachment){
+    if(reading||!window.confirm(t('chat.uploadConfirm',{name:a.name})))return;
+    const c=new AbortController();readingTask.current=c;setReading(true);setFileProgress(a.name);
+    try{const uploaded=await uploadOriginal(a,providerConfig,c.signal,p=>setFileProgress(`${a.name} → Gemini · ${p}%`));setFiles(items=>items.map(item=>item===a?uploaded:item));}
+    catch{if(!c.signal.aborted)showToast(t('chat.uploadFailed'),'error');}
+    finally{readingTask.current=null;setReading(false);setFileProgress('');}
   }
 
   const quickPrompts = [t('ai.quick1'), t('ai.quick2'), t('ai.quick3'), t('ai.quick4')];
@@ -154,9 +172,10 @@ function Conversation() {
                 }}>{t(mode==='quick'?'web.retryQuick':'web.retryBrowser')}</button>)}
                 <button onClick={()=>setModal('modelSettings')}>{t('space.fixLink')}</button></div>}
               {message.role==='assistant'&&message.model&&!message.isError&&<small className="muted">{message.model==='Quick composer'?t('web.quick'):message.model}{message.depth&&message.depth!=='auto'?` · ${t('chat.depth')}: ${t('chat.'+message.depth)}`:''}</small>}
-              {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.kind} · {a.name}</span>)}</div>}
+              {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.name} · {a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''}</span>)}</div>}
+              {!!message.steps?.length&&<CreativeProcess steps={message.steps}/>}
               {!!message.toolLog?.length && <details><summary>{t('chat.toolLog')} · {message.toolLog.length}</summary><ul>{message.toolLog.map((s,i)=><li key={i}>{s}</li>)}</ul></details>}
-              {message.diff && message.diff.length > 0 && (
+              {message.diff && message.status && (
                 <div className={`ai-diff-card status-${message.status ?? 'pending'}`}>
                   <div className="ai-diff-head">
                     <span>{t('ai.diffTitle')}</span>
@@ -186,7 +205,11 @@ function Conversation() {
                     </div>
                   )}
                   {message.status === 'applied' && (
-                    <div className="ai-diff-status success">✓ {t('ai.applied')}</div>
+                    <div className="ai-diff-status success">✓ {t('ai.applied')}
+                      {message.draft&&project.id===message.draft.id&&message===messages.filter(m=>m.status==='applied').at(-1)&&<button className="chat-chip" onClick={()=>{
+                        const s=useProjectStore.getState();if(JSON.stringify(s.project)!==JSON.stringify(message.draft)||JSON.stringify(s.past.at(-1))!==JSON.stringify(message.base)){showToast(t('chat.undoLater'),'info');return;}
+                        s.undo();useAgentStore.setState(s=>({messages:s.messages.map(m=>m.id===message.id?{...m,status:'pending'}:m)}));
+                      }}>{t('chat.undoTurn')}</button>}</div>
                   )}
                   {message.status === 'discarded' && (
                     <div className="ai-diff-status muted">✕ {t('ai.discarded')}</div>
@@ -208,14 +231,18 @@ function Conversation() {
             <div className="ai-bubble ai-thinking">
               <span className="spinner" /> {phase?t('web.'+phase):t('ai.thinking')} {phase==='download'?`${percent??0}%`:''}
               {!!toolsDone&&<small role="status"> · {t('chat.working')}: {toolsDone} · {currentTool}</small>}
+              <CreativeProcess live steps={liveSteps}/>
             </div>
           </div>
         )}
       </div>
 
       <div className="studio-composer">
+        <label className="creation-mode">{t('chat.mode')} <select value={direct?'direct':'preview'} disabled={busy} onChange={e=>updatePreferences({directCreate:e.target.value==='direct'})}><option value="direct">{t('chat.direct')}</option><option value="preview">{t('chat.review')}</option></select></label>
         {edit&&<div className="edit-banner">{t('chat.branch')} <button className="chat-chip" onClick={()=>{setEdit('');setInput('');setFiles([]);}}>{t('common.cancel')}</button></div>}
-        {!!files.length&&<div className="message-files">{files.map((a,i)=><button className="chat-chip" key={i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{a.kind} · {a.name} ×</button>)}</div>}
+        {!!files.length&&<div className="message-files">{files.map((a,i)=><button className="chat-chip" key={i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{a.name} · {a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''} ×</button>)}</div>}
+        {files.filter(a=>canUploadOriginal(a,providerConfig)).map(a=><button key={a.sourceId} className="chat-chip" disabled={busy||reading} onClick={()=>void upload(a)}>{t('chat.uploadOriginal',{name:a.name})}</button>)}
+        {reading&&<div role="status">{fileProgress} <button className="chat-chip" onClick={()=>readingTask.current?.abort()}>{t('common.cancel')}</button></div>}
         <textarea
           ref={textRef}
           className="ai-input"
@@ -243,7 +270,8 @@ function Conversation() {
         <div className="composer-tools">
           <input ref={fileRef} hidden type="file" multiple accept={ACCEPT} onChange={e=>{void addFiles(Array.from(e.target.files??[]));e.target.value='';}}/>
           <input ref={skillRef} hidden type="file" accept=".md,.txt,.skill,.zip" onChange={e=>{void addFiles(Array.from(e.target.files??[]),true);e.target.value='';}}/>
-          <button className="chat-chip" disabled={busy||reading} onClick={()=>fileRef.current?.click()}>＋ {t('chat.files')}</button>
+          <button className="chat-chip" title={t('chat.size')} disabled={busy||reading} onClick={()=>fileRef.current?.click()}>＋ {t('chat.files')}</button>
+          <button className="chat-chip" disabled={busy||reading} onClick={()=>setShelf(true)}>{t('chat.shelf')}</button>
           <button className="chat-chip" disabled={busy||reading} onClick={()=>skillRef.current?.click()}>◇ {t('chat.skills')}</button>
           <VoiceInput disabled={busy||reading} canAudio={caps.media.includes('audio')} onFile={f=>void addFiles([f])} onText={txt=>setInput(s=>[s,txt].filter(Boolean).join(' '))} onError={()=>showToast(t('chat.voiceError'),'error')}/>
           {busy ? (
@@ -257,6 +285,7 @@ function Conversation() {
           )}
         </div>
       </div>
+      {shelf&&<SourceShelf close={()=>setShelf(false)} add={async f=>{if(files.length>=MAX_FILES){showToast(t('chat.size'),'error');return;}const a=await reuseSource(f,caps);setFiles(v=>[...v,a]);}}/>}
     </aside>
   );
 }

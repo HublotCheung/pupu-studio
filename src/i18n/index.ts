@@ -44,6 +44,7 @@ export function localeNumber(locale: Locale, value: number, digits = 2): string 
 }
 
 export function formatBytes(locale: Locale, bytes: number): string {
+  if(bytes>=1024**3)return `${localeNumber(locale,bytes/1024**3,2)} GiB`;
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${localeNumber(locale, bytes / 1024, 1)} KB`;
   return `${localeNumber(locale, bytes / (1024 * 1024), 1)} MB`;

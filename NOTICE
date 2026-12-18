@@ -29,6 +29,11 @@ Third-party dependencies (installed via npm, not vendored)
 - zustand — MIT
 - zod — MIT
 - fflate — MIT
+- PDF.js (pdfjs-dist) — Apache-2.0; zip.js — BSD-3-Clause.
+- Mediabunny — MPL-2.0. Unmodified source is distributed by the upstream
+  project at https://github.com/Vanilagy/mediabunny and in the npm package.
+  Exact versions are pinned in package-lock.json; accompanying notices are
+  distributed in public/licenses/attachment-libraries.txt.
 - @breezystack/lamejs — LGPL-3.0 (used as a dynamically imported MP3 encoder; see its LICENSE)
 - vite / vitest / typescript — MIT / Apache-2.0
 - @wllama/wllama and llama.cpp — MIT; see public/licenses/browser-inference.txt.

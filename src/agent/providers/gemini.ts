@@ -1,4 +1,6 @@
 /* Hublot_Cheung */
+import {translate} from '../../i18n';
+import {validRemote} from '../geminiFiles';
 import type { AgentMessage, ChatProvider, ChatRequest, ChatResponse, ToolCall } from '../types';
 import {invalid,media,post,userText} from '../wire';
 import {reasoning} from '../capabilities';
@@ -25,7 +27,7 @@ export function toGeminiContents(messages: AgentMessage[]): GeminiContent[] {
 
   for (const message of messages) {
     if (message.role === 'user') {
-      push('user', [{ text: userText(message) },...media(message).map(a=>({inlineData:{mimeType:a.mime,data:a.data}}))]);
+      push('user', [{ text: userText(message) },...media(message).map(a=>a.remote?{fileData:{mimeType:a.remote.mime,fileUri:a.remote.uri}}:{inlineData:{mimeType:a.mime,data:a.data}})]);
     } else if (message.role === 'assistant') {
       if(message.replay?.blocks){push('model',message.replay.blocks);continue;}
       const parts: Record<string, unknown>[] = [];
@@ -67,6 +69,7 @@ export class GeminiProvider implements ChatProvider {
   }
 
   async chat(req: ChatRequest): Promise<ChatResponse> {
+    if(req.messages.some(m=>m.attachments?.some(a=>a.remote&&!validRemote(a))))throw Error(translate(req.locale,'chat.uploadExpired'));
     const base = this.config.baseUrl.replace(/\/+$/, '');
     if (!base) throw new Error('Base URL is empty');
     if (!this.config.model.trim()) throw new Error('Model name is empty');

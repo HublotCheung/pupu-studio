@@ -4,7 +4,10 @@ import { cloneProject, computeDiff, type DiffEntry } from '../core/project';
 import type { Project } from '../core/schema';
 import { buildSystemPrompt } from './prompts';
 import { executeTool, TOOL_SPECS } from './tools';
-import type { AgentMessage, Attachment, ChatProvider } from './types';
+import type { AgentMessage, Attachment, ChatProvider,ChatRequest,RunStep } from './types';
+import {requestIntent} from './intent';
+import {QuickComposer} from './providers/quick';
+import {READ_REFERENCE,readReference} from './attachments';
 import type { Depth } from './capabilities';
 import {translate} from '../i18n';
 
@@ -25,6 +28,7 @@ export interface RunnerInput {
   signal?: AbortSignal;
   progress?:import('./types').ChatRequest['progress'];
   onTools?:(count:number,name:string)=>void;
+  onStep?:(step:RunStep)=>void;
 }
 
 export interface RunnerOutput {
@@ -32,6 +36,9 @@ export interface RunnerOutput {
   draft: Project;
   diff: DiffEntry[];
   toolLog: string[];
+  complete:boolean;
+  changed:boolean;
+  steps:RunStep[];
 }
 
 // 当工具记录过长时另起一个上下文片段，保留原请求、工程摘要和最近的工具结果。
@@ -56,26 +63,55 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
   }));
   messages.push({ role: 'user', content: userText, attachments:input.attachments });
   const start=messages.length;
+  const intent=requestIntent(userText),steps:RunStep[]=[];
+  const step=(s:RunStep)=>{steps.push(s);input.onStep?.(s);};
+  step({kind:intent==='create'?'create':'advice'});
+  let retry=false,local=false,complete=true,failed=false;
+  const requiresNotes=/(?:写|寫|创作|創作|生成|做|来一|來一|compose|write|make|create|generate).{0,65}(?:旋律|伴奏|节奏|節奏|乐曲|樂曲|乐句|樂句|melody|phrase|groove|arrangement|song|backing)/i.test(userText);
+  const changedMusic=()=>draft.tracks.some(t=>t.clips.some(c=>{
+    if(c.kind==='midi'&&!c.notes.length)return false;
+    const prev=project.tracks.find(o=>o.id===t.id)?.clips.find(o=>o.id===c.id);
+    return !prev||JSON.stringify(prev)!==JSON.stringify(c);
+  }));
   let finalText = '';
   const noProgress=new Map<string,number>();
   try {
   while(true) {
     signal?.throwIfAborted();
     const system = buildSystemPrompt(locale, draft);
-    const response = await provider.chat({
+    const tools=intent==='advice'?TOOL_SPECS.filter(t=>['search_assets','suggest_mix','render_preview'].includes(t.name)):TOOL_SPECS;
+    const req:ChatRequest={
       system,
       messages,
-      tools: TOOL_SPECS,
+      tools:input.attachments?.some(a=>a.sourceId)?[...tools,READ_REFERENCE]:tools,
       signal,
       progress:input.progress,
       locale,
       depth: input.depth,
-    });
+    };
+    let response = await provider.chat(req);
 
     if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
+    if(!response.toolCalls.length&&intent==='create'&&(JSON.stringify(draft)===JSON.stringify(project)||(requiresNotes&&!changedMusic()))&&!['quick','mock','browser'].includes(provider.id)){
+      const clarifies=!!response.text&&/[?？]\s*$/.test(response.text.trim());
+      if(clarifies){finalText=response.text!;complete=false;break;}
+      if(!retry){
+        retry=true;step({kind:'retry'});
+        messages.push({role:'assistant',content:response.text??''},{role:'user',content:'Execute the original music request now using the available tools. If it cannot be done, explain the specific blocker; do not claim it is finished.'});continue;
+      }
+      // 不把未知剪辑、删除或精确乐句降级为整曲替换。
+      const basic=/(?:伴奏|编曲|編曲|backing|groove|arrangement|(?:调|改|set|change|adjust|slow|speed).{0,30}(?:速度|tempo|bpm))/i.test(userText)
+        &&!/(?:不要|别|別|除外|仅|僅|保留|指定|删除|刪除|except|without|preserve|delete|exact|transpose|clip|第.{0,6}小[节節])/i.test(userText);
+      const fallback=basic?await new QuickComposer().chat({...req,messages:messages.slice(0,start)}):null;
+      if(fallback?.toolCalls.length){local=true;step({kind:'fallback'});response=fallback;}
+      else{finalText=translate(locale,JSON.stringify(draft)===JSON.stringify(project)?'chat.noExecution':'chat.partialExecution');complete=false;break;}
+    }
     if (response.toolCalls.length > 0) {
       const before=draft;
       const results:string[]=[];
+      step({kind:'plan',detail:response.toolCalls.map(c=>c.name).join(', ')});
+      const arr=response.toolCalls.find(c=>c.name==='generate_arrangement');
+      if(arr&&!response.toolCalls.some(c=>c.name==='share_creative_brief'))step({kind:'brief',detail:translate(locale,'chat.arrangeBrief',{bars:String(arr.arguments.bars??'?'),style:String(arr.arguments.style??'?')})});
       messages.push({
         role: 'assistant',
         content: response.text ?? '',
@@ -84,9 +120,16 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
       });
       for (const toolCall of response.toolCalls) {
         signal?.throwIfAborted();
-        const { project: nextProject, result } = executeTool(toolCall.name, toolCall.arguments, draft);
+        const readOnly=intent==='advice';
+        const { project: nextProject, result } = toolCall.name==='read_reference'
+          ?{project:draft,result:await readReference(toolCall.arguments,input.attachments??[])}
+          :readOnly&&!req.tools.some(t=>t.name===toolCall.name)
+          ?{project:draft,result:{ok:false,summary:translate(locale,'chat.adviceOnly')}}
+          :executeTool(toolCall.name,readOnly&&toolCall.name==='suggest_mix'?{apply:false}:toolCall.arguments,draft);
         draft = nextProject;
         toolLog.push(result.summary);
+        failed ||= !result.ok;
+        step(toolCall.name==='share_creative_brief'&&result.ok?{kind:'brief',detail:result.summary}:{kind:'tool',detail:`${toolCall.name} · ${result.summary}`,ok:result.ok});
         input.onTools?.(toolLog.length,toolCall.name);
         results.push(JSON.stringify(result));
         messages.push({
@@ -98,26 +141,32 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
         // 长批次也允许浏览器派发停止按钮事件。
         if(toolLog.length%8===0)await new Promise<void>(done=>setTimeout(done,0));
       }
+      if(local){finalText=translate(locale,'chat.localResult');break;}
       const unchanged=before===draft||JSON.stringify(before)===JSON.stringify(draft);
       if(unchanged){
         const sig=JSON.stringify([response.toolCalls.map(c=>[c.name,c.arguments]),results]);
         const repeats=(noProgress.get(sig)??0)+1;noProgress.set(sig,repeats);
-        if(repeats>=3){finalText=translate(locale,'chat.stalled');break;}
+        if(repeats>=3){complete=false;finalText=translate(locale,'chat.stalled');break;}
       }else noProgress.clear();
       checkpoint(messages,start,toolLog);
       continue;
     }
 
+    // 某些兼容服务混发 <think> 块；只持久化最终答复，活动面板只使用工具事实。
     finalText = response.text ?? '';
     break;
   }
   }catch(e){
     if(!toolLog.length)throw e;
+    complete=false;
     finalText=signal?.aborted?translate(locale,'chat.stoppedDraft'):
       `${translate(locale,'chat.interrupted')} ${e instanceof Error?e.message:''}`.trim();
   }
 
   const diff = computeDiff(project, draft);
+  const changed=JSON.stringify(project)!==JSON.stringify(draft);
+  finalText=finalText.replace(/<(think|thinking|analysis)\b[^>]*>[\s\S]*?(?:<\/\1>|$)/gi,'').trim();
+  step({kind:'verify',detail:String(diff.length),ok:complete&&!failed});
   if (!finalText.trim())finalText=translate(locale,diff.length?'chat.preview':'chat.noChanges');
-  return { finalText, draft, diff, toolLog };
+  return { finalText, draft, diff, toolLog,steps,changed,complete:complete&&!failed };
 }

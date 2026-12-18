@@ -108,6 +108,7 @@ export interface MidiPrefs {
 }
 
 export interface Preferences {
+  directCreate:boolean;
   modelDepths:Record<string,Depth>;
   theme: ThemeId;
   material: Material;
@@ -129,6 +130,7 @@ export const PREFS_KEY = 'pupu.preferences.v1';
 
 export function defaultPreferences(): Preferences {
   return {
+    directCreate:true,
     modelDepths:{},
     theme: 'system',
     material: 'glass',
@@ -185,6 +187,7 @@ export function sanitizePreferences(input: unknown): Preferences {
   if (!input || typeof input !== 'object') return defaults;
   const parsed = input as Partial<Preferences>;
   return {
+    directCreate:parsed.directCreate!==false,
     modelDepths:Object.fromEntries(Object.entries(parsed.modelDepths??{}).filter(([k,v])=>k.startsWith('[')&&DEPTHS.includes(v))),
     theme: isThemeId(parsed.theme) ? parsed.theme : defaults.theme,
     material: MATERIALS.find((id) => id === parsed.material) ?? defaults.material,

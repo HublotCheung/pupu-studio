@@ -157,7 +157,7 @@ describe('mock agent end-to-end', () => {
 
     const mix = await runAgentTurn({
       project,
-      userText: 'Give me some mixing suggestions',
+      userText: 'Apply a mix to my tracks',
       history: [],
       provider,
       locale: 'en',

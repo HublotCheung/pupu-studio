@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Type **“Make an 8-bar beach groove at 118 BPM”**, review the four-track draft, apply it and press Play. You can start without an account, key, installer or localhost connector. Available in English, Simplified Chinese and Traditional Chinese.
+Type **“Make an 8-bar beach groove at 118 BPM”** and press Play when the tracks appear. Direct creation writes a successful turn to the timeline as one undoable edit. Choose **Preview first** to review a draft. No account, key, installer or localhost connector is needed to start.
 
 **[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Press **Play** for **Saltwater Postcard**: 80 bars in G major at 114 BPM (2:48), with syncopated congas, steel pan, electric piano and a flute response over a sunny beach groove. Twelve instrument parts, a drum loop lane and twenty original coastal foley packs make up the editable session. Saved projects still open first. Find this track, Daybreak Arcade and the Lo-fi Demo under **Templates**.
 
@@ -73,7 +73,9 @@ Type **“Make an 8-bar beach groove at 118 BPM”**, review the four-track draf
 ### AI Producer & multi-vendor providers
 - In the composer, select reasoning **per model**. For example, ChatECNU `ecnu-max` offers Off, Low, High and Maximum; GPT-5.4 also supports Extra high; Gemini 2.5 shows token budgets. OpenRouter reads the named model’s published effort options. **Model default** sends no override. Your selection is remembered by provider, endpoint and model; unverified models use their default.
 - Long arrangements can use as many tool batches as needed: there is no studio limit of 6 rounds or 15 calls. See live tool progress and stop at any time. Repeated identical operations with no progress pause; completed edits remain reviewable after a stop or service interruption. Provider limits, usage charges and context windows still apply.
-- Attach text, Markdown, CSV, JSON, lyrics, MIDI summaries, or a skill (`SKILL.md`, ZIP or `.skill` containing one SKILL.md). Skill instructions remain attached until removed; scripts are never executed. Adapted models accept images, Claude/Gemini also accept PDFs, and Gemini accepts audio or microphone recordings. Other models can use browser dictation where available. Up to four files, 4 MB each; text limit 24,000 characters per file.
+- Attach up to four files, **4 GiB per file** (4,294,967,296 bytes). Large originals are saved in browser storage in 8 MiB chunks; **Local originals** lets you reuse, download or delete them. Available disk quota still applies. Chat shows what the model receives: supported media, a text excerpt, a PDF page, an image thumbnail, a short audio excerpt/measurement or file information. Models can request additional text ranges, PDF pages and audio measurements from originals attached to that turn. File information alone does not let the model see or hear the original.
+- **Creation activity** shows the tools selected, their results and verified changes. An actionable request that gets only prose gets a second chance to execute. For supported simple requests the studio arranger can take over and is identified in the activity. Unfinished turns stay as drafts; advice does not change the project.
+- With a directly configured Google Gemini API key, supported large media and PDFs up to **2 GB** can optionally be uploaded in full to the official Files API. The **Upload original to Gemini** action asks first, sends chunks, and uses the returned file URI. Above Google's limit, use excerpts. Other providers do not receive the full large original.
 - Copy, edit and resend, withdraw or delete messages. Editing from an earlier turn replaces later conversation; withdrawing affects this local chat, not the provider's records or edits already applied to a project.
 - Troubleshooting: **Settings → AI Model → Test model and tools** runs a two-request check without editing your project. Try the [example beach-arranger skill](docs/skills/beach-arranger/SKILL.md) using **Skill** in the composer.
 - [See a four-track house arrangement produced and applied with a local Qwen3 model](docs/screenshots/ai-arrangement.png).
@@ -84,8 +86,8 @@ Type **“Make an 8-bar beach groove at 118 BPM”**, review the four-track draf
   - Native Anthropic Messages API: Anthropic Claude
   - Native Google Gemini API: Google Gemini
 - Settings UI: provider cards, editable Base URL / model / API key, optional API proxy URL, configuration import/export (API key excluded from export), API key stored locally only
-- 15 tools: `update_project`, `add_track`, `update_track`, `generate_drum_pattern`, `generate_chord_progression`, `generate_bassline`, `generate_melody`, `generate_arrangement`, `search_assets`, `add_asset_to_track`, `load_preset`, `apply_fx_chain`, `add_section`, `suggest_mix`, `render_preview`
-- Transactional edits: tools run on a project draft → Zod and music-theory validation → diff preview → Apply/Discard → undoable
+- `write_phrase` lets the model compose exact MIDI pitches, timing, duration and velocity on a track alongside the existing arrangement, instrument and mixing tools. `read_reference` is available when local source files are attached.
+- Validated edits are committed once per successful creation turn. Cancellation, conflicting edits and interrupted runs keep their results in preview instead.
 - Asset-aware: `generate_arrangement(useAssets=true)` picks installed kits, presets and FX chains; `search_assets` returns only real `packId:itemId` entries
 - Music-theory guard: generated melodies are corrected to the current scale
 - Optional API-key proxy: `server/proxy.mjs` (zero dependencies) serves the built app and forwards `/api/proxy/*` to an upstream provider using server-side environment variables
@@ -206,7 +208,7 @@ pupu-studio/
 | Phase 1 DAW core | ✅ Complete | Schema, timeline, piano roll/step editor, undo/redo, persistence, WAV export |
 | Phase 2 Devices/effects/presets | ✅ Complete | 4 instruments, 21 effects, insert chains, 171 built-in presets, user presets, preset browser |
 | Phase 3 Asset packs & factory | ✅ Complete | Pack spec/build/lint, Starter Core, downloadable packs, library UI, credits page, covers/previews |
-| Phase 4 AI Producer | ✅ Complete | Multi-vendor providers, 15 tools, diff apply/discard/undo, asset-aware, localized |
+| Phase 4 AI Producer | ✅ Complete | Multi-vendor providers, arrangement and note tools, direct edits, preview, undo and source references |
 | Phase 5 Advanced production | ✅ Complete | Automation (volume/pan/filter/send), buses/sends, sidechain & effects, recording, audio import, audio clip fade/normalize/reverse/slice, Web MIDI, MIDI import/export, WSOLA stretch, stems ZIP, MP3, 16-track × 32-bar stress test |
 | Phase 6 Content scale | ✅ Complete | 8 packs / 1,285 assets, 22 multi-sample instruments, 418 presets, 96 FX chains, 60 templates, 20 IRs, 548 MIDI, zip + folder local Pack import, onboarding, pack templates, command palette, trilingual |
 | Phase 7 Quality & release | ✅ Complete | Automated tests, pack lint, production build, browser verification, GitHub Pages deployment, error boundary, feedback link, full settings system, API-key proxy and Tauri scaffold (requires Rust to compile) |

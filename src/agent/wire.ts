@@ -2,8 +2,8 @@
 import { translate,type Locale } from '../i18n';
 import type { AgentMessage, ChatRequest } from './types';
 export function userText(m:AgentMessage):string {
-  return [m.content,...(m.attachments??[]).filter(a=>['text','skill','midi'].includes(a.kind))
-    .map(a=>`[${a.kind}: ${a.name}]\n${a.data}\n[/${a.kind}]`)].filter(Boolean).join('\n\n');
+  return [m.content,...(m.attachments??[]).filter(a=>a.delivery==='excerpt'&&['image','audio','pdf'].includes(a.kind)).map(a=>`[${a.name}: only a ${a.kind==='audio'?'short audio excerpt (first six seconds or less)':'reduced preview'} of the ${a.size}-byte original is supplied; sourceId=${a.sourceId}.]`),...(m.attachments??[]).filter(a=>['text','skill','midi','reference'].includes(a.kind))
+    .map(a=>`[${a.kind}: ${a.name}${a.sourceId?`; sourceId=${a.sourceId}`:''}${a.delivery?`; ${a.delivery}; original=${a.size} bytes`:''}]\n${a.data}\n[/${a.kind}]`)].filter(Boolean).join('\n\n');
 }
 export function media(m:AgentMessage){return (m.attachments??[]).filter(a=>['image','pdf','audio'].includes(a.kind));}
 export const endpoint=(base:string,path:string)=>base.endsWith(path)?base:base.endsWith('/v1')&&path.startsWith('/v1/')?base+path.slice(3):base+path;

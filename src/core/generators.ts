@@ -443,6 +443,8 @@ export function generateMelodyNotes(
 
 export interface ArrangementOptions {
   style: StyleId;
+  key?:string;
+  scale?:ScaleName;
   bars: number;
   seed?: number;
   mood?: string;
@@ -484,7 +486,8 @@ function emptyTrack(
 }
 
 export function buildArrangement(options: ArrangementOptions): ArrangementResult {
-  const style = styleConfigFor(options.style);
+  const base=styleConfigFor(options.style);
+  const style={...base,key:options.key??base.key,scale:options.scale??base.scale};
   const bars = Math.max(1, Math.min(64, Math.round(options.bars)));
   const seed = options.seed ?? 42;
   const rng = createRng(seed * 31 + 5);

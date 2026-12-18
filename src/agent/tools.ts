@@ -38,6 +38,12 @@ import { filterAssets } from '../packs/search';
 import type { AssetCandidate, ToolResult, ToolSpec } from './types';
 
 export const TOOL_SPECS: ToolSpec[] = [
+  {name:'share_creative_brief',description:'Optional public-facing musical direction for the creator: one concrete musical choice and its intended audible effect. Do not provide internal reasoning. This does not edit any notes. Pair it with the actual editing tools.',
+    parameters:{type:'object',properties:{choice:{type:'string',description:'Concise musical choice in the user language'},effect:{type:'string',description:'What the creator should hear'}},required:['choice','effect']}},
+  {
+    name:'write_phrase',description:'Compose your own exact MIDI notes (not a style template). Add a new MIDI clip on an existing track at startBeat. Note onsets are relative to the clip. Multiple clips can form a call and response; avoid unintended overlaps.',
+    parameters:{type:'object',properties:{trackId:{type:'string'},startBeat:{type:'number',minimum:0},lengthBeats:{type:'number',minimum:0.25},notes:{type:'array',items:{type:'object',properties:{pitch:{type:'integer',minimum:0,maximum:127},beat:{type:'number',minimum:0},length:{type:'number',exclusiveMinimum:0},velocity:{type:'number',minimum:0,maximum:1}},required:['pitch','beat','length']},minItems:1}},required:['trackId','startBeat','lengthBeats','notes']}
+  },
   {
     name: 'update_project',
     description: 'Update project-level settings: bpm, key, scale, lengthBeats.',
@@ -157,6 +163,8 @@ export const TOOL_SPECS: ToolSpec[] = [
         style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
         mood: { type: 'string' },
+        key:{type:'string',description:'Requested root note, e.g. D or F#'},
+        scale:{type:'string',enum:['major','minor','dorian','pentatonic']},
         seed: { type: 'number' },
         useAssets: { type: 'boolean' },
       },
@@ -392,12 +400,13 @@ function pickPackInfo(style: StyleId): {
   return { presetOverrides, kitId, chainId, packs: [...packs], names };
 }
 
-function applyArrangement(project: Project, style: StyleId, bars: number, seed: number, useAssets: boolean) {
+function applyArrangement(project: Project, style: StyleId, bars: number, seed: number, useAssets: boolean, key?:string,scale?:Project['scale']) {
   const packInfo = useAssets ? pickPackInfo(style) : { presetOverrides: {}, packs: [], names: [] as string[] };
   const result = buildArrangement({
     style,
     bars,
     seed,
+    key,scale,
     presetOverrides: packInfo.presetOverrides,
     kitId: packInfo.kitId,
   });
@@ -434,6 +443,19 @@ export function executeTool(
   let project = inputProject;
   try {
     switch (name) {
+      case 'share_creative_brief': {
+        const a=z.object({choice:z.string().trim().min(1).max(300),effect:z.string().trim().min(1).max(300)}).parse(rawArgs);
+        return {project,result:ok(`${a.choice} · ${a.effect}`)};
+      }
+      case 'write_phrase': {
+        const n=z.number().finite();
+        const a=z.object({trackId:z.string(),startBeat:n.nonnegative(),lengthBeats:n.min(.25),notes:z.array(z.object({pitch:n.int().min(0).max(127),beat:n.nonnegative(),length:n.positive(),velocity:n.min(0).max(1).default(.78)})).min(1)}).parse(rawArgs);
+        if(!project.tracks.some(t=>t.id===a.trackId&&t.kind!=='audio'))return {project,result:fail('Select an existing MIDI instrument or drum track.')};
+        if(a.notes.some(v=>v.beat+v.length>a.lengthBeats+1e-6))return {project,result:fail('A note extends past the end of the clip. Adjust lengthBeats or note lengths.')};
+        const clip=createMidiClip(a.startBeat,a.lengthBeats,a.notes.map(v=>({id:makeId('note'),pitch:v.pitch,startBeat:v.beat,durationBeats:v.length,velocity:v.velocity})));
+        const p=addClip(project,a.trackId,clip);
+        return {project:p.lengthBeats<a.startBeat+a.lengthBeats?updateProjectMeta(p,{lengthBeats:a.startBeat+a.lengthBeats}):p,result:ok(`Wrote ${a.notes.length} notes at beat ${a.startBeat} (${a.lengthBeats} beats)`,{meta:{clipId:clip.id}})};
+      }
       case 'update_project': {
         const args = z
           .object({
@@ -640,6 +662,7 @@ export function executeTool(
             style: styleEnum,
             bars: z.number().int().min(1).max(64),
             mood: z.string().optional(),
+            key:z.string().regex(/^[A-G](?:#|b)?$/).optional(), scale:scaleEnum.optional(),
             seed: z.number().optional(),
             useAssets: z.boolean().optional(),
           })
@@ -650,6 +673,7 @@ export function executeTool(
           args.bars,
           args.seed ?? 42,
           Boolean(args.useAssets),
+          args.key,args.scale,
         );
         project = next;
         const assetNames = 'names' in packInfo ? packInfo.names : [];

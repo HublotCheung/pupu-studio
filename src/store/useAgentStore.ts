@@ -4,7 +4,8 @@ import { createProvider as buildProvider } from '../agent/providers';
 import { runAgentTurn } from '../agent/runner';
 import { providerSetupIssue } from '../agent/providerPresets';
 import { sessionProvider } from '../core/testRoom';
-import type { Attachment, ChatProvider, ProviderConfig } from '../agent/types';
+import type { Attachment, ChatProvider, ProviderConfig,RunStep } from '../agent/types';
+import {requestIntent} from '../agent/intent';
 import { capabilities,type Depth } from '../agent/capabilities';
 import { supported } from '../agent/attachments';
 import type { DiffEntry } from '../core/project';
@@ -24,6 +25,7 @@ export interface AgentChatMessage {
   status?: 'pending' | 'applied' | 'discarded';
   isError?: boolean;
   toolLog?: string[];
+  steps?:RunStep[];
   attachments?:Attachment[];
   model?:string;
   turn?:string;
@@ -41,6 +43,7 @@ export interface AgentState {
   busy: boolean;
   phase?:'download'|'load'|'infer';percent?:number;
   toolsDone?:number;currentTool?:string;
+  liveSteps:RunStep[];
   send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string;webMode?:'quick'|'browser' } | { offlineExample: true }) => Promise<void>;
   remove:(id:string,branch?:boolean)=>void;
   apply: (messageId: string) => void;
@@ -65,6 +68,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
   deleteThread(id){if(get().busy||get().loadingHistory)return;const threads=snapshot(get()).filter(t=>t.id!==id);if(!threads.length)threads.push(fresh());
     const row=threads.find(t=>t.id===get().activeThread)??threads[0];set({threads,activeThread:row.id,messages:row.messages});},
   messages: [],
+  liveSteps:[],
   busy: false,
 
   async send(request) {
@@ -91,7 +95,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       .slice(-8)
       .map((m) => ({ role: m.role, content: m.content, attachments:m.attachments?.filter(a=>['text','skill','midi'].includes(a.kind)) }));
     set({
-      busy: true,phase:undefined,percent:undefined,toolsDone:0,currentTool:undefined,
+      busy: true,phase:undefined,percent:undefined,toolsDone:0,currentTool:undefined,liveSteps:[],
       messages: [...prior, { id: userId,turn:userId, role: 'user',attachments:files,model:providerConfig.model, content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
     });
 
@@ -108,6 +112,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         signal: run.signal,
         progress:(phase,percent)=>{if(controller===run)set({phase,percent});},
         onTools:(toolsDone,currentTool)=>{if(controller===run)set({toolsDone,currentTool,phase:undefined});},
+        onStep:step=>{if(controller===run)set(s=>({liveSteps:[...s.liveSteps.slice(-11),step]}));},
       });
       if(controller!==run)return;
       const assistantId = makeId('msg');
@@ -118,12 +123,18 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         turn:userId,model:providerConfig.model,
         depth:demo?'auto':request.depth,
         toolLog: result.toolLog,
+        steps:result.steps,
       };
-      if (result.diff.length > 0) {
+      if (result.changed) {
         assistantMessage.diff = result.diff;
         assistantMessage.draft = result.draft;
         assistantMessage.base = project;
         assistantMessage.status = 'pending';
+        const current=useProjectStore.getState();
+        if(preferences.directCreate&&!demo&&requestIntent(trimmed)==='create'&&result.complete&&!run.signal.aborted&&current.project===project){
+          current.applyDraft(result.draft);
+          if(useProjectStore.getState().project!==project)assistantMessage.status='applied';
+        }
       }
       set({ messages: [...get().messages, assistantMessage], busy: false });
     } catch (err) {
@@ -137,7 +148,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         busy: false,
         messages: [
           ...get().messages,
-          { id: assistantId,turn:userId, role: 'assistant', content, isError: !aborted },
+          { id: assistantId,turn:userId, role: 'assistant', content, isError: !aborted,steps:get().liveSteps },
         ],
       });
     } finally {

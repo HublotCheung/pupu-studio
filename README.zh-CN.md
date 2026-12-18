@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-输入“写一段 8 小节的海滩伴奏，118 BPM”，预览四轨编曲，点击应用即可播放。起步不需要账户、密钥或本机连接器。支持简体中文、繁體中文和 English。
+输入“写一段 8 小节的海滩伴奏，118 BPM”，音轨出现后按播放即可。默认「直接写入工程」，一轮创作可一次撤销；也可改为「先预览草稿」。起步不需要账户、密钥或本机连接器。支持简体中文、繁體中文和 English。
 
 **[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 首次进入按播放，即可试听原创海滩曲 **《盐风明信片 / Saltwater Postcard》**：G 大调、114 BPM、80 小节，约 2 分 48 秒。康加鼓的切分节奏衬着钢鼓和电钢，长笛在后半段应答。工程含 12 个乐器声部、鼓循环及 20 个原创海岸拟音包。已有工程优先恢复；新曲、《晴日街机》和经典 Lo-fi 均在「模板」中。
 
@@ -73,7 +73,9 @@
 ### AI 制作人与多厂商模型
 - 在输入区按具体模型手选思考深度：例如 ChatECNU `ecnu-max` 可关闭或选轻量、深入、最高；GPT-5.4 支持超高；Gemini 2.5 会标明 token 预算。OpenRouter 读取具名模型公布的可选档位。「模型默认」不发送覆盖参数；服务商、接口和模型分别记忆。未知模型保持默认。
 - 长编曲不再受工作室原有的 **6 轮 / 15 次工具**限制。可查看执行进度、随时停止；相同操作反复没有新结果才暂停。停止或服务中断后，已完成的修改保留为可预览的草稿。模型服务商自身的限流、费用和上下文窗口仍适用。
-- 支持文本、Markdown、CSV、JSON、歌词、MIDI 音符摘要，以及技能说明（`SKILL.md` 或含单个 SKILL.md 的 ZIP / `.skill` 包）。技能附在后续请求，直到手动移除，不执行包内脚本。适配的视觉模型可收图片；Claude、Gemini 可收 PDF；Gemini 支持音频文件和录音。其他模型可在浏览器支持时使用听写。每次最多 4 个文件，每个不超过 4 MB，文本每份最多 24,000 字符。
+- 每条消息最多 4 个附件，**单文件最多 4 GiB（4,294,967,296 字节）**。大文件按 8 MiB 分块保存在浏览器，可从「本地原件」重新引用、下载或删除，实际可用空间取决于浏览器配额。消息标明模型获得的是可直接接收的小文件、文字摘录、PDF 页面、图片缩略图、短音频或测量结果，还是仅文件信息。模型可按需读取本轮原件的其他文字区间、PDF 页面和音频测量；仅收到文件信息时，不能据此声称看过或听过原件。
+- 「创作过程」列出计划执行的工具、实际结果与工程差异。明确要求创作但模型只回答文字时，系统会要求它实际执行；能明确匹配的简单指令可由工作室编曲工具接手，过程里会注明。中断保留草稿；仅提建议不改工程。
+- 直连官方 Gemini 并配置密钥时，支持的音频、图片和 PDF 可选择「上传原件至 Gemini」：确认后分块上传，模型用云端文件引用读取。Google 的单文件上限为 **2 GB**；更大文件使用摘录。其他服务商不接收整份大文件。
 - 消息可复制、编辑重发、撤回或删除。从较早消息重发会替换后续对话；撤回仅影响本地会话，不会删除服务商记录或回滚已应用的工程修改。
 - 排查连接：在「设置 → AI 模型」点击「测试模型与工具调用」。它发送两轮小请求，不会改工程。可从会话「技能」加载[海岸编曲示例技能](docs/skills/beach-arranger/SKILL.md)。
 - [查看实测截图：本地 Qwen3 通过会话工具生成并应用四轨 House 编曲](docs/screenshots/ai-arrangement.png)。
@@ -85,8 +87,8 @@
   - 原生 Anthropic Messages API：Anthropic Claude
   - 原生 Google Gemini API：Google Gemini
 - 设置界面：厂商卡片、可编辑 Base URL / 模型名 / API Key、可选 API 代理地址、配置导入导出（导出不含 API Key），API Key 仅保存在本地浏览器
-- 15 个工具：`update_project`、`add_track`、`update_track`、`generate_drum_pattern`、`generate_chord_progression`、`generate_bassline`、`generate_melody`、`generate_arrangement`、`search_assets`、`add_asset_to_track`、`load_preset`、`apply_fx_chain`、`add_section`、`suggest_mix`、`render_preview`
-- 事务式修改：在工程副本上执行工具 → Zod/乐理校验 → 生成 diff 预览 → 应用/放弃 → 应用后可撤销
+- 除编曲、音源、素材及混音工具外，模型可用 `write_phrase` 在指定音轨按音高、起拍、时值与力度写入原创 MIDI 乐句。附上本地原件时还可使用 `read_reference`。
+- 通过校验的整轮修改只提交一次；取消、中断或工程在创作期间被手动修改时，会保留草稿，不自动覆盖。
 - 素材感知：`generate_arrangement(useAssets=true)` 自动从已安装素材包挑选鼓组、预设与效果链；`search_assets` 只返回真实存在的 `packId:itemId`
 - 音乐理论兜底：生成旋律自动纠正到当前调式音阶
 - 可选 API Key 代理：`server/proxy.mjs`（零依赖）同时提供静态站点与 `/api/proxy/*` 转发，真实 Key 仅保存在服务端环境变量

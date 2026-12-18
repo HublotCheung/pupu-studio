@@ -31,7 +31,10 @@
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
     "@wllama/wllama": "2.3.7",
+    "@zip.js/zip.js": "^2.27.0",
     "fflate": "^0.8.2",
+    "mediabunny": "^1.66.8",
+    "pdfjs-dist": "^6.5.438",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tone": "^14.7.77",

@@ -1,10 +1,29 @@
 /* Hublot_Cheung */
 import { create } from 'zustand';
+import { getAutosaveIntervalSec } from '../core/preferences';
 import { ProjectSchema, safeParseProject, type Project } from '../core/schema';
 import { createDemoProject } from '../core/templates';
 
 const STORAGE_KEY = 'pupu.project.v1';
 const MAX_HISTORY = 50;
+let pendingProject: Project | null = null;
+let persistTimer: ReturnType<typeof setTimeout> | null = null;
+
+export function flushProjectPersistence(): void {
+  if (persistTimer) {
+    clearTimeout(persistTimer);
+    persistTimer = null;
+  }
+  if (!pendingProject) return;
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pendingProject));
+    }
+  } catch {
+    // storage unavailable
+  }
+  pendingProject = null;
+}
 
 function loadInitialProject(): Project {
   try {
@@ -22,13 +41,21 @@ function loadInitialProject(): Project {
 }
 
 function persistProject(project: Project): void {
-  try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(project));
-    }
-  } catch {
-    // storage unavailable
+  pendingProject = project;
+  const intervalSec = getAutosaveIntervalSec();
+  if (intervalSec <= 0) {
+    flushProjectPersistence();
+    return;
   }
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(flushProjectPersistence, intervalSec * 1000);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeunload', flushProjectPersistence);
+  window.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushProjectPersistence();
+  });
 }
 
 export interface ProjectState {

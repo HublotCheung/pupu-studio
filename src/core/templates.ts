@@ -27,11 +27,11 @@ function blankTrack(
   };
 }
 
-export function createEmptyProject(name = 'Untitled'): Project {
+export function createEmptyProject(name = 'Untitled', bpm = 100): Project {
   return {
     id: makeId('proj'),
     name,
-    bpm: 100,
+    bpm,
     timeSignature: [4, 4],
     key: 'C',
     scale: 'minor',

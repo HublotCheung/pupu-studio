@@ -8,6 +8,7 @@ import {
   updateAutomationPoint,
 } from '../core/project';
 import { useI18n } from '../i18n/useI18n';
+import { useAppStore } from '../store/useAppStore';
 import { useProjectStore } from '../store/useProjectStore';
 
 const PX_PER_BEAT = 28;
@@ -15,8 +16,9 @@ const CANVAS_H = 220;
 const PAD_TOP = 18;
 const PAD_BOTTOM = 18;
 
-function snapBeat(value: number): number {
-  return Math.round(value * 4) / 4;
+function snapBeat(value: number, grid = 0.25): number {
+  const step = grid > 0 ? grid : 0.25;
+  return Math.round(value / step) * step;
 }
 
 export function Automation() {
@@ -25,6 +27,7 @@ export function Automation() {
   const mutate = useProjectStore((s) => s.mutate);
   const selectedTrackId = useProjectStore((s) => s.selectedTrackId);
   const selectTrack = useProjectStore((s) => s.selectTrack);
+  const quantize = useAppStore((s) => s.preferences.quantize);
   const [laneId, setLaneId] = useState<string | null>(null);
   const [param, setParam] = useState('volume');
   const [selectedPoint, setSelectedPoint] = useState<number | null>(null);
@@ -46,7 +49,7 @@ export function Automation() {
       if (!rect || !current) return;
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const beat = Math.max(0, Math.min(totalBeats, snapBeat(x / PX_PER_BEAT)));
+      const beat = Math.max(0, Math.min(totalBeats, snapBeat(x / PX_PER_BEAT, quantize)));
       const usable = CANVAS_H - PAD_TOP - PAD_BOTTOM;
       const value = Math.max(0, Math.min(1, 1 - (y - PAD_TOP) / usable));
       setDrag({ index: current.index, beat, value: Number(value.toFixed(3)) });
@@ -67,7 +70,7 @@ export function Automation() {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
     };
-  }, [drag, mutate, totalBeats]);
+  }, [drag, mutate, totalBeats, quantize]);
 
   const paramLabel = (value: string): string => {
     if (value === 'volume') return t('automation.volume');
@@ -99,7 +102,7 @@ export function Automation() {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const beat = Math.max(0, Math.min(totalBeats, snapBeat(x / PX_PER_BEAT)));
+    const beat = Math.max(0, Math.min(totalBeats, snapBeat(x / PX_PER_BEAT, quantize)));
     const usable = CANVAS_H - PAD_TOP - PAD_BOTTOM;
     const value = Math.max(0, Math.min(1, 1 - (y - PAD_TOP) / usable));
     mutate((p) => addAutomationPoint(p, activeLane.id, beat, Number(value.toFixed(3))));

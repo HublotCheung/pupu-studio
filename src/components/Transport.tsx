@@ -1,7 +1,12 @@
 /* Hublot_Cheung */
-import { useEffect, useRef, useState } from 'react';
-import { liveNoteOff, liveNoteOn } from '../audio/engine';
-import { startWebMidi, type WebMidiSession } from '../audio/webMidi';
+import { useEffect, useState } from 'react';
+import {
+  disableMidiInput,
+  enableMidiInput,
+  getMidiManagerState,
+  subscribeMidiManager,
+  type MidiManagerState,
+} from '../audio/midiInput';
 import { updateProjectMeta } from '../core/project';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
@@ -24,32 +29,23 @@ export function Transport({
   const setMetronome = useAppStore((s) => s.setMetronome);
   const positionBeats = useAppStore((s) => s.positionBeats);
   const showToast = useAppStore((s) => s.showToast);
-  const [midiOn, setMidiOn] = useState(false);
-  const midiSessionRef = useRef<WebMidiSession | null>(null);
+  const preferences = useAppStore((s) => s.preferences);
+  const updatePreferences = useAppStore((s) => s.updatePreferences);
+  const [midiState, setMidiState] = useState<MidiManagerState>(getMidiManagerState());
 
-  useEffect(() => {
-    return () => {
-      midiSessionRef.current?.stop();
-    };
-  }, []);
+  useEffect(() => subscribeMidiManager(setMidiState), []);
 
   const handleMidiToggle = async () => {
-    if (midiOn) {
-      midiSessionRef.current?.stop();
-      midiSessionRef.current = null;
-      setMidiOn(false);
+    if (midiState.active) {
+      disableMidiInput();
+      updatePreferences({ midi: { ...preferences.midi, enabled: false } });
       return;
     }
     try {
-      const session = await startWebMidi((midi, velocity, on) => {
-        const state = useProjectStore.getState();
-        if (on) void liveNoteOn(state.project, state.selectedTrackId, midi, velocity);
-        else liveNoteOff(midi);
-      });
-      midiSessionRef.current = session;
-      setMidiOn(true);
-      if (session.inputCount === 0) showToast(t('transport.midiNone'), 'info');
-      else showToast(t('transport.midiActive', { count: session.inputCount }), 'success');
+      const next = await enableMidiInput(preferences.midi);
+      updatePreferences({ midi: { ...preferences.midi, enabled: true } });
+      if (next.inputCount === 0) showToast(t('transport.midiNone'), 'info');
+      else showToast(t('transport.midiActive', { count: next.inputCount }), 'success');
     } catch (err) {
       console.error('Web MIDI error', err);
       const unsupported = err instanceof Error && err.message.includes('not supported');
@@ -116,7 +112,7 @@ export function Transport({
           ♩ {t('transport.metronome')}
         </button>
         <button
-          className={`toggle-btn ${midiOn ? 'active' : ''}`}
+          className={`toggle-btn ${midiState.active ? 'active' : ''}`}
           onClick={() => void handleMidiToggle()}
           title={t('transport.midiIn')}
         >

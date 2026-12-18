@@ -34,7 +34,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
 
   const handleNew = () => {
     if (!window.confirm(t('templates.confirmReplace'))) return;
-    replaceProject(createEmptyProject());
+    replaceProject(createEmptyProject('Untitled', useAppStore.getState().preferences.defaultBpm));
   };
 
   const handleImport = async (file: File) => {

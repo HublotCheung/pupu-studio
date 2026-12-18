@@ -36,8 +36,9 @@ interface DragState {
   deltaBeats: number;
 }
 
-function snapBeat(value: number): number {
-  return Math.round(value * 4) / 4;
+function snapBeat(value: number, grid = 0.25): number {
+  const step = grid > 0 ? grid : 0.25;
+  return Math.round(value / step) * step;
 }
 
 function noteTopPercent(pitch: number | string): number {
@@ -159,6 +160,7 @@ export function Arrangement() {
   const setActiveTab = useAppStore((s) => s.setActiveTab);
   const positionBeats = useAppStore((s) => s.positionBeats);
   const showToast = useAppStore((s) => s.showToast);
+  const quantize = useAppStore((s) => s.preferences.quantize);
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
   dragRef.current = drag;
@@ -175,7 +177,7 @@ export function Arrangement() {
       const current = dragRef.current;
       if (!current) return;
       const deltaPx = e.clientX - current.startX;
-      const deltaBeats = snapBeat(deltaPx / PX_PER_BEAT);
+      const deltaBeats = snapBeat(deltaPx / PX_PER_BEAT, quantize);
       setDrag({ ...current, deltaBeats });
     };
     const handleUp = () => {
@@ -200,7 +202,7 @@ export function Arrangement() {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
     };
-  }, [drag !== null, mutate]);
+  }, [drag !== null, mutate, quantize]);
 
   const totalBeats = Math.max(project.lengthBeats, 16);
   const bars = Math.ceil(totalBeats / 4);
@@ -461,7 +463,7 @@ export function Arrangement() {
 
       <div className="arrangement-scroll">
         <div className="timeline-inner" style={{ width: timelineWidth }}>
-          <div className="ruler" style={{ height: RULER_H }}>
+          <div className="ruler" style={{ height: 'var(--ruler-h)' }}>
             {Array.from({ length: bars }).map((_, bar) => (
               <div
                 key={bar}
@@ -473,7 +475,7 @@ export function Arrangement() {
             ))}
           </div>
 
-          <div className="sections-lane" style={{ height: SECTION_H }}>
+          <div className="sections-lane" style={{ height: 'var(--section-h)' }}>
             {project.sections.map((section) => (
               <div
                 key={section.id}
@@ -492,7 +494,7 @@ export function Arrangement() {
             <div
               key={track.id}
               className={`lane ${track.id === selectedTrackId ? 'selected' : ''}`}
-              style={{ height: LANE_H }}
+              style={{ height: 'var(--lane-h)' }}
             >
               {track.clips.map((clip) => {
                 const preview =

@@ -1,7 +1,10 @@
 /* Hublot_Cheung */
 import { useEffect, useRef, useState } from 'react';
+import { applyAudioSettings } from './audio/audioSettings';
 import { getMasterLevelDb, getPlaybackBeats, startPlayback, stopPlayback } from './audio/engine';
 import { downloadWav } from './audio/export';
+import { disableMidiInput, enableMidiInput } from './audio/midiInput';
+import { applyPreferencesToDocument } from './core/preferences';
 import { AIPanel } from './components/AIPanel';
 import { Arrangement } from './components/Arrangement';
 import { Automation } from './components/Automation';
@@ -39,13 +42,20 @@ export default function App() {
   const setPositionBeats = useAppStore((s) => s.setPositionBeats);
   const setMasterLevel = useAppStore((s) => s.setMasterLevel);
   const showToast = useAppStore((s) => s.showToast);
-  const [aiOpen, setAiOpen] = useState(true);
+  const preferences = useAppStore((s) => s.preferences);
+  const layout = preferences.layout;
+  const toggleAiPanel = useAppStore((s) => s.toggleAiPanel);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  // Ensure the persisted theme/density/accent are applied after mount and on every preference change.
+  useEffect(() => {
+    applyPreferencesToDocument(preferences);
+  }, [preferences]);
 
   useEffect(() => {
     void usePackStore.getState().load();
@@ -54,6 +64,36 @@ export default function App() {
     } catch {
       setShowOnboarding(true);
     }
+  }, []);
+
+  // Keep the effective theme in sync with the OS when "system" is selected.
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const handler = () => applyPreferencesToDocument(useAppStore.getState().preferences);
+    media.addEventListener?.('change', handler);
+    return () => media.removeEventListener?.('change', handler);
+  }, []);
+
+  // Apply audio output / buffer / latency preferences.
+  useEffect(() => {
+    const playing = useAppStore.getState().isPlaying;
+    applyAudioSettings(preferences.audio, { allowContextRecreate: !playing });
+  }, [preferences.audio.outputDeviceId, preferences.audio.bufferSize, preferences.audio.latencyHint]);
+
+  // Apply MIDI input preferences (shared manager).
+  useEffect(() => {
+    if (preferences.midi.enabled) {
+      void enableMidiInput(preferences.midi).catch((err) => console.warn('MIDI init failed', err));
+    } else {
+      disableMidiInput();
+    }
+  }, [preferences.midi.enabled, preferences.midi.inputId, preferences.midi.channel]);
+
+  useEffect(() => {
+    return () => {
+      disableMidiInput();
+    };
   }, []);
 
   const dismissOnboarding = () => {
@@ -167,6 +207,7 @@ export default function App() {
   // Keyboard shortcuts: Space play/stop, Ctrl/Cmd+K command palette, Ctrl/Cmd+Z undo/redo.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!useAppStore.getState().preferences.shortcutsEnabled) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((open) => !open);
@@ -196,12 +237,20 @@ export default function App() {
   }, []);
 
   return (
-    <div className={`app-shell ${aiOpen ? 'ai-open' : 'ai-closed'}`}>
-      <Header aiOpen={aiOpen} onToggleAi={() => setAiOpen((v) => !v)} />
-      <Transport onPlayToggle={() => void handlePlayToggle()} onStop={handleStop} />
+    <div
+      className="app-shell"
+      data-show-track={String(layout.showTrackPanel)}
+      data-show-ai={String(layout.showAiPanel)}
+      data-ai-side={layout.aiPanelSide}
+      data-layout-preset={layout.preset}
+    >
+      <Header aiOpen={layout.showAiPanel} onToggleAi={toggleAiPanel} />
+      {layout.showTransport && (
+        <Transport onPlayToggle={() => void handlePlayToggle()} onStop={handleStop} />
+      )}
 
       <div className="main-layout">
-        <TrackPanel />
+        {layout.showTrackPanel && <TrackPanel />}
 
         <main className="workspace">
           <div className="workspace-tabs">
@@ -223,7 +272,7 @@ export default function App() {
           </div>
         </main>
 
-        {aiOpen && <AIPanel />}
+        {layout.showAiPanel && <AIPanel />}
       </div>
 
       <footer className="app-footer">
@@ -294,7 +343,7 @@ export default function App() {
           onPlayToggle={() => void handlePlayToggle()}
           onStop={handleStop}
           onExportWav={() => void handleExportWav()}
-          onToggleAi={() => setAiOpen((v) => !v)}
+          onToggleAi={toggleAiPanel}
         />
       )}
 

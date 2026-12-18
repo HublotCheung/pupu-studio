@@ -78,7 +78,11 @@ export function TemplatesModal() {
               <p className="muted small">{t('templates.emptyDesc')}</p>
               <button
                 className="btn btn-primary btn-sm"
-                onClick={() => applyTemplate(() => createEmptyProject())}
+                onClick={() =>
+                  applyTemplate(() =>
+                    createEmptyProject('Untitled', useAppStore.getState().preferences.defaultBpm),
+                  )
+                }
               >
                 {t('templates.use')}
               </button>

@@ -16,7 +16,10 @@ Pupu Studio is a trilingual (English / Simplified Chinese / Traditional Chinese)
 
 ## Highlights
 
-- **Apple-inspired minimalist UI**: light, airy layout, refined typography, subtle motion and a unified component system, keeping all existing features and the three languages.
+- **Apple-style design system**: SF-style system typography, 8pt spacing rhythm, generous whitespace, restrained accents, frosted glass materials, unified radii/shadows/controls and subtle micro-motion, with keyboard focus rings, `prefers-reduced-motion` support and responsive layouts.
+- **Themes & appearance**: Light, Dark, System and four artistic skins (Midnight Indigo, Sunset Clay, Forest Sage, Graphite), optional accent colors and motion preference — previewed live, applied instantly and persisted locally.
+- **Layout presets**: Classic workstation, Focus arrangement, Mixer first and Minimal, plus panel show/hide, AI panel left/right position, adjustable track/AI panel widths, compact/comfortable density, and save/restore/reset layout.
+- **Practical settings**: language & region format, audio output device / buffer size / latency mode, MIDI input device & channel, autosave interval, default project BPM & quantization, shortcut enable/disable, AI default provider and complete settings export/import.
 - **Fixed project export/import**: the export dropdown is no longer clipped; project JSON downloads reliably and can be re-imported to restore the full project.
 - **Expanded Instrument Library**: 202 entries with only the built-in pack, up to **440 entries** when all 8 packs are installed (400 presets, 22 multi-sample instruments, 18 drum kits), with search, category/source/kind filters, favorites, audition and one-click load to the selected or a new track.
 - **Multi-vendor AI providers**: OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen (通义千问), Kimi, Zhipu GLM, Doubao, MiniMax, xAI Grok, Mistral, Ollama and custom OpenAI-compatible endpoints, with editable Base URL / model / optional proxy URL; API keys stay in local browser storage only.
@@ -74,10 +77,19 @@ Pupu Studio is a trilingual (English / Simplified Chinese / Traditional Chinese)
 - Music-theory guard: generated melodies are corrected to the current scale
 - Optional API-key proxy: `server/proxy.mjs` (zero dependencies) serves the built app and forwards `/api/proxy/*` to an upstream provider using server-side environment variables
 
+### Appearance, layout & preferences
+- **Appearance**: 7 complete themes (Light, Dark, System, Midnight Indigo, Sunset Clay, Forest Sage, Graphite), 6 accent colors + "theme default", and motion preference (System / Full / Reduced). Theme changes preview live and persist.
+- **Layout**: 4 presets (Classic workstation, Focus arrangement, Mixer first, Minimal), independent show/hide for track panel / AI panel / transport bar, AI panel left/right position, panel width sliders (track 200–340px, AI 280–460px), density (Comfortable / Compact), Save current layout, Restore saved layout, Reset to defaults.
+- **General**: language, region format, autosave interval (Immediate / 5s / 15s / 30s / 60s), default project BPM, default quantization (1/4, 1/2, 1 beat).
+- **Audio & MIDI**: audio output device selection (where the browser supports `setSinkId`), buffer size (128–2048 samples), latency mode (Interactive / Balanced / Playback), shared Web MIDI manager with enable toggle, device selection, channel filter and device refresh.
+- **Shortcuts & Data**: enable/disable keyboard shortcuts, full shortcut reference, settings JSON export/import (API key excluded), reset all settings, version & copyright information.
+- All preferences persist locally in `localStorage` and are applied immediately.
+
 ### Localization & UX
 - Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`) and English (`en`), auto-detected, switchable and persisted; tests guarantee identical dictionary keys
 - Onboarding guide, 6 built-in style templates + demo/blank projects + 60 pack templates, command palette, shortcut help
 - Error boundary, autosave badge, toast notifications, feedback link to GitHub Issues, responsive layout
+- Accessibility: visible focus rings, reduced-motion support (system media query or manual preference), semantic buttons/roles for switches and navigation
 
 ## Live demo & deployment
 
@@ -98,7 +110,7 @@ Requirements: Node.js 24 (or Node 22.18+ with native TypeScript execution), npm.
 npm install
 npm run dev          # predev publishes packs, then starts Vite at http://localhost:5173/pupu-studio/
 npm run build        # prebuild publishes packs, then typecheck + production build
-npm test             # pretest lints packs, then runs 49 tests
+npm test             # pretest lints packs, then runs 53 tests
 ```
 
 Asset & maintenance scripts:
@@ -179,7 +191,7 @@ pupu-studio/
 | Phase 4 AI Producer | ✅ Complete | Multi-vendor providers, 15 tools, diff apply/discard/undo, asset-aware, localized |
 | Phase 5 Advanced production | ✅ Complete | Automation (volume/pan/filter/send), buses/sends, sidechain & effects, recording, audio import, audio clip fade/normalize/reverse/slice, Web MIDI, MIDI import/export, WSOLA stretch, stems ZIP, MP3, 16-track × 32-bar stress test |
 | Phase 6 Content scale | ✅ Complete | 8 packs / 1,285 assets, 22 multi-sample instruments, 418 presets, 96 FX chains, 60 templates, 20 IRs, 548 MIDI, zip + folder local Pack import, onboarding, pack templates, command palette, trilingual |
-| Phase 7 Quality & release | ✅ Complete | 49 tests, pack lint in npm scripts, production build, browser verification, GitHub Pages deployment, error boundary, feedback link, settings import/export, API-key proxy, Tauri scaffold (requires Rust to compile), cross-browser checks performed in Chromium |
+| Phase 7 Quality & release | ✅ Complete | 53 tests, pack lint in npm scripts, production build, browser verification, GitHub Pages deployment, error boundary, feedback link, full settings system (themes, layout, audio, MIDI, autosave, shortcuts, import/export), API-key proxy, Tauri scaffold (requires Rust to compile), cross-browser checks performed in Chromium |
 
 ## Tests
 
@@ -187,7 +199,7 @@ pupu-studio/
 npm test
 ```
 
-7 test files / 49 test cases cover music theory and scale correction, project mutations/undo/diff, project JSON round-trip, buses/sends/automation, 16-track × 32-bar stress project, deterministic generators, built-in preset validity, provider presets and message mapping (OpenAI/Anthropic/Gemini), pack manifest lint & attribution checks for all 8 packs, registry/search, user pack zip/folder parsing, Mock Agent end-to-end flows, trilingual dictionary parity, MIDI export/import, WSOLA stretch, MP3 encoding and WAV encoding.
+8 test files / 53 test cases cover music theory and scale correction, project mutations/undo/diff, project JSON round-trip, buses/sends/automation, 16-track × 32-bar stress project, deterministic generators, built-in preset validity, provider presets and message mapping (OpenAI/Anthropic/Gemini), preference sanitization and theme/layout presets, pack manifest lint & attribution checks for all 8 packs, registry/search, user pack zip/folder parsing, Mock Agent end-to-end flows, trilingual dictionary parity, MIDI export/import, WSOLA stretch, MP3 encoding and WAV encoding.
 
 ## Copyright & license
 

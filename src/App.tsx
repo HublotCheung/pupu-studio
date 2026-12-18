@@ -16,6 +16,7 @@ import { Mixer } from './components/Mixer';
 import { PackBrowser } from './components/PackBrowser';
 import { PianoRoll } from './components/PianoRoll';
 import { SettingsModal } from './components/SettingsModal';
+import { ModelReminder } from './components/ModelReminder';
 import { TemplatesModal } from './components/TemplatesModal';
 import { Toast } from './components/Toast';
 import { TrackPanel } from './components/TrackPanel';
@@ -208,6 +209,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!useAppStore.getState().preferences.shortcutsEnabled) return;
+      if (useAppStore.getState().modal) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((open) => !open);
@@ -292,7 +294,8 @@ export default function App() {
       {modal === 'packs' && <PackBrowser />}
       {modal === 'library' && <InstrumentLibrary />}
       {modal === 'credits' && <CreditsModal />}
-      {modal === 'settings' && <SettingsModal />}
+      {(modal === 'settings' || modal === 'modelSettings') && <SettingsModal initialSection={modal === 'modelSettings' ? 'ai' : 'general'} />}
+      {modal === 'modelReminder' && <ModelReminder />}
       {modal === 'templates' && <TemplatesModal />}
 
       {showOnboarding && (

@@ -2,17 +2,20 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> **Live demo:** https://hublotcheung.github.io/pupu-studio/
->
-> **Copyright © 2026 Hublot_Cheung. All rights reserved.**
->
-> This project is provided solely for mutual learning and exchange. It may not be used for commercial purposes. Infringement will be pursued. More software developers are welcome to join the development.
->
-> 本项目版权归 Hublot_Cheung 所有，仅供互相学习交流，不可用于商业用途，侵权必究，欢迎更多软件开发者一起加入开发。
->
-> Attribution mark: `Hublot_Cheung`
+Arrange a track, edit its notes, and mix it in your browser. Connect your own model to the AI Producer and review its proposed changes before they touch your project. Available in English, Simplified Chinese and Traditional Chinese.
 
-Pupu Studio is a trilingual (English / Simplified Chinese / Traditional Chinese) AI music production studio that runs entirely in the browser. It combines a complete DAW workflow, a large categorized instrument and asset ecosystem, and an AI Producer with a multi-vendor provider layer that edits real project data through tool calls with diff preview, apply/discard and undo.
+**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Start with the built-in **Lo-fi Demo** and press **Play**.
+
+## Inside a session
+
+[![The eight-bar Lo-fi Demo playing on four tracks. The right panel shows proposed changes from the offline example.](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
+
+**1 · Arrange.** Follow drums, keys, bass and lead across the intro, verse and chorus. On the right, the offline example previews a longer arrangement; the original keeps playing until you choose **Apply changes**.
+
+| 2 · Edit the keys | 3 · Shape the mix |
+| --- | --- |
+| [![Piano Roll showing held chords and short connecting notes](docs/screenshots/02-piano.png)](docs/screenshots/02-piano.png) | [![Mixer with EQ on the master, compression on drums and reverb on keys](docs/screenshots/03-mix.png)](docs/screenshots/03-mix.png) |
+| Double-click the Keys clip to edit a note against the chord. Here the editor uses fine paper with the Sunset Clay palette. | Add EQ to the master, compress the drums and give the keys some reverb. This view pairs brushed metal with Midnight Indigo. |
 
 ## Highlights
 
@@ -65,7 +68,7 @@ Pupu Studio is a trilingual (English / Simplified Chinese / Traditional Chinese)
 - In-app "Licenses & Credits" page with per-pack license, author, source and item-level tables
 
 ### AI Producer & multi-vendor providers
-- Default "Demo mode (Mock)" works without an API key
+- Before sending your own prompt, choose **Configure model** in AI Producer. An incomplete configuration keeps the prompt in the composer. **Don’t remind me again** suppresses the dialog only. **Try offline example** runs a fixed local preview without calling a model.
 - Extensible provider layer with 14 presets:
   - OpenAI-compatible protocol: OpenAI, DeepSeek, Qwen (通义千问), Kimi (Moonshot), Zhipu GLM, Doubao (Volcengine Ark), MiniMax, xAI Grok, Mistral, Ollama (local), custom OpenAI-compatible
   - Native Anthropic Messages API: Anthropic Claude
@@ -78,6 +81,7 @@ Pupu Studio is a trilingual (English / Simplified Chinese / Traditional Chinese)
 - Optional API-key proxy: `server/proxy.mjs` (zero dependencies) serves the built app and forwards `/api/proxy/*` to an upstream provider using server-side environment variables
 
 ### Appearance, layout & preferences
+- **Surface material**: choose Frosted glass (default), Brushed metal, Fine paper or Solid color in **Settings → Appearance & Themes**. Materials work independently of the palette, survive a reload and travel with exported settings.
 - **Appearance**: 7 complete themes (Light, Dark, System, Midnight Indigo, Sunset Clay, Forest Sage, Graphite), 6 accent colors + "theme default", and motion preference (System / Full / Reduced). Theme changes preview live and persist.
 - **Layout**: 4 presets (Classic workstation, Focus arrangement, Mixer first, Minimal), independent show/hide for track panel / AI panel / transport bar, AI panel left/right position, panel width sliders (track 200–340px, AI 280–460px), density (Comfortable / Compact), Save current layout, Restore saved layout, Reset to defaults.
 - **General**: language, region format, autosave interval (Immediate / 5s / 15s / 30s / 60s), default project BPM, default quantization (1/4, 1/2, 1 beat).
@@ -131,7 +135,7 @@ npm run tauri:build     # optional Tauri desktop build (requires Rust + Tauri CL
 
 ## AI configuration & optional API-key proxy
 
-1. Open **Settings** in the header and pick a provider card (OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Kimi, Zhipu GLM, Doubao, MiniMax, xAI Grok, Mistral, Ollama, or custom OpenAI-compatible).
+1. Choose **Configure model** in AI Producer (or **Settings → AI Model**) and select your provider.
 2. Base URL and a default model are filled automatically; both remain editable. Enter your API key (stored only in this browser) or leave it empty for Ollama.
 3. Optional proxy: run the included zero-dependency proxy so the real key stays on the server:
 
@@ -151,13 +155,11 @@ Then set **API proxy URL** in Settings to `http://localhost:8787/api/proxy` (sup
 
 `src-tauri/` contains a minimal Tauri 2 configuration that wraps the built web app as a desktop window (title `Pupu Studio — Hublot_Cheung`). Building it requires the Rust toolchain and Tauri CLI (`npm run tauri:build`). The scaffold is included and validated in code review, but was not compiled in this environment because `cargo` is not installed; local Pack `.zip`/folder import and offline operation work inside the desktop WebView.
 
-## Asset packs, copyright & licensing
+## Asset pack licenses
 
-- Copyright © 2026 Hublot_Cheung. All rights reserved. The project is for mutual learning and exchange only and may not be used commercially; infringement will be pursued.
 - All shipped assets are generated by `scripts/asset-factory`, authored by Pupu Studio, licensed `CC0-1.0`, with no third-party samples.
 - Policy: built-in/catalog packs may only use `CC0-1.0`, `Owned` or `CC-BY-4.0` (with attribution). `CC-BY-NC-*`, `CC-BY-ND-*`, raw subscription-library files and commercial recordings are rejected.
 - The attribution mark `Hublot_Cheung` is included in source headers, documentation, generated asset metadata and the user interface; `pack:lint` fails if any pack asset or manifest lacks it.
-- See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the full non-commercial learning license, attribution policy and third-party licenses.
 
 ## Project structure
 
@@ -191,7 +193,7 @@ pupu-studio/
 | Phase 4 AI Producer | ✅ Complete | Multi-vendor providers, 15 tools, diff apply/discard/undo, asset-aware, localized |
 | Phase 5 Advanced production | ✅ Complete | Automation (volume/pan/filter/send), buses/sends, sidechain & effects, recording, audio import, audio clip fade/normalize/reverse/slice, Web MIDI, MIDI import/export, WSOLA stretch, stems ZIP, MP3, 16-track × 32-bar stress test |
 | Phase 6 Content scale | ✅ Complete | 8 packs / 1,285 assets, 22 multi-sample instruments, 418 presets, 96 FX chains, 60 templates, 20 IRs, 548 MIDI, zip + folder local Pack import, onboarding, pack templates, command palette, trilingual |
-| Phase 7 Quality & release | ✅ Complete | 53 tests, pack lint in npm scripts, production build, browser verification, GitHub Pages deployment, error boundary, feedback link, full settings system (themes, layout, audio, MIDI, autosave, shortcuts, import/export), API-key proxy, Tauri scaffold (requires Rust to compile), cross-browser checks performed in Chromium |
+| Phase 7 Quality & release | ✅ Complete | Automated tests, pack lint, production build, browser verification, GitHub Pages deployment, error boundary, feedback link, full settings system, API-key proxy and Tauri scaffold (requires Rust to compile) |
 
 ## Tests
 
@@ -199,7 +201,7 @@ pupu-studio/
 npm test
 ```
 
-8 test files / 53 test cases cover music theory and scale correction, project mutations/undo/diff, project JSON round-trip, buses/sends/automation, 16-track × 32-bar stress project, deterministic generators, built-in preset validity, provider presets and message mapping (OpenAI/Anthropic/Gemini), preference sanitization and theme/layout presets, pack manifest lint & attribution checks for all 8 packs, registry/search, user pack zip/folder parsing, Mock Agent end-to-end flows, trilingual dictionary parity, MIDI export/import, WSOLA stretch, MP3 encoding and WAV encoding.
+9 test files / 57 cases cover project editing and undo, generators and presets, audio/MIDI import and export, provider protocols and setup requirements, reminder suppression, material preferences, offline agent previews, trilingual dictionary parity and asset validation for all 8 packs.
 
 ## Copyright & license
 

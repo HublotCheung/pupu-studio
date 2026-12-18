@@ -6,11 +6,12 @@ import {
   subscribeMidiManager,
   type MidiManagerState,
 } from '../audio/midiInput';
-import { PROVIDER_PRESETS, getProviderPreset, type ProviderProtocol } from '../agent/providerPresets';
+import { PROVIDER_PRESETS, getProviderPreset, providerSetupIssue, type ProviderProtocol } from '../agent/providerPresets';
 import type { ProviderConfig } from '../agent/types';
 import {
   ACCENTS,
   LAYOUT_PRESETS,
+  MATERIALS,
   sanitizePreferences,
   THEMES,
   type AccentId,
@@ -73,7 +74,7 @@ function Switch({
   );
 }
 
-export function SettingsModal() {
+export function SettingsModal({ initialSection = 'general' }: { initialSection?: SettingsSection }) {
   const { t, locale } = useI18n();
   const setModal = useAppStore((s) => s.setModal);
   const setLocale = useAppStore((s) => s.setLocale);
@@ -89,7 +90,7 @@ export function SettingsModal() {
   const resetPreferences = useAppStore((s) => s.resetPreferences);
   const showToast = useAppStore((s) => s.showToast);
 
-  const [section, setSection] = useState<SettingsSection>('general');
+  const [section, setSection] = useState<SettingsSection>(initialSection);
   const [draft, setDraft] = useState<ProviderConfig>({
     provider: providerConfig.provider || 'mock',
     baseUrl: providerConfig.baseUrl ?? '',
@@ -117,6 +118,7 @@ export function SettingsModal() {
     setDraft({
       ...draft,
       provider: nextPreset.id,
+      apiKey: nextPreset.id === draft.provider ? draft.apiKey : '',
       baseUrl: nextPreset.baseUrl,
       model: nextPreset.model,
     });
@@ -179,7 +181,7 @@ export function SettingsModal() {
         provider: typeof pc.provider === 'string' ? pc.provider : draft.provider,
         baseUrl: typeof pc.baseUrl === 'string' ? pc.baseUrl : draft.baseUrl,
         model: typeof pc.model === 'string' ? pc.model : draft.model,
-        apiKey: draft.apiKey,
+        apiKey: pc.provider === draft.provider && pc.baseUrl === draft.baseUrl ? draft.apiKey : '',
         proxyUrl: typeof pc.proxyUrl === 'string' ? pc.proxyUrl : draft.proxyUrl,
       };
       setDraft(imported);
@@ -224,7 +226,7 @@ export function SettingsModal() {
           <div>
             <h2>{t('settings.title')}</h2>
             <p className="muted small">
-              {t(`settings.nav${section.charAt(0).toUpperCase()}${section.slice(1)}`)}
+              {t(SECTIONS.find((item) => item.id === section)!.labelKey)}
             </p>
           </div>
           <button className="btn btn-ghost btn-sm" onClick={() => setModal(null)}>
@@ -339,6 +341,19 @@ export function SettingsModal() {
 
             {section === 'appearance' && (
               <>
+                <section className="settings-section">
+                  <h3>{t('material.title')}</h3>
+                  <p className="muted small settings-desc">{t('material.help')}</p>
+                  <div className="material-grid">
+                    {MATERIALS.map((id) => (
+                      <button key={id} className="material-card" aria-pressed={preferences.material === id}
+                        onClick={() => updatePreferences({ material: id })}>
+                        <span className={`material-sample sample-${id}`} aria-hidden="true"><i /></span>
+                        <span>{t(`material.${id}`)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
                 <section className="settings-section">
                   <h3>{t('settings.theme')}</h3>
                   <p className="muted small settings-desc">{t('settings.themeSubtitle')}</p>
@@ -700,6 +715,12 @@ export function SettingsModal() {
 
             {section === 'ai' && (
               <>
+                <section className="settings-section">
+                  <h3>{t('setup.configure')}</h3>
+                  <p className="settings-desc" role="status">{t(`setup.${providerSetupIssue(draft) ?? 'ready'}`)}</p>
+                  <label className="reminder-choice"><input type="checkbox" checked={preferences.hideModelReminder}
+                    onChange={(e) => updatePreferences({ hideModelReminder: e.target.checked })} />{t('setup.hide')}</label>
+                </section>
                 <section className="settings-section">
                   <h3>{t('settings.providers')}</h3>
                   <div className="provider-grid">

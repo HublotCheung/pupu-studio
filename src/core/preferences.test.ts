@@ -11,6 +11,16 @@ import {
 } from './preferences';
 
 describe('preferences', () => {
+  it('migrates old skins and preserves material and reminder choices in exported preferences', () => {
+    for (const material of [undefined, 'unknown', null]) {
+      const prefs = sanitizePreferences({ theme: 'midnight', material, hideModelReminder: 'false' });
+      expect([prefs.theme, prefs.material, prefs.hideModelReminder]).toEqual(['midnight', 'glass', false]);
+    }
+    for (const material of ['glass', 'metal', 'paper', 'solid']) {
+      const prefs = sanitizePreferences(JSON.parse(JSON.stringify({ theme: 'forest', material, hideModelReminder: true })));
+      expect([prefs.theme, prefs.material, prefs.hideModelReminder]).toEqual(['forest', material, true]);
+    }
+  });
   it('provides multiple complete themes and accents', () => {
     const themeIds = THEMES.map((theme) => theme.id);
     expect(themeIds).toEqual(['light', 'dark', 'system', 'midnight', 'sunset', 'forest', 'graphite']);

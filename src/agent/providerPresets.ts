@@ -47,6 +47,23 @@ export function defaultProviderConfig(): ProviderConfig {
   };
 }
 
+/** 本地检查配置完整性；不会发送探测请求或验证账户余额。 */
+export function providerSetupIssue(config: ProviderConfig): 'provider' | 'model' | 'url' | 'key' | null {
+  const { preset, baseUrl, apiKey, viaProxy } = resolveProviderEndpoint(config);
+  if (preset.protocol === 'mock') return 'provider';
+  if (!config.model.trim()) return 'model';
+  if (!viaProxy && !config.baseUrl.trim()) return 'url';
+  try {
+    const url = viaProxy && /^\/(?!\/)/.test(baseUrl)
+      ? new URL(baseUrl, 'https://studio.invalid')
+      : new URL(baseUrl);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) return 'url';
+  } catch {
+    return 'url';
+  }
+  return !viaProxy && !preset.keyOptional && !apiKey ? 'key' : null;
+}
+
 export function resolveProviderEndpoint(config: ProviderConfig): {
   preset: ProviderPreset;
   baseUrl: string;

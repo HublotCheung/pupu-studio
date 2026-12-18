@@ -2,17 +2,20 @@
 
 [English](README.md) | **简体中文**
 
-> **在线体验：** https://hublotcheung.github.io/pupu-studio/
->
-> **版权所有 © 2026 Hublot_Cheung。保留所有权利。**
->
-> 本项目版权归 Hublot_Cheung 所有，仅供互相学习交流，不可用于商业用途，侵权必究。欢迎更多软件开发者一起加入开发。
->
-> This project is provided solely for mutual learning and exchange. It may not be used for commercial purposes. Infringement will be pursued. More software developers are welcome to join the development.
->
-> 署名标识：`Hublot_Cheung`
+在浏览器里编排一首曲子、编辑音符、调整混音。接入自己的大模型后，还可以让 AI 制作人提出修改，先预览差异，再决定是否应用。界面支持简体中文、繁體中文和 English。
 
-Pupu Studio 是一个运行在浏览器中的三语言（简体中文 / 繁體中文 / English）AI 音乐制作工作室。它把完整 DAW 工作流、分类清晰的大型乐器与素材生态，以及支持多厂商模型接入的 AI 制作人结合在一起：AI 通过工具调用直接修改真实工程数据，所有修改先展示差异，确认后应用并支持撤销。
+**[打开 Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · 第一次体验，打开内置 **Lo-fi Demo**，按下播放即可。
+
+## 跟着一个工程看制作过程
+
+[![八小节 Lo-fi 工程正在播放，四条音轨与段落对齐，右侧显示离线示例提出的编曲修改](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
+
+**1 · 编排。** 跟着播放头听鼓、键盘、贝斯和主旋律如何穿过前奏、主歌与副歌。右侧的离线示例建议把八小节扩写为十六小节，点击「应用修改」才会改变当前工程。
+
+| 2 · 编辑键盘声部 | 3 · 调整混音 |
+| --- | --- |
+| [![钢琴卷帘中可见持续和弦及其间穿插的短音](docs/screenshots/02-piano.png)](docs/screenshots/02-piano.png) | [![混音台显示总线均衡器、鼓轨压缩器和键盘轨混响](docs/screenshots/03-mix.png)](docs/screenshots/03-mix.png) |
+| 双击 Keys 片段，在长和弦之间增删短音。图中使用「细纹纸」材质与「暖阳陶土」配色。 | 给总输出加均衡、给鼓轨加压缩，再为键盘加一点混响。图中使用「拉丝金属」与「午夜靛蓝」。 |
 
 ## 本次优化要点
 
@@ -65,7 +68,7 @@ Pupu Studio 是一个运行在浏览器中的三语言（简体中文 / 繁體�
 - 应用内「许可与致谢」页：按 Pack 展示许可证、作者、来源与逐项资产清单
 
 ### AI 制作人与多厂商模型
-- 默认「演示模式（Mock）」：无需 API Key 即可体验
+- 发送自己的创作指令前，先点击 AI 面板的「配置模型」。配置不完整时会保留输入；「不再提醒」只关闭弹窗，仍会检查配置。「查看离线示例」可以运行一个固定示范，不调用大模型。
 - 可扩展 Provider 适配层，内置 14 个厂商预设：
   - OpenAI 兼容协议：OpenAI、DeepSeek、通义千问 Qwen、Kimi（Moonshot）、智谱 GLM、豆包（火山方舟）、MiniMax、xAI Grok、Mistral、Ollama（本地）、自定义 OpenAI 兼容
   - 原生 Anthropic Messages API：Anthropic Claude
@@ -78,6 +81,7 @@ Pupu Studio 是一个运行在浏览器中的三语言（简体中文 / 繁體�
 - 可选 API Key 代理：`server/proxy.mjs`（零依赖）同时提供静态站点与 `/api/proxy/*` 转发，真实 Key 仅保存在服务端环境变量
 
 ### 外观、布局与设置
+- **界面材质**：在「设置 → 外观与主题」选择磨砂玻璃（默认）、拉丝金属、细纹纸或纯色。材质可与主题自由搭配，刷新后保持，也包含在设置备份中。
 - **外观与主题**：7 套完整主题（浅色、深色、跟随系统、午夜靛蓝、暖阳陶土、森林鼠尾草、石墨灰）、6 种强调色 + 跟随主题、动态效果（跟随系统 / 完整 / 减少动态）；点击即时预览并保存。
 - **页面布局**：4 套布局预设（经典工作站、专注编曲、混音优先、极简模式）、音轨面板 / AI 面板 / 播放控制栏独立显示隐藏、AI 面板左右位置、面板宽度滑块（音轨 200–340px、AI 280–460px）、界面密度（舒适 / 紧凑）、保存当前布局、恢复已保存布局、恢复默认布局。
 - **通用**：语言、地区格式、自动保存间隔（即时 / 5 秒 / 15 秒 / 30 秒 / 60 秒）、新工程默认速度、默认量化网格（1/4 拍、1/2 拍、1 拍）。
@@ -131,7 +135,7 @@ npm run tauri:build     # 可选 Tauri 桌面构建（需要 Rust 与 Tauri CLI�
 
 ## AI 模型配置与可选 API Key 代理
 
-1. 点击右上角「设置」，选择厂商卡片（OpenAI、Anthropic Claude、Google Gemini、DeepSeek、通义千问、Kimi、智谱 GLM、豆包、MiniMax、xAI Grok、Mistral、Ollama 或自定义 OpenAI 兼容）。
+1. 在 AI 制作人面板点击「配置模型」，或进入「设置 → AI 模型」，选择要使用的模型服务商。
 2. Base URL 与默认模型会自动填入，仍可自由修改；填写 API Key（仅保存在本机浏览器），Ollama 可留空。
 3. 可选代理：运行内置零依赖代理，让真实 API Key 仅保存在服务端：
 
@@ -151,13 +155,11 @@ node server/proxy.mjs
 
 `src-tauri/` 提供最小 Tauri 2 配置，将构建后的 Web 应用包装为桌面窗口（标题 `Pupu Studio — Hublot_Cheung`）。构建需要安装 Rust 工具链与 Tauri CLI（`npm run tauri:build`）。当前环境未安装 `cargo`，因此脚手架已提供但未在本机构建验证；桌面 WebView 内可离线运行，并支持本地 Pack `.zip`/目录导入。
 
-## 素材包、版权与许可
+## 素材包许可
 
-- 版权所有 © 2026 Hublot_Cheung。保留所有权利。本项目仅供互相学习交流，不可用于商业用途，侵权必究。
 - 所有内置素材均由 `scripts/asset-factory` 生成，作者 Pupu Studio，许可证 `CC0-1.0`，无第三方采样。
 - 合规策略：内置/目录 Pack 仅允许 `CC0-1.0`、`Owned`、`CC-BY-4.0`（需署名）；`CC-BY-NC-*`、`CC-BY-ND-*`、订阅制素材库原始文件与商业歌曲切片均不允许进入构建。
 - `Hublot_Cheung` 作为作者署名标识出现在源码文件头、文档、生成的素材元数据与界面中；任意素材包资产或清单缺少该标识都会导致 `pack:lint` 失败。
-- 非商业学习许可、署名政策与第三方依赖许可证详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
 
 ## 目录结构
 
@@ -191,7 +193,7 @@ pupu-studio/
 | Phase 4 AI 制作人 | ✅ 完成 | 多厂商 Provider、15 工具、diff 应用/放弃/撤销、素材感知、多语言回复 |
 | Phase 5 进阶制作 | ✅ 完成 | 自动化（音量/声像/滤波/发送）、总线发送、侧链与效果器、录音、音频导入、音频片段淡入淡出/归一化/反转/切片、Web MIDI、MIDI 导入导出、WSOLA 时间拉伸、分轨 ZIP、MP3、16 轨 × 32 小节压力测试 |
 | Phase 6 内容规模化 | ✅ 完成 | 8 Pack / 1285 资产、22 个多采样乐器、418 预设、96 效果链、60 模板、20 IR、548 MIDI、zip 与目录本地 Pack 导入、新手引导、素材包模板、命令面板、三语言 |
-| Phase 7 质量与发布 | ✅ 完成 | 53 个测试、pack 校验接入 npm 脚本、生产构建、浏览器实测、GitHub Pages 部署、错误边界、反馈入口、完整设置系统（换肤、布局、音频、MIDI、自动保存、快捷键、导入导出）、API Key 代理、Tauri 桌面端脚手架（需 Rust 编译）、Chromium 跨浏览器兼容检查 |
+| Phase 7 质量与发布 | ✅ 完成 | 自动化测试、素材包校验、生产构建、浏览器实测、GitHub Pages 部署、错误边界、反馈入口、完整设置系统、API Key 代理及 Tauri 桌面端脚手架（需 Rust 编译） |
 
 ## 测试
 
@@ -199,7 +201,7 @@ pupu-studio/
 npm test
 ```
 
-8 个测试文件 / 53 个测试用例，覆盖：乐理与音阶纠正、工程增删改/撤销/差异、工程 JSON 导出导入往返、总线/发送/自动化、16 轨 × 32 小节压力工程、曲风生成器可复现性、内置预设合法性、厂商预设与消息映射（OpenAI/Anthropic/Gemini）、偏好清洗与主题/布局预设、8 个素材包清单与 lint/署名检查、注册表/搜索、用户 Pack zip/目录解析、Mock Agent 端到端（含素材感知编曲）、三语言字典一致性、MIDI 导出/导入、WSOLA 时间拉伸、MP3 编码与 WAV 编码。
+9 个测试文件、57 个用例，覆盖工程编辑与撤销、生成器与预设、音频及 MIDI 导入导出、模型协议与配置检查、关闭提醒后的拦截、材质偏好兼容、离线示例、三语词典一致性及全部 8 个素材包的校验。
 
 ## 版权与许可
 

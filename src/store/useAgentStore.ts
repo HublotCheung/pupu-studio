@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import { createProvider as buildProvider } from '../agent/providers';
 import { runAgentTurn } from '../agent/runner';
+import { providerSetupIssue } from '../agent/providerPresets';
 import type { ChatProvider, ProviderConfig } from '../agent/types';
 import type { DiffEntry } from '../core/project';
 import type { Project } from '../core/schema';
@@ -23,7 +24,7 @@ export interface AgentChatMessage {
 export interface AgentState {
   messages: AgentChatMessage[];
   busy: boolean;
-  send: (text: string) => Promise<void>;
+  send: (request: { prompt: string } | { offlineExample: true }) => Promise<void>;
   apply: (messageId: string) => void;
   discard: (messageId: string) => void;
   clear: () => void;
@@ -41,10 +42,18 @@ export const useAgentStore = create<AgentState>((set, get) => ({
   messages: [],
   busy: false,
 
-  async send(text) {
-    const trimmed = text.trim();
+  async send(request) {
+    const { locale, providerConfig, preferences, setModal, showToast } = useAppStore.getState();
+    const demo = 'offlineExample' in request;
+    const trimmed = demo ? translate(locale, 'ai.quick1') : request.prompt.trim();
     if (!trimmed || get().busy) return;
-    const { locale, providerConfig } = useAppStore.getState();
+    if (demo && providerConfig.provider !== 'mock') return;
+    const issue = providerSetupIssue(providerConfig);
+    if (!demo && issue) {
+      if (preferences.hideModelReminder) showToast(translate(locale, `setup.${issue}`), 'info');
+      else setModal('modelReminder');
+      return;
+    }
     const userId = `msg_${++messageCounter}`;
     const history = get()
       .messages.filter((m) => !m.isError && m.content.trim())
@@ -52,7 +61,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       .map((m) => ({ role: m.role, content: m.content }));
     set({
       busy: true,
-      messages: [...get().messages, { id: userId, role: 'user', content: trimmed }],
+      messages: [...get().messages, { id: userId, role: 'user', content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
     });
 
     controller = new AbortController();

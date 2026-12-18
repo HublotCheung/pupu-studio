@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/useI18n';
 import { useAgentStore } from '../store/useAgentStore';
 import { useAppStore } from '../store/useAppStore';
 import { DiffList } from './DiffList';
+import { providerSetupIssue } from '../agent/providerPresets';
 
 export function AIPanel() {
   const { t } = useI18n();
@@ -25,11 +26,11 @@ export function AIPanel() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, busy]);
 
-  const submit = () => {
-    const text = input.trim();
+  const issue = providerSetupIssue(providerConfig);
+  const submit = (text = input.trim()) => {
     if (!text || busy) return;
-    setInput('');
-    void send(text);
+    setInput(issue ? text : '');
+    void send({ prompt: text });
   };
 
   const quickPrompts = [t('ai.quick1'), t('ai.quick2'), t('ai.quick3'), t('ai.quick4')];
@@ -40,14 +41,14 @@ export function AIPanel() {
         <div>
           <div className="ai-title-row">
             <h2>{t('ai.title')}</h2>
-            <span className={`badge ${providerConfig.provider === 'mock' ? '' : 'success'}`}>
-              {providerConfig.provider === 'mock' ? t('ai.mock') : t('ai.live')}
+            <span className={`badge ${issue ? '' : 'success'}`}>
+              {issue ? t('setup.unconfigured') : providerConfig.model}
             </span>
           </div>
           <p className="muted small">{t('ai.subtitle')}</p>
         </div>
         <div className="ai-header-actions">
-          <button className="btn btn-ghost btn-xs" onClick={() => setModal('settings')}>
+          <button className="btn btn-ghost btn-xs" aria-label={t('setup.configure')} onClick={() => setModal('modelSettings')}>
             ⚙
           </button>
           <button className="btn btn-ghost btn-xs" onClick={clear} disabled={busy || messages.length === 0}>
@@ -57,6 +58,21 @@ export function AIPanel() {
       </div>
 
       <div className="ai-messages" ref={scrollRef}>
+        {issue && (
+          <div className="model-setup-card">
+            <span className="setup-symbol" aria-hidden="true">✦</span>
+            <h3>{t('setup.title')}</h3>
+            <p>{t(`setup.${issue}`)}</p>
+            <div className="settings-actions-row">
+              <button className="btn btn-primary btn-sm" onClick={() => setModal('modelSettings')}>{t('setup.configure')}</button>
+              {providerConfig.provider === 'mock' && (
+                <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void send({ offlineExample: true })}>
+                  {t('setup.example')}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         {messages.length === 0 && (
           <div className="ai-welcome">
             <div className="ai-welcome-icon">✦</div>
@@ -67,7 +83,7 @@ export function AIPanel() {
                   key={prompt}
                   className="quick-prompt"
                   disabled={busy}
-                  onClick={() => void send(prompt)}
+                  onClick={() => submit(prompt)}
                 >
                   {prompt}
                 </button>
@@ -138,7 +154,7 @@ export function AIPanel() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
               submit();
             }
@@ -150,7 +166,7 @@ export function AIPanel() {
               {t('common.cancel')}
             </button>
           ) : (
-            <button className="btn btn-primary btn-sm" onClick={submit} disabled={!input.trim()}>
+            <button className="btn btn-primary btn-sm" onClick={() => submit()} disabled={!input.trim()}>
               {t('ai.send')}
             </button>
           )}

@@ -69,7 +69,7 @@ function loadTransport(): { loop: boolean; metronome: boolean } {
 }
 
 export type ActiveTab = 'arrangement' | 'pianoRoll' | 'mixer' | 'automation';
-export type ModalKind = 'packs' | 'credits' | 'settings' | 'templates' | 'library' | null;
+export type ModalKind = 'packs' | 'credits' | 'settings' | 'modelSettings' | 'modelReminder' | 'templates' | 'library' | null;
 
 export interface ToastState {
   id: number;

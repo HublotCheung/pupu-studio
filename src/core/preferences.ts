@@ -1,5 +1,7 @@
 /* Hublot_Cheung */
 export type ThemeId = 'light' | 'dark' | 'system' | 'midnight' | 'sunset' | 'forest' | 'graphite';
+export const MATERIALS = ['glass', 'metal', 'paper', 'solid'] as const;
+export type Material = (typeof MATERIALS)[number];
 export type AccentId = 'theme' | 'blue' | 'violet' | 'green' | 'orange' | 'pink' | 'graphite';
 export type MotionPref = 'system' | 'full' | 'reduced';
 export type Density = 'comfortable' | 'compact';
@@ -106,6 +108,8 @@ export interface MidiPrefs {
 
 export interface Preferences {
   theme: ThemeId;
+  material: Material;
+  hideModelReminder: boolean;
   accent: AccentId;
   motion: MotionPref;
   layout: LayoutPrefs;
@@ -124,6 +128,8 @@ export const PREFS_KEY = 'pupu.preferences.v1';
 export function defaultPreferences(): Preferences {
   return {
     theme: 'system',
+    material: 'glass',
+    hideModelReminder: false,
     accent: 'theme',
     motion: 'system',
     layout: { ...DEFAULT_LAYOUT },
@@ -177,6 +183,8 @@ export function sanitizePreferences(input: unknown): Preferences {
   const parsed = input as Partial<Preferences>;
   return {
     theme: isThemeId(parsed.theme) ? parsed.theme : defaults.theme,
+    material: MATERIALS.find((id) => id === parsed.material) ?? defaults.material,
+    hideModelReminder: parsed.hideModelReminder === true,
     accent: isAccentId(parsed.accent) ? parsed.accent : defaults.accent,
     motion: parsed.motion === 'full' || parsed.motion === 'reduced' ? parsed.motion : 'system',
     layout: normalizeLayout(parsed.layout, defaults.layout),
@@ -276,6 +284,7 @@ export function applyPreferencesToDocument(prefs: Preferences): void {
   const root = document.documentElement;
   root.dataset.theme = resolveTheme(prefs.theme);
   root.dataset.themePref = prefs.theme;
+  root.dataset.material = prefs.material;
   root.dataset.density = prefs.layout.density;
   root.dataset.motion = prefs.motion;
   const accent = getAccentMeta(prefs.accent);

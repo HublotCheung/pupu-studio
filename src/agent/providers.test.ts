@@ -9,7 +9,7 @@ import {
   toAnthropicMessages,
   toGeminiContents,
 } from './providers';
-import { PROVIDER_PRESETS, getProviderPreset, resolveProviderEndpoint } from './providerPresets';
+import { PROVIDER_PRESETS, getProviderPreset, providerSetupIssue, resolveProviderEndpoint } from './providerPresets';
 import type { AgentMessage, ProviderConfig } from './types';
 
 const config = (overrides: Partial<ProviderConfig>): ProviderConfig => ({
@@ -22,6 +22,23 @@ const config = (overrides: Partial<ProviderConfig>): ProviderConfig => ({
 });
 
 describe('provider presets and adapter factory', () => {
+  it('requires an explicit real provider, endpoint, model and cloud credentials', () => {
+    const saved = config({ provider: 'deepseek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat', apiKey: 'example' });
+    expect(providerSetupIssue(saved)).toBeNull();
+    for (const id of ['mock', 'unknown']) expect(providerSetupIssue({ ...saved, provider: id })).toBe('provider');
+    expect(providerSetupIssue({ ...saved, model: '  ' })).toBe('model');
+    expect(providerSetupIssue({ ...saved, apiKey: '  ' })).toBe('key');
+    for (const baseUrl of ['', 'ftp://host', 'wrong-address']) expect(providerSetupIssue({ ...saved, baseUrl })).toBe('url');
+  });
+
+  it('allows keyless Ollama and server-side credentials on a valid proxy', () => {
+    const local = config({ provider: 'ollama', baseUrl: 'http://localhost:11434/v1', model: 'llama3.1' });
+    expect(providerSetupIssue(local)).toBeNull();
+    for (const proxyUrl of ['/api/proxy', 'https://studio.example/api/proxy']) {
+      expect(providerSetupIssue({ ...local, baseUrl: '', provider: 'gemini', proxyUrl })).toBeNull();
+    }
+    expect(providerSetupIssue({ ...local, provider: 'anthropic', proxyUrl: '//other-host' })).toBe('url');
+  });
   it('covers all major LLM vendors with unique ids', () => {
     const ids = PROVIDER_PRESETS.map((preset) => preset.id);
     expect(new Set(ids).size).toBe(ids.length);

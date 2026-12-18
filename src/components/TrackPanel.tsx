@@ -1,5 +1,5 @@
 /* Hublot_Cheung */
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { resolvePreset } from '../core/presets';
 import { addTrack, removeTrack, updateTrack } from '../core/project';
 import type { Project } from '../core/schema';
@@ -24,6 +24,33 @@ export function TrackPanel() {
   const selectTrack = useProjectStore((s) => s.selectTrack);
   const setModal = useAppStore((s) => s.setModal);
   const packVersion = usePackStore((s) => s.version);
+  const arranging = useAppStore((s) => s.activeTab === 'arrangement');
+  const panelRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !arranging) return;
+    const layout = panel.closest('.main-layout');
+    const grid = layout?.querySelector<HTMLElement>('.arrangement-scroll');
+    const tools = layout?.querySelector('.arrangement-view .workspace-toolbar');
+    const tabs = layout?.querySelector('.workspace-tabs');
+    const tracks = panel.querySelector<HTMLElement>('.track-list');
+    if (!grid || !tools || !tabs || !tracks) return;
+    const align = () => panel.style.setProperty('--session-brief-h',
+      `${Math.max(0, grid.getBoundingClientRect().top - panel.getBoundingClientRect().top)}px`);
+    const followGrid = () => { if (tracks.scrollTop !== grid.scrollTop) tracks.scrollTop = grid.scrollTop; };
+    const followTracks = () => { if (grid.scrollTop !== tracks.scrollTop) grid.scrollTop = tracks.scrollTop; };
+    const observer = new ResizeObserver(align);
+    observer.observe(tools); observer.observe(tabs);
+    align(); followGrid();
+    grid.addEventListener('scroll', followGrid, { passive: true });
+    tracks.addEventListener('scroll', followTracks, { passive: true });
+    return () => {
+      observer.disconnect();
+      grid.removeEventListener('scroll', followGrid);
+      tracks.removeEventListener('scroll', followTracks);
+    };
+  }, [arranging]);
 
   const packPresets = useMemo(() => {
     void packVersion;
@@ -53,7 +80,14 @@ export function TrackPanel() {
   };
 
   return (
-    <aside className="track-panel">
+    <aside className="track-panel" ref={panelRef}>
+      {arranging && (
+        <div className="session-brief">
+          <span className="panel-title">{t('header.projectName')}</span>
+          <strong>{project.name}</strong>
+          <span className="session-meta">{project.bpm} BPM <b>·</b> {project.key} {project.scale} <b>·</b> {project.timeSignature.join('/')}</span>
+        </div>
+      )}
       <div className="panel-header sidebar-offset">
         <span className="panel-title">{t('track.panelTitle')}</span>
         <div className="add-track-actions">

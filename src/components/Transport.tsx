@@ -56,14 +56,15 @@ export function Transport({
     }
   };
 
-  const bar = Math.floor(positionBeats / 4) + 1;
-  const beat = Math.floor(positionBeats % 4) + 1;
-  const sub = Math.floor((positionBeats % 1) * 4) + 1;
+  const meterBeats=positionBeats*project.timeSignature[1]/4;
+  const bar = Math.floor(meterBeats / project.timeSignature[0]) + 1;
+  const beat = Math.floor(meterBeats % project.timeSignature[0]) + 1;
+  const sub = Math.floor((meterBeats % 1) * 4) + 1;
 
   return (
     <div className="transport-bar">
       <div className="transport-left">
-        <button className={`play-btn ${isPlaying ? 'playing' : ''}`} onClick={onPlayToggle}>
+        <button className={`play-btn ${isPlaying ? 'playing' : ''}`} aria-label={isPlaying?t('desk.pause'):t('desk.listen')} onClick={onPlayToggle}>
           {isPlaying ? '❚❚' : '▶'}
         </button>
         <button className="btn btn-ghost btn-sm" onClick={onStop}>

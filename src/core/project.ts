@@ -496,6 +496,7 @@ export interface DiffEntry {
 
 export function computeDiff(before: Project, after: Project): DiffEntry[] {
   const entries: DiffEntry[] = [];
+  if(JSON.stringify(before.cues??[])!==JSON.stringify(after.cues??[]))entries.push({kind:'project',key:'cues',params:{count:after.cues?.length??0}});
   const metaKeys: { key: 'bpm' | 'key' | 'scale' | 'lengthBeats' | 'name'; label: string }[] = [
     { key: 'bpm', label: 'bpm' },
     { key: 'key', label: 'key' },

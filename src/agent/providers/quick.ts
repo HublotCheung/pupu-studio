@@ -5,12 +5,13 @@ import {detectBars,detectBpm,detectStyle,finalFromToolResult} from './mock';
 import {userText} from '../wire';
 import {requestIntent} from '../intent';
 import {noteNameToMidi} from '../../core/theory';
+import {clipTarget} from '../clipTarget';
 const styles=['lofi','house','trap','synthwave','cinematic','world'] as const;
 export type Style=typeof styles[number];
 export type Action='arrange'|'tempo'|'drums'|'bass'|'chords'|'melody'|'mix'|'help';
 export function readContext(req:ChatRequest){
-  try{const p=JSON.parse(req.system.split('\n').at(-1)!);return {bpm:Number(p.bpm)||100,bars:Math.min(64,Math.ceil(p.lengthBeats/4)),key:p.key,scale:p.scale};}
-  catch{return {bpm:100,bars:8,key:'C',scale:'major'};}
+  try{const p=JSON.parse(req.system.split('\n').at(-1)!);const bar=p.beatsPerBar||4;return {bpm:Number(p.bpm)||100,bars:Math.min(64,Math.ceil(p.lengthBeats/bar)),bar,key:p.key,scale:p.scale};}
+  catch{return {bpm:100,bars:8,bar:4,key:'C',scale:'major'};}
 }
 export function brief(req:ChatRequest){
   const last=req.messages.filter(m=>m.role==='user').at(-1);const text=last?userText(last).toLowerCase():'';
@@ -44,6 +45,17 @@ export class QuickComposer implements ChatProvider{
     const {text,style,bars,bpm}=brief(req),ctx=readContext(req);
     const intent=requestIntent(req.messages.filter(m=>m.role==='user').at(-1)?.content??'');
     if(intent==='advice')return /mix|混音/.test(text)?{toolCalls:[{id:'mix_review',name:'suggest_mix',arguments:{apply:false}}]}:{toolCalls:[],text:translate(req.locale,/曲|鼓|琴|乐|樂|律|音|music|chord|tempo|song|beat|bass|drums?/.test(text)?'chat.adviceOnly':'web.help')};
+    if(/续写|續寫|延长(?:整曲|歌曲)|延長(?:整曲|歌曲)|\bextend\b/.test(text))return {toolCalls:[{id:'extend',name:'extend_song',arguments:{bars:bars||4,seed:Date.now()%100000}}]};
+    const selection=req.selection;
+    if(/歌词|歌詞|\blyrics?\b|\bcue\b/.test(text)&&!/(?:arrangement|backing|伴奏)/.test(text)){
+      const original=req.messages.filter(m=>m.role==='user').at(-1)?.content??'';
+      const line=/(?:第\s*(\d+)\s*小[节節]|bar\s*(\d+)).*?[:：]\s*(.+)/i.exec(original);
+      return line?{toolCalls:[{name:'write_section_cues',id:'lyrics',arguments:{lines:[{beat:(Number(line[1]??line[2])-1)*ctx.bar,text:line[3]}]}}]}:{toolCalls:[],text:translate(req.locale,'desk.lyricsModel')};
+    }
+    if(/变奏|變奏|人性化|移调|移調|\b(?:vary|humanize|transpose)\b/.test(text)&&selection){
+      const shift=/(?:transpose|移调|移調)(?:\s+by)?\s*([+-]?\d+)/.exec(text);
+      return {toolCalls:[{name:'edit_clip_range',id:'region',arguments:{...clipTarget(text,selection),mode:/humanize|人性化/.test(text)?'humanize':/transpose|移调|移調/.test(text)?'transpose':'variation',semitones:shift?+shift[1]:2,seed:Date.now()%100000}}]};
+    }
     let tracks:{id:string;name:string;kind:string;volume:number}[]=[];
     try{tracks=JSON.parse(req.system.split('\n').at(-1)!).tracks??[];}catch{/* 无工程摘要时不能猜测音轨 ID。 */}
     const target=tracks.find(t=>text.includes(t.name.toLowerCase()))??tracks.find(t=>{

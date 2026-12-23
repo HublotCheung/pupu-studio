@@ -2,28 +2,32 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Type **“Make an 8-bar beach groove at 118 BPM”** and press Play when the tracks appear. Direct creation writes a successful turn to the timeline as one undoable edit. Choose **Preview first** to review a draft. No account, key, installer or localhost connector is needed to start.
+**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · [Listen to the demo](docs/audio/saltwater-postcard.mp3) · [中文使用说明](README.zh-CN.md)
 
-**[Open Pupu Studio →](https://hublotcheung.github.io/pupu-studio/)** · Press **Play** for **Saltwater Postcard**: 80 bars in G major at 114 BPM (2:48), with syncopated congas, steel pan, electric piano and a flute response over a sunny beach groove. Twelve instrument parts, a drum loop lane and twenty original coastal foley packs make up the editable session. Saved projects still open first. Find this track, Daybreak Arcade and the Lo-fi Demo under **Templates**.
+Describe a track, listen to a few takes, then open your favorite and edit the notes. The local arranger works without an account or key. You can also use the on-device Qwen model or a configured model service. Projects, takes and conversations are saved in the current browser.
 
-## Inside a session
+## From a brief to a mix
 
-[Listen to Saltwater Postcard (MP3)](docs/audio/saltwater-postcard.mp3) · [Previous track: Daybreak Arcade](docs/audio/daybreak-arcade.mp3)
+[![Create desk with the Saltwater Postcard session and two takes of Midnight ferry at 118 BPM](docs/screenshots/create-desk-en.webp)](docs/screenshots/create-desk-en.webp)
 
-[![The eight-bar Lo-fi Demo playing on four tracks. The right panel shows proposed changes from the offline example.](docs/screenshots/01-arrange.png)](docs/screenshots/01-arrange.png)
+1. **Create desk:** Write a brief such as “Midnight ferry. Eight bars of house in D major at 118 BPM.” Choose one to three versions and click **Generate takes**. Add a MIDI melody or a recording of a single-note hum to guide the lead. A saved **Sound profile** can reuse an earlier session’s patches, effects, tempo and key.
+2. **Takes:** Audition the opening bars of A and B, star a version and open it as a new project. Generating, comparing and reopening takes leaves the original session intact. Each take identifies its source; a local fallback is labeled.
+3. **Studio:** Right-click a MIDI clip or use **Clip lab**. Set **From beat** and **To beat** relative to the clip, then ask the producer to “Humanize the current selection.” You can inspect the tool result, hear the range, export it as MIDI/WAV or undo the turn. Audio clips support range audition and WAV export.
+4. **Tools:** Extend the ending, pin lyrics to bars, place an image or a muted video against the session mix, then export the whole song or a range. Choose WAV (44.1/48 kHz, 16/24-bit PCM), MP3, MIDI, track stems or a lyric video. Export a project bundle to reopen the referenced audio and pictures on another device.
 
-**1 · Arrange.** Follow drums, keys, bass and lead across the intro, verse and chorus. On the right, the offline example previews a longer arrangement; the original keeps playing until you choose **Apply changes**.
+[![The Midnight ferry Keys clip in Studio, with beats 1–3 selected and a completed humanize turn in the producer panel](docs/screenshots/clip-lab-en.webp)](docs/screenshots/clip-lab-en.webp)
 
-| 2 · Edit the keys | 3 · Shape the mix |
-| --- | --- |
-| [![Piano Roll showing held chords and short connecting notes](docs/screenshots/02-piano.png)](docs/screenshots/02-piano.png) | [![Mixer with EQ on the master, compression on drums and reverb on keys](docs/screenshots/03-mix.png)](docs/screenshots/03-mix.png) |
-| Double-click the Keys clip to edit a note against the chord. Here the editor uses fine paper with the Sunset Clay palette. | Add EQ to the master, compress the drums and give the keys some reverb. This view pairs brushed metal with Midnight Indigo. |
+**Listen before you edit.** Press **Play session** on a fresh desk for *Saltwater Postcard*: 80 bars at 114 BPM (2:48), with 12 instrumental parts and 20 coastal foley packs. Saved sessions take precedence. [Piano roll](docs/screenshots/02-piano.png) · [Mixer](docs/screenshots/03-mix.png) · [Mobile desk](docs/screenshots/create-mobile.webp).
+
+**Working with another creator.** In **Tools → Two-person session**, exchange an invitation and an answer. The guest edits a local copy. Conflicting changes pause synchronization; exchange a bundle separately for original media. Direct WebRTC connectivity is required.
+
+**What needs a service?** The optional ElevenLabs tools can request a song, sound effect or separated audio stems with your own key. Local track-stem export needs no service. Sound profiles store production settings; timed lyrics are text until a vocal service or recording supplies audio. The [product research and development prompts](docs/创作台-产品研究与开发提示词.md) distinguish these workflows from Soundverse’s proprietary models, training and community features.
 
 ## Highlights
 
 - **Apple-style design system**: SF-style system typography, 8pt spacing rhythm, generous whitespace, restrained accents, frosted glass materials, unified radii/shadows/controls and subtle micro-motion, with keyboard focus rings, `prefers-reduced-motion` support and responsive layouts.
 - **Settings drafts**: theme, layout, language, devices, provider, imports and resets take effect only after **Save & apply**. Closing, cancelling or pressing Escape discards the draft. A model test uses the unsaved values without committing them.
-- **Projects and conversations**: open **Projects** to organize work into nested folders, search, rename, move, duplicate or import/export. `.pupu.json` stores the arrangement; `.pupu.zip` also embeds referenced user audio. Install custom packs separately. Import always creates a fresh project. Each project has a local conversation list with create, switch, rename and delete. Refresh restores messages and outstanding proposals.
+- **Projects and conversations**: open **Projects** to organize work into nested folders, search, rename, move, duplicate or import/export. `.pupu.json` stores the arrangement; `.pupu.zip` also embeds referenced user audio and picture-lane media. Install custom packs separately. Import always creates a fresh project. Each project has a local conversation list with create, switch, rename and delete. Refresh restores messages and outstanding proposals.
 - **Layout presets**: Classic workstation, Focus arrangement, Mixer first and Minimal, plus panel show/hide, AI panel left/right position, adjustable track/AI panel widths, compact/comfortable density, and save/restore/reset layout.
 - **Practical settings**: language & region format, audio output device / buffer size / latency mode, MIDI input device & channel, autosave interval, default project BPM & quantization, shortcut enable/disable, AI default provider and complete settings export/import.
 - **Fixed project export/import**: the export dropdown is no longer clipped; project JSON downloads reliably and can be re-imported to restore the full project.

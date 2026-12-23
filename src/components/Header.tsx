@@ -15,7 +15,7 @@ import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
 import { useProjectStore } from '../store/useProjectStore';
 
-export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: () => void }) {
+export function Header({ aiOpen, onToggleAi,onGuide }: { aiOpen: boolean; onToggleAi: () => void;onGuide:()=>void }) {
   const { t, locale } = useI18n();
   const project = useProjectStore((s) => s.project);
   const pastCount = useProjectStore((s) => s.past.length);
@@ -108,10 +108,8 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
   return (
     <header className="app-header">
       <div className="brand">
-        <div className="brand-mark">P</div>
         <div className="brand-text">
-          <span className="brand-name">{t('app.name')}</span>
-          <span className="brand-tagline">{t('app.tagline')}</span>
+          <span className="brand-name">{t('desk.studio')}</span>
         </div>
       </div>
 
@@ -127,6 +125,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
       </div>
 
       <div className="header-actions">
+        <details className="studio-menu"><summary className="btn btn-ghost btn-sm">{t('desk.more')} ▾</summary><div className="dropdown-menu" onClick={e=>{const d=e.currentTarget.closest('details');if(d)d.open=false;}}>
         <button className="btn btn-ghost btn-sm" onClick={()=>setModal('projects')}>{t('space.projects')}</button>
         <button className="btn btn-ghost btn-sm" onClick={handleNew}>
           {t('header.new')}
@@ -134,6 +133,12 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
         <button className="btn btn-ghost btn-sm" onClick={() => setModal('templates')}>
           {t('header.templates')}
         </button>
+        <button className="btn btn-ghost btn-sm" onClick={onGuide}>{t('onboarding.title')}</button>
+        <button className="btn btn-ghost btn-sm" onClick={()=>setModal('packs')}>{t('header.packs')}</button>
+        <button className="btn btn-ghost btn-sm" onClick={()=>setModal('library')}>{t('header.library')}</button>
+        <button className="btn btn-ghost btn-sm" onClick={()=>setModal('settings')}>{t('header.settings')}</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setModal('credits')}>{t('header.credits')}</button>
+        </div></details>
 
         <div className="divider-v" />
 
@@ -207,18 +212,6 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
 
         <div className="divider-v" />
 
-        <button className="btn btn-ghost btn-sm" onClick={() => setModal('library')}>
-          {t('header.library')}
-        </button>
-        <button className="btn btn-ghost btn-sm" onClick={() => setModal('packs')}>
-          {t('header.packs')}
-        </button>
-        <button className="btn btn-ghost btn-sm" onClick={() => setModal('credits')}>
-          {t('header.credits')}
-        </button>
-        <button className="btn btn-ghost btn-sm" onClick={() => setModal('settings')}>
-          {t('header.settings')}
-        </button>
 
         <select
           className="input input-sm lang-select"
@@ -233,7 +226,7 @@ export function Header({ aiOpen, onToggleAi }: { aiOpen: boolean; onToggleAi: ()
           ))}
         </select>
 
-        <button className={`btn btn-sm ${aiOpen ? 'btn-primary' : 'btn-ghost'}`} onClick={onToggleAi}>
+        <button className={`btn btn-sm ${aiOpen ? 'btn-primary' : 'btn-ghost'}`} aria-pressed={aiOpen} onClick={onToggleAi}>
           ✦ AI
         </button>
       </div>

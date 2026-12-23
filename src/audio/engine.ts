@@ -344,16 +344,23 @@ function scheduleProject(
 // ---------------------------------------------------------------------------
 
 let activeGraph: BuiltGraph | null = null;
+let activeStart=0,playRequest=0;
+let renderQueue:Promise<void>=Promise.resolve();
 
 export async function startPlayback(
   project: Project,
-  options: { loop: boolean; metronome: boolean },
-): Promise<void> {
+  options: { loop: boolean; metronome: boolean;startBeat?:number },
+): Promise<boolean> {
+  stopPlayback();const id=playRequest;
+  await renderQueue;if(id!==playRequest)return false;
   await Tone.start();
   if (project.usedPacks.length && !getRegistry()) await loadRegistryFromNetwork();
-  stopPlayback();
+  if(id!==playRequest)return false;
+  const offset=options.startBeat&&options.startBeat<project.lengthBeats?Math.max(0,options.startBeat):0;
+  if(offset)project=renderWindow(project,offset,project.lengthBeats);
   const assetIds = collectAssetIds(project);
   const buffers = await ensureProjectBuffers(assetIds);
+  if(id!==playRequest)return false;activeStart=offset;
   const ctx = createDeviceContext(buffers, project.bpm);
 
   const transport = Tone.getTransport();
@@ -374,9 +381,11 @@ export async function startPlayback(
   }
   activeGraph = graph;
   transport.start();
+  return true;
 }
 
 export function stopPlayback(): void {
+  playRequest++;activeStart=0;
   try {
     const transport = Tone.getTransport();
     transport.stop();
@@ -402,7 +411,7 @@ export function isPlaying(): boolean {
 export function getPlaybackBeats(project: Project): number {
   try {
     const transport = Tone.getTransport();
-    const beats = secondsToBeats(transport.seconds, project.bpm);
+    const beats = activeStart+secondsToBeats(transport.seconds, project.bpm);
     if (project.lengthBeats <= 0) return 0;
     return Math.max(0, Math.min(project.lengthBeats, beats));
   } catch {
@@ -424,7 +433,10 @@ export function getMasterLevelDb(): number {
 // Offline rendering
 // ---------------------------------------------------------------------------
 
-export async function renderProject(
+export function renderProject(project:Project,options:{sampleRate?:number}={}):Promise<AudioBuffer>{
+  const task=renderQueue.then(()=>renderOffline(project,options));renderQueue=task.then(()=>{},()=>{});return task;
+}
+async function renderOffline(
   project: Project,
   options: { sampleRate?: number } = {},
 ): Promise<AudioBuffer> {

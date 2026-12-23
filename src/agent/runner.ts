@@ -10,6 +10,7 @@ import {QuickComposer} from './providers/quick';
 import {READ_REFERENCE,readReference} from './attachments';
 import type { Depth } from './capabilities';
 import {translate} from '../i18n';
+import {clipTarget,isClipRequest} from './clipTarget';
 
 export interface RunnerHistoryMessage {
   role: 'user' | 'assistant';
@@ -18,6 +19,7 @@ export interface RunnerHistoryMessage {
 }
 
 export interface RunnerInput {
+  selection?:ChatRequest['selection'];
   project: Project;
   userText: string;
   attachments?: Attachment[];
@@ -75,11 +77,16 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
   }));
   let finalText = '';
   const noProgress=new Map<string,number>();
+  const confined=intent==='create'&&isClipRequest(userText,input.selection);
+  const target=confined?clipTarget(userText,input.selection):undefined;
   try {
   while(true) {
     signal?.throwIfAborted();
-    const system = buildSystemPrompt(locale, draft);
-    const tools=intent==='advice'?TOOL_SPECS.filter(t=>['search_assets','suggest_mix','render_preview'].includes(t.name)):TOOL_SPECS;
+    if(confined&&(!target||!input.selection||input.selection.kind!=='midi'||target.from<0||target.to>input.selection.lengthBeats||!(target.to-target.from>=.0625))){
+      complete=false;finalText=translate(locale,!target?'desk.noClip':input.selection?.kind!=='midi'?'desk.midiOnly':'desk.badRange');break;
+    }
+    const system = (input.selection?`UI selection at send time: ${JSON.stringify(input.selection)}. For requests about this clip use edit_clip_range; never replace the whole arrangement for a local edit.\n`:'')+buildSystemPrompt(locale, draft);
+    const tools=confined?TOOL_SPECS.filter(t=>['edit_clip_range','share_creative_brief','render_preview','search_assets'].includes(t.name)):intent==='advice'?TOOL_SPECS.filter(t=>['search_assets','suggest_mix','render_preview'].includes(t.name)):TOOL_SPECS;
     const req:ChatRequest={
       system,
       messages,
@@ -88,6 +95,7 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
       progress:input.progress,
       locale,
       depth: input.depth,
+      selection:input.selection,
     };
     let response = await provider.chat(req);
 
@@ -107,6 +115,10 @@ export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
       else{finalText=translate(locale,JSON.stringify(draft)===JSON.stringify(project)?'chat.noExecution':'chat.partialExecution');complete=false;break;}
     }
     if (response.toolCalls.length > 0) {
+      // Inspect the entire batch first: a second call cannot widen a local edit.
+      const outside=target&&response.toolCalls.find(c=>!req.tools.some(t=>t.name===c.name)||
+        (c.name==='edit_clip_range'&&(c.arguments.trackId!==target.trackId||c.arguments.clipId!==target.clipId||c.arguments.from!==target.from||c.arguments.to!==target.to)));
+      if(outside){complete=false;finalText=translate(locale,'desk.scopeMismatch');step({kind:'tool',detail:outside.name+' · '+finalText,ok:false});break;}
       const before=draft;
       const results:string[]=[];
       step({kind:'plan',detail:response.toolCalls.map(c=>c.name).join(', ')});

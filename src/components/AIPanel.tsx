@@ -12,6 +12,7 @@ import {CreativeProcess} from './CreativeProcess';
 import {SourceShelf} from './SourceShelf';
 import {useProjectStore} from '../store/useProjectStore';
 import {formatBytes} from '../i18n';
+import {useClipScope} from '../store/useClipScope';
 import {canUploadOriginal,uploadOriginal} from '../agent/geminiFiles';
 import type {Attachment,ProviderConfig} from '../agent/types';
 import {VoiceInput} from './VoiceInput';
@@ -22,6 +23,7 @@ function Conversation() {
   const { t,locale } = useI18n();
   const direct=useAppStore(s=>s.preferences.directCreate),updatePreferences=useAppStore(s=>s.updatePreferences);
   const project=useProjectStore(s=>s.project);
+  const range=useClipScope(s=>s.range),scopeTrack=useProjectStore(s=>s.selectedTrackId),scopeClip=useProjectStore(s=>s.selectedClipId);
   const messages = useAgentStore((s) => s.messages);
   const busy = useAgentStore((s) => s.busy);
   const send = useAgentStore((s) => s.send);
@@ -178,7 +180,7 @@ function Conversation() {
               {message.diff && message.status && (
                 <div className={`ai-diff-card status-${message.status ?? 'pending'}`}>
                   <div className="ai-diff-head">
-                    <span>{t('ai.diffTitle')}</span>
+                    <span>{t(message.status==='applied'?'desk.appliedEdits':message.status==='discarded'?'ai.discarded':'ai.diffTitle')}</span>
                     <span className="badge">{message.diff.length}</span>
                   </div>
                   <DiffList diff={message.diff} t={t} />
@@ -238,6 +240,7 @@ function Conversation() {
       </div>
 
       <div className="studio-composer">
+        {range?.projectId===project.id&&range.trackId===scopeTrack&&range.clipId===scopeClip&&<small className="scope-strip">{t('desk.scope')} · {project.tracks.find(t=>t.id===scopeTrack)?.name} · {range.from}–{range.to}</small>}
         <label className="creation-mode">{t('chat.mode')} <select value={direct?'direct':'preview'} disabled={busy} onChange={e=>updatePreferences({directCreate:e.target.value==='direct'})}><option value="direct">{t('chat.direct')}</option><option value="preview">{t('chat.review')}</option></select></label>
         {edit&&<div className="edit-banner">{t('chat.branch')} <button className="chat-chip" onClick={()=>{setEdit('');setInput('');setFiles([]);}}>{t('common.cancel')}</button></div>}
         {!!files.length&&<div className="message-files">{files.map((a,i)=><button className="chat-chip" key={i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{a.name} · {a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''} ×</button>)}</div>}

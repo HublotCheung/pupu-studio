@@ -41,7 +41,7 @@ export function TrackPanel() {
     const followGrid = () => { if (tracks.scrollTop !== grid.scrollTop) tracks.scrollTop = grid.scrollTop; };
     const followTracks = () => { if (grid.scrollTop !== tracks.scrollTop) grid.scrollTop = tracks.scrollTop; };
     const observer = new ResizeObserver(align);
-    observer.observe(tools); observer.observe(tabs);
+    observer.observe(tools); observer.observe(tabs); observer.observe(grid);
     align(); followGrid();
     grid.addEventListener('scroll', followGrid, { passive: true });
     tracks.addEventListener('scroll', followTracks, { passive: true });

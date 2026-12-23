@@ -189,7 +189,8 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
   },
 
   selectTrack(trackId) {
-    set({ selectedTrackId: trackId });
+    const track=get().project.tracks.find(t=>t.id===trackId),current=get().selectedClipId;
+    set({ selectedTrackId: trackId, selectedClipId:track?.clips.some(c=>c.id===current)?current:track?.clips[0]?.id??null });
   },
 
   canUndo: () => get().past.length > 0,

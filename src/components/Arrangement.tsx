@@ -14,11 +14,13 @@ import {
 } from '../core/project';
 import type { Clip, Project, Track } from '../core/schema';
 import { getAssetById } from '../packs/registry';
-import { waveformFromId } from '../packs/search';
+import {ClipWave} from './ClipWave';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
 import { useProjectStore } from '../store/useProjectStore';
 import { TRACK_COLORS } from './TrackPanel';
+import {ClipLab} from './ClipLab';
+import {useClipScope} from '../store/useClipScope';
 
 export const PX_PER_BEAT = 28;
 const RULER_H = 28;
@@ -68,6 +70,8 @@ function ClipBlock({
   onPointerDownResize,
   onSelect,
   onOpen,
+  px,
+  range,
 }: {
   clip: Clip;
   track: Track;
@@ -78,18 +82,21 @@ function ClipBlock({
   onPointerDownResize: (e: React.PointerEvent) => void;
   onSelect: () => void;
   onOpen: () => void;
+  px:number;
+  range?:{from:number;to:number};
 }) {
   const trackIndex = project.tracks.findIndex((t) => t.id === track.id);
   const color = TRACK_COLORS[(trackIndex < 0 ? 0 : trackIndex) % TRACK_COLORS.length];
   const startBeat = preview ? preview.startBeat : clip.startBeat;
   const lengthBeats = preview ? preview.lengthBeats : clip.lengthBeats;
-  const width = Math.max(18, lengthBeats * PX_PER_BEAT);
-  const left = startBeat * PX_PER_BEAT;
-  const waveform = clip.kind === 'audio' ? waveformFromId(clip.assetId, 36) : null;
+  const width = Math.max(6, lengthBeats * px);
+  const left = startBeat * px;
 
   return (
     <div
       className={`clip-block ${clip.kind} ${selected ? 'selected' : ''}`}
+      data-clip={clip.id} data-track={track.id} tabIndex={0} role="button" aria-label={`${track.name} · ${clip.startBeat}–${clip.startBeat+clip.lengthBeats}`}
+      onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();onSelect();} }}
       style={{
         left,
         width,
@@ -133,12 +140,9 @@ function ClipBlock({
           })}
         </div>
       ) : (
-        <div className="clip-waveform">
-          {(waveform ?? []).map((v, i) => (
-            <span key={i} style={{ height: `${Math.max(8, v * 100)}%` }} />
-          ))}
-        </div>
+        <ClipWave clip={clip} bpm={project.bpm}/>
       )}
+      {range&&<div className="clip-range-mark" aria-hidden="true" style={{left:range.from*px,width:(range.to-range.from)*px}}><span>{range.from}–{range.to}</span></div>}
       <div
         className="clip-resize-handle"
         onPointerDown={(e) => {
@@ -150,7 +154,7 @@ function ClipBlock({
   );
 }
 
-export function Arrangement() {
+export function Arrangement({onSeek}:{onSeek:(beat:number)=>void}) {
   const { t } = useI18n();
   const project = useProjectStore((s) => s.project);
   const mutate = useProjectStore((s) => s.mutate);
@@ -166,6 +170,12 @@ export function Arrangement() {
   dragRef.current = drag;
   const [recording, setRecording] = useState(false);
   const [processingClip, setProcessingClip] = useState(false);
+  const [lab,setLab]=useState(false);
+  const scope=useClipScope(s=>s.range);
+  const [px,zoom]=useState(PX_PER_BEAT),[follow,Follow]=useState(true),scroll=useRef<HTMLDivElement>(null);
+  useEffect(()=>{const el=scroll.current;if(!el||!follow||!useAppStore.getState().isPlaying)return;
+    const x=positionBeats*px;if(x<el.scrollLeft||x>el.scrollLeft+el.clientWidth-20)el.scrollLeft=Math.max(0,x-20);
+  },[positionBeats,px,follow]);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const audioInputRef = useRef<HTMLInputElement>(null);
@@ -177,7 +187,7 @@ export function Arrangement() {
       const current = dragRef.current;
       if (!current) return;
       const deltaPx = e.clientX - current.startX;
-      const deltaBeats = snapBeat(deltaPx / PX_PER_BEAT, quantize);
+      const deltaBeats = snapBeat(deltaPx / px, quantize);
       setDrag({ ...current, deltaBeats });
     };
     const handleUp = () => {
@@ -202,12 +212,13 @@ export function Arrangement() {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
     };
-  }, [drag !== null, mutate, quantize]);
+  }, [drag !== null, mutate, quantize,px]);
 
   const totalBeats = Math.max(project.lengthBeats, 16);
-  const bars = Math.ceil(totalBeats / 4);
-  const timelineWidth = totalBeats * PX_PER_BEAT + 80;
-  const playheadLeft = positionBeats * PX_PER_BEAT;
+  const barBeats=project.timeSignature[0]*4/project.timeSignature[1];
+  const bars = Math.ceil(totalBeats / barBeats);
+  const timelineWidth = totalBeats * px + 80;
+  const playheadLeft = positionBeats * px;
 
   const selectedTrack = project.tracks.find((tr) => tr.id === selectedTrackId) ?? null;
   const selectedClip =
@@ -334,6 +345,7 @@ export function Arrangement() {
           <p className="workspace-hint">{t('arrangement.hint')}</p>
         </div>
         <div className="toolbar-actions">
+          {selectedClip&&<button className="btn btn-xs lab-trigger" aria-expanded={lab} onClick={()=>setLab(!lab)}>{t('desk.clipLab')}</button>}
           <button
             className={`btn btn-xs ${recording ? 'btn-primary recording-btn' : 'btn-ghost'}`}
             onClick={() => (recording ? stopRecording() : void startRecording())}
@@ -461,14 +473,22 @@ export function Arrangement() {
         </div>
       </div>
 
-      <div className="arrangement-scroll">
+      {lab&&<ClipLab key={selectedClipId} onClose={()=>setLab(false)}/>}
+      <div className="timeline-controls"><label>{t('desk.zoom')} <input aria-label={t('desk.zoom')} type="range" min={6} max={68} value={px} onChange={e=>zoom(+e.target.value)}/></label>
+        <label><input type="checkbox" checked={follow} onChange={e=>Follow(e.target.checked)}/>{t('desk.follow')}</label>
+        <span>{t('desk.rulerHint')}</span></div>
+      <div className="arrangement-scroll" ref={scroll} style={{'--beat-px':px+'px'} as React.CSSProperties} onDragOver={e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();}} onDrop={e=>{
+        e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;if(/\.mid(i)?$/i.test(f.name))void handleImportMidi(f);else if(f.type.startsWith('audio/')||/\.(wav|mp3|ogg|flac|m4a|aac)$/i.test(f.name))void handleImportAudio(f);else showToast(t('toast.importFailed'),'error');
+      }} onContextMenu={e=>{
+        const target=(e.target as HTMLElement).closest<HTMLElement>('[data-clip]');if(target){e.preventDefault();selectClip(target.dataset.track!,target.dataset.clip!);setLab(true);}
+      }}>
         <div className="timeline-inner" style={{ width: timelineWidth }}>
-          <div className="ruler" style={{ height: 'var(--ruler-h)' }}>
+          <div className="ruler" style={{ height: 'var(--ruler-h)' }} onClick={e=>onSeek(Math.min(project.lengthBeats,Math.max(0,snapBeat((e.clientX-e.currentTarget.getBoundingClientRect().left)/px,quantize))))}>
             {Array.from({ length: bars }).map((_, bar) => (
               <div
                 key={bar}
                 className="ruler-bar"
-                style={{ left: bar * 4 * PX_PER_BEAT, width: 4 * PX_PER_BEAT }}
+                style={{ left: bar * barBeats * px, width: barBeats * px }}
               >
                 <span>{bar + 1}</span>
               </div>
@@ -481,8 +501,8 @@ export function Arrangement() {
                 key={section.id}
                 className={`section-block section-${section.name}`}
                 style={{
-                  left: section.startBeat * PX_PER_BEAT,
-                  width: Math.max(30, section.lengthBeats * PX_PER_BEAT),
+                  left: section.startBeat * px,
+                  width: Math.max(12, section.lengthBeats * px),
                 }}
               >
                 {t(`section.${section.name}`)}
@@ -511,11 +531,13 @@ export function Arrangement() {
                     : null;
                 return (
                   <ClipBlock
+                    px={px}
                     key={clip.id}
                     clip={clip}
                     track={track}
                     project={project}
                     selected={clip.id === selectedClipId}
+                    range={lab&&scope?.projectId===project.id&&scope.trackId===track.id&&scope.clipId===clip.id&&scope.from>=0&&scope.to<=clip.lengthBeats&&scope.to>scope.from?scope:undefined}
                     preview={preview}
                     onSelect={() => selectClip(track.id, clip.id)}
                     onOpen={() => {
@@ -555,6 +577,8 @@ export function Arrangement() {
             </div>
           ))}
 
+          {!!project.visuals?.length&&<div className="visual-lane" aria-label={t('desk.picture')}>{project.visuals.map(v=><button key={v.id} style={{left:v.startBeat*px,width:v.lengthBeats*px}} onClick={()=>onSeek(v.startBeat)}>{v.name}</button>)}</div>}
+          {!!project.cues?.length&&<div className="visual-lane cue-lane" aria-label={t('desk.cueNotes')}>{project.cues.map(v=><button key={v.id} title={v.text} style={{left:v.beat*px}} onClick={()=>onSeek(v.beat)}>{v.text}</button>)}</div>}
           <div className="playhead" style={{ left: playheadLeft }}>
             <div className="playhead-cap" />
           </div>

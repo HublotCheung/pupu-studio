@@ -5,6 +5,7 @@ import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './styles.css';
 import './materials.css';
+import './desk.css';
 import {restoreWorkspace} from './store/useProjectStore';
 import {initializeThreads} from './store/useAgentStore';
 import {useAppStore} from './store/useAppStore';

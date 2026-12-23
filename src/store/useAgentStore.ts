@@ -15,6 +15,7 @@ import { useAppStore } from './useAppStore';
 import { useProjectStore } from './useProjectStore';
 import {makeId} from '../core/id';
 import {readItem,writeItem} from '../core/workspaceDb';
+import {useClipScope} from './useClipScope';
 
 export interface AgentChatMessage {
   id: string;
@@ -102,7 +103,11 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     const run=controller = new AbortController();
     try {
       const project = useProjectStore.getState().project;
+      const {selectedTrackId,selectedClipId}=useProjectStore.getState();
+      const track=project.tracks.find(t=>t.id===selectedTrackId),clip=track?.clips.find(c=>c.id===selectedClipId);
+      const range=useClipScope.getState().range;
       const result = await runAgentTurn({
+        selection:clip&&track?{trackId:track.id,clipId:clip.id,name:track.name,lengthBeats:clip.lengthBeats,kind:clip.kind,...(range?.projectId===project.id&&range.trackId===track.id&&range.clipId===clip.id?{from:range.from,to:range.to}:{})}:undefined,
         project,
         userText: trimmed,
         history,

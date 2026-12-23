@@ -36,8 +36,12 @@ import type { EffectSlot, Note, ParamValue, Project, Section, Track } from '../c
 import { getAssetById, getDrumKit, getFxChain, getInstrumentDef, getMidiPattern, getPackPreset, getRegistry, getTemplateDef } from '../packs/registry';
 import { filterAssets } from '../packs/search';
 import type { AssetCandidate, ToolResult, ToolSpec } from './types';
+import {editRegion,extendProject} from '../core/studioEdits';
 
 export const TOOL_SPECS: ToolSpec[] = [
+  {name:'write_section_cues',description:'Write original lyrics or timed arrangement notes into the current project. Each beat is absolute; use existing sections and keep all existing cues. Does not synthesize vocals.',parameters:{type:'object',properties:{lines:{type:'array',items:{type:'object',properties:{beat:{type:'number',minimum:0},text:{type:'string'}},required:['beat','text']}}},required:['lines']}},
+  {name:'edit_clip_range',description:'Vary, humanize or transpose only a range of one selected MIDI clip. from/to are beats relative to the clip; preserve all material outside the range.',parameters:{type:'object',properties:{trackId:{type:'string'},clipId:{type:'string'},from:{type:'number'},to:{type:'number'},mode:{type:'string',enum:['variation','humanize','transpose']},semitones:{type:'integer'},seed:{type:'integer'}},required:['trackId','clipId','from','to','mode']}},
+  {name:'extend_song',description:'Continue the current arrangement with a new tail based on its last musical phrase. Never overwrite existing bars.',parameters:{type:'object',properties:{bars:{type:'integer',minimum:1,maximum:64},seed:{type:'integer'}},required:['bars']}},
   {name:'share_creative_brief',description:'Optional public-facing musical direction for the creator: one concrete musical choice and its intended audible effect. Do not provide internal reasoning. This does not edit any notes. Pair it with the actual editing tools.',
     parameters:{type:'object',properties:{choice:{type:'string',description:'Concise musical choice in the user language'},effect:{type:'string',description:'What the creator should hear'}},required:['choice','effect']}},
   {
@@ -443,6 +447,18 @@ export function executeTool(
   let project = inputProject;
   try {
     switch (name) {
+      case 'write_section_cues': {
+        const a=z.object({lines:z.array(z.object({beat:z.number().finite().min(0).max(project.lengthBeats-.0001),text:z.string().trim().min(1).max(2000)})).min(1).max(256)}).parse(rawArgs);
+        return {project:{...project,cues:[...project.cues??[],...a.lines.map(l=>({...l,id:makeId('cue')}))]},result:ok(`Added ${a.lines.length} timed cues`)};
+      }
+      case 'edit_clip_range':{
+        const a=z.object({trackId:z.string(),clipId:z.string(),from:z.number(),to:z.number(),mode:z.enum(['variation','humanize','transpose']),semitones:z.number().int().optional(),seed:z.number().int().default(42)}).parse(rawArgs);
+        return {project:editRegion(project,a,a.mode,a.seed,a.semitones),result:ok(`Edited ${a.clipId}, beats ${a.from}–${a.to} (${a.mode})`)};
+      }
+      case 'extend_song':{
+        const a=z.object({bars:z.number().int().min(1).max(64),seed:z.number().int().default(42)}).parse(rawArgs);
+        return {project:extendProject(project,a.bars,a.seed),result:ok(`Added ${a.bars} bars after beat ${project.lengthBeats}`)};
+      }
       case 'share_creative_brief': {
         const a=z.object({choice:z.string().trim().min(1).max(300),effect:z.string().trim().min(1).max(300)}).parse(rawArgs);
         return {project,result:ok(`${a.choice} · ${a.effect}`)};
@@ -1097,6 +1113,7 @@ export function executeTool(
 
 export function summarizeProject(project: Project): string {
   const summary = {
+    beatsPerBar:project.timeSignature[0]*4/project.timeSignature[1],
     name: project.name,
     bpm: project.bpm,
     key: project.key,

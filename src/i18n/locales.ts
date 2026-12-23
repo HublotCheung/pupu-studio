@@ -1,11 +1,14 @@
 import {chatWords} from './conversation';
 import {workspaceWords} from './workspace';
+import {deskWords} from './desk';
 export type Locale = 'zh-CN' | 'zh-TW' | 'en';
 
 export const zhCN = {
+  'diff.project.cues':'更新歌词与段落笔记：{count} 条',
   'diff.track.soloOn':'独奏「{track}」','diff.track.soloOff':'取消独奏「{track}」',
   ...chatWords(0),
   ...workspaceWords(0),
+  ...deskWords(0),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音乐制作工作室',
 
@@ -586,9 +589,11 @@ export const zhCN = {
 export type TranslationKey = Extract<keyof typeof zhCN,string>;
 
 export const zhTW: Record<TranslationKey, string> = {
+  'diff.project.cues':'更新歌詞與段落筆記：{count} 則',
   'diff.track.soloOn':'獨奏「{track}」','diff.track.soloOff':'取消獨奏「{track}」',
   ...chatWords(1),
   ...workspaceWords(1),
+  ...deskWords(1),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音樂製作工作室',
 
@@ -1167,9 +1172,11 @@ export const zhTW: Record<TranslationKey, string> = {
 };
 
 export const en: Record<TranslationKey, string> = {
+  'diff.project.cues':'Timed lyrics and cues updated: {count} entries',
   'diff.track.soloOn':'Solo “{track}”','diff.track.soloOff':'Unsolo “{track}”',
   ...chatWords(2),
   ...workspaceWords(2),
+  ...deskWords(2),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI Music Production Studio',
 

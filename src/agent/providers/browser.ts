@@ -3,7 +3,7 @@ import {Wllama} from '@wllama/wllama/esm/index.js';
 import wasm from '@wllama/wllama/esm/single-thread/wllama.wasm?url';
 import type {ChatRequest,ChatResponse} from '../types';
 import {translate} from '../../i18n';
-import {brief,plan,readContext,type Action,type Style} from './quick';
+import {brief,plan,readContext,QuickComposer,type Action,type Style} from './quick';
 import {finalFromToolResult} from './mock';
 
 const modelUrl='https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_0.gguf';
@@ -61,5 +61,6 @@ async function infer(req:ChatRequest):Promise<ChatResponse>{
 }
 export async function browserChat(req:ChatRequest):Promise<ChatResponse>{
   if(req.messages.at(-1)?.role==='tool')return finalFromToolResult(req,req.locale)??{toolCalls:[]};
+  if(/歌词|歌詞|\blyrics?\b|变奏|變奏|人性化|移调|移調|续写|續寫|\b(?:vary|extend|humanize|transpose)\b/i.test(req.messages.filter(m=>m.role==='user').at(-1)?.content??''))return new QuickComposer().chat(req);
   const next=operation.then(()=>infer(req));operation=next.catch(()=>{});return next;
 }

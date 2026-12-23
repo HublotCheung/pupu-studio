@@ -28,9 +28,12 @@ import { useI18n } from './i18n/useI18n';
 import { useAppStore, type ActiveTab } from './store/useAppStore';
 import { usePackStore } from './store/usePackStore';
 import { useProjectStore } from './store/useProjectStore';
+import {CreationDesk,DeskRail,type DeskPage} from './components/CreationDesk';
+import {stopCue} from './audio/cuePlayer';
 
 const TABS: ActiveTab[] = ['arrangement', 'pianoRoll', 'mixer', 'automation'];
 const ONBOARDING_KEY = 'pupu.onboarding.v1';
+function currentPage():DeskPage{const hash=location.hash.slice(1);if(['create','studio','takes','tools'].includes(hash))return hash as DeskPage;try{return localStorage.getItem('pupu.desk.page')==='studio'?'studio':'create';}catch{return 'create';}}
 
 export default function App() {
   const { t, locale } = useI18n();
@@ -51,6 +54,13 @@ export default function App() {
   const toggleAiPanel = useAppStore((s) => s.toggleAiPanel);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [page,setPage]=useState<DeskPage>(currentPage);
+  const [narrow,Narrow]=useState(()=>matchMedia('(max-width:1080px)').matches),[mobileAi,MobileAi]=useState(false),[mobileTracks,MobileTracks]=useState(false);
+  useEffect(()=>{const m=matchMedia('(max-width:1080px)'),handler=()=>Narrow(m.matches);m.addEventListener('change',handler);return()=>m.removeEventListener('change',handler);},[]);
+  const aiVisible=narrow?mobileAi:layout.showAiPanel;
+  const toggleAi=()=>{if(narrow){MobileTracks(false);MobileAi(!mobileAi);}else toggleAiPanel();};
+  const go=(next:DeskPage)=>{stopCue();setPage(next);location.hash=next;try{localStorage.setItem('pupu.desk.page',next);}catch{/* 浏览器存储不可用 */}};
+  useEffect(()=>{const change=()=>{stopCue();setPage(currentPage());};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change);},[]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -66,11 +76,6 @@ export default function App() {
     const app = useAppStore.getState();
     if (!app.preferences.hideModelReminder && providerSetupIssue(sessionProvider(app.providerConfig))) {
       app.setModal('modelReminder');
-    }
-    try {
-      if (localStorage.getItem(ONBOARDING_KEY) !== '1') setShowOnboarding(true);
-    } catch {
-      setShowOnboarding(true);
     }
   }, []);
 
@@ -114,21 +119,24 @@ export default function App() {
   };
 
   const handlePlayToggle = async () => {
+    stopCue();
     const state = useAppStore.getState();
     if (state.isPlaying) {
+      const beat=getPlaybackBeats(useProjectStore.getState().project);
       stopPlayback();
       state.setPlaying(false);
-      state.setPositionBeats(0);
+      state.setPositionBeats(beat);
       state.setMasterLevel(-60);
       return;
     }
     try {
       const currentProject = useProjectStore.getState().project;
-      await startPlayback(currentProject, {
+      const started=await startPlayback(currentProject, {
         loop: state.loop,
         metronome: state.metronome,
+        startBeat:state.positionBeats,
       });
-      state.setPlaying(true);
+      if(started)state.setPlaying(true);
     } catch (err) {
       console.error(err);
       showToast(t('toast.audioError'), 'error');
@@ -139,6 +147,7 @@ export default function App() {
   playToggleRef.current = handlePlayToggle;
 
   const handleStop = () => {
+    stopCue();
     stopPlayback();
     setPlaying(false);
     setPositionBeats(0);
@@ -189,6 +198,7 @@ export default function App() {
       void startPlayback(useProjectStore.getState().project, {
         loop: state.loop,
         metronome: state.metronome,
+        startBeat:state.positionBeats,
       }).catch((err) => console.error('Failed to reschedule playback', err));
     }, 160);
     return () => clearTimeout(timer);
@@ -201,7 +211,7 @@ export default function App() {
     if (prev.loop === loop && prev.metronome === metronome) return;
     prevTransportRef.current = { loop, metronome };
     if (!useAppStore.getState().isPlaying) return;
-    void startPlayback(useProjectStore.getState().project, { loop, metronome }).catch((err) =>
+    void startPlayback(useProjectStore.getState().project, { loop, metronome,startBeat:useAppStore.getState().positionBeats }).catch((err) =>
       console.error('Failed to update transport', err),
     );
   }, [loop, metronome]);
@@ -225,7 +235,7 @@ export default function App() {
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
       const typing =
-        tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(target?.isContentEditable);
+        tag === 'input' || tag === 'textarea' || tag === 'select' || tag==='button' || Boolean(target?.isContentEditable);
       if (typing) return;
       if (e.code === 'Space') {
         e.preventDefault();
@@ -246,23 +256,23 @@ export default function App() {
   }, []);
 
   return (
-    <div
+    <div className={'station-shell '+(page==='studio'?'station-editor':'station-desk')}><DeskRail page={page} go={go}/><div
       className="app-shell"
       data-show-track={String(layout.showTrackPanel)}
-      data-show-ai={String(layout.showAiPanel)}
+      data-show-ai={String(aiVisible)}
+      data-mobile-tracks={mobileTracks}
       data-ai-side={layout.aiPanelSide}
       data-layout-preset={layout.preset}
     >
-      <Header aiOpen={layout.showAiPanel} onToggleAi={toggleAiPanel} />
-      {layout.showTransport && (
-        <Transport onPlayToggle={() => void handlePlayToggle()} onStop={handleStop} />
-      )}
+      {page!=='studio'?<CreationDesk page={page} go={go} play={()=>void handlePlayToggle()} stop={handleStop}/>:<>
+      <Header aiOpen={aiVisible} onToggleAi={toggleAi} onGuide={()=>setShowOnboarding(true)}/>
 
       <div className="main-layout">
-        {layout.showTrackPanel && <TrackPanel />}
+        {(layout.showTrackPanel||mobileTracks) && <TrackPanel />}
 
         <main className="workspace">
           <div className="workspace-tabs">
+            <button className="tab-btn mobile-track-toggle" aria-pressed={mobileTracks} onClick={()=>{MobileAi(false);MobileTracks(!mobileTracks);}}>{t('desk.trackList')}</button>
             {TABS.map((tab) => (
               <button
                 key={tab}
@@ -274,15 +284,17 @@ export default function App() {
             ))}
           </div>
           <div className="workspace-content">
-            {activeTab === 'arrangement' && <Arrangement />}
+            {activeTab === 'arrangement' && <Arrangement key={project.id} onSeek={beat=>{const a=useAppStore.getState();a.setPositionBeats(beat);if(a.isPlaying)void startPlayback(useProjectStore.getState().project,{loop:a.loop,metronome:a.metronome,startBeat:beat}).catch(()=>a.showToast(t('toast.audioError'),'error'));}}/>}
             {activeTab === 'pianoRoll' && <PianoRoll />}
             {activeTab === 'mixer' && <Mixer />}
             {activeTab === 'automation' && <Automation />}
           </div>
         </main>
 
-        {layout.showAiPanel && <AIPanel />}
+        {aiVisible && <AIPanel />}
       </div>
+      {layout.showTransport && <Transport onPlayToggle={()=>void handlePlayToggle()} onStop={handleStop}/>}
+      </>}
 
       <footer className="app-footer">
         <span className="footer-watermark">© 2026 {t('footer.watermark')}</span>
@@ -354,11 +366,11 @@ export default function App() {
           onPlayToggle={() => void handlePlayToggle()}
           onStop={handleStop}
           onExportWav={() => void handleExportWav()}
-          onToggleAi={toggleAiPanel}
+          onToggleAi={toggleAi}
         />
       )}
 
       <Toast />
-    </div>
+    </div></div>
   );
 }

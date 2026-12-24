@@ -16,6 +16,9 @@ import { useProjectStore } from './useProjectStore';
 import {makeId} from '../core/id';
 import {readItem,writeItem} from '../core/workspaceDb';
 import {useClipScope} from './useClipScope';
+import {activeReference,analyzeReference,bindReference} from '../audio/musicReferences';
+import {sourceBlob} from '../agent/fileVault';
+import {referenceTurn} from '../agent/referenceProducer';
 
 export interface AgentChatMessage {
   id: string;
@@ -106,7 +109,15 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       const {selectedTrackId,selectedClipId}=useProjectStore.getState();
       const track=project.tracks.find(t=>t.id===selectedTrackId),clip=track?.clips.find(c=>c.id===selectedClipId);
       const range=useClipScope.getState().range;
+      const attached=files.find(f=>f.sourceId&&/\.(?:wav|aac|mp3|ogg|m4a|webm|flac|mid|midi)$/i.test(f.name)),action=referenceTurn(trimmed,!!attached,history.filter(h=>h.role==='user').at(-1)?.content),source=action&&attached;
+      let music=action?await activeReference(project).catch(()=>undefined):undefined;
+      if(source&&source.sourceId&&music?.sourceId!==source.sourceId){
+        const raw=await sourceBlob(source.sourceId);music=await analyzeReference(new File([raw],source.name,{type:raw.type}),{sourceId:source.sourceId,signal:run.signal,progress:(phase,n)=>{if(controller===run)set({liveSteps:[{kind:'plan',detail:`${translate(locale,'music.'+phase)} ${Math.round(n*100)}%`}]});}});
+        await bindReference(project.id,music.referenceId!);
+      }
       const result = await runAgentTurn({
+        musicReference:music,referenceAction:action,
+        scoreChoices:{...(preferences.producerTexture!=='auto'?{texture:preferences.producerTexture}:{}),...(preferences.producerArc!=='auto'?{arc:preferences.producerArc}:{})},
         selection:clip&&track?{trackId:track.id,clipId:clip.id,name:track.name,lengthBeats:clip.lengthBeats,kind:clip.kind,...(range?.projectId===project.id&&range.trackId===track.id&&range.clipId===clip.id?{from:range.from,to:range.to}:{})}:undefined,
         project,
         userText: trimmed,
@@ -136,7 +147,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         assistantMessage.base = project;
         assistantMessage.status = 'pending';
         const current=useProjectStore.getState();
-        if(preferences.directCreate&&!demo&&requestIntent(trimmed)==='create'&&result.complete&&!run.signal.aborted&&current.project===project){
+        if(preferences.directCreate&&!demo&&(action==='rebuild'||action==='inspire'||requestIntent(trimmed)==='create')&&result.complete&&!run.signal.aborted&&current.project===project){
           current.applyDraft(result.draft);
           if(useProjectStore.getState().project!==project)assistantMessage.status='applied';
         }

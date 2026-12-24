@@ -108,6 +108,8 @@ export interface MidiPrefs {
 }
 
 export interface Preferences {
+  producerTexture:'auto'|'sparse'|'balanced'|'driving';
+  producerArc:'auto'|'build'|'waves'|'release';
   directCreate:boolean;
   modelDepths:Record<string,Depth>;
   theme: ThemeId;
@@ -130,6 +132,7 @@ export const PREFS_KEY = 'pupu.preferences.v1';
 
 export function defaultPreferences(): Preferences {
   return {
+    producerTexture:'auto',producerArc:'auto',
     directCreate:true,
     modelDepths:{},
     theme: 'system',
@@ -187,6 +190,8 @@ export function sanitizePreferences(input: unknown): Preferences {
   if (!input || typeof input !== 'object') return defaults;
   const parsed = input as Partial<Preferences>;
   return {
+    producerTexture:parsed.producerTexture&&['sparse','balanced','driving'].includes(parsed.producerTexture)?parsed.producerTexture:'auto',
+    producerArc:parsed.producerArc&&['build','waves','release'].includes(parsed.producerArc)?parsed.producerArc:'auto',
     directCreate:parsed.directCreate!==false,
     modelDepths:Object.fromEntries(Object.entries(parsed.modelDepths??{}).filter(([k,v])=>k.startsWith('[')&&DEPTHS.includes(v))),
     theme: isThemeId(parsed.theme) ? parsed.theme : defaults.theme,

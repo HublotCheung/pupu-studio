@@ -99,6 +99,8 @@ export const ScaleSchema = z.enum(['major', 'minor', 'dorian', 'pentatonic']);
 export type ScaleName = z.infer<typeof ScaleSchema>;
 
 export const ProjectSchema = z.object({
+  referenceLink:z.string().optional(),
+  composition:z.object({motif:z.array(z.number()),degrees:z.array(z.number()),texture:z.string(),energy:z.array(z.number()),seed:z.number()}).optional(),
   visuals:z.array(z.object({id:z.string(),assetId:z.string().startsWith('visual:'),name:z.string(),kind:z.enum(['image','video']),startBeat:z.number().nonnegative(),lengthBeats:z.number().positive(),offsetSec:z.number().nonnegative()})).optional(),
   cues:z.array(z.object({id:z.string(),beat:z.number().nonnegative(),text:z.string().max(2000)})).optional(),
   id: z.string(),

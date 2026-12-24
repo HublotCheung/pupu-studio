@@ -344,7 +344,7 @@ function scheduleProject(
 // ---------------------------------------------------------------------------
 
 let activeGraph: BuiltGraph | null = null;
-let activeStart=0,playRequest=0;
+let playRequest=0;
 let renderQueue:Promise<void>=Promise.resolve();
 
 export async function startPlayback(
@@ -357,10 +357,9 @@ export async function startPlayback(
   if (project.usedPacks.length && !getRegistry()) await loadRegistryFromNetwork();
   if(id!==playRequest)return false;
   const offset=options.startBeat&&options.startBeat<project.lengthBeats?Math.max(0,options.startBeat):0;
-  if(offset)project=renderWindow(project,offset,project.lengthBeats);
   const assetIds = collectAssetIds(project);
   const buffers = await ensureProjectBuffers(assetIds);
-  if(id!==playRequest)return false;activeStart=offset;
+  if(id!==playRequest)return false;
   const ctx = createDeviceContext(buffers, project.bpm);
 
   const transport = Tone.getTransport();
@@ -380,12 +379,29 @@ export async function startPlayback(
     transport.loopEnd = beatsToSeconds(project.lengthBeats, project.bpm);
   }
   activeGraph = graph;
-  transport.start();
+  // Schedule the whole song, so looping after a seek returns to the real beginning.
+  const startTime=Tone.now()+.025;
+  if(offset){
+    // Events whose onset is before the cursor will not fire on Transport.start(offset).
+    for(const t of project.tracks){const instrument=graph.instruments.get(t.id);if(!instrument||t.kind==='drum')continue;
+      for(const c of t.clips)if(c.kind==='midi')for(const n of c.notes){const a=c.startBeat+n.startBeat,b=Math.min(a+n.durationBeats,c.startBeat+c.lengthBeats);if(a<offset&&offset<b)instrument.trigger(n.pitch,n.velocity,startTime,beatsToSeconds(b-offset,project.bpm));}}
+    for(const c of graph.audioClips)if(c.startBeat<offset&&offset<c.startBeat+c.lengthBeats){
+      const skip=beatsToSeconds(c.offsetBeat+offset-c.startBeat,project.bpm)*c.timeScale,left=beatsToSeconds(c.startBeat+c.lengthBeats-offset,project.bpm);
+      if(c.loop){c.player.start(startTime,skip%c.player.buffer.duration);c.player.stop(startTime+left);}else if(skip<c.player.buffer.duration)c.player.start(startTime,skip,left*c.timeScale);
+    }
+    // Insert the interpolated automation value only on the first pass at the cursor.
+    const window=renderWindow(project,offset,project.lengthBeats);
+    for(const l of window.automation){const target=graph.trackParams.get(l.target.trackId),v=l.points[0]?.value;if(!target||v===undefined)continue;
+      const kind=l.target.param,par=kind==='volume'?target.panVol.volume:kind==='pan'?target.panVol.pan:kind==='filter'?target.filter.frequency:target.sendGains.get(kind.slice(5))?.gain;
+      const convert=(x:number)=>kind==='volume'?Tone.gainToDb(Math.max(.0001,x)):kind==='pan'?x*2-1:kind==='filter'?120*150**x:x;
+      par?.setValueAtTime(convert(v),startTime);if(l.points[1]?.beat>0)par?.linearRampToValueAtTime(convert(l.points[1].value),startTime+beatsToSeconds(l.points[1].beat,project.bpm));}
+  }
+  transport.start(startTime,beatsToSeconds(offset,project.bpm));
   return true;
 }
 
 export function stopPlayback(): void {
-  playRequest++;activeStart=0;
+  playRequest++;
   try {
     const transport = Tone.getTransport();
     transport.stop();
@@ -411,7 +427,7 @@ export function isPlaying(): boolean {
 export function getPlaybackBeats(project: Project): number {
   try {
     const transport = Tone.getTransport();
-    const beats = activeStart+secondsToBeats(transport.seconds, project.bpm);
+    const beats = secondsToBeats(transport.seconds, project.bpm);
     if (project.lengthBeats <= 0) return 0;
     return Math.max(0, Math.min(project.lengthBeats, beats));
   } catch {

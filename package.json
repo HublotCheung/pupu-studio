@@ -30,6 +30,9 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
+    "@spotify/basic-pitch": "1.0.1",
+    "@tensorflow/tfjs": "3.21.0",
+    "@tonejs/midi": "2.0.28",
     "@wllama/wllama": "2.3.7",
     "@zip.js/zip.js": "^2.27.0",
     "fflate": "^0.8.2",

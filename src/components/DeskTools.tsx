@@ -13,6 +13,9 @@ import {DeskIcon} from './DeskIcon';
 import {ReleasePanel} from './ReleasePanel';
 import {PeerPanel} from './PeerPanel';
 import {PictureLane} from './PictureLane';
+import {SoundversePanel} from './SoundversePanel';
+import {ListeningDecks} from './ListeningDecks';
+import {StudioCompanion} from './StudioCompanion';
 export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:()=>void}){
   const {t}=useI18n(),p=useProjectStore(s=>s.project),mutate=useProjectStore(s=>s.mutate),toast=useAppStore(s=>s.showToast);
   const [at,A]=useState(1),[note,N]=useState(''),[key,K]=useState(''),[prompt,P]=useState(''),[instrumental,I]=useState(false),[seconds,S]=useState(30),[kind,T]=useState<'song'|'split'|'sfx'>('song'),[file,F]=useState<File>(),[busy,B]=useState(false),[status,M]=useState('');
@@ -24,7 +27,7 @@ export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:(
       c.signal.throwIfAborted();await putTake(result,{text:kind!=='split'?prompt:file!.name,bars:Math.ceil(result.lengthBeats/4),style:'cinematic',bpm:result.bpm},makeId('cloud'),'A','ElevenLabs');await refresh();M(t('desk.cloudResult'));goTakes();
     }catch(e){if(!c.signal.aborted)M(e instanceof Error&&e.message.startsWith('ElevenLabs')?e.message:t('desk.fail'));}finally{B(false);job.current=null;}};
   return <div className="desk-tools">
-    <nav className="tool-index" aria-label={t('desk.tools')}>{['mix','cueNotes','release','picture','peer','cloud'].map((k,i)=><button key={k} onClick={()=>document.querySelectorAll('.desk-tools > section')[i]?.scrollIntoView({block:'start'})}>{t('desk.'+k)}</button>)}</nav>
+    <nav className="tool-index" aria-label={t('desk.tools')}>{['desk.mix','desk.cueNotes','desk.release','desk.picture','desk.peer','desk.cloud','Soundverse','music.decks','music.companion'].map((k,i)=><button key={k} onClick={()=>document.querySelectorAll('.desk-tools > section')[i]?.scrollIntoView({block:'start'})}>{k==='Soundverse'?k:t(k)}</button>)}</nav>
     <section className="desk-card"><div className="desk-section-head"><DeskIcon name="studio"/><h2>{p.name}</h2></div><div className="tool-twins">
       <div><h3>{t('desk.extend')}</h3><p>{t('desk.extendHint')}</p><button className="desk-btn" onClick={()=>{try{const next=extendProject(p,4,Date.now());mutate(()=>next);toast(t('ai.applied'),'success');}catch{toast(t('desk.emptyRange'),'error');}}}>{t('desk.extend')} ↗</button></div>
       <div><h3>{t('desk.mix')}</h3><p>{t('desk.mixHint')}</p><button className="desk-btn" onClick={()=>{const r=executeTool('suggest_mix',{apply:true},p);if(r.result.ok){mutate(()=>r.project);toast(t('ai.applied'),'success');}}}>{t('desk.mix')} ↗</button></div>
@@ -42,5 +45,8 @@ export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:(
       {kind!=='split'?<><label>{t(kind==='sfx'?'desk.sfx':'desk.lyrics')}<textarea placeholder={t(kind==='sfx'?'desk.sfxHint':'desk.songHint')} value={prompt} onChange={e=>P(e.target.value)}/></label><div className="desk-inputs"><label>{t('desk.length')}<input type="number" min={kind==='sfx'?1:3} max={kind==='sfx'?22:600} value={seconds} onChange={e=>S(+e.target.value)}/></label>{kind==='song'&&<label className="check-line"><input type="checkbox" checked={instrumental} onChange={e=>I(e.target.checked)}/>{t('desk.instrumental')}</label>}</div></>:<label>{t('desk.noMedia')}<input type="file" accept="audio/*" onChange={e=>F(e.target.files?.[0])}/></label>}
       {busy?<button className="desk-btn" onClick={()=>job.current?.abort()}>{t('common.cancel')}</button>:<button className="desk-cta" disabled={!key.trim()||(kind!=='split'?(!prompt.trim()||seconds<(kind==='sfx'?1:3)||seconds>(kind==='sfx'?22:600)):!file)} onClick={()=>void cloud()}>{t('desk.run')}</button>}<span role="status">{busy?t('desk.busy'):status}</span>
     </section>
+    <SoundversePanel refresh={refresh} goTakes={goTakes}/>
+    <ListeningDecks/>
+    <StudioCompanion/>
   </div>;
 }

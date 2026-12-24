@@ -29,7 +29,7 @@ export function plan(req:ChatRequest,action:Action,style:Style,bars:number,bpm?:
   const tonal=/(?:^|[^a-z])([a-g])([#b]?)\s*(major|minor|dorian|pentatonic|大调|大調|小调|小調|五声|五聲)/i.exec(s);
   const key=tonal?tonal[1].toUpperCase()+tonal[2]:undefined;
   const scale=tonal?({大调:'major',大調:'major',小调:'minor',小調:'minor',五声:'pentatonic',五聲:'pentatonic'} as Record<string,string>)[tonal[3]]??tonal[3]:undefined;
-  if(action==='arrange')add('generate_arrangement',{style,bars,seed,useAssets:true,...(key?{key,scale}:{})});
+  if(action==='arrange')add('generate_arrangement',{style,bars,seed,useAssets:true,mood:s,...(key?{key,scale}:{})});
   else if(action==='mix')add('suggest_mix',{apply:true});
   else if(action!=='tempo'){
     const tool={drums:'generate_drum_pattern',bass:'generate_bassline',chords:'generate_chord_progression',melody:'generate_melody'}[action];
@@ -42,7 +42,10 @@ export class QuickComposer implements ChatProvider{
   id='quick';name='Quick composer';
   async chat(req:ChatRequest):Promise<ChatResponse>{
     if(req.messages.at(-1)?.role==='tool')return finalFromToolResult(req,req.locale)??{toolCalls:[]};
+    if(req.musicAction)return req.musicAction==='analyze'?{toolCalls:[{name:'inspect_music_reference',arguments:{},id:'map'}]}:{toolCalls:[{name:'produce_from_reference',arguments:{mode:req.musicAction,style:brief(req).style},id:'score'}]};
     const {text,style,bars,bpm}=brief(req),ctx=readContext(req);
+    if(/分析|识别|識別|analy[sz]e|what.*(?:key|chord)|find.*(?:tempo|key)/i.test(text)&&/当前|目前|工程|曲目|project|session|current arrangement/i.test(text))return {toolCalls:[{id:'listen',name:'analyze_session_score',arguments:{locale:req.locale}}]};
+    if(/(?:跟随|跟隨|配合|匹配|依照|沿用|follow|match|fit).{0,30}(?:和声|和聲|和弦|工程|现在|現在|chord|harmony|session|project)|(?:和声|和聲|和弦|chords?).{0,24}(?:写|寫|配|add|write)/i.test(text))return {toolCalls:[{id:'accompany',name:'add_matching_part',arguments:{role:/bass|贝斯|貝斯/.test(text)?'bass':/drum|鼓/.test(text)?'drums':/旋律|lead|melody/.test(text)?'lead':'harmony',seed:Date.now()>>>0}}]};
     const intent=requestIntent(req.messages.filter(m=>m.role==='user').at(-1)?.content??'');
     if(intent==='advice')return /mix|混音/.test(text)?{toolCalls:[{id:'mix_review',name:'suggest_mix',arguments:{apply:false}}]}:{toolCalls:[],text:translate(req.locale,/曲|鼓|琴|乐|樂|律|音|music|chord|tempo|song|beat|bass|drums?/.test(text)?'chat.adviceOnly':'web.help')};
     if(/续写|續寫|延长(?:整曲|歌曲)|延長(?:整曲|歌曲)|\bextend\b/.test(text))return {toolCalls:[{id:'extend',name:'extend_song',arguments:{bars:bars||4,seed:Date.now()%100000}}]};
@@ -64,7 +67,8 @@ export class QuickComposer implements ChatProvider{
         (/贝斯|貝斯|bass/.test(text)&&/bass/.test(name))||(/主旋律|主奏|lead/.test(text)&&/lead/.test(name))||
         (/鼓|drums?/.test(text)&&t.kind==='drum');
     });
-    if(target&&/静音|靜音|mute|solo|独奏|獨奏|音量|volume|quieter|louder/.test(text)&&!/(?:编曲|編曲|arrangement|伴奏)/.test(text)){
+    const writingSolo=/(?:写|寫|生成|创作|創作|做一|compose|write|make|generate|create).*(?:独奏|獨奏|solo)/i.test(text);
+    if(target&&!writingSolo&&/静音|靜音|mute|solo|独奏|獨奏|音量|volume|quieter|louder/.test(text)&&!/(?:编曲|編曲|arrangement|伴奏)/.test(text)){
       const volume=Number(/(\d{1,3})\s*[%％]/.exec(text)?.[1]??NaN)/100;
       const patch=/取消静音|取消靜音|unmute/.test(text)?{mute:false}:/静音|靜音|\bmute\b/.test(text)?{mute:true}:
         /solo|独奏|獨奏/.test(text)?{solo:!/(?:取消|unsolo)/.test(text)}:Number.isFinite(volume)&&volume<=1?{volume}:
@@ -85,7 +89,7 @@ export class QuickComposer implements ChatProvider{
     const whole=/编曲|編曲|伴奏|整首|arrang|groove|backing|整段|写首|寫首/.test(text);
     const action:Action=whole?'arrange':/混音|\bmix\b/.test(text)?'mix':/贝斯|貝斯|bass/.test(text)?'bass':
       /鼓点|鼓點|鼓组|鼓組|drum/.test(text)?'drums':/和弦|chord/.test(text)?'chords':/旋律|melody/.test(text)?'melody':
-      bars||detectStyle(text)||/写|寫|做|生成|创作|創作|谱|譜|compose|make|create|beat|music|track|song/.test(text)?'arrange':bpm?'tempo':'help';
+      bars||detectStyle(text)||/写|寫|做|生成|创作|創作|谱|譜|compose|write|make|create|beat|music|track|song/.test(text)?'arrange':bpm?'tempo':'help';
     const length=bars|| (action==='arrange'?16:Math.min(16,ctx.bars));
     if(intent==='create'&&!whole){
       const layers:Action[]=[];

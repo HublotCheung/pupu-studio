@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/pupu-studio/',
   plugins: [react()],
+  worker:{format:'es'},
   server: { port: 5173, fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.private/**'] } },
   build: { target: 'es2022' },
 });

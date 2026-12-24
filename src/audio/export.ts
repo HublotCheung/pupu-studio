@@ -5,6 +5,7 @@ import { encodeWav, downloadBlob } from './wav';
 import { renderProject, renderTrackStems } from './engine';
 import { projectToMidi } from './midi';
 import { encodeMp3Buffer } from './mp3';
+import {downloadScoreMidi} from './referenceMidi';
 
 export async function exportWavBlob(project: Project): Promise<Blob> {
   const buffer = await renderProject(project);
@@ -59,6 +60,7 @@ export function downloadProjectJson(project: Project): void {
 }
 
 export function downloadMidi(project: Project): void {
+  if(project.referenceLink){downloadScoreMidi(project);return;}
   const bytes = projectToMidi(project);
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
   const blob = new Blob([buffer], { type: 'audio/midi' });

@@ -58,7 +58,7 @@ async function extract(file:File,skill:boolean,caps?:Capabilities):Promise<Attac
 export async function attachment(file:File,skill=false,options:{caps?:Capabilities;signal?:AbortSignal;progress?:(p:number)=>void}={}){
   checkSize(file.size);options.signal?.throwIfAborted();
   const out=await extract(file,skill,options.caps);
-  if(file.size>INLINE||out.delivery&&out.kind!=='midi'){
+  if(file.size>INLINE||out.delivery||out.kind==='audio'){
     const source=await storeSource(file,options.signal,options.progress);out.sourceId=source.id;
   }return out;
 }

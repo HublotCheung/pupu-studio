@@ -37,8 +37,12 @@ import { getAssetById, getDrumKit, getFxChain, getInstrumentDef, getMidiPattern,
 import { filterAssets } from '../packs/search';
 import type { AssetCandidate, ToolResult, ToolSpec } from './types';
 import {editRegion,extendProject} from '../core/studioEdits';
+import {composeScore} from '../core/composition';
+import {sessionReport,matchingPart} from './sessionMusician';
 
 export const TOOL_SPECS: ToolSpec[] = [
+  {name:'analyze_session_score',description:'Read the actual sounding MIDI events, arrangement, chords, rhythmic density and key of this project. Reports audio lanes separately; does not edit.',parameters:{type:'object',properties:{locale:{type:'string',enum:['en','zh-CN','zh-TW']}}}},
+  {name:'add_matching_part',description:'Compose a new part fitted to the current project’s actual chord/section map and timing. Adds one new instrument track and preserves earlier takes.',parameters:{type:'object',properties:{role:{type:'string',enum:['lead','harmony','bass','drums']},seed:{type:'integer'}},required:['role']}},
   {name:'write_section_cues',description:'Write original lyrics or timed arrangement notes into the current project. Each beat is absolute; use existing sections and keep all existing cues. Does not synthesize vocals.',parameters:{type:'object',properties:{lines:{type:'array',items:{type:'object',properties:{beat:{type:'number',minimum:0},text:{type:'string'}},required:['beat','text']}}},required:['lines']}},
   {name:'edit_clip_range',description:'Vary, humanize or transpose only a range of one selected MIDI clip. from/to are beats relative to the clip; preserve all material outside the range.',parameters:{type:'object',properties:{trackId:{type:'string'},clipId:{type:'string'},from:{type:'number'},to:{type:'number'},mode:{type:'string',enum:['variation','humanize','transpose']},semitones:{type:'integer'},seed:{type:'integer'}},required:['trackId','clipId','from','to','mode']}},
   {name:'extend_song',description:'Continue the current arrangement with a new tail based on its last musical phrase. Never overwrite existing bars.',parameters:{type:'object',properties:{bars:{type:'integer',minimum:1,maximum:64},seed:{type:'integer'}},required:['bars']}},
@@ -167,6 +171,10 @@ export const TOOL_SPECS: ToolSpec[] = [
         style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
         mood: { type: 'string' },
+        motif:{type:'array',items:{type:'integer',minimum:-7,maximum:14},description:'Original hook as zero-based scale degrees; developed across sections.'},
+        degrees:{type:'array',items:{type:'integer',minimum:0,maximum:6},description:'Choose harmonic scale degrees for the song.'},
+        rhythm:{type:'array',items:{type:'number',minimum:0,exclusiveMaximum:1},description:'Relative onsets in one bar for the hook, e.g. [0,0.375,0.75].'},
+        texture:{type:'string',enum:['sparse','balanced','driving']},arc:{type:'string',enum:['build','waves','release']},
         key:{type:'string',description:'Requested root note, e.g. D or F#'},
         scale:{type:'string',enum:['major','minor','dorian','pentatonic']},
         seed: { type: 'number' },
@@ -447,6 +455,8 @@ export function executeTool(
   let project = inputProject;
   try {
     switch (name) {
+      case 'analyze_session_score':{const l=z.enum(['en','zh-CN','zh-TW']).catch('en').parse(rawArgs.locale);return {project,result:ok(sessionReport(project,l),{meta:{kind:'reference'}})};}
+      case 'add_matching_part':{const a=z.object({role:z.enum(['bass','lead','harmony','drums']),seed:z.number().int().default(42)}).parse(rawArgs);return {project:matchingPart(project,a.role,a.seed),result:ok(`Composed ${a.role} against the current harmony and sections`,{meta:{kind:'reference'}})};}
       case 'write_section_cues': {
         const a=z.object({lines:z.array(z.object({beat:z.number().finite().min(0).max(project.lengthBeats-.0001),text:z.string().trim().min(1).max(2000)})).min(1).max(256)}).parse(rawArgs);
         return {project:{...project,cues:[...project.cues??[],...a.lines.map(l=>({...l,id:makeId('cue')}))]},result:ok(`Added ${a.lines.length} timed cues`)};
@@ -678,6 +688,8 @@ export function executeTool(
             style: styleEnum,
             bars: z.number().int().min(1).max(64),
             mood: z.string().optional(),
+            motif:z.array(z.number().int().min(-7).max(14)).min(2).max(16).optional(),degrees:z.array(z.number().int().min(0).max(6)).min(1).max(16).optional(),texture:z.enum(['sparse','balanced','driving']).optional(),arc:z.enum(['build','waves','release']).optional(),
+            rhythm:z.array(z.number().min(0).lt(1)).min(2).max(16).optional(),
             key:z.string().regex(/^[A-G](?:#|b)?$/).optional(), scale:scaleEnum.optional(),
             seed: z.number().optional(),
             useAssets: z.boolean().optional(),
@@ -691,12 +703,12 @@ export function executeTool(
           Boolean(args.useAssets),
           args.key,args.scale,
         );
-        project = next;
+        project = composeScore(next,args.style,args.bars,args.seed??42,args.mood??'',args);
         const assetNames = 'names' in packInfo ? packInfo.names : [];
         return {
           project,
           result: ok(
-            `Generated ${args.bars}-bar ${args.style} arrangement at ${result.bpm} BPM with drums, keys, bass and lead${
+            `Generated ${args.bars}-bar ${args.style} arrangement at ${result.bpm} BPM: ${project.tracks.map(t=>t.name).join(', ')}${
               assetNames.length ? ` using ${assetNames.join(', ')}` : ''
             }`,
             {
@@ -1113,6 +1125,7 @@ export function executeTool(
 
 export function summarizeProject(project: Project): string {
   const summary = {
+    composition:project.composition?{...project.composition,energy:project.composition.energy.slice(0,32)}:undefined,
     beatsPerBar:project.timeSignature[0]*4/project.timeSignature[1],
     name: project.name,
     bpm: project.bpm,
@@ -1134,7 +1147,7 @@ export function summarizeProject(project: Project): string {
       clipCount:t.clips.length,
       clips: t.clips.slice(0,4).map((c) =>
         c.kind === 'midi'
-          ? { id: c.id, kind: c.kind, startBeat: c.startBeat, lengthBeats: c.lengthBeats, notes: c.notes.length }
+          ? { id: c.id, kind: c.kind, startBeat: c.startBeat, lengthBeats: c.lengthBeats, notes: c.notes.length,opening:c.notes.slice(0,10).map(n=>[n.pitch,+n.startBeat.toFixed(2),+n.durationBeats.toFixed(2)]) }
           : { id: c.id, kind: c.kind, startBeat: c.startBeat, lengthBeats: c.lengthBeats, assetId: c.assetId },
       ),
     })),

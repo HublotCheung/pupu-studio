@@ -135,7 +135,7 @@ function createDrumSampler(params: Record<string, ParamValue>, ctx: DeviceContex
   return {
     output,
     trigger(pitch, velocity, time) {
-      const pad = typeof pitch === 'string' ? pitch : 'kick';
+      const pad = typeof pitch === 'string' ? pitch : pitch===35||pitch===36?'kick':pitch===38||pitch===40?'snare':pitch===39?'clap':[46,49,51,57].includes(pitch)?'openhat':[42,44].includes(pitch)?'hat':pitch>=41&&pitch<=50?'tom':'perc';
       const pool = playerPools.get(pad);
       if (pool) {
         const player = pool.players[pool.index % pool.players.length];

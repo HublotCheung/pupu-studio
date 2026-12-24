@@ -240,6 +240,8 @@ function Conversation() {
       </div>
 
       <div className="studio-composer">
+        <details className="producer-moves"><summary>{t('music.moves')}</summary><div className="ref-actions">{['study','matchBass','studyRef','rebuildRef','inspireRef'].map(k=><button className="chat-chip" key={k} disabled={busy||reading||loadingHistory} onClick={()=>submit(t('music.'+k))}>{t('music.'+k)}</button>)}</div>
+        {project.composition&&<p>{t('music.motif')} · {project.composition.motif.map(x=>x+1).join('–')}<br/>{t('music.degrees')} · {project.composition.degrees.map(x=>x+1).join('–')} · {t('music.'+project.composition.texture)}</p>}</details>
         {range?.projectId===project.id&&range.trackId===scopeTrack&&range.clipId===scopeClip&&<small className="scope-strip">{t('desk.scope')} · {project.tracks.find(t=>t.id===scopeTrack)?.name} · {range.from}–{range.to}</small>}
         <label className="creation-mode">{t('chat.mode')} <select value={direct?'direct':'preview'} disabled={busy} onChange={e=>updatePreferences({directCreate:e.target.value==='direct'})}><option value="direct">{t('chat.direct')}</option><option value="preview">{t('chat.review')}</option></select></label>
         {edit&&<div className="edit-banner">{t('chat.branch')} <button className="chat-chip" onClick={()=>{setEdit('');setInput('');setFiles([]);}}>{t('common.cancel')}</button></div>}

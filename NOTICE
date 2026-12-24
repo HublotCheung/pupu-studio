@@ -22,8 +22,13 @@ the Pupu Studio Asset Factory. As declared in each pack's LICENSE.txt they are
 released under CC0-1.0. The application code, documentation and design of Pupu
 Studio remain subject to the non-commercial learning license in LICENSE.
 
-Third-party dependencies (installed via npm, not vendored)
-----------------------------------------------------------
+Third-party libraries and model assets
+-------------------------------------
+- Spotify Basic Pitch TS 1.0.1 — Apache-2.0. The unchanged lightweight
+  transcription graph and weight shard are distributed in public/models/basic-pitch/
+  together with their license. Source: https://github.com/spotify/basic-pitch-ts .
+- TensorFlow.js — Apache-2.0 (loaded only for local neural transcription).
+- @tonejs/midi — MIT; license distributed in public/licenses/tonejs-midi.txt.
 - react / react-dom — MIT
 - tone — MIT
 - zustand — MIT

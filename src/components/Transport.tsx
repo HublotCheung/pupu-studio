@@ -11,13 +11,17 @@ import { updateProjectMeta } from '../core/project';
 import { useI18n } from '../i18n/useI18n';
 import { useAppStore } from '../store/useAppStore';
 import { useProjectStore } from '../store/useProjectStore';
+import {PlaybackSeek} from './PlaybackSeek';
+import {switchEdition} from '../audio/stemSession';
 
 export function Transport({
   onPlayToggle,
   onStop,
+  onSeek,
 }: {
   onPlayToggle: () => void;
   onStop: () => void;
+  onSeek:(beat:number)=>void;
 }) {
   const { t } = useI18n();
   const project = useProjectStore((s) => s.project);
@@ -63,7 +67,9 @@ export function Transport({
 
   return (
     <div className="transport-bar">
+      <PlaybackSeek onSeek={onSeek}/>
       <div className="transport-left">
+        {project.tracks.some(t=>t.instrument.params?.edition==='original')&&<div className="edition-switch">{(['original','score'] as const).map(k=><button key={k} aria-pressed={project.tracks.some(t=>t.instrument.params?.edition===k&&!t.mute)} className="toggle-btn" onClick={()=>mutate(p=>switchEdition(p,k))}>{t('music.'+k)}</button>)}</div>}
         <button className={`play-btn ${isPlaying ? 'playing' : ''}`} aria-label={isPlaying?t('desk.pause'):t('desk.listen')} onClick={onPlayToggle}>
           {isPlaying ? '❚❚' : '▶'}
         </button>
@@ -123,7 +129,7 @@ export function Transport({
 
       <div className="transport-right">
         <span className="muted small">
-          {project.key} {project.scale} · {project.lengthBeats / 4} bars
+          {project.key} {project.scale} · {Math.ceil(project.lengthBeats/(project.timeSignature[0]*4/project.timeSignature[1]))} {t('desk.bars')}
         </span>
         {!isPlaying && <span className="hint-chip">{t('audio.unlockHint')}</span>}
       </div>

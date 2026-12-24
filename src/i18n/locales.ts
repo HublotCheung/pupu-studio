@@ -1,6 +1,7 @@
 import {chatWords} from './conversation';
 import {workspaceWords} from './workspace';
 import {deskWords} from './desk';
+import {musicWords} from './music';
 export type Locale = 'zh-CN' | 'zh-TW' | 'en';
 
 export const zhCN = {
@@ -9,6 +10,7 @@ export const zhCN = {
   ...chatWords(0),
   ...workspaceWords(0),
   ...deskWords(0),
+  ...musicWords(0),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音乐制作工作室',
 
@@ -344,7 +346,7 @@ export const zhCN = {
   'diff.asset.pack': '使用素材包 {packId}',
 
   'mock.greeting': '你好！我可以帮你生成编曲、调整速度、调用素材库、套用效果链和给出混音建议。',
-  'mock.arrangement': '已为你生成 {style} 风格的 {bars} 小节编曲，速度 {bpm} BPM，包含鼓、和弦、贝斯与旋律。应用后即可播放与继续编辑。',
+  'mock.arrangement': '已生成 {bars} 小节的 {style} 编曲，速度 {bpm} BPM。各声部和工程修改见下方记录。',
   'mock.arrangementAssets': '已使用素材库中的 {assets} 为你生成 {style} 风格的 {bars} 小节编曲，速度 {bpm} BPM。',
   'mock.tempo': '已把工程速度调整为 {bpm} BPM。',
   'mock.mix': '已根据各轨音量与声像给出混音建议。',
@@ -594,6 +596,7 @@ export const zhTW: Record<TranslationKey, string> = {
   ...chatWords(1),
   ...workspaceWords(1),
   ...deskWords(1),
+  ...musicWords(1),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音樂製作工作室',
 
@@ -929,7 +932,7 @@ export const zhTW: Record<TranslationKey, string> = {
   'diff.asset.pack': '使用素材包 {packId}',
 
   'mock.greeting': '你好！我可以幫你生成編曲、調整速度、呼叫素材庫、套用效果鏈和給出混音建議。',
-  'mock.arrangement': '已為你生成 {style} 風格的 {bars} 小節編曲，速度 {bpm} BPM，包含鼓、和弦、貝斯與旋律。套用後即可播放與繼續編輯。',
+  'mock.arrangement': '已產生 {bars} 小節的 {style} 編曲，速度 {bpm} BPM。各聲部及專案變更見下方紀錄。',
   'mock.arrangementAssets': '已使用素材庫中的 {assets} 為你生成 {style} 風格的 {bars} 小節編曲，速度 {bpm} BPM。',
   'mock.tempo': '已把專案速度調整為 {bpm} BPM。',
   'mock.mix': '已根據各軌音量與聲像給出混音建議。',
@@ -1177,6 +1180,7 @@ export const en: Record<TranslationKey, string> = {
   ...chatWords(2),
   ...workspaceWords(2),
   ...deskWords(2),
+  ...musicWords(2),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI Music Production Studio',
 
@@ -1512,7 +1516,7 @@ export const en: Record<TranslationKey, string> = {
   'diff.asset.pack': 'Use asset pack {packId}',
 
   'mock.greeting': 'Hi! I can generate arrangements, change the tempo, search the asset library, apply FX chains and suggest a mix.',
-  'mock.arrangement': 'Generated a {bars}-bar {style} arrangement at {bpm} BPM with drums, chords, bass and melody. Apply it to play and keep editing.',
+  'mock.arrangement': 'Generated a {bars}-bar {style} arrangement at {bpm} BPM. See the instrument parts and edits below.',
   'mock.arrangementAssets': 'Generated a {bars}-bar {style} arrangement at {bpm} BPM using {assets} from the asset library.',
   'mock.tempo': 'Project tempo set to {bpm} BPM.',
   'mock.mix': 'Mix suggestions are ready based on track volumes and panning.',

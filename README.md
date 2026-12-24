@@ -6,6 +6,22 @@
 
 Describe a track, listen to a few takes, then open your favorite and edit the notes. The local arranger works without an account or key. You can also use the on-device Qwen model or a configured model service. Projects, takes and conversations are saved in the current browser.
 
+## Hear what the producer actually learned
+
+**[Open Reference lab](https://hublotcheung.github.io/pupu-studio/#reference)** and choose **Try the 16-second demo**. The supplied recording has a 120 BPM pulse, C major harmony and a C–F–G–C progression. Spectrum analysis estimates these from the samples; **Basic Pitch** runs a local neural model for polyphonic notes. You can correct the tempo, key and individual chords, click a section and listen to the result.
+
+[Original recording](public/examples/reference-cadence.wav) · [Matching multitrack MIDI](public/examples/reference-cadence.mid) · [Reconstructed score, rendered as MP3](public/examples/reference-reconstructed.mp3) · [A new composition on the same harmony](public/examples/reference-variation.mp3).
+
+- **Rebuild or write something new:** “Analyze the reference” is read-only. “Rebuild this reference” uses the measured notes. “Write a new melody inspired by the reference” composes a different hook over the reference’s harmony and form. Ask for a bass that follows the current chords to add one track without replacing the others.
+- **Compare by ear:** A synthesized score does not reproduce a singer, room or mix. Include the optional muted original for an A/B switch. If you have separate time-aligned stems, import them together to keep the actual recordings alongside the individual transcriptions. Full-score MIDI export preserves track names, programs, percussion and performance timing. The project bundle carries the analysis; the source recording is embedded only if explicitly added as a track.
+- **Direct the producer:** Choose texture and energy arc in Create desk. Learn a personal composition style from references: the local model learns note and chord transitions and accents, can be exported, and can generate a new take. This is a statistical model of musical events, not a trained voice or timbre model.
+- **Switch to a language-model composer:** Browser Qwen uses constrained generation to choose six melody degrees, four harmonic roots and texture; the arranger develops these into an editable score. Configured tool-capable cloud/local LLMs can also supply original MIDI phrases and revise individual parts.
+- **Seek while editing:** Drag the song-position bar in Create desk or Studio. The handle previews the position during the drag; releasing it reschedules the actual audio. Arrow keys nudge a quarter beat, Shift+arrow moves a bar, Home/End go to the endpoints.
+- **External production tools:** Tools → Soundverse Enterprise discovers operations and input schemas for your own account, including available Agent One tiers. Dedicated workflows, file upload, task resumption, signed downloads and importing audio as a take use the documented `apiv2` contract. For providers blocking direct browser CORS, run the supplied local connector. No enterprise key is bundled; submitting a job may incur the provider’s charges.
+- **Review and delivery:** Tools also includes two decks with cue points, tempo sync, crossfade and mix recording; ear-training examples; an exportable release calendar; and a portable listening-page ZIP containing a real rendered MP3 and timed lyrics.
+
+Audio analysis uses up to 20 minutes per selected window; the attachment/original limit remains 4 GiB. Mixed audio has no ground-truth instrumentation or fixed meter: the local audio analyzer assumes a steady 4/4 grid, estimates roles and labels, and displays evidence rather than promising a bit-identical master. [Research, development prompts, coverage and test evidence](docs/参考曲识别与原创制作人-开发提示词.md).
+
 ## From a brief to a mix
 
 [![Create desk with the Saltwater Postcard session and two takes of Midnight ferry at 118 BPM](docs/screenshots/create-desk-en.webp)](docs/screenshots/create-desk-en.webp)

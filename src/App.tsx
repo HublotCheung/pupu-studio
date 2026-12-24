@@ -33,7 +33,7 @@ import {stopCue} from './audio/cuePlayer';
 
 const TABS: ActiveTab[] = ['arrangement', 'pianoRoll', 'mixer', 'automation'];
 const ONBOARDING_KEY = 'pupu.onboarding.v1';
-function currentPage():DeskPage{const hash=location.hash.slice(1);if(['create','studio','takes','tools'].includes(hash))return hash as DeskPage;try{return localStorage.getItem('pupu.desk.page')==='studio'?'studio':'create';}catch{return 'create';}}
+function currentPage():DeskPage{const hash=location.hash.slice(1);if(['create','studio','takes','tools','reference'].includes(hash))return hash as DeskPage;try{return localStorage.getItem('pupu.desk.page')==='studio'?'studio':'create';}catch{return 'create';}}
 
 export default function App() {
   const { t, locale } = useI18n();
@@ -122,7 +122,8 @@ export default function App() {
     stopCue();
     const state = useAppStore.getState();
     if (state.isPlaying) {
-      const beat=getPlaybackBeats(useProjectStore.getState().project);
+      const beat=pendingSeek.current?state.positionBeats:getPlaybackBeats(useProjectStore.getState().project);
+      pendingSeek.current=false;seekVersion.current++;
       stopPlayback();
       state.setPlaying(false);
       state.setPositionBeats(beat);
@@ -147,11 +148,19 @@ export default function App() {
   playToggleRef.current = handlePlayToggle;
 
   const handleStop = () => {
+    pendingSeek.current=false;seekVersion.current++;
     stopCue();
     stopPlayback();
     setPlaying(false);
     setPositionBeats(0);
     setMasterLevel(-60);
+  };
+  const pendingSeek=useRef(false),seekVersion=useRef(0);
+  const seekTo=(raw:number)=>{
+    const a=useAppStore.getState(),p=useProjectStore.getState().project,beat=Math.min(p.lengthBeats,Math.max(0,raw)),version=++seekVersion.current;
+    stopCue();a.setPositionBeats(beat);
+    if(beat===p.lengthBeats){pendingSeek.current=false;stopPlayback();a.setPlaying(false);a.setMasterLevel(-60);return;}
+    if(a.isPlaying){pendingSeek.current=true;void startPlayback(p,{loop:a.loop,metronome:a.metronome,startBeat:beat}).catch(()=>{if(version===seekVersion.current){a.setPlaying(false);a.showToast(t('toast.audioError'),'error');}}).finally(()=>{if(version===seekVersion.current)pendingSeek.current=false;});}
   };
 
   const handleExportWav = async () => {
@@ -169,6 +178,7 @@ export default function App() {
     if (!isPlaying) return;
     let raf = 0;
     const tick = () => {
+      if(pendingSeek.current){raf=requestAnimationFrame(tick);return;}
       const currentProject = useProjectStore.getState().project;
       const beats = getPlaybackBeats(currentProject);
       setPositionBeats(beats);
@@ -176,7 +186,7 @@ export default function App() {
       if (!useAppStore.getState().loop && beats >= currentProject.lengthBeats - 0.03) {
         stopPlayback();
         useAppStore.getState().setPlaying(false);
-        useAppStore.getState().setPositionBeats(0);
+        useAppStore.getState().setPositionBeats(currentProject.lengthBeats);
         useAppStore.getState().setMasterLevel(-60);
         return;
       }
@@ -191,6 +201,7 @@ export default function App() {
   useEffect(() => {
     const previous = prevProjectRef.current;
     prevProjectRef.current = project;
+    if(previous.id!==project.id){handleStop();return;}
     if (previous === project) return;
     if (!useAppStore.getState().isPlaying) return;
     const timer = setTimeout(() => {
@@ -264,7 +275,7 @@ export default function App() {
       data-ai-side={layout.aiPanelSide}
       data-layout-preset={layout.preset}
     >
-      {page!=='studio'?<CreationDesk page={page} go={go} play={()=>void handlePlayToggle()} stop={handleStop}/>:<>
+      {page!=='studio'?<CreationDesk page={page} go={go} play={()=>void handlePlayToggle()} stop={handleStop} seek={seekTo}/>:<>
       <Header aiOpen={aiVisible} onToggleAi={toggleAi} onGuide={()=>setShowOnboarding(true)}/>
 
       <div className="main-layout">
@@ -284,7 +295,7 @@ export default function App() {
             ))}
           </div>
           <div className="workspace-content">
-            {activeTab === 'arrangement' && <Arrangement key={project.id} onSeek={beat=>{const a=useAppStore.getState();a.setPositionBeats(beat);if(a.isPlaying)void startPlayback(useProjectStore.getState().project,{loop:a.loop,metronome:a.metronome,startBeat:beat}).catch(()=>a.showToast(t('toast.audioError'),'error'));}}/>}
+            {activeTab === 'arrangement' && <Arrangement key={project.id} onSeek={seekTo}/>}
             {activeTab === 'pianoRoll' && <PianoRoll />}
             {activeTab === 'mixer' && <Mixer />}
             {activeTab === 'automation' && <Automation />}
@@ -293,7 +304,7 @@ export default function App() {
 
         {aiVisible && <AIPanel />}
       </div>
-      {layout.showTransport && <Transport onPlayToggle={()=>void handlePlayToggle()} onStop={handleStop}/>}
+      {layout.showTransport && <Transport onPlayToggle={()=>void handlePlayToggle()} onStop={handleStop} onSeek={seekTo}/>}
       </>}
 
       <footer className="app-footer">

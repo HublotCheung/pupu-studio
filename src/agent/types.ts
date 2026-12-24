@@ -27,6 +27,8 @@ export interface AgentMessage {
 }
 
 export interface ChatRequest {
+  musicAction?:'analyze'|'rebuild'|'inspire';
+  musicalContext?:string;
   selection?:{trackId:string;clipId:string;lengthBeats:number;name:string;kind:string;from?:number;to?:number};
   bridge?:string;
   progress?:(phase:'download'|'load'|'infer',percent?:number)=>void;

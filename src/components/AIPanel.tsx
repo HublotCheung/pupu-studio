@@ -23,7 +23,7 @@ import {relayEligible} from '../agent/webRelay';
 import {appUrl} from '../core/paths';
 import {TurnAudition} from './TurnAudition';
 import {sameScore} from '../core/sameScore';
-import {usePerformance} from '../agent/performance';
+import {localPerformance,usePerformance} from '../agent/performance';
 
 export function AIPanel(){const active=useAgentStore(s=>s.activeThread);return <Conversation key={active}/>;}
 function Conversation() {
@@ -76,7 +76,7 @@ function Conversation() {
     if ((!text && !files.length) || busy||reading||loadingHistory) return;
     const prompt=text||(files.some(isMusicFile)?t('music.pitchPrompt'):t('chat.attachPrompt'));
     const action=referenceTurn(prompt,files.some(isMusicFile)||!!audioUrls(prompt).length);
-    const local=action&&action!=='inspire'||searchIntent(prompt)!==undefined;
+    const local=action&&action!=='inspire'||searchIntent(prompt)!==undefined||!action&&!files.length&&localPerformance(prompt);
     if(!local&&files.some(a=>!supported(a,caps))){showToast(t('chat.unsupported'),'error');return;}
     void send({ prompt,attachments:files,depth:caps.depths.includes(depth)?depth:'auto',editId:edit });
     if(!issue||local){setInput('');setFiles(files.filter(a=>a.kind==='skill'));setEdit('');}

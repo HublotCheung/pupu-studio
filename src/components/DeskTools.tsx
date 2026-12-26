@@ -13,12 +13,12 @@ import {DeskIcon} from './DeskIcon';
 import {ReleasePanel} from './ReleasePanel';
 import {PeerPanel} from './PeerPanel';
 import {PictureLane} from './PictureLane';
-import {SoundversePanel} from './SoundversePanel';
+import {PerformanceDelivery} from './PerformanceDelivery';
 import {ListeningDecks} from './ListeningDecks';
 import {StudioCompanion} from './StudioCompanion';
 import {usePerformance} from '../agent/performance';
 export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:()=>void}){
-  const [group,Group]=useState(()=>usePerformance.getState().item?.owner===useProjectStore.getState().project.id?'connect':'score');
+  const [group,Group]=useState(()=>usePerformance.getState().item?.owner===useProjectStore.getState().project.id?'deliver':'score');
   const {t}=useI18n(),p=useProjectStore(s=>s.project),mutate=useProjectStore(s=>s.mutate),toast=useAppStore(s=>s.showToast);
   const [at,A]=useState(1),[note,N]=useState(''),[key,K]=useState(''),[prompt,P]=useState(''),[instrumental,I]=useState(false),[seconds,S]=useState(30),[kind,T]=useState<'song'|'split'|'sfx'>('song'),[file,F]=useState<File>(),[busy,B]=useState(false),[status,M]=useState('');
   const job=useRef<AbortController|null>(null);useEffect(()=>()=>{job.current?.abort()},[]);
@@ -41,6 +41,7 @@ export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:(
       {!!cues.length&&<button className="desk-btn" onClick={()=>{const lrc=cues.map(c=>{const cs=Math.round(c.beat*6000/p.bpm);return `[${String(Math.floor(cs/6000)).padStart(2,'0')}:${String(Math.floor(cs/100)%60).padStart(2,'0')}.${String(cs%100).padStart(2,'0')}]${c.text}`;}).join('\n');downloadBlob(new Blob([lrc],{type:'text/plain;charset=utf-8'}),safeFileName(p.name)+'.lrc');}}>{t('desk.exportLrc')}</button>}
     </section>
     </div><div className="tool-group" hidden={group!=='deliver'}><ReleasePanel key={p.id}/>
+    <PerformanceDelivery key={'delivery'+p.id}/>
     <PictureLane key={'visual'+p.id}/>
     <PeerPanel/></div><div className="tool-group" hidden={group!=='connect'}>
     <section className="desk-card cloud-card"><h2>{t('desk.cloud')}</h2><p>{t('desk.cloudHint')}</p>
@@ -48,7 +49,7 @@ export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:(
       {kind!=='split'?<><label>{t(kind==='sfx'?'desk.sfx':'desk.lyrics')}<textarea placeholder={t(kind==='sfx'?'desk.sfxHint':'desk.songHint')} value={prompt} onChange={e=>P(e.target.value)}/></label><div className="desk-inputs"><label>{t('desk.length')}<input type="number" min={kind==='sfx'?1:3} max={kind==='sfx'?22:600} value={seconds} onChange={e=>S(+e.target.value)}/></label>{kind==='song'&&<label className="check-line"><input type="checkbox" checked={instrumental} onChange={e=>I(e.target.checked)}/>{t('desk.instrumental')}</label>}</div></>:<label>{t('desk.noMedia')}<input type="file" accept="audio/*" onChange={e=>F(e.target.files?.[0])}/></label>}
       {busy?<button className="desk-btn" onClick={()=>job.current?.abort()}>{t('common.cancel')}</button>:<button className="desk-cta" disabled={!key.trim()||(kind!=='split'?(!prompt.trim()||seconds<(kind==='sfx'?1:3)||seconds>(kind==='sfx'?22:600)):!file)} onClick={()=>void cloud()}>{t('desk.run')}</button>}<span role="status">{busy?t('desk.busy'):status}</span>
     </section>
-    <SoundversePanel refresh={refresh} goTakes={goTakes}/></div><div className="tool-group" hidden={group!=='listen'}>
+    </div><div className="tool-group" hidden={group!=='listen'}>
     <ListeningDecks/>
     <StudioCompanion/></div>
   </div>;

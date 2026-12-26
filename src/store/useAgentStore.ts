@@ -24,7 +24,7 @@ import {QuickComposer} from '../agent/providers/quick';
 import {referenceTurn} from '../agent/referenceProducer';
 import {writeTurn,readTurns,recoverTurn,clearTurn,lastFocus} from '../agent/turnCheckpoint';
 import {parseSheet,type Focus} from '../agent/productionSheet';
-import type {Performance} from '../agent/performance';
+import {localPerformance,type Performance} from '../agent/performance';
 import {sameScore} from '../core/sameScore';
 
 export interface AgentChatMessage {
@@ -102,7 +102,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     const previous=prior.filter(m=>m.role==='user').at(-1);
     const follow=previous?.attachments?.some(f=>isMusicFile(f)&&(idx>=0||trimmed.toLowerCase().includes(f.name.toLowerCase())));
     const action=demo?undefined:referenceTurn(trimmed,hasFiles||!!urls.length||clipMention(trimmed)||!!previous?.attachments?.some(isMusicFile),previous?.content)??(follow?referenceTurn(previous!.content,true)??'melody':hit||choices?.length&&idx>=0||hasFiles&&trimmed===translate(locale,'chat.attachPrompt')||urls.length&&trimmed===urls[0]?'melody':undefined);
-    const local=query!==undefined||!!action&&action!=='inspire';
+    const local=query!==undefined||!!action&&action!=='inspire'||!demo&&!action&&!files.length&&localPerformance(trimmed);
     if(!local&&files.some(a=>!supported(a,caps))){showToast(translate(locale,'chat.unsupported'),'error');return;}
     if (!demo && issue&&!local) {
       if (preferences.hideModelReminder) showToast(translate(locale, `setup.${issue}`), 'info');

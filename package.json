@@ -23,6 +23,8 @@
     "assets:build": "node scripts/asset-factory/run.ts",
     "examples:build": "node scripts/make-example-pack.ts",
     "watermark:apply": "node scripts/watermark.ts",
+    "check:public": "python3 scripts/check-publication.py",
+    "guard:install": "python3 scripts/check-publication.py --install-hook",
     "deploy:pages": "node scripts/deploy-pages.ts",
     "proxy": "node server/proxy.mjs",
     "studio": "node public/connect/pupu-bridge.mjs --local-dist",

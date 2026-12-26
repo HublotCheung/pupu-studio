@@ -1,5 +1,5 @@
 /* Hublot_Cheung */
-import {it,expect,vi,afterEach} from 'vitest';
+import {it,expect} from 'vitest';
 import {Midi} from '@tonejs/midi';
 import {analyzePcm,chordLabel} from './referenceAnalysis';
 import {midiMap,reconstruct} from './referenceScore';
@@ -10,7 +10,6 @@ import {QuickComposer} from '../agent/providers/quick';
 import {createEmptyProject,createStyleTemplate} from '../core/templates';
 import {composeScore} from '../core/composition';
 import {ProjectSchema,type MidiClip} from '../core/schema';
-import {SoundverseClient,publicOutput} from '../agent/soundverse';
 import {learnGrammar,sampleGrammar} from '../core/styleLearning';
 import {matchingPart,sessionMap} from '../agent/sessionMusician';
 import {compareMusic} from '../core/musicComparison';
@@ -21,7 +20,6 @@ const fixture=(bpm:number,key:number)=>{
     for(let b=0;b<4;b++)trig(70,(bar*4+b)*beat,.11,.75,32);}
   return analyzePcm(x,sr,'test.wav');
 };
-afterEach(()=>vi.unstubAllGlobals());
 it.each([[90,2],[120,0],[136,5]])('recovers pulse, tonal center and a cadence from PCM at %i BPM', (bpm,k)=>{
   const r=fixture(bpm,k);expect(Math.abs(r.bpm-bpm)).toBeLessThan(3);expect(r.key).toBe(['C','C#','D','D#','E','F'][k]);expect(r.scale).toBe('major');
   expect(r.chords.slice(0,4).map(c=>c.root)).toEqual([k,(k+5)%12,(k+7)%12,k]);expect(r.sections[0].at).toBe(0);expect(r.sections.at(-1)?.end).toBe(r.duration);
@@ -47,12 +45,6 @@ it('executes model-selected motif and harmony; texture changes the actual accomp
   const a=run('sparse'),b=run('driving');expect(a.composition).toMatchObject(choices);expect((a.tracks[2].clips[0] as MidiClip).notes.length).toBeLessThan((b.tracks[2].clips[0] as MidiClip).notes.length);
   expect(composeScore(p,'house',12,71,'no bass, without drums').tracks.filter(t=>t.name==='Drums'||t.name==='Bass').every(t=>(t.clips[0] as MidiClip).notes.length===0)).toBe(true);
 });
-it('discovers account tools, submits the native contract, resolves durable file IDs without exposing a trace or storage URL',async()=>{
-  const calls:{url:string;init:RequestInit}[]=[];vi.stubGlobal('fetch',vi.fn(async(url:string,init:RequestInit)=>{calls.push({url,init});if(url.includes('/tools'))return Response.json({tools:[{id:'account-tool',model:'standard',operation:'agent',input_schema:{properties:{prompt:{type:'string'}}}}]});
-    if(url.endsWith('/url'))return Response.json({url:'https://fixture.invalid/signed',mime_type:'audio/mpeg'});return Response.json(url.endsWith('/generations')?{task_id:'job',status:'queued'}:{status:'completed',output:{text:'OK',metadata_json:'{"steps":[{"file_id":"audio1","private_reasoning":"never display"}]}'}});}));
-  const c=new SoundverseClient('fixture','direct'),s=new AbortController().signal,t=(await c.tools(s))[0],job=await c.submit(t,{prompt:'Music'},'royalty_free','once',s),o=publicOutput(await c.wait(job.id,s,()=>{}));expect(o.files).toEqual(['audio1']);expect(JSON.stringify(o)).not.toContain('never display');expect((await c.resolve('audio1',s)).mime).toBe('audio/mpeg');
-  const create=calls[1].init;expect(JSON.parse(String(create.body))).toEqual({tool_id:'account-tool',license:'royalty_free',payload_json:'{"prompt":"Music"}'});
-});
 it('learns transition and accent statistics from notes and uses them for reproducible variations without storing the performance',()=>{
   const m=fixture(120,0),g=learnGrammar('Cadence',[m]),alt=sampleGrammar(g,13);expect(g.events).toBeGreaterThan(4);expect(g.accents).toHaveLength(16);expect(JSON.stringify(g)).not.toContain('velocity');expect(alt).toEqual(sampleGrammar(g,13));expect(sampleGrammar(g,27)).not.toEqual(alt);expect(alt.motif).toHaveLength(6);
 });
@@ -63,10 +55,4 @@ it('writes a playable piano solo rather than soloing an existing empty lane',asy
 it('bases a new part on existing notes without replacing the source and compares measured score attributes',()=>{
   const p=createStyleTemplate('house',8),base=sessionMap(p),out=matchingPart(p,'bass',252);expect(out.tracks.slice(0,-1)).toEqual(p.tracks);expect(out.tracks.at(-1)?.name).toContain('Bass');
   const distance=compareMusic(base,base);expect(distance.chords).toBe(1);expect(distance.bpmDelta).toBe(0);expect(distance.leadIntervals).toBeCloseTo(1);
-});
-it('uses the separate Trace job contract rather than sending a generation payload',async()=>{
-  let body:Record<string,unknown>={};vi.stubGlobal('fetch',vi.fn(async(url:string,init:RequestInit)=>{if(init.method==='POST'){body=JSON.parse(String(init.body));return Response.json({success:true,data:{job_id:'trace001'}});}
-    expect(url).toMatch(/\/trace\/v3\/jobs\/trace001$/);return Response.json({data:{status:'completed',results:{score:.80}}});}));
-  const c=new SoundverseClient('fixture','direct'),s=new AbortController().signal,r=await c.submit({id:'trace:search',route:'/trace/v3/search',operation:'search',model:'Trace'}, {search_type:'1:1',query_file_id:'userA',candidate_file_id:'userB',depth:['track']},'royalty_free','same',s);
-  expect(r.id).toBe('trace:trace001');expect(body).not.toHaveProperty('license');expect(publicOutput(await c.wait(r.id,s,()=>{})).text).toContain('0.8');
 });

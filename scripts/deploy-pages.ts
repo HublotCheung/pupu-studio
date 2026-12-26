@@ -14,6 +14,7 @@ if (!existsSync(join(DIST, 'index.html'))) {
 }
 
 const read=(args:string[])=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
+execFileSync('python3',['scripts/check-publication.py','--ref','HEAD','--dist'],{cwd:ROOT,stdio:'inherit'});
 const remote=read(['remote','get-url','origin']), source=read(['rev-parse','HEAD']);
 const existing=read(['ls-remote','--heads','origin','gh-pages']);
 const tmp = mkdtempSync(join(tmpdir(), 'pupu-pages-'));

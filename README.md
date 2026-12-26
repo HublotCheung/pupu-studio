@@ -10,7 +10,7 @@ Describe a track, listen to a few takes, then open your favorite and edit the no
 
 **To copy a tune, start in the [Studio AI Producer](https://hublotcheung.github.io/pupu-studio/#studio).** Attach a recording, paste a direct audio URL, or search for a recording and select a result. Ask “Transcribe the melody”. Compare the source and synthesized score, inspect note times, and download MIDI. “Add accompaniment to the melody” retains the measured performance. Transcription does not require a model key.
 
-[Test recording](public/examples/pitch-source.wav) · [MIDI downloaded from the chat](public/examples/pitch-score.mid) · [Actual synthesized playback](public/examples/pitch-render.mp3) · [Soundverse comparison, test evidence and limits (中文)](docs/旋律复刻与Soundverse功能审计.md)
+[Test recording](public/examples/pitch-source.wav) · [MIDI downloaded from the chat](public/examples/pitch-score.mid) · [Synthesized playback](public/examples/pitch-render.mp3) · [Transcription measurements (中文)](docs/旋律转写验收.md)
 
 Choose **Try a section brief** to compose twelve bars in D minor at 96 BPM: four bars of piano, four adding bass, then a full-band chorus. In Studio, ask “Make the chorus drums softer”, then “Even softer again”. The producer remembers the committed target across a refresh. Compare the affected bars with **A Before / B After**, undo the edit or keep a separate take. An interrupted batch returns as a reviewable draft without replaying model calls.
 
@@ -29,7 +29,7 @@ Choose **Try a section brief** to compose twelve bars in D minor at 96 BPM: four
 - **Direct the producer:** Choose texture and energy arc in Create desk. Learn a personal composition style from references: the local model learns note and chord transitions and accents, can be exported, and can generate a new take. This is a statistical model of musical events, not a trained voice or timbre model.
 - **Switch to a language-model composer:** Browser Qwen uses constrained generation to choose six melody degrees, four harmonic roots and texture; the arranger develops these into an editable score. Configured tool-capable cloud/local LLMs can also supply original MIDI phrases and revise individual parts.
 - **Seek while editing:** Drag the song-position bar in Create desk or Studio. The handle previews the position during the drag; releasing it reschedules the actual audio. Arrow keys nudge a quarter beat, Shift+arrow moves a bar, Home/End go to the endpoints.
-- **External production tools:** Tools → Soundverse Enterprise discovers operations and input schemas for your own account, including available Agent One tiers. Dedicated workflows, file upload, task resumption, signed downloads and importing audio as a take use the documented `apiv2` contract. For providers blocking direct browser CORS, run the supplied local connector. No enterprise key is bundled; submitting a job may incur the provider’s charges.
+- **Deliver a performance:** Export the actual MIDI, lyrics and a production brief for a singer or another workstation. A returned recording goes on its own track.
 - **Review and delivery:** Tools also includes two decks with cue points, tempo sync, crossfade and mix recording; ear-training examples; an exportable release calendar; and a portable listening-page ZIP containing a real rendered MP3 and timed lyrics.
 
 Audio analysis uses up to 20 minutes per selected window; the attachment/original limit remains 4 GiB. Mixed audio has no ground-truth instrumentation or fixed meter: the local audio analyzer assumes a steady 4/4 grid, estimates roles and labels, and displays evidence rather than promising a bit-identical master. [Research, development prompts, coverage and test evidence](docs/参考曲识别与原创制作人-开发提示词.md).
@@ -49,7 +49,7 @@ Audio analysis uses up to 20 minutes per selected window; the attachment/origina
 
 **Working with another creator.** In **Tools → Two-person session**, exchange an invitation and an answer. The guest edits a local copy. Conflicting changes pause synchronization; exchange a bundle separately for original media. Direct WebRTC connectivity is required.
 
-**What needs a service?** The optional ElevenLabs tools can request a song, sound effect or separated audio stems with your own key. Local track-stem export needs no service. Sound profiles store production settings; timed lyrics are text until a vocal service or recording supplies audio. The [product research and development prompts](docs/创作台-产品研究与开发提示词.md) distinguish these workflows from Soundverse’s proprietary models, training and community features.
+**Service requirements:** Text-based song and effect generation and separation of mixed recordings have optional ElevenLabs adapters. These require the corresponding account permissions. Local MIDI, arrangement and track export do not. See the [setup and resource checklist (中文)](docs/服务与资源清单.md).
 
 ## Highlights
 

@@ -24,11 +24,17 @@ Studio remain subject to the non-commercial learning license in LICENSE.
 
 Third-party libraries and model assets
 -------------------------------------
+- klatt-lf-synth 0.7.4 — MIT. The singing worker uses the unmodified
+  WebAssembly vocal-tract synthesizer. See public/licenses/klatt-lf-synth.txt
+  and https://github.com/KasumiKitsune/klatt-lf-synth . The English
+  pronunciation data includes CMUdict; see public/licenses/cmudict.txt.
 - Spotify Basic Pitch TS 1.0.1 — Apache-2.0. The unchanged lightweight
   transcription graph and weight shard are distributed in public/models/basic-pitch/
   together with their license. Source: https://github.com/spotify/basic-pitch-ts .
 - TensorFlow.js — Apache-2.0 (loaded only for local neural transcription).
 - @tonejs/midi — MIT; license distributed in public/licenses/tonejs-midi.txt.
+- midi-file — MIT; the independent vocal score uses Standard MIDI lyric
+  meta events. License distributed in public/licenses/midi-file.txt.
 - react / react-dom — MIT
 - tone — MIT
 - zustand — MIT

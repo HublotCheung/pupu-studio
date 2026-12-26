@@ -1,5 +1,5 @@
 /* Hublot_Cheung */
-import {useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {useI18n} from '../i18n/useI18n';
 import {useProjectStore} from '../store/useProjectStore';
 import {useAppStore} from '../store/useAppStore';
@@ -17,8 +17,11 @@ import {PerformanceDelivery} from './PerformanceDelivery';
 import {ListeningDecks} from './ListeningDecks';
 import {StudioCompanion} from './StudioCompanion';
 import {usePerformance} from '../agent/performance';
+const SingingDesk=lazy(()=>import('./SingingDesk'));
 export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:()=>void}){
-  const [group,Group]=useState(()=>usePerformance.getState().item?.owner===useProjectStore.getState().project.id?'deliver':'score');
+  const [group,Group]=useState(()=>{if(location.hash==='#sing')return 'sing';const item=usePerformance.getState().item;return item?.owner===useProjectStore.getState().project.id?item.guide?'sing':'deliver':'score';});
+  useEffect(()=>{const onHash=()=>{if(location.hash==='#sing')Group('sing');};window.addEventListener('hashchange',onHash);return()=>window.removeEventListener('hashchange',onHash);},[]);
+  const selectGroup=(k:string)=>{Group(k);history.replaceState(history.state,'',k==='sing'?'#sing':'#tools');};
   const {t}=useI18n(),p=useProjectStore(s=>s.project),mutate=useProjectStore(s=>s.mutate),toast=useAppStore(s=>s.showToast);
   const [at,A]=useState(1),[note,N]=useState(''),[key,K]=useState(''),[prompt,P]=useState(''),[instrumental,I]=useState(false),[seconds,S]=useState(30),[kind,T]=useState<'song'|'split'|'sfx'>('song'),[file,F]=useState<File>(),[busy,B]=useState(false),[status,M]=useState('');
   const job=useRef<AbortController|null>(null);useEffect(()=>()=>{job.current?.abort()},[]);
@@ -29,7 +32,8 @@ export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:(
       c.signal.throwIfAborted();await putTake(result,{text:kind!=='split'?prompt:file!.name,bars:Math.ceil(result.lengthBeats/4),style:'cinematic',bpm:result.bpm},makeId('cloud'),'A','ElevenLabs');await refresh();M(t('desk.cloudResult'));goTakes();
     }catch(e){if(!c.signal.aborted)M(e instanceof Error&&e.message.startsWith('ElevenLabs')?e.message:t('desk.fail'));}finally{B(false);job.current=null;}};
   return <div className="desk-tools">
-    <nav className="orbit-groups" aria-label={t('desk.tools')}>{['score','listen','deliver','connect'].map(k=><button key={k} aria-pressed={k===group} onClick={()=>Group(k)}>{t('orbit.group_'+k)}</button>)}</nav>
+    <nav className="orbit-groups" aria-label={t('desk.tools')}>{['score','sing','listen','deliver','connect'].map(k=><button key={k} aria-pressed={k===group} onClick={()=>selectGroup(k)}>{t(k==='sing'?'sing.group':'orbit.group_'+k)}</button>)}</nav>
+    {group==='sing'&&<Suspense fallback={<p role="status">{t('desk.busy')}</p>}><SingingDesk key={p.id}/></Suspense>}
     <div className="tool-group" hidden={group!=='score'}>
     <section className="desk-card"><div className="desk-section-head"><DeskIcon name="studio"/><h2>{p.name}</h2></div><div className="tool-twins">
       <div><h3>{t('desk.extend')}</h3><p>{t('desk.extendHint')}</p><button className="desk-btn" onClick={()=>{try{const next=extendProject(p,4,Date.now());mutate(()=>next);toast(t('ai.applied'),'success');}catch{toast(t('desk.emptyRange'),'error');}}}>{t('desk.extend')} ↗</button></div>
@@ -41,7 +45,7 @@ export function DeskTools({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:(
       {!!cues.length&&<button className="desk-btn" onClick={()=>{const lrc=cues.map(c=>{const cs=Math.round(c.beat*6000/p.bpm);return `[${String(Math.floor(cs/6000)).padStart(2,'0')}:${String(Math.floor(cs/100)%60).padStart(2,'0')}.${String(cs%100).padStart(2,'0')}]${c.text}`;}).join('\n');downloadBlob(new Blob([lrc],{type:'text/plain;charset=utf-8'}),safeFileName(p.name)+'.lrc');}}>{t('desk.exportLrc')}</button>}
     </section>
     </div><div className="tool-group" hidden={group!=='deliver'}><ReleasePanel key={p.id}/>
-    <PerformanceDelivery key={'delivery'+p.id}/>
+    <PerformanceDelivery key={'delivery'+p.id} onSing={()=>selectGroup('sing')}/>
     <PictureLane key={'visual'+p.id}/>
     <PeerPanel/></div><div className="tool-group" hidden={group!=='connect'}>
     <section className="desk-card cloud-card"><h2>{t('desk.cloud')}</h2><p>{t('desk.cloudHint')}</p>

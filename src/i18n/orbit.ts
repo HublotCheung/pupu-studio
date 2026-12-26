@@ -1,4 +1,5 @@
 /* Hublot_Cheung */
+import {singWords} from './singing';
 const labels:Record<string,[string,string,string]>={
   takeRejected:['这个候选未通过简报核对，未加入作品版本。可调整简报或切换制作人后重试。','此候選未通過簡報核對，未加入作品版本。可調整簡報或切換製作人後重試。','This take did not pass the brief checks and was not added to Takes. Adjust the brief or choose another producer.'],
   locate:['定位修改','定位變更','Locate edit'],clipActions:['编辑片段','編輯片段','Clip actions'],fit:['全曲','全曲','Fit song'],
@@ -17,4 +18,4 @@ const labels:Record<string,[string,string,string]>={
   example:['写一段 12 小节、96 BPM 的 D 小调伴奏。前奏 4 小节只有钢琴；主歌 4 小节加入贝斯；副歌 4 小节全乐队。','寫一段 12 小節、96 BPM 的 D 小調伴奏。前奏 4 小節只有鋼琴；主歌 4 小節加入貝斯；副歌 4 小節全樂隊。','Compose a 12-bar backing track in D minor at 96 BPM. Intro 4 bars piano only; verse 4 bars add bass; chorus 4 bars full band.'],
   exampleButton:['试用分段简报','試用分段簡報','Try a section brief'], audited:['已核对','已核對','Verified'], target:['本轮修改','本輪變更','Edited this turn'],
 };
-export const orbitWords=(i:0|1|2)=>Object.fromEntries(Object.entries(labels).map(([k,v])=>['orbit.'+k,v[i]]));
+export const orbitWords=(i:0|1|2)=>({...Object.fromEntries(Object.entries(labels).map(([k,v])=>['orbit.'+k,v[i]])),...singWords(i)});

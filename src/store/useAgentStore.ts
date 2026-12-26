@@ -24,7 +24,7 @@ import {QuickComposer} from '../agent/providers/quick';
 import {referenceTurn} from '../agent/referenceProducer';
 import {writeTurn,readTurns,recoverTurn,clearTurn,lastFocus} from '../agent/turnCheckpoint';
 import {parseSheet,type Focus} from '../agent/productionSheet';
-import {localPerformance,type Performance} from '../agent/performance';
+import {guideRequest,isLyricFile,localPerformance,type Performance} from '../agent/performance';
 import {sameScore} from '../core/sameScore';
 
 export interface AgentChatMessage {
@@ -96,13 +96,18 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     const issue = providerSetupIssue(providerConfig);
     const caps=capabilities(providerConfig),files=demo?[]:(request.attachments??[]);
     const existing=get().messages,edit=demo||!request.editId?-1:existing.findIndex(m=>m.id===request.editId&&m.role==='user'),prior=edit<0?existing:existing.slice(0,edit);
-    const query=demo?undefined:request.searchQuery??searchIntent(trimmed);
-    const urls=audioUrls(trimmed),hasFiles=files.some(isMusicFile),idx=chooseIndex(trimmed),choices=prior.at(-1)?.hits;
+    const guide=guideRequest(trimmed),command=guide.active?guide.command:trimmed;
+    const query=demo?undefined:request.searchQuery??searchIntent(command);
+    const urls=audioUrls(command),hasFiles=files.some(isMusicFile),idx=chooseIndex(command),choices=prior.at(-1)?.hits;
     const hit=demo?undefined:request.online??(idx>=0?choices?.[idx]:undefined);
     const previous=prior.filter(m=>m.role==='user').at(-1);
     const follow=previous?.attachments?.some(f=>isMusicFile(f)&&(idx>=0||trimmed.toLowerCase().includes(f.name.toLowerCase())));
-    const action=demo?undefined:referenceTurn(trimmed,hasFiles||!!urls.length||clipMention(trimmed)||!!previous?.attachments?.some(isMusicFile),previous?.content)??(follow?referenceTurn(previous!.content,true)??'melody':hit||choices?.length&&idx>=0||hasFiles&&trimmed===translate(locale,'chat.attachPrompt')||urls.length&&trimmed===urls[0]?'melody':undefined);
-    const local=query!==undefined||!!action&&action!=='inspire'||!demo&&!action&&!files.length&&localPerformance(trimmed);
+    const ps=useProjectStore.getState(),selectedClip=ps.project.tracks.find(tr=>tr.id===ps.selectedTrackId)?.clips.find(c=>c.id===ps.selectedClipId);
+    const lyricFiles=files.some(isLyricFile),lastMusic=guide.active?[...prior].reverse().find(m=>m.role==='assistant'&&(m.referenceId||m.draft||m.performance)):undefined;
+    const priorPhrase=/(?:刚才|剛才|上(?:一|个|個)版|刚转写|剛轉寫|previous (?:melody|take)|last (?:take|transcription))/i.test(command);
+    const guideRef=hasFiles||urls.length>0||!!hit||clipMention(command)&&selectedClip?.kind==='audio'||/参考曲|參考曲|录音|錄音|reference recording|attached (?:recording|audio)/i.test(command)||!lyricFiles&&/附件/.test(command)||priorPhrase&&!!lastMusic?.referenceId;
+    const action=demo?undefined:guide.active?(guideRef?'melody':undefined):referenceTurn(trimmed,hasFiles||!!urls.length||clipMention(trimmed)||!!previous?.attachments?.some(isMusicFile),previous?.content)??(follow?referenceTurn(previous!.content,true)??'melody':hit||choices?.length&&idx>=0||hasFiles&&trimmed===translate(locale,'chat.attachPrompt')||urls.length&&trimmed===urls[0]?'melody':undefined);
+    const local=query!==undefined||!!action&&action!=='inspire'||!demo&&!action&&(!files.length||guide.active&&lyricFiles)&&localPerformance(trimmed);
     if(!local&&files.some(a=>!supported(a,caps))){showToast(translate(locale,'chat.unsupported'),'error');return;}
     if (!demo && issue&&!local) {
       if (preferences.hideModelReminder) showToast(translate(locale, `setup.${issue}`), 'info');
@@ -129,9 +134,9 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         set({busy:false,messages:[...get().messages,{id:makeId('msg'),turn:userId,role:'assistant',hits,content:translate(locale,hits.length?'music.pickResult':'music.noResults')+(partial?' '+translate(locale,'music.partialSearch'):'')}]});return;
       }
       if(choices?.length&&idx>=0&&!hit)throw Error('music.chooseSource');
-      const usesClip=!!action&&clipMention(trimmed)&&!hasFiles&&!urls.length&&!hit;
+      const usesClip=!!action&&clipMention(command)&&!hasFiles&&!urls.length&&!hit;
       let clipOffset=0;
-      const music=action?await resolveMusic({project,text:trimmed,files,prior,online:hit,action,options:{signal:run.signal,progress:(phase,n)=>{if(controller===run)set({liveSteps:[{kind:'plan',detail:`${translate(locale,'music.'+phase)} ${Math.round(n*100)}%`}]});}},
+      const music=action?await resolveMusic({project,text:command,files,prior,online:hit,action,options:{signal:run.signal,progress:(phase,n)=>{if(controller===run)set({liveSteps:[{kind:'plan',detail:`${translate(locale,'music.'+phase)} ${Math.round(n*100)}%`}]});}},
         selected:usesClip&&track&&clip?.kind==='audio'?async()=>{
           const scoped=range?.projectId===project.id&&range.trackId===track.id&&range.clipId===clip.id?range:undefined;
           const from=clip.startBeat+(scoped?.from??0),to=clip.startBeat+(scoped?.to??clip.lengthBeats);clipOffset=from;
@@ -140,6 +145,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       run.signal.throwIfAborted();if(controller!==run)return;
       if(music?.referenceId)await bindReference(project.id,music.referenceId);
       const result = await runAgentTurn({
+        guideTrackId:selectedTrackId??undefined,guideOffsetSec:usesClip?clipOffset*60/project.bpm:undefined,guideDraft:guide.active&&priorPhrase&&!guideRef?lastMusic?.draft:undefined,
         previousFocus:lastFocus(prior,project),
         onCheckpoint:typeof indexedDB==='undefined'?undefined:async(draft,steps,toolLog,focus)=>{if(controller===run)await writeTurn({turn:userId,thread,model:providerConfig.model,base:project,draft,steps,toolLog,focus}).catch(()=>window.dispatchEvent(new Event('pupu-storage-error')));},
         musicReference:music,referenceAction:action,

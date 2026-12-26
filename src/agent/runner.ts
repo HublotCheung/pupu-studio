@@ -17,7 +17,7 @@ import {referenceEvidence} from '../audio/musicReferences';
 import type {ScoreChoices} from '../core/composition';
 import {parseSheet,auditSheet,focusRequest,distinctStages,type Focus,type FormSheet} from './productionSheet';
 import {keyToPitchClass} from '../core/theory';
-import {wantsPerformance,makePerformance,type Performance} from './performance';
+import {wantsPerformance,guideRequest,makePerformance,type Performance} from './performance';
 
 export interface RunnerHistoryMessage {
   role: 'user' | 'assistant';
@@ -26,6 +26,7 @@ export interface RunnerHistoryMessage {
 }
 
 export interface RunnerInput {
+  guideTrackId?:string;guideOffsetSec?:number;guideDraft?:Project;
   previousFocus?:Focus;
   onCheckpoint?:(draft:Project,steps:RunStep[],log:string[],focus?:Focus)=>Promise<void>;
   scoreChoices?:ScoreChoices;
@@ -69,6 +70,7 @@ function checkpoint(messages:AgentMessage[],start:number,log:string[]){
 }
 
 export async function runAgentTurn(input: RunnerInput): Promise<RunnerOutput> {
+  if(guideRequest(input.userText).active){const {runGuide}=await import('./guideTurn');return runGuide(input);}
   const stages=distinctStages(input.userText);
   if(stages.length===1||requestIntent(input.userText)==='advice')return runSingleTurn(input);
   let current=input.project,focus=input.previousFocus,performance:Performance|undefined,complete=true;const steps:RunStep[]=[],log:string[]=[],answers:string[]=[],history=[...input.history];

@@ -32,7 +32,7 @@ import {stopCue} from './audio/cuePlayer';
 
 const TABS: ActiveTab[] = ['arrangement', 'pianoRoll', 'mixer', 'automation'];
 const ONBOARDING_KEY = 'pupu.onboarding.v1';
-function currentPage():DeskPage{const hash=location.hash.slice(1);if(['create','studio','takes','tools','reference'].includes(hash))return hash as DeskPage;try{return localStorage.getItem('pupu.desk.page')==='studio'?'studio':'create';}catch{return 'create';}}
+function currentPage():DeskPage{const hash=location.hash.slice(1);if(hash==='sing')return 'tools';if(['create','studio','takes','tools','reference'].includes(hash))return hash as DeskPage;try{return localStorage.getItem('pupu.desk.page')==='studio'?'studio':'create';}catch{return 'create';}}
 
 export default function App() {
   const { t, locale } = useI18n();

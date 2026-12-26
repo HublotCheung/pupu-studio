@@ -8,6 +8,8 @@
 
 ## 新版制作人和 Pulse Pair 品牌
 
+**[旋律试唱](https://hublotcheung.github.io/pupu-studio/#sing)** 可把 MIDI 主旋律和歌词在本机合成为导唱。选择旋律轨，逐字对词，试听后下载 WAV、带歌词的 MIDI 或把人声加到时间线。也可以给制作人附上录音，说「试唱这段录音，歌词：晚风海岸」。无需模型密钥或 GPU。听听同词不同曲的[《潮汐》A](public/examples/tide-vocal-a.wav) 与 [B](public/examples/tide-vocal-b.wav)；[使用说明与实测](docs/旋律试唱使用与验收.md)。
+
 **要复刻一段录音，直接进入[工作室的 AI 制作人](https://hublotcheung.github.io/pupu-studio/#studio)**：上传文件或粘贴音频直链，发送「复刻原录音的旋律」。也可搜索公开录音后选中一条。回复里可对听原声和拟谱，查看每个音的时间，下载 MIDI；继续说「给刚才的旋律配伴奏」会保留原旋律。转写不需要 API 密钥。
 
 [原录音](public/examples/pitch-source.wav) · [实际导出的 MIDI](public/examples/pitch-score.mid) · [合成试听](public/examples/pitch-render.mp3) · [逐音验收与误差](docs/旋律转写验收.md)

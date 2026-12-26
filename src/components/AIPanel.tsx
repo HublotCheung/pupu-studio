@@ -22,8 +22,9 @@ import {VoiceInput} from './VoiceInput';
 import {relayEligible} from '../agent/webRelay';
 import {appUrl} from '../core/paths';
 import {TurnAudition} from './TurnAudition';
+import {VocalPlayer} from './VocalPlayer';
 import {sameScore} from '../core/sameScore';
-import {localPerformance,usePerformance} from '../agent/performance';
+import {guideRequest,isLyricFile,localPerformance,usePerformance} from '../agent/performance';
 
 export function AIPanel(){const active=useAgentStore(s=>s.activeThread);return <Conversation key={active}/>;}
 function Conversation() {
@@ -76,7 +77,7 @@ function Conversation() {
     if ((!text && !files.length) || busy||reading||loadingHistory) return;
     const prompt=text||(files.some(isMusicFile)?t('music.pitchPrompt'):t('chat.attachPrompt'));
     const action=referenceTurn(prompt,files.some(isMusicFile)||!!audioUrls(prompt).length);
-    const local=action&&action!=='inspire'||searchIntent(prompt)!==undefined||!action&&!files.length&&localPerformance(prompt);
+    const local=action&&action!=='inspire'||searchIntent(prompt)!==undefined||!action&&!files.length&&localPerformance(prompt)||guideRequest(prompt).active&&files.some(a=>isMusicFile(a)||isLyricFile(a));
     if(!local&&files.some(a=>!supported(a,caps))){showToast(t('chat.unsupported'),'error');return;}
     void send({ prompt,attachments:files,depth:caps.depths.includes(depth)?depth:'auto',editId:edit });
     if(!issue||local){setInput('');setFiles(files.filter(a=>a.kind==='skill'));setEdit('');}
@@ -171,7 +172,8 @@ function Conversation() {
           <div key={message.id} className={`ai-msg ${message.role} ${message.isError ? 'error' : ''}`}>
             <div className="ai-bubble">
               <div className="ai-msg-content">{message.content}</div>
-              {message.performance&&<button className="desk-btn" disabled={busy} onClick={()=>{usePerformance.setState({item:message.performance});location.hash='tools';}}>{t('orbit.toPerformance')} ↗</button>}
+              {message.performance?.guide?.take&&<VocalPlayer take={message.performance.guide.take}/>}
+              {message.performance&&<button className="desk-btn" disabled={busy} onClick={()=>{usePerformance.setState({item:message.performance});location.hash=message.performance?.guide?'sing':'tools';}}>{t(message.performance.guide?'sing.open':'orbit.toPerformance')} ↗</button>}
               {message.hits?.map(hit=><div className="online-hit" key={hit.url}><a href={hit.page} rel="noreferrer" target="_blank">{hit.name} ↗</a><small>{hit.credit} · {hit.license}</small><button className="chat-chip" disabled={busy} onClick={()=>void send({prompt:t('music.pitchPrompt')+' · '+hit.name,online:hit})}>{t('music.useResult')}</button></div>)}
               {message.referenceId&&message.referenceMode!=='inspire'&&<ReferenceReceipt id={message.referenceId} melody={message.referenceMode==='melody'||message.referenceMode==='accompany'}/>}
               {message.draft&&message.base&&(!message.referenceId||message.referenceMode==='inspire'||message.referenceMode==='accompany')&&<TurnAudition m={message}/>}

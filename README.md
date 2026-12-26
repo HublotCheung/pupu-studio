@@ -8,6 +8,8 @@ Describe a track, listen to a few takes, then open your favorite and edit the no
 
 ## Producer workspace and the Pulse Pair identity
 
+**[Sing a melody](https://hublotcheung.github.io/pupu-studio/#sing)** renders a MIDI melody and Mandarin or English lyrics as a local synthetic vocal guide. Preview it, download the WAV, lyric-event MIDI and timing sheet, or add a separate track. In Producer chat you can attach a recording and say “Sing this recording. Lyrics: Soft winds cross the bay”. No model key or GPU is required. Compare the same words on two tunes: [Tide A](public/examples/tide-vocal-a.wav) · [Tide B](public/examples/tide-vocal-b.wav).
+
 **To copy a tune, start in the [Studio AI Producer](https://hublotcheung.github.io/pupu-studio/#studio).** Attach a recording, paste a direct audio URL, or search for a recording and select a result. Ask “Transcribe the melody”. Compare the source and synthesized score, inspect note times, and download MIDI. “Add accompaniment to the melody” retains the measured performance. Transcription does not require a model key.
 
 [Test recording](public/examples/pitch-source.wav) · [MIDI downloaded from the chat](public/examples/pitch-score.mid) · [Synthesized playback](public/examples/pitch-render.mp3) · [Transcription measurements (中文)](docs/旋律转写验收.md)

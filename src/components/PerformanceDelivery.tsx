@@ -6,7 +6,7 @@ import {useI18n} from '../i18n/useI18n';
 import {downloadBlob} from '../audio/wav';
 import {safeFileName} from '../audio/export';
 
-export function PerformanceDelivery(){
+export function PerformanceDelivery({onSing}:{onSing:()=>void}){
   const {t}=useI18n(),d=(s:string)=>t('orbit.'+s),p=useProjectStore(s=>s.project);
   const item=usePerformance(s=>s.item?.owner===p.id?s.item:undefined);
   const [status,S]=useState(''),[busy,B]=useState(false),input=useRef<HTMLInputElement>(null),alive=useRef(true);
@@ -28,7 +28,7 @@ export function PerformanceDelivery(){
   }catch(e){if(alive.current)S(t(e instanceof Error&&e.message.startsWith('orbit.')?e.message:'desk.fail'));}finally{if(alive.current)B(false);}};
   return <section className="desk-card performance-delivery"><h2>{d('delivery')}</h2><p>{d('deliveryHint')}</p>
     <p><strong>{item?.name??p.name}</strong>{item&&<> · {d('scoreReady')} · {item.notes} MIDI</>}</p>
-    <div className="ref-actions"><button className="desk-btn" disabled={busy} onClick={()=>void pack()}>{d('downloadScoreKit')}</button>
+    <div className="ref-actions"><button className="desk-btn" disabled={busy} onClick={()=>void pack()}>{d('downloadScoreKit')}</button><button className="desk-btn" disabled={busy} onClick={onSing}>{t('sing.open')}</button>
     {item&&<button className="desk-btn" disabled={busy} onClick={()=>{usePerformance.setState({item:undefined});S('');}}>{d('useCurrent')}</button>}
     <input type="file" ref={input} hidden accept="audio/*,.flac,.m4a,.wav" onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void receive(file);}}/>
     <button className="desk-btn" disabled={busy} onClick={()=>input.current?.click()}>{d('importReturn')}</button></div><small>{d('returnHint')}</small><p role="status">{busy?t('desk.busy'):status}</p></section>;

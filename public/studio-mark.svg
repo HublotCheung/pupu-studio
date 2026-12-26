@@ -1,5 +1,9 @@
-<!-- Hublot_Cheung -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#246fe6"/>
-  <path fill="#fff" d="M22 48V16h13a10 10 0 0 1 0 20h-6v12zm7-19h6a3 3 0 0 0 0-6h-6z"/>
+<!-- Pupu Studio / Hublot_Cheung. Original Pulse Pair symbol. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="name">
+  <title id="name">Pupu Studio — Pulse Pair</title>
+  <defs><linearGradient id="pulse" x1="5" y1="72" x2="85" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#ff724f"/><stop offset=".34" stop-color="#f64c80"/><stop offset=".66" stop-color="#a340e8"/><stop offset="1" stop-color="#5753ee"/></linearGradient></defs>
+  <g fill="none" stroke="url(#pulse)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1 0 -.12 1 5 0)">
+    <path d="M16 77V43c0-11 7-19 17-19 10 0 17 7 17 17s-7 17-17 17c-4 0-7-1-10-3"/>
+    <path d="M47 69V35c0-11 7-19 17-19 10 0 17 7 17 17s-7 17-17 17c-4 0-7-1-10-3"/>
+  </g>
 </svg>

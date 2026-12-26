@@ -1,5 +1,6 @@
 /* Hublot_Cheung */
 import { useEffect, useRef, useState } from 'react';
+import {appUrl} from './core/paths';
 import { applyAudioSettings } from './audio/audioSettings';
 import { getMasterLevelDb, getPlaybackBeats, startPlayback, stopPlayback } from './audio/engine';
 import { downloadWav } from './audio/export';
@@ -333,7 +334,7 @@ export default function App() {
         <div className="modal-overlay">
           <div className="modal-card onboarding-modal">
             <div className="onboarding-head">
-              <div className="brand-mark">P</div>
+              <img src={appUrl('brand/pupu-pulse.svg')} width="48" height="48" alt="Pupu Studio"/>
               <div>
                 <h2>{t('onboarding.title')}</h2>
                 <p className="muted small">{t('onboarding.subtitle')}</p>

@@ -75,7 +75,7 @@ export function finalFromToolResult(req: ChatRequest, locale: Locale): ChatRespo
   }
   const meta = result.meta ?? {};
   const kind = String(meta.kind ?? '');
-  if(kind==='reference')return {text:result.summary,toolCalls:[]};
+  if(kind==='reference'||kind==='section')return {text:result.summary,toolCalls:[]};
   if (kind === 'arrangement') {
     const style = String(meta.style ?? 'lofi');
     const bars = Number(meta.bars ?? 16);

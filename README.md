@@ -6,6 +6,14 @@
 
 Describe a track, listen to a few takes, then open your favorite and edit the notes. The local arranger works without an account or key. You can also use the on-device Qwen model or a configured model service. Projects, takes and conversations are saved in the current browser.
 
+## Producer workspace and the Pulse Pair identity
+
+Choose **Try a section brief** to compose twelve bars in D minor at 96 BPM: four bars of piano, four adding bass, then a full-band chorus. In Studio, ask “Make the chorus drums softer”, then “Even softer again”. The producer remembers the committed target across a refresh. Compare the affected bars with **A Before / B After**, undo the edit or keep a separate take. An interrupted batch returns as a reviewable draft without replaying model calls.
+
+[Hear Counterpulse, composed by on-device Qwen](public/examples/counterpulse.mp3) · [Editable project](public/examples/counterpulse.pupu.json) · [Research and implementation prompts](docs/制作人智能体与新品牌-开发提示词.md) · [Download the brand kit](public/brand/pupu-brand-kit.zip)
+
+[![New Create desk: brief, producer engine, current-session player and saved takes](docs/screenshots/pulse-create-en.webp)](docs/screenshots/pulse-create-en.webp)
+
 ## Hear what the producer actually learned
 
 **[Open Reference lab](https://hublotcheung.github.io/pupu-studio/#reference)** and choose **Try the 16-second demo**. The supplied recording has a 120 BPM pulse, C major harmony and a C–F–G–C progression. Spectrum analysis estimates these from the samples; **Basic Pitch** runs a local neural model for polyphonic notes. You can correct the tempo, key and individual chords, click a section and listen to the result.
@@ -99,7 +107,7 @@ Audio analysis uses up to 20 minutes per selected window; the attachment/origina
 - Copy, edit and resend, withdraw or delete messages. Editing from an earlier turn replaces later conversation; withdrawing affects this local chat, not the provider's records or edits already applied to a project.
 - Troubleshooting: **Settings → AI Model → Test model and tools** runs a two-request check without editing your project. Try the [example beach-arranger skill](docs/skills/beach-arranger/SKILL.md) using **Skill** in the composer.
 - [See a four-track house arrangement produced and applied with a local Qwen3 model](docs/screenshots/ai-arrangement.png).
-- New sessions start with **Quick composer** (command-based; no language model or download). Choose **Qwen · in-browser** for real on-device inference: first send downloads about 429 MB of pinned multilingual Qwen2.5-0.5B weights from Hugging Face, verifies their checksum and caches them when storage permits. It maps text to arrangements, individual parts, tempo and mix changes. Nothing is uploaded in either mode. Cloud agents still support the larger tool set and provider-specific media.
+- Fresh profiles default to **on-device Qwen**, a real language model that chooses musical notes and harmonic roots. The first submitted composition downloads about 429 MB; **Instant arranger** works immediately with no download. Existing provider configurations remain selected.
 - **OpenRouter** offers browser authorization in AI settings. Complete authorization, test the draft, then save. Other cloud profiles continue to use the selected provider or explicit proxy. On a failed request, the original message can be run in Quick composer or browser Qwen without replacing the saved cloud configuration. No automatic retry or paid-provider switch.
 - Extensible provider layer, including ChatECNU and OpenRouter:
   - OpenAI-compatible protocol: OpenAI, DeepSeek, Qwen (通义千问), Kimi (Moonshot), Zhipu GLM, Doubao (Volcengine Ark), MiniMax, xAI Grok, Mistral, Ollama (local), custom OpenAI-compatible

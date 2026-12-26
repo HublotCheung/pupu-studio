@@ -42,6 +42,8 @@ export class QuickComposer implements ChatProvider{
   id='quick';name='Quick composer';
   async chat(req:ChatRequest):Promise<ChatResponse>{
     if(req.messages.at(-1)?.role==='tool')return finalFromToolResult(req,req.locale)??{toolCalls:[]};
+    const scope=req.production?.focus;if(scope)return {toolCalls:[{id:'shape',name:'shape_section_part',arguments:{trackId:scope.trackId,sectionId:scope.sectionId,operation:scope.operation}}]};
+    const sheet=req.production?.form;if(sheet){const b=brief(req);return plan(req,'arrange',b.style,sheet.reduce((s,r)=>s+r.bars,0),b.bpm);}
     if(req.musicAction)return req.musicAction==='analyze'?{toolCalls:[{name:'inspect_music_reference',arguments:{},id:'map'}]}:{toolCalls:[{name:'produce_from_reference',arguments:{mode:req.musicAction,style:brief(req).style},id:'score'}]};
     const {text,style,bars,bpm}=brief(req),ctx=readContext(req);
     if(/分析|识别|識別|analy[sz]e|what.*(?:key|chord)|find.*(?:tempo|key)/i.test(text)&&/当前|目前|工程|曲目|project|session|current arrangement/i.test(text))return {toolCalls:[{id:'listen',name:'analyze_session_score',arguments:{locale:req.locale}}]};

@@ -27,6 +27,7 @@ export interface AgentMessage {
 }
 
 export interface ChatRequest {
+  production?:{focus?:import('./productionSheet').Focus;form?:import('./productionSheet').FormSheet};
   musicAction?:'analyze'|'rebuild'|'inspire';
   musicalContext?:string;
   selection?:{trackId:string;clipId:string;lengthBeats:number;name:string;kind:string;from?:number;to?:number};

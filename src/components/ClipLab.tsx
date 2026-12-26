@@ -8,10 +8,10 @@ import {downloadMidi,downloadWav} from '../audio/export';
 import {auditionProject,stopCue,useCue} from '../audio/cuePlayer';
 import {DeskIcon} from './DeskIcon';
 import {useClipScope} from '../store/useClipScope';
-export function ClipLab({onClose}:{onClose:()=>void}){
+export function ClipLab({onClose,initial}:{onClose:()=>void;initial?:{from:number;to:number}}){
   const {t}=useI18n(),p=useProjectStore(s=>s.project),tid=useProjectStore(s=>s.selectedTrackId),cid=useProjectStore(s=>s.selectedClipId),app=useProjectStore(s=>s.applyDraft);
   const tr=p.tracks.find(t=>t.id===tid),clip=tr?.clips.find(c=>c.id===cid);
-  const [from,A]=useState(0),[to,B]=useState(Math.min(clip?.lengthBeats??4,4)),[working,W]=useState(false);
+  const [from,A]=useState(initial?.from??0),[to,B]=useState(initial?.to??Math.min(clip?.lengthBeats??4,4)),[working,W]=useState(false);
   useEffect(()=>{useClipScope.setState({range:clip&&tr?{projectId:p.id,trackId:tr.id,clipId:clip.id,from,to}:null});return()=>{useClipScope.setState({range:null});if(useCue.getState().id.startsWith('range:'))stopCue();};},[p.id,clip?.id,clip?.lengthBeats,tr?.id,from,to]);
   const cue=useCue(s=>s.id);if(!clip||!tr)return <div className="clip-lab">{t('desk.noClip')} <button onClick={onClose}>{t('common.close')}</button></div>;
   const r={trackId:tr.id,clipId:clip.id,from,to},id=`range:${p.id}:${clip.id}:${from}:${to}`;

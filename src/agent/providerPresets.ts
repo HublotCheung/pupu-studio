@@ -43,10 +43,10 @@ export function getProviderPreset(id: string | undefined): ProviderPreset | unde
 
 export function defaultProviderConfig(): ProviderConfig {
   return {
-    provider: 'quick',
+    provider: 'browser',
     baseUrl: '',
     apiKey: '',
-    model: 'Quick composer',
+    model: 'Qwen2.5-0.5B',
     proxyUrl: '',
   };
 }

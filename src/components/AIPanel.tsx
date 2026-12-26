@@ -17,6 +17,10 @@ import {canUploadOriginal,uploadOriginal} from '../agent/geminiFiles';
 import type {Attachment,ProviderConfig} from '../agent/types';
 import {VoiceInput} from './VoiceInput';
 import {relayEligible} from '../agent/webRelay';
+import {appUrl} from '../core/paths';
+import {TurnAudition} from './TurnAudition';
+import {sameScore} from '../core/sameScore';
+import {usePerformance} from '../agent/performance';
 
 export function AIPanel(){const active=useAgentStore(s=>s.activeThread);return <Conversation key={active}/>;}
 function Conversation() {
@@ -114,7 +118,7 @@ function Conversation() {
         </div>
       </div>
 
-      <div className="thread-strip">
+      <details className="orbit-thread-menu"><summary>{t('space.threads')} · {threads.length}</summary><div className="thread-strip">
         <label>{t('space.threads')}<select aria-label={t('space.threads')} value={activeThread} disabled={busy||loadingHistory} onChange={e=>selectThread(e.target.value)}>
           {threads.map(row=><option key={row.id} value={row.id}>{threadTitle(row.id===activeThread?{...row,messages}:row,t('space.untitledChat'))}</option>)}
         </select></label>
@@ -122,7 +126,7 @@ function Conversation() {
         <button className="chat-chip" disabled={busy||loadingHistory} aria-label={t('space.renameChat')} title={t('space.renameChat')} onClick={()=>{const n=window.prompt(t('space.renameChat'));if(n)renameThread(activeThread,n);}}>✎</button>
         <button className="chat-chip" disabled={busy||loadingHistory} aria-label={t('space.deleteChat')} title={t('space.deleteChat')} onClick={()=>{if(window.confirm(t('space.deleteChat')+'?'))deleteThread(activeThread);}}>×</button>
       </div>
-      <div className="ai-messages" ref={scrollRef}>
+      </details><div className="ai-messages" ref={scrollRef}>
         {issue && (
           <div className="model-setup-card">
             <span className="setup-symbol" aria-hidden="true">✦</span>
@@ -140,7 +144,7 @@ function Conversation() {
         )}
         {messages.length === 0 && (
           <div className="ai-welcome">
-            <div className="ai-welcome-icon">✦</div>
+            <img src={appUrl('brand/pupu-pulse.svg')} width="36" height="36" alt=""/>
             <p>{t(web?'web.'+providerConfig.provider+'Hint':'ai.welcome')}</p>
             <div className="ai-quick-prompts">
               {quickPrompts.map((prompt) => (
@@ -161,6 +165,8 @@ function Conversation() {
           <div key={message.id} className={`ai-msg ${message.role} ${message.isError ? 'error' : ''}`}>
             <div className="ai-bubble">
               <div className="ai-msg-content">{message.content}</div>
+              {message.performance&&<button className="desk-btn" disabled={busy} onClick={()=>{usePerformance.setState({item:message.performance});location.hash='tools';}}>{t('orbit.toPerformance')} ↗</button>}
+              {message.draft&&message.base&&<TurnAudition m={message}/>}
               {message.isError&&<div className="message-tools">
                 {providerConfig===personal&&relayEligible(personal)&&!personal.hostedRelay&&<button disabled={busy} onClick={()=>{
                   const user=messages.find(m=>m.id===message.turn&&m.role==='user');if(!user||!window.confirm(t('web.relayConfirm')))return;
@@ -209,7 +215,7 @@ function Conversation() {
                   {message.status === 'applied' && (
                     <div className="ai-diff-status success">✓ {t('ai.applied')}
                       {message.draft&&project.id===message.draft.id&&message===messages.filter(m=>m.status==='applied').at(-1)&&<button className="chat-chip" onClick={()=>{
-                        const s=useProjectStore.getState();if(JSON.stringify(s.project)!==JSON.stringify(message.draft)||JSON.stringify(s.past.at(-1))!==JSON.stringify(message.base)){showToast(t('chat.undoLater'),'info');return;}
+                        const s=useProjectStore.getState();if(!sameScore(s.project,message.draft)||!sameScore(s.past.at(-1),message.base)){showToast(t('chat.undoLater'),'info');return;}
                         s.undo();useAgentStore.setState(s=>({messages:s.messages.map(m=>m.id===message.id?{...m,status:'pending'}:m)}));
                       }}>{t('chat.undoTurn')}</button>}</div>
                   )}
@@ -262,7 +268,7 @@ function Conversation() {
             }
           }}
         />
-        <div className="composer-models">
+        <details className="orbit-model-menu"><summary>{t('orbit.engine')} · {webName(providerConfig.provider,providerConfig.model)}{depth!=='auto'?' · '+t('chat.'+depth):''}</summary><div className="composer-models">
           <label>{t('chat.provider')}<select aria-label={t('chat.provider')} disabled={busy||providerConfig!==personal} value={providerConfig.provider} onChange={e=>{
             profiles.current.set(personal.provider,personal);const p=PROVIDER_PRESETS.find(p=>p.id===e.target.value)!;
             setConfig(profiles.current.get(p.id)??{provider:p.id,baseUrl:p.baseUrl,apiKey:'',model:p.model,proxyUrl:''});
@@ -272,7 +278,7 @@ function Conversation() {
         </div>
         {caps.depths.length===1&&<small id="depth-note" className="muted">{web?t(providerConfig.provider==='browser'?'chat.browserDepth':'web.instant'):t('chat.fixedDepth')}</small>}
         {providerConfig.provider==='browser'&&<small className="muted">{t('web.size')}</small>}
-        <div className="composer-tools">
+        </details><div className="composer-tools">
           <input ref={fileRef} hidden type="file" multiple accept={ACCEPT} onChange={e=>{void addFiles(Array.from(e.target.files??[]));e.target.value='';}}/>
           <input ref={skillRef} hidden type="file" accept=".md,.txt,.skill,.zip" onChange={e=>{void addFiles(Array.from(e.target.files??[]),true);e.target.value='';}}/>
           <button className="chat-chip" title={t('chat.size')} disabled={busy||reading} onClick={()=>fileRef.current?.click()}>＋ {t('chat.files')}</button>

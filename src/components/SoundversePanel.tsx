@@ -10,9 +10,11 @@ import {addAudioBufferToProject} from '../audio/audioImport';
 import {putTake} from '../core/takes';
 import {makeId} from '../core/id';
 import {appUrl} from '../core/paths';
+import {usePerformance} from '../agent/performance';
 const persisted='pupu.soundverse.job.v1';
 export function SoundversePanel({refresh,goTakes}:{refresh:()=>Promise<void>;goTakes:()=>void}){
   const {t}=useI18n(),d=(k:string)=>t('music.'+k);
+  const currentId=useProjectStore(s=>s.project.id),handoff=usePerformance(s=>s.item?.owner===currentId?s.item:undefined);
   const [key,K]=useState(''),[via,V]=useState<Connection>('local'),[catalog,C]=useState<Tool[]>([]),[tid,T]=useState(''),[query,Q]=useState(''),[values,F]=useState<Record<string,string>>({}),[files,Files]=useState<Record<string,File>>({}),[license,L]=useState('royalty_free'),[consent,Allow]=useState(false),[busy,B]=useState(false),[msg,M]=useState(''),[task,Task]=useState(()=>{try{return localStorage.getItem(persisted)??'';}catch{return '';}}),[out,O]=useState<ReturnType<typeof publicOutput>>(),[links,Links]=useState<Record<string,string>>({}),[advanced,Advanced]=useState('');
   const ctl=useRef<AbortController|null>(null);useEffect(()=>()=>ctl.current?.abort(),[]);
   const [consentId,ConsentId]=useState(()=>{try{return localStorage.getItem('pupu.sv.voiceConsent')??'';}catch{return '';}});
@@ -23,6 +25,10 @@ export function SoundversePanel({refresh,goTakes}:{refresh:()=>Promise<void>;goT
     finally{B(false);ctl.current=null;}};
   const pick=(v:string,source=tools)=>{T(v);F(Object.fromEntries(fieldsFor(source.find(x=>x.id===v)??{id:'',model:'',operation:''}).filter(f=>f.field.default!=null).map(f=>[f.key,typeof f.field.default==='object'?JSON.stringify(f.field.default):String(f.field.default)])));Files({});Advanced('');Allow(false);};
   const finish=async(c:SoundverseClient,id:string,s:AbortSignal)=>{const data=await c.wait(id,s,M);O(publicOutput(data));M(d('svDone'));};
+  const load=()=>act(async(c,s)=>{const rows=await c.tools(s);C(rows);
+    if(handoff){pick('route:midi-songs',[...rows,...workflowTools]);F({style:handoff.style,lyrics:handoff.lyrics});Files({midi_file_id:new File([new Uint8Array(handoff.midi).buffer],handoff.name+'.mid',{type:'audio/midi'})});}
+    else pick((rows.find(x=>x.operation==='agent'&&x.model==='standard')??rows[0]??workflowTools[0]).id,[...rows,...workflowTools]);M(d('svCatalog')+' · '+rows.length);
+  });
   const run=()=>act(async(c,s)=>{if(!tool||!consent)return;const payload:Record<string,unknown>=advanced.trim()?JSON.parse(advanced):{};
     if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('music.svInvalid');
     for(const {key:k,field,required} of fieldsFor(tool)){
@@ -42,8 +48,9 @@ export function SoundversePanel({refresh,goTakes}:{refresh:()=>Promise<void>;goT
     await finish(c,r.id,s);
   });
   return <section className="desk-card sv-workbench"><h2>Soundverse Enterprise · Agent One</h2><p>{d('svHint')}</p>
+    {handoff&&<div className="performance-ready"><b>{t('orbit.scoreReady')} · {handoff.name}</b><small>MIDI · {handoff.notes} {t('desk.notes')}</small><button className="desk-btn" disabled={busy} onClick={()=>{usePerformance.setState({item:undefined});Files({});Allow(false);}}>{t('common.cancel')}</button></div>}
     <div className="reference-fields"><label>{d('svKey')}<input type="password" autoComplete="off" value={key} onChange={e=>{K(e.target.value);C([]);T('');O(undefined);Links({});}} disabled={busy}/></label><label>{d('svRoute')}<select value={via} disabled={busy} onChange={e=>V(e.target.value as Connection)}><option value="local">{d('svLocal')}</option><option value="direct">{d('svDirect')}</option></select></label>
-    <button className="desk-btn" disabled={!key||busy} onClick={()=>void act(async(c,s)=>{const rows=await c.tools(s);C(rows);pick((rows.find(x=>x.operation==='agent'&&x.model==='standard')??rows[0]??workflowTools[0]).id,[...rows,...workflowTools]);M(`${d('svCatalog')} · ${rows.length}`);})}>{d('svLoad')}</button></div>
+    <button className="desk-btn" disabled={!key||busy} onClick={()=>void load()}>{d('svLoad')}</button></div>
     <small>{d('svConnect')} <a href={appUrl('connect/pupu-bridge.mjs')} download>pupu-bridge.mjs</a> · <a href="https://platform.soundverse.ai/docs/tool-catalog" target="_blank" rel="noreferrer">{d('svPricing')}</a></small>
     {!!catalog.length&&<fieldset className="sv-form" disabled={busy}><div className="reference-fields"><label>{d('svFilter')}<input value={query} onChange={e=>Q(e.target.value)}/></label><label>{d('svTool')}<select aria-label={d('svTool')} value={tid} onChange={e=>pick(e.target.value)}>{[...new Map([...(tool?[tool]:[]),...matches].map(x=>[x.id,x])).values()].map(x=><option key={x.id} value={x.id}>{x.operation} · {x.model}</option>)}</select></label><label>{d('svLicense')}<select value={license} onChange={e=>L(e.target.value)}>{['royalty_free','standard','distribution','sync','master'].map(x=><option key={x}>{x}</option>)}</select></label></div>
     {tool&&fieldsFor(tool).map(({key:k,field,required})=><div key={k}><label>{k}{required?' *':''}{field.enum?<select value={values[k]??''} onChange={e=>F({...values,[k]:e.target.value})}><option value="">—</option>{field.enum.map(v=><option key={String(v)}>{String(v)}</option>)}</select>:field.type==='boolean'?<select value={values[k]??''} onChange={e=>F({...values,[k]:e.target.value})}><option value="">—</option><option>true</option><option>false</option></select>:

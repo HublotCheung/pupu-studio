@@ -7,7 +7,7 @@ import {createEmptyProject} from '../core/templates';
 import {STUDIO_RELAY} from './webRelay';
 afterEach(()=>vi.unstubAllGlobals());
 it('creates editable notes without network or credentials and adjusts tempo without rebuilding tracks',async()=>{
- const net=vi.fn();vi.stubGlobal('fetch',net);const config=defaultProviderConfig(),provider=createProvider(config);expect(providerSetupIssue(config)).toBeNull();
+ const net=vi.fn();vi.stubGlobal('fetch',net);const config={...defaultProviderConfig(),provider:'quick',model:'Quick composer'},provider=createProvider(config);expect(providerSetupIssue(config)).toBeNull();
  const project=createEmptyProject(),input={project,provider,locale:'zh-CN' as const,history:[]};
  const first=await runAgentTurn({...input,userText:'写一段 8 小节海滩伴奏，118 BPM'});expect(first.draft.bpm).toBe(118);expect(first.draft.lengthBeats).toBe(32);expect(first.draft.tracks).toHaveLength(4);
  expect(first.draft.tracks.every(t=>t.clips.some(c=>c.kind==='midi'&&c.notes.length>0))).toBe(true);expect(first.finalText).toContain('118');
@@ -23,7 +23,7 @@ it('forwards to the official ECNU endpoint only after consent and never relays a
  expect(fetcher.mock.calls[1]).toEqual(['https://custom.example/v1/chat/completions',expect.anything()]);
 });
 it('does not invent a composition for an unsupported quick command',async()=>{
- const r=await runAgentTurn({project:createEmptyProject(),provider:createProvider(defaultProviderConfig()),locale:'en',userText:'How tall is a tree?',history:[]});
+ const r=await runAgentTurn({project:createEmptyProject(),provider:createProvider({...defaultProviderConfig(),provider:'quick',model:'Quick composer'}),locale:'en',userText:'How tall is a tree?',history:[]});
  expect(r.diff).toEqual([]);expect(r.finalText).toContain('Ask for');
 });
 it.each([[undefined,false],[2,true]] as const)('only routes to localhost after an explicit new opt-in (%s)',async(version,bridge)=>{

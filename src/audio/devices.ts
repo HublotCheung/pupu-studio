@@ -96,21 +96,15 @@ function createDrumSampler(params: Record<string, ParamValue>, ctx: DeviceContex
   const tune = Number(params.tune ?? 0);
   const pads = ['kick', 'snare', 'clap', 'hat', 'openhat', 'perc', 'tom'];
 
-  const playerPools = new Map<string, { players: Tone.Player[]; index: number }>();
+  const samples=new Map<string,AudioBuffer>();
+  const hits=new Set<Tone.ToneBufferSource>();
   const synths = new Map<string, Tone.MembraneSynth | Tone.NoiseSynth>();
 
   for (const pad of pads) {
     const assetId = kit?.pads[pad];
     const buffer = assetId ? ctx.buffers.get(assetId) : undefined;
     if (buffer) {
-      const players: Tone.Player[] = [];
-      for (let i = 0; i < 2; i += 1) {
-        const player = new Tone.Player(new Tone.ToneAudioBuffer(buffer));
-        player.playbackRate = Math.pow(2, tune / 12);
-        player.connect(output);
-        players.push(player);
-      }
-      playerPools.set(pad, { players, index: 0 });
+      samples.set(pad,buffer);
     } else if (pad === 'kick' || pad === 'tom') {
       const synth = new Tone.MembraneSynth({
         pitchDecay: pad === 'kick' ? 0.045 : 0.08,
@@ -136,20 +130,13 @@ function createDrumSampler(params: Record<string, ParamValue>, ctx: DeviceContex
     output,
     trigger(pitch, velocity, time) {
       const pad = typeof pitch === 'string' ? pitch : pitch===35||pitch===36?'kick':pitch===38||pitch===40?'snare':pitch===39?'clap':[46,49,51,57].includes(pitch)?'openhat':[42,44].includes(pitch)?'hat':pitch>=41&&pitch<=50?'tom':'perc';
-      const pool = playerPools.get(pad);
-      if (pool) {
-        const player = pool.players[pool.index % pool.players.length];
-        pool.index += 1;
-        try {
-          player.start(time);
-        } catch {
-          try {
-            player.stop(time);
-            player.start(time);
-          } catch {
-            // ignore scheduling conflicts
-          }
-        }
+      const sample=samples.get(pad);
+      if (sample) {
+        if(velocity<=0)return;
+        // Velocity belongs to this hit, not a shared pad/player (which would also change a ringing tail).
+        const voice=new Tone.ToneBufferSource({context:output.context,url:sample,playbackRate:Math.pow(2,tune/12)}).connect(output);
+        hits.add(voice);voice.onended=()=>{hits.delete(voice);voice.dispose();};
+        try{voice.start(time,0,undefined,Math.min(1,velocity));}catch{hits.delete(voice);voice.dispose();}
         return;
       }
       const synth = synths.get(pad) ?? synths.get('kick');
@@ -165,7 +152,7 @@ function createDrumSampler(params: Record<string, ParamValue>, ctx: DeviceContex
       }
     },
     dispose() {
-      playerPools.forEach((pool) => pool.players.forEach((p) => p.dispose()));
+      hits.forEach(v=>{v.onended=()=>{};v.dispose();});hits.clear();samples.clear();
       synths.forEach((s) => s.dispose());
       output.dispose();
     },

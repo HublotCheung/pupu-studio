@@ -47,7 +47,6 @@ function loadProvider(): ProviderConfig {
           localBridge: parsed.routingVersion===2&&parsed.localBridge===true,
           routingVersion:2,
           hostedRelay:parsed.routingVersion===2&&parsed.hostedRelay===true,
-          ...(provider==='mock'?fallback:{}),
         };
       }
     }

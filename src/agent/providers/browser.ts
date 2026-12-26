@@ -5,6 +5,7 @@ import type {ChatRequest,ChatResponse} from '../types';
 import {translate} from '../../i18n';
 import {brief,plan,readContext,QuickComposer,type Action,type Style} from './quick';
 import {finalFromToolResult} from './mock';
+import {requestIntent} from '../intent';
 
 const modelUrl='https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_0.gguf';
 const bytes=428730208,modelHash='7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed';
@@ -43,6 +44,12 @@ async function infer(req:ChatRequest):Promise<ChatResponse>{
   req.signal?.throwIfAborted();req.progress?.('infer');
   const request=brief(req),ctx=readContext(req),history=req.messages.filter(m=>m.role==='user').slice(-3,-1).map(m=>m.content.slice(0,80)).join('; ');
   const safe=(s:string)=>s.replace(/[<>|]/g,' ');
+  if(!req.musicAction&&requestIntent(req.messages.filter(m=>m.role==='user').at(-1)?.content??'')==='advice'){
+    const last=req.messages.at(-1);if(last?.role!=='tool'||last.toolName!=='analyze_session_score')return {toolCalls:[{id:'observe_score',name:'analyze_session_score',arguments:{locale:req.locale}}]};
+    let evidence='';try{const r=JSON.parse(last.content);evidence=r.ok?String(r.summary):'No usable MIDI score was available.';}catch{evidence='No usable score evidence.';}
+    const prompt='<|im_start|>system\nYou advise a musician inside a DAW. Use the measured MIDI facts below. Answer in '+req.locale+' with two concise, concrete musical suggestions tied to this session. Distinguish what is measured from a suggestion. Never claim to hear audio, change the project, or show private reasoning.\nMIDI facts: '+safe(evidence).slice(0,1200)+'<|im_end|>\n<|im_start|>user\n'+safe(request.text).slice(0,430)+'<|im_end|>\n<|im_start|>assistant\n';
+    const answer=await engine.createCompletion(prompt,{nPredict:180,sampling:{temp:.35,top_p:.88},abortSignal:req.signal});req.signal?.throwIfAborted();return {toolCalls:[],text:answer.trim()||evidence};
+  }
   // Decode only legal musical tokens from the model's actual next-token probabilities.
   // Some GGUF/tokenizer combinations emit whitespace or terminal text in grammar-mode completions.
   if(!digitTokens){const ids:number[]=[];for(let i=0;i<8;i++)ids.push(await engine.lookupToken(String(i)));if(ids.some(x=>x<0))throw Error(translate(req.locale,'web.planFail'));digitTokens=ids;}
@@ -81,8 +88,10 @@ async function infer(req:ChatRequest):Promise<ChatResponse>{
   return result;
 }
 export async function browserChat(req:ChatRequest):Promise<ChatResponse>{
+  if(req.production?.focus)return new QuickComposer().chat(req);
   if(req.musicAction&&req.musicAction!=='inspire')return new QuickComposer().chat(req);
-  if(req.messages.at(-1)?.role==='tool')return finalFromToolResult(req,req.locale)??{toolCalls:[]};
+  const consult=!req.musicAction&&requestIntent(req.messages.filter(m=>m.role==='user').at(-1)?.content??'')==='advice';
+  if(req.messages.at(-1)?.role==='tool'&&!consult)return finalFromToolResult(req,req.locale)??{toolCalls:[]};
   if(/歌词|歌詞|\blyrics?\b|变奏|變奏|人性化|移调|移調|续写|續寫|\b(?:vary|extend|humanize|transpose)\b/i.test(req.messages.filter(m=>m.role==='user').at(-1)?.content??''))return new QuickComposer().chat(req);
   const next=operation.then(()=>infer(req));operation=next.catch(()=>{});return next;
 }

@@ -1,5 +1,6 @@
 /* Hublot_Cheung */
 import { useMemo } from 'react';
+import {appUrl} from '../core/paths';
 import { useI18n } from '../i18n/useI18n';
 import { getRegistry } from '../packs/registry';
 import { useAppStore } from '../store/useAppStore';
@@ -34,6 +35,7 @@ export function CreditsModal() {
         </div>
         <div className="credits-body">
           <p className="credits-note">{t('credits.note')}</p>
+          <a className="desk-btn" download href={appUrl('brand/pupu-brand-kit.zip')}>{t('orbit.brandKit')}</a>
           {packs.length === 0 && <div className="empty-state small">{t('common.loading')}</div>}
           {packs.map(({ manifest, items }) => {
             const licenseCounts = new Map<string, number>();

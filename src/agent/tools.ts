@@ -38,9 +38,11 @@ import { filterAssets } from '../packs/search';
 import type { AssetCandidate, ToolResult, ToolSpec } from './types';
 import {editRegion,extendProject} from '../core/studioEdits';
 import {composeScore} from '../core/composition';
+import {sheetSchema,shapeSection,ops,parts} from './productionSheet';
 import {sessionReport,matchingPart} from './sessionMusician';
 
 export const TOOL_SPECS: ToolSpec[] = [
+  {name:'shape_section_part',description:'Edit the actual MIDI events of exactly one instrument in one existing section. Use real track and section IDs, never global volume. softer/louder affect velocity, sparser/busier change rhythm, lift develops accents, rest removes the part only here.',parameters:{type:'object',properties:{trackId:{type:'string'},sectionId:{type:'string'},operation:{type:'string',enum:[...ops]},amount:{type:'number',minimum:.05,maximum:.85},seed:{type:'integer'}},required:['trackId','sectionId','operation']}},
   {name:'analyze_session_score',description:'Read the actual sounding MIDI events, arrangement, chords, rhythmic density and key of this project. Reports audio lanes separately; does not edit.',parameters:{type:'object',properties:{locale:{type:'string',enum:['en','zh-CN','zh-TW']}}}},
   {name:'add_matching_part',description:'Compose a new part fitted to the current project’s actual chord/section map and timing. Adds one new instrument track and preserves earlier takes.',parameters:{type:'object',properties:{role:{type:'string',enum:['lead','harmony','bass','drums']},seed:{type:'integer'}},required:['role']}},
   {name:'write_section_cues',description:'Write original lyrics or timed arrangement notes into the current project. Each beat is absolute; use existing sections and keep all existing cues. Does not synthesize vocals.',parameters:{type:'object',properties:{lines:{type:'array',items:{type:'object',properties:{beat:{type:'number',minimum:0},text:{type:'string'}},required:['beat','text']}}},required:['lines']}},
@@ -171,6 +173,8 @@ export const TOOL_SPECS: ToolSpec[] = [
         style: { type: 'string', enum: ['lofi', 'house', 'trap', 'synthwave', 'cinematic', 'world'] },
         bars: { type: 'number', minimum: 1, maximum: 64 },
         mood: { type: 'string' },
+        form:{type:'array',description:'Ordered section orchestration. Only listed parts may sound in each section.',items:{type:'object',properties:{name:{type:'string',enum:['intro','verse','chorus','bridge','outro']},bars:{type:'integer',minimum:1},parts:{type:'array',items:{type:'string',enum:[...parts]}},energy:{type:'number',minimum:0,maximum:1}},required:['name','bars','parts']}},
+        bpm:{type:'number',minimum:40,maximum:240,description:'Explicit tempo for this composition, overriding style default.'},
         motif:{type:'array',items:{type:'integer',minimum:-7,maximum:14},description:'Original hook as zero-based scale degrees; developed across sections.'},
         degrees:{type:'array',items:{type:'integer',minimum:0,maximum:6},description:'Choose harmonic scale degrees for the song.'},
         rhythm:{type:'array',items:{type:'number',minimum:0,exclusiveMaximum:1},description:'Relative onsets in one bar for the hook, e.g. [0,0.375,0.75].'},
@@ -455,6 +459,9 @@ export function executeTool(
   let project = inputProject;
   try {
     switch (name) {
+      case 'shape_section_part':{const a=z.object({trackId:z.string(),sectionId:z.string(),operation:z.enum(ops),amount:z.number().min(.05).max(.85).optional(),seed:z.number().int().optional()}).parse(rawArgs);
+        const next=shapeSection(project,a.trackId,a.sectionId,a.operation,a.amount,a.seed);
+        return {project:next,result:ok(a.operation+' · '+project.tracks.find(t=>t.id===a.trackId)!.name+' / '+(project.sections.find(s=>s.id===a.sectionId)?.name??'song'),{meta:{kind:'section',trackId:a.trackId,sectionId:a.sectionId,operation:a.operation}})};}
       case 'analyze_session_score':{const l=z.enum(['en','zh-CN','zh-TW']).catch('en').parse(rawArgs.locale);return {project,result:ok(sessionReport(project,l),{meta:{kind:'reference'}})};}
       case 'add_matching_part':{const a=z.object({role:z.enum(['bass','lead','harmony','drums']),seed:z.number().int().default(42)}).parse(rawArgs);return {project:matchingPart(project,a.role,a.seed),result:ok(`Composed ${a.role} against the current harmony and sections`,{meta:{kind:'reference'}})};}
       case 'write_section_cues': {
@@ -688,6 +695,8 @@ export function executeTool(
             style: styleEnum,
             bars: z.number().int().min(1).max(64),
             mood: z.string().optional(),
+            form:sheetSchema.optional(),
+            bpm:z.number().min(40).max(240).optional(),
             motif:z.array(z.number().int().min(-7).max(14)).min(2).max(16).optional(),degrees:z.array(z.number().int().min(0).max(6)).min(1).max(16).optional(),texture:z.enum(['sparse','balanced','driving']).optional(),arc:z.enum(['build','waves','release']).optional(),
             rhythm:z.array(z.number().min(0).lt(1)).min(2).max(16).optional(),
             key:z.string().regex(/^[A-G](?:#|b)?$/).optional(), scale:scaleEnum.optional(),
@@ -704,6 +713,7 @@ export function executeTool(
           args.key,args.scale,
         );
         project = composeScore(next,args.style,args.bars,args.seed??42,args.mood??'',args);
+        if(args.bpm!==undefined){project={...project,bpm:args.bpm};result.bpm=args.bpm;}
         const assetNames = 'names' in packInfo ? packInfo.names : [];
         return {
           project,

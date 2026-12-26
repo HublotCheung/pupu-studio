@@ -2,6 +2,7 @@ import {chatWords} from './conversation';
 import {workspaceWords} from './workspace';
 import {deskWords} from './desk';
 import {musicWords} from './music';
+import {orbitWords} from './orbit';
 export type Locale = 'zh-CN' | 'zh-TW' | 'en';
 
 export const zhCN = {
@@ -11,6 +12,7 @@ export const zhCN = {
   ...workspaceWords(0),
   ...deskWords(0),
   ...musicWords(0),
+  ...orbitWords(0),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音乐制作工作室',
 
@@ -597,6 +599,7 @@ export const zhTW: Record<TranslationKey, string> = {
   ...workspaceWords(1),
   ...deskWords(1),
   ...musicWords(1),
+  ...orbitWords(1),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI 音樂製作工作室',
 
@@ -1181,6 +1184,7 @@ export const en: Record<TranslationKey, string> = {
   ...workspaceWords(2),
   ...deskWords(2),
   ...musicWords(2),
+  ...orbitWords(2),
   'app.name': 'Pupu Studio',
   'app.tagline': 'AI Music Production Studio',
 

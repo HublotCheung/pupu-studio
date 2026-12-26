@@ -19,8 +19,14 @@ import {useClipScope} from './useClipScope';
 import {activeReference,analyzeReference,bindReference} from '../audio/musicReferences';
 import {sourceBlob} from '../agent/fileVault';
 import {referenceTurn} from '../agent/referenceProducer';
+import {writeTurn,readTurns,recoverTurn,clearTurn,lastFocus} from '../agent/turnCheckpoint';
+import {parseSheet,type Focus} from '../agent/productionSheet';
+import type {Performance} from '../agent/performance';
+import {sameScore} from '../core/sameScore';
 
 export interface AgentChatMessage {
+  performance?:Performance;
+  focus?:Focus;
   id: string;
   role: 'user' | 'assistant';
   content: string;
@@ -103,7 +109,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       messages: [...prior, { id: userId,turn:userId, role: 'user',attachments:files,model:providerConfig.model, content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
     });
 
-    const run=controller = new AbortController();
+    const run=controller = new AbortController(),thread=get().activeThread;
     try {
       const project = useProjectStore.getState().project;
       const {selectedTrackId,selectedClipId}=useProjectStore.getState();
@@ -116,6 +122,8 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         await bindReference(project.id,music.referenceId!);
       }
       const result = await runAgentTurn({
+        previousFocus:lastFocus(prior,project),
+        onCheckpoint:typeof indexedDB==='undefined'?undefined:async(draft,steps,toolLog,focus)=>{if(controller===run)await writeTurn({turn:userId,thread,model:providerConfig.model,base:project,draft,steps,toolLog,focus}).catch(()=>window.dispatchEvent(new Event('pupu-storage-error')));},
         musicReference:music,referenceAction:action,
         scoreChoices:{...(preferences.producerTexture!=='auto'?{texture:preferences.producerTexture}:{}),...(preferences.producerArc!=='auto'?{arc:preferences.producerArc}:{})},
         selection:clip&&track?{trackId:track.id,clipId:clip.id,name:track.name,lengthBeats:clip.lengthBeats,kind:clip.kind,...(range?.projectId===project.id&&range.trackId===track.id&&range.clipId===clip.id?{from:range.from,to:range.to}:{})}:undefined,
@@ -140,6 +148,8 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         depth:demo?'auto':request.depth,
         toolLog: result.toolLog,
         steps:result.steps,
+        focus:result.focus,
+        performance:result.performance,
       };
       if (result.changed) {
         assistantMessage.diff = result.diff;
@@ -147,12 +157,13 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         assistantMessage.base = project;
         assistantMessage.status = 'pending';
         const current=useProjectStore.getState();
-        if(preferences.directCreate&&!demo&&(action==='rebuild'||action==='inspire'||requestIntent(trimmed)==='create')&&result.complete&&!run.signal.aborted&&current.project===project){
+        if(preferences.directCreate&&!demo&&(result.focus||parseSheet(trimmed)||action==='rebuild'||action==='inspire'||requestIntent(trimmed)==='create')&&result.complete&&!run.signal.aborted&&current.project===project){
           current.applyDraft(result.draft);
           if(useProjectStore.getState().project!==project)assistantMessage.status='applied';
         }
       }
       set({ messages: [...get().messages, assistantMessage], busy: false });
+      if(typeof indexedDB!=='undefined'){const s=get();void writeItem('threads:'+project.id,{threads:snapshot(s),activeThread:s.activeThread}).then(()=>clearTurn(project.id,thread,userId)).catch(()=>window.dispatchEvent(new Event('pupu-storage-error')));}
     } catch (err) {
       if(controller!==run)return;
       const assistantId = makeId('msg');
@@ -176,7 +187,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     const message = get().messages.find((m) => m.id === messageId);
     if (!message?.draft || message.status !== 'pending') return;
     const current=useProjectStore.getState().project;
-    if(message.base!==current && (message.base?.id!==current.id||JSON.stringify(message.base)!==JSON.stringify(current))){useAppStore.getState().showToast(translate(useAppStore.getState().locale,'chat.stale'),'info');return;}
+    if(message.base?.id!==current.id||!sameScore(message.base,current)){useAppStore.getState().showToast(translate(useAppStore.getState().locale,'chat.stale'),'info');return;}
     useProjectStore.getState().applyDraft(message.draft);
     set({
       messages: get().messages.map((m) =>
@@ -219,7 +230,11 @@ export async function initializeThreads(){
     try{stored=await readItem('threads:'+id);}catch{if(typeof window!=='undefined')window.dispatchEvent(new Event('pupu-storage-error'));}
     if(version!==loadVersion)return;
     const threads=stored?.threads?.length?stored.threads:[blank],active=threads.find(t=>t.id===stored?.activeThread)??threads[0];
+    const recovered:{thread:string;turn:string}[]=[];
+    for(const t of threads){try{for(const s of await readTurns(id,t.id)){const msg=recoverTurn(s,t.id,id,t.messages,translate(useAppStore.getState().locale,'orbit.recovered'));if(msg)t.messages=[...t.messages,msg];recovered.push({thread:t.id,turn:s.turn});}}catch{/* A missing checkpoint does not affect the existing thread. */}}
+    if(version!==loadVersion)return;
     scope=id;useAgentStore.setState({threads,activeThread:active.id,messages:active.messages,loadingHistory:false});
+    if(recovered.length)void writeItem('threads:'+id,{threads,activeThread:active.id}).then(()=>Promise.all(recovered.map(x=>clearTurn(id,x.thread,x.turn)))).catch(()=>window.dispatchEvent(new Event('pupu-storage-error')));
   };
   useAgentStore.subscribe((s,prev)=>{
     if(!scope||s.loadingHistory||(s.messages===prev.messages&&s.threads===prev.threads&&s.activeThread===prev.activeThread))return;

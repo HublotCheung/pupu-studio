@@ -16,6 +16,7 @@
     "pretest": "node scripts/pack-lint.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "agent:eval": "vitest run src/agent/productionSheet.test.ts src/agent/directCreation.test.ts src/agent/continuous.test.ts src/audio/reference.test.ts src/core/studioWorkflow.test.ts",
     "typecheck": "tsc --noEmit",
     "pack:build": "node scripts/pack-build.ts",
     "pack:lint": "node scripts/pack-lint.ts",

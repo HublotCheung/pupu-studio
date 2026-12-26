@@ -20,7 +20,7 @@ import { useAppStore } from '../store/useAppStore';
 import { useProjectStore } from '../store/useProjectStore';
 import { TRACK_COLORS } from './TrackPanel';
 import {ClipLab} from './ClipLab';
-import {useClipScope} from '../store/useClipScope';
+import {useClipScope,usePartLocation} from '../store/useClipScope';
 
 export const PX_PER_BEAT = 28;
 const RULER_H = 28;
@@ -173,6 +173,9 @@ export function Arrangement({onSeek}:{onSeek:(beat:number)=>void}) {
   const [lab,setLab]=useState(false);
   const scope=useClipScope(s=>s.range);
   const [px,zoom]=useState(PX_PER_BEAT),[follow,Follow]=useState(true),scroll=useRef<HTMLDivElement>(null);
+  useEffect(()=>{const el=scroll.current;if(el&&el.clientWidth>120&&project.lengthBeats<=128)zoom(Math.max(1,Math.min(40,(el.clientWidth-8)/project.lengthBeats)));},[project.id]);
+  const jump=usePartLocation(s=>s.request),[initialRange,InitialRange]=useState<{from:number;to:number;clipId:string;nonce:number}>();
+  useEffect(()=>{if(!jump||jump.projectId!==project.id)return;InitialRange(jump);setLab(true);const el=scroll.current;if(el)el.scrollLeft=Math.max(0,jump.absolute*px-12);usePartLocation.setState({request:undefined});},[jump,project.id,px]);
   useEffect(()=>{const el=scroll.current;if(!el||!follow||!useAppStore.getState().isPlaying)return;
     const x=positionBeats*px;if(x<el.scrollLeft||x>el.scrollLeft+el.clientWidth-20)el.scrollLeft=Math.max(0,x-20);
   },[positionBeats,px,follow]);
@@ -381,6 +384,7 @@ export function Arrangement({onSeek}:{onSeek:(beat:number)=>void}) {
               e.target.value = '';
             }}
           />
+          <details className="orbit-clip-menu"><summary className="btn btn-xs btn-ghost">{t('orbit.clipActions')} ▾</summary><div>
           {selectedClip && selectedClipTrack && selectedClip.kind === 'audio' && (
             <>
               <label className="clip-fade-input">
@@ -470,11 +474,13 @@ export function Arrangement({onSeek}:{onSeek:(beat:number)=>void}) {
           <button className="btn btn-ghost btn-xs" onClick={handleAddSection}>
             + {t('arrangement.addSection')}
           </button>
+          </div></details>
         </div>
       </div>
 
-      {lab&&<ClipLab key={selectedClipId} onClose={()=>setLab(false)}/>}
-      <div className="timeline-controls"><label>{t('desk.zoom')} <input aria-label={t('desk.zoom')} type="range" min={6} max={68} value={px} onChange={e=>zoom(+e.target.value)}/></label>
+      {lab&&<ClipLab key={String(selectedClipId)+(initialRange?.nonce??'')} initial={initialRange?.clipId===selectedClipId?initialRange:undefined} onClose={()=>{setLab(false);InitialRange(undefined);}}/>}
+      <div className="timeline-controls"><label>{t('desk.zoom')} <input aria-label={t('desk.zoom')} type="range" min={1} max={68} value={px} onChange={e=>zoom(+e.target.value)}/></label>
+        <button className="btn btn-xs" onClick={()=>{const el=scroll.current;if(el){zoom(Math.max(1,Math.min(68,(el.clientWidth-8)/project.lengthBeats)));el.scrollLeft=0;}}}>{t('orbit.fit')}</button>
         <label><input type="checkbox" checked={follow} onChange={e=>Follow(e.target.checked)}/>{t('desk.follow')}</label>
         <span>{t('desk.rulerHint')}</span></div>
       <div className="arrangement-scroll" ref={scroll} style={{'--beat-px':px+'px'} as React.CSSProperties} onDragOver={e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();}} onDrop={e=>{
@@ -490,7 +496,7 @@ export function Arrangement({onSeek}:{onSeek:(beat:number)=>void}) {
                 className="ruler-bar"
                 style={{ left: bar * barBeats * px, width: barBeats * px }}
               >
-                <span>{bar + 1}</span>
+                {bar%Math.max(1,Math.ceil(22/(barBeats*px)))===0&&<span>{bar + 1}</span>}
               </div>
             ))}
           </div>

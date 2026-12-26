@@ -1,7 +1,7 @@
 /* Hublot_Cheung */
 import type { Locale } from '../i18n';
 import type { Depth, MediaKind } from './capabilities';
-export interface Attachment { name:string; kind:MediaKind|'text'|'skill'|'midi'|'reference'; mime:string; data:string; sourceId?:string; size?:number; delivery?:'excerpt'|'metadata'|'remote';remote?:{uri:string;mime:string;expires:number} }
+export interface Attachment { name:string; kind:MediaKind|'text'|'skill'|'midi'|'reference'; mime:string; data:string; sourceId?:string; sourceMime?:string; size?:number; delivery?:'excerpt'|'metadata'|'remote';remote?:{uri:string;mime:string;expires:number} }
 export type RunStep={kind:'create'|'advice'|'brief'|'plan'|'tool'|'retry'|'fallback'|'verify';detail?:string;ok?:boolean};
 
 export interface ToolSpec {
@@ -28,7 +28,7 @@ export interface AgentMessage {
 
 export interface ChatRequest {
   production?:{focus?:import('./productionSheet').Focus;form?:import('./productionSheet').FormSheet};
-  musicAction?:'analyze'|'rebuild'|'inspire';
+  musicAction?:'analyze'|'rebuild'|'inspire'|'melody'|'accompany';
   musicalContext?:string;
   selection?:{trackId:string;clipId:string;lengthBeats:number;name:string;kind:string;from?:number;to?:number};
   bridge?:string;

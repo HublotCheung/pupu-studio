@@ -5,7 +5,8 @@ export type Part={name:string;role:'lead'|'bass'|'harmony'|'drums';notes:EventNo
 export type Harmony={at:number;end:number;root:number;minor:boolean;confidence:number};
 export type Region={at:number;end:number;label:'intro'|'verse'|'chorus'|'bridge'|'outro';energy:number};
 export interface MusicMap{
-  source:'midi'|'spectrum'|'basic-pitch';name:string;duration:number;bpm:number;tempoConfidence:number;beatOffset:number;
+  source:'midi'|'spectrum'|'basic-pitch'|'periodicity';name:string;duration:number;bpm:number;tempoConfidence:number;beatOffset:number;
+  voice?:'melody';origin?:{url:string;page?:string;credit?:string;license?:string};
   meter:[number,number];key:string;scale:'major'|'minor';keyCandidates:string[];keyConfidence:number;parts:Part[];chords:Harmony[];sections:Region[];wave:number[];
   tempoEvents?:number; sourceId?:string; referenceId?:string;sourceStart?:number;originalDuration?:number;
 }

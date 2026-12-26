@@ -7,7 +7,10 @@ import { DiffList } from './DiffList';
 import { PROVIDER_PRESETS,providerSetupIssue } from '../agent/providerPresets';
 import { sessionProvider } from '../core/testRoom';
 import { MODEL_CHOICES,capabilities,depthKey,depthVendor,loadRouterLevels,tokenBudget,type Depth } from '../agent/capabilities';
-import {ACCEPT,MAX_FILES,attachment,supported,reuseSource} from '../agent/attachments';
+import {ACCEPT,MAX_FILES,attachment,supported,reuseSource,isMusicFile} from '../agent/attachments';
+import {ReferenceReceipt} from './ReferenceReceipt';
+import {referenceTurn} from '../agent/referenceProducer';
+import {audioUrls,searchIntent} from '../agent/onlineAudio';
 import {CreativeProcess} from './CreativeProcess';
 import {SourceShelf} from './SourceShelf';
 import {useProjectStore} from '../store/useProjectStore';
@@ -53,7 +56,7 @@ function Conversation() {
   };
   const budgetMode=['gemini-budget','qwen-budget','budget'].includes(caps.mode);
   const [files,setFiles]=useState<Attachment[]>([]),[edit,setEdit]=useState('');
-  const [reading,setReading]=useState(false);
+  const [reading,setReading]=useState(false),[query,Q]=useState('');
   const [shelf,setShelf]=useState(false),[fileProgress,setFileProgress]=useState('');
   const readingTask=useRef<AbortController|null>(null);
   useEffect(()=>()=>{readingTask.current?.abort();},[]);
@@ -71,9 +74,12 @@ function Conversation() {
   const issue = providerSetupIssue(providerConfig);
   const submit = (text = input.trim()) => {
     if ((!text && !files.length) || busy||reading||loadingHistory) return;
-    if(files.some(a=>!supported(a,caps))){showToast(t('chat.unsupported'),'error');return;}
-    void send({ prompt:text||t('chat.attachPrompt'),attachments:files,depth:caps.depths.includes(depth)?depth:'auto',editId:edit });
-    if(!issue){setInput('');setFiles(files.filter(a=>a.kind==='skill'));setEdit('');}
+    const prompt=text||(files.some(isMusicFile)?t('music.pitchPrompt'):t('chat.attachPrompt'));
+    const action=referenceTurn(prompt,files.some(isMusicFile)||!!audioUrls(prompt).length);
+    const local=action&&action!=='inspire'||searchIntent(prompt)!==undefined;
+    if(!local&&files.some(a=>!supported(a,caps))){showToast(t('chat.unsupported'),'error');return;}
+    void send({ prompt,attachments:files,depth:caps.depths.includes(depth)?depth:'auto',editId:edit });
+    if(!issue||local){setInput('');setFiles(files.filter(a=>a.kind==='skill'));setEdit('');}
   };
   async function addFiles(items:File[],skill=false){
     if(!items.length||reading)return;
@@ -131,7 +137,7 @@ function Conversation() {
           <div className="model-setup-card">
             <span className="setup-symbol" aria-hidden="true">✦</span>
             <h3>{t('setup.title')}</h3>
-            <p>{t(`setup.${issue}`)}</p>
+            <p>{t('music.localAvailable')} {t(`setup.${issue}`)}</p>
             <div className="settings-actions-row">
               <button className="btn btn-primary btn-sm" onClick={() => setModal('modelSettings')}>{t('setup.configure')}</button>
               {providerConfig.provider === 'mock' && (
@@ -166,8 +172,10 @@ function Conversation() {
             <div className="ai-bubble">
               <div className="ai-msg-content">{message.content}</div>
               {message.performance&&<button className="desk-btn" disabled={busy} onClick={()=>{usePerformance.setState({item:message.performance});location.hash='tools';}}>{t('orbit.toPerformance')} ↗</button>}
-              {message.draft&&message.base&&<TurnAudition m={message}/>}
-              {message.isError&&<div className="message-tools">
+              {message.hits?.map(hit=><div className="online-hit" key={hit.url}><a href={hit.page} rel="noreferrer" target="_blank">{hit.name} ↗</a><small>{hit.credit} · {hit.license}</small><button className="chat-chip" disabled={busy} onClick={()=>void send({prompt:t('music.pitchPrompt')+' · '+hit.name,online:hit})}>{t('music.useResult')}</button></div>)}
+              {message.referenceId&&message.referenceMode!=='inspire'&&<ReferenceReceipt id={message.referenceId} melody={message.referenceMode==='melody'||message.referenceMode==='accompany'}/>}
+              {message.draft&&message.base&&(!message.referenceId||message.referenceMode==='inspire'||message.referenceMode==='accompany')&&<TurnAudition m={message}/>}
+              {message.isError&&!message.referenceError&&<div className="message-tools">
                 {providerConfig===personal&&relayEligible(personal)&&!personal.hostedRelay&&<button disabled={busy} onClick={()=>{
                   const user=messages.find(m=>m.id===message.turn&&m.role==='user');if(!user||!window.confirm(t('web.relayConfirm')))return;
                   setConfig({...personal,localBridge:false,hostedRelay:true,routingVersion:2});
@@ -180,7 +188,7 @@ function Conversation() {
                 }}>{t(mode==='quick'?'web.retryQuick':'web.retryBrowser')}</button>)}
                 <button onClick={()=>setModal('modelSettings')}>{t('space.fixLink')}</button></div>}
               {message.role==='assistant'&&message.model&&!message.isError&&<small className="muted">{message.model==='Quick composer'?t('web.quick'):message.model}{message.depth&&message.depth!=='auto'?` · ${t('chat.depth')}: ${t('chat.'+message.depth)}`:''}</small>}
-              {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.name} · {a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''}</span>)}</div>}
+              {!!message.attachments?.length && <div className="message-files">{message.attachments.map((a,i)=><span key={i}>{a.name} · {message.localReference&&isMusicFile(a)?t('music.localOriginal'):a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''}</span>)}</div>}
               {!!message.steps?.length&&<CreativeProcess steps={message.steps}/>}
               {!!message.toolLog?.length && <details><summary>{t('chat.toolLog')} · {message.toolLog.length}</summary><ul>{message.toolLog.map((s,i)=><li key={i}>{s}</li>)}</ul></details>}
               {message.diff && message.status && (
@@ -251,9 +259,13 @@ function Conversation() {
         {range?.projectId===project.id&&range.trackId===scopeTrack&&range.clipId===scopeClip&&<small className="scope-strip">{t('desk.scope')} · {project.tracks.find(t=>t.id===scopeTrack)?.name} · {range.from}–{range.to}</small>}
         <label className="creation-mode">{t('chat.mode')} <select value={direct?'direct':'preview'} disabled={busy} onChange={e=>updatePreferences({directCreate:e.target.value==='direct'})}><option value="direct">{t('chat.direct')}</option><option value="preview">{t('chat.review')}</option></select></label>
         {edit&&<div className="edit-banner">{t('chat.branch')} <button className="chat-chip" onClick={()=>{setEdit('');setInput('');setFiles([]);}}>{t('common.cancel')}</button></div>}
-        {!!files.length&&<div className="message-files">{files.map((a,i)=><button className="chat-chip" key={i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{a.name} · {a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''} ×</button>)}</div>}
+        {!!files.length&&<div className="message-files">{files.map((a,i)=><button className="chat-chip" key={i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{a.name} · {isMusicFile(a)&&!a.remote?t('music.localOriginal'):a.delivery?t('chat.'+a.delivery):a.kind}{a.size?' · '+formatBytes(locale,a.size):''} ×</button>)}</div>}
         {files.filter(a=>canUploadOriginal(a,providerConfig)).map(a=><button key={a.sourceId} className="chat-chip" disabled={busy||reading} onClick={()=>void upload(a)}>{t('chat.uploadOriginal',{name:a.name})}</button>)}
         {reading&&<div role="status">{fileProgress} <button className="chat-chip" onClick={()=>readingTask.current?.abort()}>{t('common.cancel')}</button></div>}
+        <details className="audio-source-menu"><summary>{t('music.sourceMenu')}</summary><p>{t('music.sourceHelp')}</p><div className="ref-actions"><input aria-label={t('music.searchLabel')} placeholder={t('music.searchLabel')} value={query} onChange={e=>Q(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&query.trim()&&!busy){e.preventDefault();void send({prompt:t('music.searchLabel')+' · '+query,searchQuery:query});}}}/>
+        <button className="chat-chip" disabled={busy||!query.trim()} onClick={()=>void send({prompt:t('music.searchLabel')+' · '+query,searchQuery:query})}>{t('music.searchRun')}</button>
+        {!caps.media.includes('audio')&&typeof MediaRecorder!=='undefined'&&<VoiceInput canAudio disabled={busy||reading} onFile={f=>{setInput(t('music.pitchPrompt'));void addFiles([f]);}} onText={()=>{}} onError={()=>showToast(t('chat.voiceError'),'error')}/>}</div></details>
+        {files.some(isMusicFile)&&<button className="chat-chip" disabled={busy||reading} onClick={()=>submit(t('music.pitchPrompt'))}>♫ {t('music.pitchPrompt')}</button>}
         <textarea
           ref={textRef}
           className="ai-input"

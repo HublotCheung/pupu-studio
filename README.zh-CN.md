@@ -8,6 +8,10 @@
 
 ## 新版制作人和 Pulse Pair 品牌
 
+**要复刻一段录音，直接进入[工作室的 AI 制作人](https://hublotcheung.github.io/pupu-studio/#studio)**：上传文件或粘贴音频直链，发送「复刻原录音的旋律」。也可搜索公开录音后选中一条。回复里可对听原声和拟谱，查看每个音的时间，下载 MIDI；继续说「给刚才的旋律配伴奏」会保留原旋律。转写不需要 API 密钥。
+
+[用于逐音核对的原录音](public/examples/pitch-source.wav) · [从聊天框导出的 MIDI](public/examples/pitch-score.mid) · [拟谱实际播放效果](public/examples/pitch-render.mp3) · [Soundverse 功能审计、实测结果与限制](docs/旋律复刻与Soundverse功能审计.md)
+
 在创作台点「试用分段简报」，可生成 **12 小节、96 BPM、D 小调**的作品：四小节钢琴前奏，四小节加贝斯的主歌，四小节全乐队副歌。打开后说「把副歌的鼓再轻一点」，刷新后说「再轻一点」，制作人仍会沿用原段落和声部。「A 修改前 / B 修改后」直接试听那一段；一轮修改可以撤销或另存版本。中断的工具批次恢复为待审草稿，不自动重放。
 
 [试听本机 Qwen 创作的《双脉冲》](public/examples/counterpulse.mp3) · [下载可编辑工程](public/examples/counterpulse.pupu.json) · [设计与开源研究提示词](docs/制作人智能体与新品牌-开发提示词.md) · [品牌素材包](public/brand/pupu-brand-kit.zip)

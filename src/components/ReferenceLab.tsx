@@ -19,12 +19,13 @@ import {sessionMap} from '../agent/sessionMusician';
 import {compareMusic} from '../core/musicComparison';
 import {appUrl} from '../core/paths';
 import {includeOriginal,stemSession} from '../audio/stemSession';
+import {ReferenceReceipt} from './ReferenceReceipt';
 export function ReferenceLab({goTakes,refresh}:{goTakes:()=>void;refresh:()=>Promise<void>}){
   const {t,locale}=useI18n(),p=useProjectStore(s=>s.project),d=(s:string)=>t('music.'+s),scope=p.id;
   const [map,M]=useState<MusicMap>(),[rows,L]=useState<ReferenceMeta[]>([]),[file,F]=useState<File>(),[deep,D]=useState(false),[phase,P]=useState(''),[pct,Q]=useState(0),[err,E]=useState(''),[audio,U]=useState(''),[a,A]=useState(0),[b,B]=useState(0),[start,S]=useState(0),[end,Z]=useState(''),[style,Y]=useState<StyleId>('lofi'),[copied,C]=useState(false);
   const job=useRef<AbortController|null>(null),el=useRef<HTMLAudioElement>(null),cue=useCue(s=>s.id),identity=map?.referenceId,activeId=useRef(scope);activeId.current=scope;
   const [compare,Compare]=useState<ReturnType<typeof compareMusic>>(),[chordIndex,Chord]=useState(0);
-  const [guide,Guide]=useState(false),[stems,Stems]=useState<File[]>([]),[stemName,StemName]=useState('');
+  const [guide,Guide]=useState(false),[stems,Stems]=useState<File[]>([]),[stemName,StemName]=useState(''),[melody,Melody]=useState(true);
   const choose=(r?:MusicMap)=>{M(r);A(0);B(r?.duration??0);C(false);E('');Compare(undefined);Chord(0);Guide(false);};
   useEffect(()=>{let live=true;void Promise.all([activeReference(p),listReferences()]).then(([m,l])=>{if(live){choose(m);L(l);}}).catch(()=>{if(live)E(d('failed'));});return()=>{live=false;job.current?.abort();stopCue();};},[scope]);
   useEffect(()=>{let live=true,url='';U('');if(map?.sourceId&&map.source!=='midi')void sourceForReference(map).then(blob=>{if(live){url=URL.createObjectURL(blob);U(url);}}).catch(()=>{if(live)E(t('chat.sourceMissing'));});return()=>{live=false;if(url)URL.revokeObjectURL(url);};},[identity]);
@@ -33,7 +34,7 @@ export function ReferenceLab({goTakes,refresh}:{goTakes:()=>void;refresh:()=>Pro
   const select=async(id:string)=>{stopCue();el.current?.pause();const m=id?await loadReference(id):undefined;if(activeId.current!==scope)return;await bindReference(scope,id||null);choose(m);};
   const analyze=async(demo=false)=>{if(job.current||!demo&&!file)return;const c=job.current=new AbortController();E('');P('decode');Q(0);
     try{let input=file;if(demo){const r=await fetch(appUrl('examples/reference-cadence.wav'),{signal:c.signal});if(!r.ok)throw Error('music.failed');input=new File([await r.blob()],'Pupu Cadence.wav',{type:'audio/wav'});F(input);S(0);Z('');}
-      const m=await analyzeReference(input!,{deep,from:demo?0:start,to:!demo&&end?+end:undefined,signal:c.signal,progress:(ph,v)=>{P(ph);Q(Math.min(100,Math.floor(v*100)));}});
+      const m=await analyzeReference(input!,{deep,transcribe:melody?'melody':undefined,from:demo?0:start,to:!demo&&end?+end:undefined,signal:c.signal,progress:(ph,v)=>{P(ph);Q(Math.min(100,Math.floor(v*100)));}});
       c.signal.throwIfAborted();await bindReference(scope,m.referenceId!);choose(m);L(await listReferences());}
     catch(e){if(!c.signal.aborted)error(e);}finally{if(job.current===c){job.current=null;P('');}}};
   const valid=!!map&&a>=0&&b>a&&b<=map.duration+.00001;
@@ -49,7 +50,7 @@ export function ReferenceLab({goTakes,refresh}:{goTakes:()=>void;refresh:()=>Pro
   const correct=async(patch:Partial<MusicMap>)=>{if(!map)return;const m={...map,...patch};await updateReference(m);M(m);};
   return <div className="reference-lab"><section className="desk-card"><div className="desk-section-head"><h2>{d('listen')}</h2><DeskIcon name="wave"/></div><p>{d('intro')}</p>
     <fieldset disabled={!!phase} className="reference-fields"><label>{d('file')}<input type="file" accept="audio/*,.aac,.flac,.m4a,.mid,.midi" onChange={e=>{F(e.target.files?.[0]);E('');}}/></label>
-      <label>{d('method')}<select aria-label={d('method')} value={deep?'deep':'quick'} onChange={e=>D(e.target.value==='deep')}><option value="quick">{d('quick')}</option><option value="deep">{d('deep')}</option></select></label>
+      <label>{d('method')}<select aria-label={d('method')} value={melody?'melody':deep?'deep':'quick'} onChange={e=>{D(e.target.value==='deep');Melody(e.target.value==='melody');}}><option value="melody">{d('pitchPrompt')}</option><option value="quick">{d('quick')}</option><option value="deep">{d('deep')}</option></select></label>
       <label>{d('start')}<input type="number" min="0" step=".1" value={start} onChange={e=>S(+e.target.value)}/></label><label>{d('end')}<input type="number" min="0" step=".1" value={end} placeholder={d('whole')} onChange={e=>Z(e.target.value)}/></label></fieldset>
     <div className="ref-actions"><button className="desk-cta" disabled={!file||!!phase} onClick={()=>void analyze()}>{d('analyze')}</button><button className="desk-btn" disabled={!!phase} onClick={()=>void act(async()=>{const m=sessionMap(p);const row={...m,referenceId:makeId('reference')};const {writeItem}=await import('../core/workspaceDb');await updateReference(row);await writeItem('score-index:'+row.referenceId,{id:row.referenceId,name:m.name,source:m.source,duration:m.duration,time:Date.now()});await bindReference(scope,row.referenceId);choose(row);L(await listReferences());})}>{d('readSession')}</button>{phase&&<><progress value={pct} max="100"/><span role="status">{d(phase)} {pct}%</span><button className="desk-btn" onClick={()=>job.current?.abort()}>{t('common.cancel')}</button></>}</div>
     <div className="ref-actions"><button className="desk-btn" disabled={!!phase} onClick={()=>void analyze(true)}>▷ {d('demo')}</button><small>{deep?d('neuralHint'):d('quickHint')}</small></div>
@@ -70,7 +71,7 @@ export function ReferenceLab({goTakes,refresh}:{goTakes:()=>void;refresh:()=>Pro
     {audio&&<audio ref={el} src={audio} controls preload="metadata" onPlay={()=>{stopCue();if(useAppStore.getState().isPlaying){stopPlayback();useAppStore.getState().setPlaying(false);}const v=el.current!;if(v.currentTime<(map.sourceStart??0)+a||v.currentTime>=(map.sourceStart??0)+b)v.currentTime=(map.sourceStart??0)+a;}} onTimeUpdate={e=>{if(!e.currentTarget.paused&&e.currentTarget.currentTime>=(map.sourceStart??0)+b)e.currentTarget.pause();}}/>}
     <div className="ref-actions"><button className="desk-btn" disabled={!valid} onClick={()=>void act(()=>make('rebuild','listen'))}>{cue==='ref:'+identity?'■ ':'▷ '}{d('audition')}</button><button className="desk-cta" disabled={!valid} onClick={()=>void act(()=>make('rebuild','save'))}>{d('rebuild')}</button><button className="desk-btn" disabled={!valid} onClick={()=>void act(()=>make('inspire','save'))}>{d('inspire')}</button><button className="desk-btn" disabled={!valid} onClick={()=>void act(()=>make('rebuild','midi'))}>MIDI ↓</button></div>
     {map.sourceId&&map.source!=='midi'&&<label className="check-line"><input type="checkbox" checked={guide} onChange={e=>Guide(e.target.checked)}/>{d('guide')}</label>}
-    <small>{d('chatHint')}</small></section>
+    {map.referenceId&&<ReferenceReceipt id={map.referenceId}/>}<small>{d('chatHint')}</small></section>
     <section className="desk-card"><h2>{d('compareSession')}</h2><p>{d('metricHint')}</p><button className="desk-btn" onClick={()=>void act(async()=>Compare(compareMusic(map,sessionMap(p))))}>{d('measure')}</button>
     {compare&&<p role="status">Δ BPM {compare.bpmDelta} · {d('key')} {compare.sameKey?'✓':'≠'} · {d('chord')} {compare.chords==null?'—':Math.round(100*compare.chords)+'%'} · {d('intervals')} {compare.leadIntervals==null?'—':Math.round(100*compare.leadIntervals)+'%'}</p>}</section></>}
     <details className="desk-card"><summary>{d('stems')}</summary><p>{d('stemHint')}</p><input aria-label={d('stems')} type="file" multiple accept="audio/*" disabled={!!phase} onChange={e=>Stems(Array.from(e.target.files??[]))}/><button className="desk-btn" disabled={!!phase||!stems.length} onClick={()=>void importStems()}>{d('stemRun')}</button>{stemName&&<span role="status">{stemName} · {pct}% <button onClick={()=>job.current?.abort()}>{t('common.cancel')}</button></span>}</details>

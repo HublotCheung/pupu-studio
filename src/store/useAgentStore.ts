@@ -7,7 +7,7 @@ import { sessionProvider } from '../core/testRoom';
 import type { Attachment, ChatProvider, ProviderConfig,RunStep } from '../agent/types';
 import {requestIntent} from '../agent/intent';
 import { capabilities,type Depth } from '../agent/capabilities';
-import { supported } from '../agent/attachments';
+import { supported,isMusicFile } from '../agent/attachments';
 import type { DiffEntry } from '../core/project';
 import type { Project } from '../core/schema';
 import { translate } from '../i18n';
@@ -16,8 +16,11 @@ import { useProjectStore } from './useProjectStore';
 import {makeId} from '../core/id';
 import {readItem,writeItem} from '../core/workspaceDb';
 import {useClipScope} from './useClipScope';
-import {activeReference,analyzeReference,bindReference} from '../audio/musicReferences';
-import {sourceBlob} from '../agent/fileVault';
+import {bindReference} from '../audio/musicReferences';
+import {audioUrls,searchAudio,searchIntent,type AudioHit} from '../agent/onlineAudio';
+import {resolveMusic,clipMention,chooseIndex} from '../agent/referenceInput';
+import {computeDiff} from '../core/project';
+import {QuickComposer} from '../agent/providers/quick';
 import {referenceTurn} from '../agent/referenceProducer';
 import {writeTurn,readTurns,recoverTurn,clearTurn,lastFocus} from '../agent/turnCheckpoint';
 import {parseSheet,type Focus} from '../agent/productionSheet';
@@ -25,6 +28,7 @@ import type {Performance} from '../agent/performance';
 import {sameScore} from '../core/sameScore';
 
 export interface AgentChatMessage {
+  referenceId?:string;referenceMode?:'melody'|'rebuild'|'analyze'|'inspire'|'accompany';hits?:AudioHit[];referenceError?:boolean;localReference?:boolean;
   performance?:Performance;
   focus?:Focus;
   id: string;
@@ -54,7 +58,7 @@ export interface AgentState {
   phase?:'download'|'load'|'infer';percent?:number;
   toolsDone?:number;currentTool?:string;
   liveSteps:RunStep[];
-  send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string;webMode?:'quick'|'browser' } | { offlineExample: true }) => Promise<void>;
+  send: (request: { prompt: string;attachments?:Attachment[];depth?:Depth;editId?:string;searchQuery?:string;online?:AudioHit;webMode?:'quick'|'browser' } | { offlineExample: true }) => Promise<void>;
   remove:(id:string,branch?:boolean)=>void;
   apply: (messageId: string) => void;
   discard: (messageId: string) => void;
@@ -91,22 +95,27 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     if (demo && providerConfig.provider !== 'mock') return;
     const issue = providerSetupIssue(providerConfig);
     const caps=capabilities(providerConfig),files=demo?[]:(request.attachments??[]);
-    if(files.some(a=>!supported(a,caps))){showToast(translate(locale,'chat.unsupported'),'error');return;}
-    if (!demo && issue) {
+    const existing=get().messages,edit=demo||!request.editId?-1:existing.findIndex(m=>m.id===request.editId&&m.role==='user'),prior=edit<0?existing:existing.slice(0,edit);
+    const query=demo?undefined:request.searchQuery??searchIntent(trimmed);
+    const urls=audioUrls(trimmed),hasFiles=files.some(isMusicFile),idx=chooseIndex(trimmed),choices=prior.at(-1)?.hits;
+    const hit=demo?undefined:request.online??(idx>=0?choices?.[idx]:undefined);
+    const previous=prior.filter(m=>m.role==='user').at(-1);
+    const follow=previous?.attachments?.some(f=>isMusicFile(f)&&(idx>=0||trimmed.toLowerCase().includes(f.name.toLowerCase())));
+    const action=demo?undefined:referenceTurn(trimmed,hasFiles||!!urls.length||clipMention(trimmed)||!!previous?.attachments?.some(isMusicFile),previous?.content)??(follow?referenceTurn(previous!.content,true)??'melody':hit||choices?.length&&idx>=0||hasFiles&&trimmed===translate(locale,'chat.attachPrompt')||urls.length&&trimmed===urls[0]?'melody':undefined);
+    const local=query!==undefined||!!action&&action!=='inspire';
+    if(!local&&files.some(a=>!supported(a,caps))){showToast(translate(locale,'chat.unsupported'),'error');return;}
+    if (!demo && issue&&!local) {
       if (preferences.hideModelReminder) showToast(translate(locale, `setup.${issue}`), 'info');
       else setModal('modelReminder');
       return;
     }
     const userId = makeId('msg');
-    const existing=get().messages;
-    const edit=demo||!request.editId?-1:existing.findIndex(m=>m.id===request.editId&&m.role==='user');
-    const prior=edit<0?existing:existing.slice(0,edit);
     const history = prior.filter((m) => !m.isError && m.content.trim())
       .slice(-8)
       .map((m) => ({ role: m.role, content: m.content, attachments:m.attachments?.filter(a=>['text','skill','midi'].includes(a.kind)) }));
     set({
       busy: true,phase:undefined,percent:undefined,toolsDone:0,currentTool:undefined,liveSteps:[],
-      messages: [...prior, { id: userId,turn:userId, role: 'user',attachments:files,model:providerConfig.model, content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
+      messages: [...prior, { id: userId,turn:userId, role: 'user',attachments:files,localReference:local,model:local?'Pupu · MIDI':providerConfig.model, content: demo ? `${translate(locale, 'setup.example')} · ${trimmed}` : trimmed }],
     });
 
     const run=controller = new AbortController(),thread=get().activeThread;
@@ -115,12 +124,21 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       const {selectedTrackId,selectedClipId}=useProjectStore.getState();
       const track=project.tracks.find(t=>t.id===selectedTrackId),clip=track?.clips.find(c=>c.id===selectedClipId);
       const range=useClipScope.getState().range;
-      const attached=files.find(f=>f.sourceId&&/\.(?:wav|aac|mp3|ogg|m4a|webm|flac|mid|midi)$/i.test(f.name)),action=referenceTurn(trimmed,!!attached,history.filter(h=>h.role==='user').at(-1)?.content),source=action&&attached;
-      let music=action?await activeReference(project).catch(()=>undefined):undefined;
-      if(source&&source.sourceId&&music?.sourceId!==source.sourceId){
-        const raw=await sourceBlob(source.sourceId);music=await analyzeReference(new File([raw],source.name,{type:raw.type}),{sourceId:source.sourceId,signal:run.signal,progress:(phase,n)=>{if(controller===run)set({liveSteps:[{kind:'plan',detail:`${translate(locale,'music.'+phase)} ${Math.round(n*100)}%`}]});}});
-        await bindReference(project.id,music.referenceId!);
+      if(query!==undefined&&!hit){
+        const {hits,partial}=await searchAudio(query,run.signal);if(controller!==run)return;
+        set({busy:false,messages:[...get().messages,{id:makeId('msg'),turn:userId,role:'assistant',hits,content:translate(locale,hits.length?'music.pickResult':'music.noResults')+(partial?' '+translate(locale,'music.partialSearch'):'')}]});return;
       }
+      if(choices?.length&&idx>=0&&!hit)throw Error('music.chooseSource');
+      const usesClip=!!action&&clipMention(trimmed)&&!hasFiles&&!urls.length&&!hit;
+      let clipOffset=0;
+      const music=action?await resolveMusic({project,text:trimmed,files,prior,online:hit,action,options:{signal:run.signal,progress:(phase,n)=>{if(controller===run)set({liveSteps:[{kind:'plan',detail:`${translate(locale,'music.'+phase)} ${Math.round(n*100)}%`}]});}},
+        selected:usesClip&&track&&clip?.kind==='audio'?async()=>{
+          const scoped=range?.projectId===project.id&&range.trackId===track.id&&range.clipId===clip.id?range:undefined;
+          const from=clip.startBeat+(scoped?.from??0),to=clip.startBeat+(scoped?.to??clip.lengthBeats);clipOffset=from;
+          const {clipRecording}=await import('../audio/clipReference');return clipRecording(clip,project.bpm,from-clip.startBeat,to-clip.startBeat,track.name,run.signal);
+        }:undefined}):undefined;
+      run.signal.throwIfAborted();if(controller!==run)return;
+      if(music?.referenceId)await bindReference(project.id,music.referenceId);
       const result = await runAgentTurn({
         previousFocus:lastFocus(prior,project),
         onCheckpoint:typeof indexedDB==='undefined'?undefined:async(draft,steps,toolLog,focus)=>{if(controller===run)await writeTurn({turn:userId,thread,model:providerConfig.model,base:project,draft,steps,toolLog,focus}).catch(()=>window.dispatchEvent(new Event('pupu-storage-error')));},
@@ -130,7 +148,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         project,
         userText: trimmed,
         history,
-        provider: createProvider(providerConfig),
+        provider: local?new QuickComposer():createProvider(providerConfig),
         locale,
         attachments:files, depth:demo?'auto':request.depth,
         signal: run.signal,
@@ -144,7 +162,7 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         id: assistantId,
         role: 'assistant',
         content: result.finalText,
-        turn:userId,model:providerConfig.model,
+        turn:userId,model:local?'Pupu · MIDI':providerConfig.model,referenceId:music?.referenceId,referenceMode:action,
         depth:demo?'auto':request.depth,
         toolLog: result.toolLog,
         steps:result.steps,
@@ -152,12 +170,15 @@ export const useAgentStore = create<AgentState>((set, get) => ({
         performance:result.performance,
       };
       if (result.changed) {
+        if(usesClip&&music){const factor=project.bpm/result.draft.bpm;
+          const lanes=result.draft.tracks.map(t=>({...t,clips:t.clips.flatMap(c=>c.kind==='midi'?[{...c,startBeat:clipOffset+c.startBeat*factor,lengthBeats:c.lengthBeats*factor,notes:c.notes.map(n=>({...n,startBeat:n.startBeat*factor,durationBeats:n.durationBeats*factor}))}]:[])}));
+          result.draft={...project,tracks:[...project.tracks,...lanes]};result.diff=computeDiff(project,result.draft);}
         assistantMessage.diff = result.diff;
         assistantMessage.draft = result.draft;
         assistantMessage.base = project;
         assistantMessage.status = 'pending';
         const current=useProjectStore.getState();
-        if(preferences.directCreate&&!demo&&(result.focus||parseSheet(trimmed)||action==='rebuild'||action==='inspire'||requestIntent(trimmed)==='create')&&result.complete&&!run.signal.aborted&&current.project===project){
+        if(preferences.directCreate&&!demo&&(result.focus||parseSheet(trimmed)||action&&action!=='analyze'||requestIntent(trimmed)==='create')&&result.complete&&!run.signal.aborted&&current.project===project){
           current.applyDraft(result.draft);
           if(useProjectStore.getState().project!==project)assistantMessage.status='applied';
         }
@@ -170,12 +191,12 @@ export const useAgentStore = create<AgentState>((set, get) => ({
       const aborted = err instanceof DOMException && err.name === 'AbortError';
       const content = aborted
         ? translate(locale, 'ai.cancelled')
-        : err instanceof Error&&err.message?err.message:translate(locale,'ai.error');
+        : err instanceof Error&&err.message?/^(music|chat|desk)\./.test(err.message)?translate(locale,err.message):local?translate(locale,'music.failed'):err.message:translate(locale,'ai.error');
       set({
         busy: false,
         messages: [
           ...get().messages,
-          { id: assistantId,turn:userId, role: 'assistant', content, isError: !aborted,steps:get().liveSteps },
+          { id: assistantId,turn:userId, role: 'assistant', content, isError: !aborted,referenceError:local,steps:get().liveSteps },
         ],
       });
     } finally {

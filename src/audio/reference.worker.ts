@@ -1,10 +1,16 @@
 /* Hublot_Cheung */
 import {analyzePcm,type EventNote} from './referenceAnalysis';
 import {assignPolyphonic} from './referenceScore';
-self.onmessage=async(e:MessageEvent<{pcm:Float32Array;name:string;deep:boolean;model:string}>)=>{
-  try{const {pcm,name,deep,model}=e.data,progress=(n:number)=>self.postMessage({progress:n});
-    const map=analyzePcm(pcm,22050,name,v=>progress(v*(deep?.18:1)));
-    if(!deep){self.postMessage({map});return;}
+import {pitchedLine,melodyMap} from './pitchedLine';
+import {independentNotes} from './overtoneFilter';
+self.onmessage=async(e:MessageEvent<{pcm:Float32Array;name:string;deep:boolean;transcribe?:'melody'|'auto';model:string}>)=>{
+  try{const {pcm,name,deep,model,transcribe}=e.data,progress=(n:number)=>self.postMessage({progress:n});
+    const map=analyzePcm(pcm,22050,name,v=>progress(v*(deep||transcribe ? .10:1)));
+    if(transcribe&&!deep){
+      const solo=pitchedLine(pcm,22050,v=>progress(.10+.08*v));
+      if(solo.solo){self.postMessage({map:melodyMap({...map,source:'periodicity'},solo.notes)});return;}
+    }
+    if(!deep&&!transcribe){self.postMessage({map});return;}
     const [{BasicPitch,outputToNotesPoly,noteFramesToTime},tf]=await Promise.all([import('@spotify/basic-pitch'),import('@tensorflow/tfjs')]);
     await tf.setBackend('cpu');await tf.ready();const engine=new BasicPitch(model);await engine.model;
     const notes:EventNote[]=[],sr=22050,step=sr*10,halo=Math.round(sr*.45);let lastProgress=-1;
@@ -19,6 +25,8 @@ self.onmessage=async(e:MessageEvent<{pcm:Float32Array;name:string;deep:boolean;m
         }
       }finally{tf.engine().endScope();}
     }
-    (await engine.model).dispose();self.postMessage({map:assignPolyphonic(map,notes)});
+    (await engine.model).dispose();const poly=assignPolyphonic(map,transcribe?independentNotes(notes,pcm,22050):notes);
+    if(transcribe)poly.parts=poly.parts.filter(p=>p.role!=='drums');
+    self.postMessage({map:transcribe==='melody'?melodyMap(poly):poly});
   }catch(err){self.postMessage({error:err instanceof Error?err.message:'music.failed'});}
 };

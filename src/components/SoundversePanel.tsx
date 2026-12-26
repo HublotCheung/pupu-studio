@@ -7,6 +7,7 @@ import {activeReference,sourceForReference} from '../audio/musicReferences';
 import {useProjectStore} from '../store/useProjectStore';
 import {createEmptyProject} from '../core/templates';
 import {addAudioBufferToProject} from '../audio/audioImport';
+import {midiMap,reconstruct} from '../audio/referenceScore';
 import {putTake} from '../core/takes';
 import {makeId} from '../core/id';
 import {appUrl} from '../core/paths';
@@ -63,8 +64,10 @@ export function SoundversePanel({refresh,goTakes}:{refresh:()=>Promise<void>;goT
     {out&&<div className="sv-results">{out.text&&<p>{out.text}</p>}{out.voiceId&&<code>{out.voiceId}</code>}{out.files.map(id=><div className="ref-actions" key={id}><code>{id.slice(0,16)}…</code>
       <button className="desk-btn" disabled={busy} onClick={()=>void act(async(c,s)=>{const r=await c.resolve(id,s);Links({...links,[id]:r.url});})}>{d('svResolve')}</button>
       {links[id]&&<a href={links[id]} target="_blank" rel="noreferrer">{d('svDownload')}</a>}
-      <button className="desk-btn" disabled={busy} onClick={()=>void act(async(c,s)=>{const asset=await c.resolve(id,s);if(!asset.mime.startsWith('audio/'))throw Error('music.svNotAudio');const r=await fetch(asset.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:s});if(!r.ok)throw Error('music.failed');
-        const p={...createEmptyProject('Soundverse · '+id.slice(0,8)),tracks:[]},audio=await addAudioBufferToProject(p,await r.arrayBuffer(),'Soundverse audio'),song=audio.project;song.lengthBeats=Math.max(1,...song.tracks.flatMap(t=>t.clips.map(c=>c.startBeat+c.lengthBeats)));
+      <button className="desk-btn" disabled={busy} onClick={()=>void act(async(c,s)=>{const asset=await c.resolve(id,s);if(!/^(audio\/|application\/(?:x-midi|midi|octet-stream))/.test(asset.mime))throw Error('music.svNotAudio');const r=await fetch(asset.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:s});if(!r.ok)throw Error('music.failed');
+        const bytes=await r.arrayBuffer(),name='Soundverse · '+id.slice(0,8),isMidi=new TextDecoder().decode(bytes.slice(0,4))==='MThd';
+        if(!isMidi&&!asset.mime.startsWith('audio/'))throw Error('music.svNotAudio');
+        const song=isMidi?reconstruct(midiMap(bytes,name+'.mid')):(await addAudioBufferToProject({...createEmptyProject(name),tracks:[]},bytes,'Soundverse audio')).project;song.lengthBeats=Math.max(1,...song.tracks.flatMap(t=>t.clips.map(c=>c.startBeat+c.lengthBeats)));
         await putTake(song,{text:song.name,style:'cinematic',bars:Math.ceil(song.lengthBeats/4),bpm:song.bpm},makeId('cloud'),'A','Soundverse Enterprise');await refresh();goTakes();})}>{d('svImport')}</button></div>)}</div>}
   </section>;
 }

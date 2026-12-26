@@ -226,7 +226,7 @@ export function Header({ aiOpen, onToggleAi,onGuide }: { aiOpen: boolean; onTogg
           ))}
         </select>
 
-        <button className={`btn btn-sm ${aiOpen ? 'btn-primary' : 'btn-ghost'}`} aria-pressed={aiOpen} onClick={onToggleAi}>
+        <button className={`btn btn-sm ${aiOpen ? 'btn-primary' : 'btn-ghost'}`} aria-label={t('ai.title')} aria-pressed={aiOpen} onClick={onToggleAi}>
           ✦ AI
         </button>
       </div>

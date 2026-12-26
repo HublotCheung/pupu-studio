@@ -19,8 +19,6 @@ import { PianoRoll } from './components/PianoRoll';
 import { SettingsModal } from './components/SettingsModal';
 import {ProjectsModal} from './components/ProjectsModal';
 import { ModelReminder } from './components/ModelReminder';
-import { providerSetupIssue } from './agent/providerPresets';
-import { sessionProvider } from './core/testRoom';
 import { TemplatesModal } from './components/TemplatesModal';
 import { Toast } from './components/Toast';
 import { TrackPanel } from './components/TrackPanel';
@@ -74,10 +72,6 @@ export default function App() {
 
   useEffect(() => {
     void usePackStore.getState().load();
-    const app = useAppStore.getState();
-    if (!app.preferences.hideModelReminder && providerSetupIssue(sessionProvider(app.providerConfig))) {
-      app.setModal('modelReminder');
-    }
   }, []);
 
   // Keep the effective theme in sync with the OS when "system" is selected.

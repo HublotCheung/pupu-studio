@@ -8,6 +8,10 @@ Describe a track, listen to a few takes, then open your favorite and edit the no
 
 ## Producer workspace and the Pulse Pair identity
 
+**To copy a tune, start in the [Studio AI Producer](https://hublotcheung.github.io/pupu-studio/#studio).** Attach a recording, paste a direct audio URL, or search for a recording and select a result. Ask “Transcribe the melody”. Compare the source and synthesized score, inspect note times, and download MIDI. “Add accompaniment to the melody” retains the measured performance. Transcription does not require a model key.
+
+[Test recording](public/examples/pitch-source.wav) · [MIDI downloaded from the chat](public/examples/pitch-score.mid) · [Actual synthesized playback](public/examples/pitch-render.mp3) · [Soundverse comparison, test evidence and limits (中文)](docs/旋律复刻与Soundverse功能审计.md)
+
 Choose **Try a section brief** to compose twelve bars in D minor at 96 BPM: four bars of piano, four adding bass, then a full-band chorus. In Studio, ask “Make the chorus drums softer”, then “Even softer again”. The producer remembers the committed target across a refresh. Compare the affected bars with **A Before / B After**, undo the edit or keep a separate take. An interrupted batch returns as a reviewable draft without replaying model calls.
 
 [Hear Counterpulse, composed by on-device Qwen](public/examples/counterpulse.mp3) · [Editable project](public/examples/counterpulse.pupu.json) · [Research and implementation prompts](docs/制作人智能体与新品牌-开发提示词.md) · [Download the brand kit](public/brand/pupu-brand-kit.zip)

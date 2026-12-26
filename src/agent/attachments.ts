@@ -7,7 +7,8 @@ import {packedSkill,pdfPage,wavInfo,audioExcerpt} from './fileExtract';
 import type {Attachment,ToolSpec} from './types';
 import type {Capabilities,MediaKind} from './capabilities';
 
-export const ACCEPT='.txt,.md,.csv,.json,.yaml,.yml,.srt,.lrc,.mid,.midi,.skill,.zip,.pdf,.png,.jpg,.jpeg,.webp,.wav,.mp3,.ogg,.webm,.m4a,.flac';
+export const ACCEPT='.txt,.md,.csv,.json,.yaml,.yml,.srt,.lrc,.mid,.midi,.skill,.zip,.pdf,.png,.jpg,.jpeg,.webp,.wav,.mp3,.ogg,.oga,.opus,.webm,.m4a,.mp4,.aac,.flac,audio/*';
+export const isMusicFile=(a:Attachment)=>!!a.sourceId&&(a.kind==='audio'||a.kind==='midi'||/\.(wav|aac|mp4|mp3|ogg|oga|opus|m4a|webm|flac|mid|midi)$/i.test(a.name)||a.sourceMime?.startsWith('audio/'));
 export const MAX_FILES=4;
 const INLINE=4*1024**2,TEXT=24000;
 const textExt=/\.(txt|md|csv|json|yaml|yml|srt|lrc)$/i;
@@ -16,7 +17,7 @@ function base64(file:Blob){return new Promise<string>((resolve,reject)=>{const r
 export function supported(a:Attachment,c:Capabilities){return (!a.remote||['gemini-budget','level'].includes(c.mode))&&(!['audio','pdf','image'].includes(a.kind)||c.media.includes(a.kind as MediaKind));}
 
 async function extract(file:File,skill:boolean,caps?:Capabilities):Promise<Attachment>{
-  const name=file.name,ext=name.toLowerCase().split('.').pop()??'',mime=mimes[ext];
+  const name=file.name,ext=name.toLowerCase().split('.').pop()??'',mime=({aac:'audio/aac',mp4:'audio/mp4',oga:'audio/ogg',opus:'audio/ogg',...mimes} as Record<string,string>)[ext]??(file.type.startsWith('audio/')?file.type:undefined);
   const result=(kind:Attachment['kind'],data:string,type='text/plain',delivery?:Attachment['delivery']):Attachment=>({name,kind,mime:type,data,size:file.size,delivery});
   if(ext==='skill'||ext==='zip'){
     const text=await packedSkill(file);return result('skill',text.slice(0,TEXT),'text/plain',text.length>TEXT?'excerpt':undefined);
@@ -36,8 +37,8 @@ async function extract(file:File,skill:boolean,caps?:Capabilities):Promise<Attac
   const kind=mime.startsWith('audio')?'audio':ext==='pdf'?'pdf':'image';
   if(file.size<=INLINE&&(!caps||caps.media.includes(kind))){
     if(ext==='webm'){
-      const audio=await decodeAudioArrayBuffer(await file.arrayBuffer()),wav=encodeWav(audio,16);
-      if(wav.size<=INLINE)return result('audio',await base64(wav),'audio/wav');
+      const audio=await decodeAudioArrayBuffer(await file.arrayBuffer()).catch(()=>undefined);
+      if(audio){const wav=encodeWav(audio,16);if(wav.size<=INLINE)return result('audio',await base64(wav),'audio/wav');}
     }else return result(kind,await base64(file),mime);
   }
   if(ext==='pdf'){const text=await pdfPage(file).catch(()=>'');
@@ -59,12 +60,12 @@ export async function attachment(file:File,skill=false,options:{caps?:Capabiliti
   checkSize(file.size);options.signal?.throwIfAborted();
   const out=await extract(file,skill,options.caps);
   if(file.size>INLINE||out.delivery||out.kind==='audio'){
-    const source=await storeSource(file,options.signal,options.progress);out.sourceId=source.id;
+    const source=await storeSource(file,options.signal,options.progress);out.sourceId=source.id;out.sourceMime=file.type;
   }return out;
 }
 export async function reuseSource(source:SourceFile,caps:Capabilities){
   const file=new File([await sourceBlob(source.id)],source.name,{type:source.type});
-  return {...await extract(file,false,caps),sourceId:source.id};
+  return {...await extract(file,false,caps),sourceId:source.id,sourceMime:source.type};
 }
 export const READ_REFERENCE:ToolSpec={name:'read_reference',description:'Read a specific part of a local reference attached to this user request. Use byteOffset for UTF-8 text, page (1-based) for PDF, or seconds for PCM WAV measurements. Only attached sources are accessible.',
   parameters:{type:'object',properties:{sourceId:{type:'string'},byteOffset:{type:'integer',minimum:0},page:{type:'integer',minimum:1},seconds:{type:'number',minimum:0}},required:['sourceId']}};

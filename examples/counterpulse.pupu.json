@@ -1,0 +1,922 @@
+{
+  "composition": {
+    "motif": [
+      6,
+      4,
+      2,
+      5,
+      0,
+      4
+    ],
+    "degrees": [
+      0,
+      4,
+      5,
+      0
+    ],
+    "texture": "sparse",
+    "energy": [
+      0.2,
+      0.2,
+      0.2,
+      0.24,
+      0.44,
+      0.48,
+      0.52,
+      0.56,
+      0.72,
+      0.76,
+      0.8,
+      0.84
+    ],
+    "seed": 83116
+  },
+  "id": "proj_my42osa2373g65zvb",
+  "name": "Counterpulse",
+  "bpm": 96,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "key": "D",
+  "scale": "minor",
+  "lengthBeats": 48,
+  "tracks": [
+    {
+      "id": "trk_my42orpd31o4xseio",
+      "name": "Drums",
+      "kind": "drum",
+      "instrument": {
+        "device": "drum.sampler",
+        "preset": "starter-core:preset_kit_lofi"
+      },
+      "inserts": [],
+      "sends": [],
+      "volume": 0.88,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "clip_my42orpg36yxudses",
+          "kind": "midi",
+          "startBeat": 0,
+          "lengthBeats": 48,
+          "notes": [
+            {
+              "id": "n_my42orpg355rx2j0b",
+              "pitch": "kick",
+              "startBeat": 32,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.600096
+            },
+            {
+              "id": "n_my42orpg356qaee07",
+              "pitch": "hat",
+              "startBeat": 32.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.332804
+            },
+            {
+              "id": "n_my42orpg3571o3trn",
+              "pitch": "snare",
+              "startBeat": 33,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.5521400000000001
+            },
+            {
+              "id": "n_my42orpg358fm5vam",
+              "pitch": "hat",
+              "startBeat": 33.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.362292
+            },
+            {
+              "id": "n_my42orpg359uhg5e3",
+              "pitch": "kick",
+              "startBeat": 34,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.653828
+            },
+            {
+              "id": "n_my42orpg35a45qita",
+              "pitch": "hat",
+              "startBeat": 34.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.356592
+            },
+            {
+              "id": "n_my42orpg35beb9rvt",
+              "pitch": "snare",
+              "startBeat": 35,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.510568
+            },
+            {
+              "id": "n_my42orpg35c2ltuah",
+              "pitch": "hat",
+              "startBeat": 35.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.35492
+            },
+            {
+              "id": "n_my42orpg35jxi11ym",
+              "pitch": "kick",
+              "startBeat": 36,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.621376
+            },
+            {
+              "id": "n_my42orpg35lfc1qep",
+              "pitch": "hat",
+              "startBeat": 36,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.270484
+            },
+            {
+              "id": "n_my42orpg35kqdg44r",
+              "pitch": "hat",
+              "startBeat": 36.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.351956
+            },
+            {
+              "id": "n_my42orpg35m6s8mqf",
+              "pitch": "snare",
+              "startBeat": 37,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.534204
+            },
+            {
+              "id": "n_my42orpg35o9mwogy",
+              "pitch": "hat",
+              "startBeat": 37,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.285912
+            },
+            {
+              "id": "n_my42orpg35ntdkniv",
+              "pitch": "hat",
+              "startBeat": 37.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.339796
+            },
+            {
+              "id": "n_my42orpg35p96occf",
+              "pitch": "kick",
+              "startBeat": 38,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.661656
+            },
+            {
+              "id": "n_my42orpg35r78c1zx",
+              "pitch": "hat",
+              "startBeat": 38,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.285912
+            },
+            {
+              "id": "n_my42orpg35qjmw3ds",
+              "pitch": "hat",
+              "startBeat": 38.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.360924
+            },
+            {
+              "id": "n_my42orpg35s5k4orx",
+              "pitch": "snare",
+              "startBeat": 39,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.538536
+            },
+            {
+              "id": "n_my42orpg35uczx54c",
+              "pitch": "hat",
+              "startBeat": 39,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.287584
+            },
+            {
+              "id": "n_my42orpg35t7rrctl",
+              "pitch": "hat",
+              "startBeat": 39.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.336604
+            },
+            {
+              "id": "n_my42orpg3613lnshx",
+              "pitch": "kick",
+              "startBeat": 40,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.621224
+            },
+            {
+              "id": "n_my42orpg3638b5plz",
+              "pitch": "hat",
+              "startBeat": 40,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.267672
+            },
+            {
+              "id": "n_my42orpg362ff6s61",
+              "pitch": "hat",
+              "startBeat": 40.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.361608
+            },
+            {
+              "id": "n_my42orpg3645x74c6",
+              "pitch": "snare",
+              "startBeat": 41,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.560196
+            },
+            {
+              "id": "n_my42orpg366wg9sf6",
+              "pitch": "hat",
+              "startBeat": 41,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.28158
+            },
+            {
+              "id": "n_my42orpg365jmh6vw",
+              "pitch": "hat",
+              "startBeat": 41.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.367308
+            },
+            {
+              "id": "n_my42orpg367kg7anx",
+              "pitch": "kick",
+              "startBeat": 42,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.638552
+            },
+            {
+              "id": "n_my42orpg369vf7h74",
+              "pitch": "hat",
+              "startBeat": 42,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.28872400000000004
+            },
+            {
+              "id": "n_my42orpg3681iim90",
+              "pitch": "hat",
+              "startBeat": 42.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.367156
+            },
+            {
+              "id": "n_my42orpg36akjtjgy",
+              "pitch": "snare",
+              "startBeat": 43,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.5543440000000001
+            },
+            {
+              "id": "n_my42orpg36cqg0jlg",
+              "pitch": "hat",
+              "startBeat": 43,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.289332
+            },
+            {
+              "id": "n_my42orpg36bkd7zon",
+              "pitch": "hat",
+              "startBeat": 43.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.363356
+            },
+            {
+              "id": "n_my42orpg36jph8bby",
+              "pitch": "kick",
+              "startBeat": 44,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.6500279999999999
+            },
+            {
+              "id": "n_my42orpg36lmgi6ph",
+              "pitch": "hat",
+              "startBeat": 44,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.2584
+            },
+            {
+              "id": "n_my42orpg36k4tdox6",
+              "pitch": "hat",
+              "startBeat": 44.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.358188
+            },
+            {
+              "id": "n_my42orpg36msz4zgm",
+              "pitch": "snare",
+              "startBeat": 45,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.54796
+            },
+            {
+              "id": "n_my42orpg36o8couq8",
+              "pitch": "hat",
+              "startBeat": 45,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.264556
+            },
+            {
+              "id": "n_my42orpg36nmza7h6",
+              "pitch": "hat",
+              "startBeat": 45.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.382356
+            },
+            {
+              "id": "n_my42orpg36pk4um3z",
+              "pitch": "kick",
+              "startBeat": 46,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.674956
+            },
+            {
+              "id": "n_my42orpg36ro2jgcf",
+              "pitch": "hat",
+              "startBeat": 46,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.2831
+            },
+            {
+              "id": "n_my42orpg36qbun6gy",
+              "pitch": "hat",
+              "startBeat": 46.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.357808
+            },
+            {
+              "id": "n_my42orpg36sdzrmtd",
+              "pitch": "snare",
+              "startBeat": 47,
+              "durationBeats": 0.11999999999999744,
+              "velocity": 0.544616
+            },
+            {
+              "id": "n_my42orpg36u3hrytx",
+              "pitch": "hat",
+              "startBeat": 47,
+              "durationBeats": 0.09000000000000341,
+              "velocity": 0.268584
+            },
+            {
+              "id": "n_my42orpg36venvpuc",
+              "pitch": "tom",
+              "startBeat": 47,
+              "durationBeats": 0.10999999999999943,
+              "velocity": 0.500308
+            },
+            {
+              "id": "n_my42orpg36t7pfrgu",
+              "pitch": "hat",
+              "startBeat": 47.5,
+              "durationBeats": 0.10000000000000142,
+              "velocity": 0.368068
+            },
+            {
+              "id": "n_my42orpg36wh16a76",
+              "pitch": "tom",
+              "startBeat": 47.5,
+              "durationBeats": 0.10999999999999943,
+              "velocity": 0.475076
+            },
+            {
+              "id": "n_my42orpg36xxrpy0f",
+              "pitch": "tom",
+              "startBeat": 47.75,
+              "durationBeats": 0.10999999999999943,
+              "velocity": 0.475836
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trk_my42orpd3329mcaui",
+      "name": "Keys",
+      "kind": "instrument",
+      "instrument": {
+        "device": "synth.subtractive",
+        "preset": "starter-core:preset_dust_keys"
+      },
+      "inserts": [
+        {
+          "id": "fx_my42orpe33zwt7uj0",
+          "device": "fx.filter",
+          "params": {
+            "type": "lowpass",
+            "cutoff": 4200,
+            "resonance": 0.4
+          },
+          "bypass": false
+        },
+        {
+          "id": "fx_my42orpe340b3hl27",
+          "device": "fx.saturation",
+          "params": {
+            "distortion": 0.32,
+            "wet": 0.55
+          },
+          "bypass": false
+        },
+        {
+          "id": "fx_my42orpe3418a86te",
+          "device": "fx.compressor",
+          "params": {
+            "threshold": -18,
+            "ratio": 3,
+            "attack": 0.01,
+            "release": 0.16
+          },
+          "bypass": false
+        },
+        {
+          "id": "fx_my42orpe342u1xnmc",
+          "device": "fx.chorus",
+          "params": {
+            "frequency": 0.6,
+            "delayTime": 4,
+            "depth": 0.32,
+            "wet": 0.22
+          },
+          "bypass": false
+        },
+        {
+          "id": "fx_my42orpe3431t8xwr",
+          "device": "fx.delay",
+          "params": {
+            "delayTime": 0.32,
+            "feedback": 0.22,
+            "wet": 0.14
+          },
+          "bypass": false
+        }
+      ],
+      "sends": [],
+      "volume": 0.68,
+      "pan": -0.15,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "clip_my42orpg36zakm43u",
+          "kind": "midi",
+          "startBeat": 0,
+          "lengthBeats": 48,
+          "notes": [
+            {
+              "id": "n_my42orpg3477kffgo",
+              "pitch": 53,
+              "startBeat": 0,
+              "durationBeats": 3.6,
+              "velocity": 0.4624
+            },
+            {
+              "id": "n_my42orpg348kti6rv",
+              "pitch": 57,
+              "startBeat": 0.018,
+              "durationBeats": 3.6,
+              "velocity": 0.4896
+            },
+            {
+              "id": "n_my42orpg349cp6sq1",
+              "pitch": 62,
+              "startBeat": 0.036,
+              "durationBeats": 3.6,
+              "velocity": 0.491
+            },
+            {
+              "id": "n_my42orpg34aqzqwcw",
+              "pitch": 52,
+              "startBeat": 4,
+              "durationBeats": 3.6,
+              "velocity": 0.4873
+            },
+            {
+              "id": "n_my42orpg34bpiudy3",
+              "pitch": 57,
+              "startBeat": 4.018,
+              "durationBeats": 3.6,
+              "velocity": 0.462
+            },
+            {
+              "id": "n_my42orpg34cclbu8d",
+              "pitch": 60,
+              "startBeat": 4.036,
+              "durationBeats": 3.6,
+              "velocity": 0.4843
+            },
+            {
+              "id": "n_my42orpg34dcqzt5n",
+              "pitch": 53,
+              "startBeat": 8,
+              "durationBeats": 3.6,
+              "velocity": 0.4866
+            },
+            {
+              "id": "n_my42orpg34e2sf2q8",
+              "pitch": 58,
+              "startBeat": 8.018,
+              "durationBeats": 3.6,
+              "velocity": 0.4767
+            },
+            {
+              "id": "n_my42orpg34fke0l0t",
+              "pitch": 62,
+              "startBeat": 8.036,
+              "durationBeats": 3.6,
+              "velocity": 0.4992
+            },
+            {
+              "id": "n_my42orpg34gvyyylp",
+              "pitch": 53,
+              "startBeat": 12,
+              "durationBeats": 3.6,
+              "velocity": 0.507
+            },
+            {
+              "id": "n_my42orpg34ha2h251",
+              "pitch": 57,
+              "startBeat": 12.018,
+              "durationBeats": 3.6,
+              "velocity": 0.5105
+            },
+            {
+              "id": "n_my42orpg34ico46i9",
+              "pitch": 62,
+              "startBeat": 12.036,
+              "durationBeats": 3.6,
+              "velocity": 0.5046
+            },
+            {
+              "id": "n_my42orpg34jjrzs90",
+              "pitch": 53,
+              "startBeat": 16,
+              "durationBeats": 3.6,
+              "velocity": 0.5463
+            },
+            {
+              "id": "n_my42orpg34knmdolk",
+              "pitch": 57,
+              "startBeat": 16.018,
+              "durationBeats": 3.6,
+              "velocity": 0.529
+            },
+            {
+              "id": "n_my42orpg34li97dvc",
+              "pitch": 62,
+              "startBeat": 16.036,
+              "durationBeats": 3.6,
+              "velocity": 0.5458
+            },
+            {
+              "id": "n_my42orpg34ng86uvu",
+              "pitch": 52,
+              "startBeat": 20,
+              "durationBeats": 3.6,
+              "velocity": 0.5408
+            },
+            {
+              "id": "n_my42orpg34ozt9gzy",
+              "pitch": 57,
+              "startBeat": 20.018,
+              "durationBeats": 3.6,
+              "velocity": 0.5398
+            },
+            {
+              "id": "n_my42orpg34prl9uxc",
+              "pitch": 60,
+              "startBeat": 20.036,
+              "durationBeats": 3.6,
+              "velocity": 0.5656
+            },
+            {
+              "id": "n_my42orpg34r2pjuy8",
+              "pitch": 53,
+              "startBeat": 24,
+              "durationBeats": 3.6,
+              "velocity": 0.5805
+            },
+            {
+              "id": "n_my42orpg34s25puxv",
+              "pitch": 58,
+              "startBeat": 24.018,
+              "durationBeats": 3.6,
+              "velocity": 0.6096
+            },
+            {
+              "id": "n_my42orpg34tbjwpny",
+              "pitch": 62,
+              "startBeat": 24.036,
+              "durationBeats": 3.6,
+              "velocity": 0.5507
+            },
+            {
+              "id": "n_my42orpg34vyot07i",
+              "pitch": 53,
+              "startBeat": 28,
+              "durationBeats": 3.6,
+              "velocity": 0.5973
+            },
+            {
+              "id": "n_my42orpg34w14zpzu",
+              "pitch": 57,
+              "startBeat": 28.018,
+              "durationBeats": 3.6,
+              "velocity": 0.5732
+            },
+            {
+              "id": "n_my42orpg34x19cu0c",
+              "pitch": 62,
+              "startBeat": 28.036,
+              "durationBeats": 3.6,
+              "velocity": 0.6095
+            },
+            {
+              "id": "n_my42orpg34z9nx7c1",
+              "pitch": 53,
+              "startBeat": 32,
+              "durationBeats": 3.6,
+              "velocity": 0.6699
+            },
+            {
+              "id": "n_my42orpg350fm1grk",
+              "pitch": 57,
+              "startBeat": 32.018,
+              "durationBeats": 3.6,
+              "velocity": 0.6709
+            },
+            {
+              "id": "n_my42orpg351gs7ekr",
+              "pitch": 62,
+              "startBeat": 32.036,
+              "durationBeats": 3.6,
+              "velocity": 0.6127
+            },
+            {
+              "id": "n_my42orpg35d5u28qa",
+              "pitch": 52,
+              "startBeat": 36,
+              "durationBeats": 3.6,
+              "velocity": 0.6805
+            },
+            {
+              "id": "n_my42orpg35ew95vgi",
+              "pitch": 57,
+              "startBeat": 36.018,
+              "durationBeats": 3.6,
+              "velocity": 0.6734
+            },
+            {
+              "id": "n_my42orpg35f3sttlr",
+              "pitch": 60,
+              "startBeat": 36.036,
+              "durationBeats": 3.6,
+              "velocity": 0.6856
+            },
+            {
+              "id": "n_my42orpg35vpqknqx",
+              "pitch": 53,
+              "startBeat": 40,
+              "durationBeats": 3.6,
+              "velocity": 0.695
+            },
+            {
+              "id": "n_my42orpg35w1lzosp",
+              "pitch": 58,
+              "startBeat": 40.018,
+              "durationBeats": 3.6,
+              "velocity": 0.6296
+            },
+            {
+              "id": "n_my42orpg35xkpo0if",
+              "pitch": 62,
+              "startBeat": 40.036,
+              "durationBeats": 3.6,
+              "velocity": 0.6226
+            },
+            {
+              "id": "n_my42orpg36dlnwhq5",
+              "pitch": 53,
+              "startBeat": 44,
+              "durationBeats": 3.6,
+              "velocity": 0.7061
+            },
+            {
+              "id": "n_my42orpg36eu8wse4",
+              "pitch": 57,
+              "startBeat": 44.018,
+              "durationBeats": 3.6,
+              "velocity": 0.6499
+            },
+            {
+              "id": "n_my42orpg36fbvmsc5",
+              "pitch": 62,
+              "startBeat": 44.036,
+              "durationBeats": 3.6,
+              "velocity": 0.7001
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trk_my42orpd33oscpuj3",
+      "name": "Bass",
+      "kind": "instrument",
+      "instrument": {
+        "device": "synth.subtractive",
+        "preset": "starter-core:preset_velvet_bass"
+      },
+      "inserts": [],
+      "sends": [],
+      "volume": 0.82,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "clip_my42orpg370hr5u88",
+          "kind": "midi",
+          "startBeat": 0,
+          "lengthBeats": 48,
+          "notes": [
+            {
+              "id": "n_my42orpg34myzqyix",
+              "pitch": 38,
+              "startBeat": 16,
+              "durationBeats": 3.08,
+              "velocity": 0.6697
+            },
+            {
+              "id": "n_my42orpg34q09rdnu",
+              "pitch": 52,
+              "startBeat": 20,
+              "durationBeats": 3.08,
+              "velocity": 0.6685
+            },
+            {
+              "id": "n_my42orpg34uo4u4uf",
+              "pitch": 46,
+              "startBeat": 24,
+              "durationBeats": 3.08,
+              "velocity": 0.7053
+            },
+            {
+              "id": "n_my42orpg34yv9mxk2",
+              "pitch": 45,
+              "startBeat": 28,
+              "durationBeats": 3.08,
+              "velocity": 0.7329
+            },
+            {
+              "id": "n_my42orpg352y6md8h",
+              "pitch": 38,
+              "startBeat": 32,
+              "durationBeats": 3.08,
+              "velocity": 0.7051
+            },
+            {
+              "id": "n_my42orpg35gzazhqk",
+              "pitch": 52,
+              "startBeat": 36,
+              "durationBeats": 3.08,
+              "velocity": 0.745
+            },
+            {
+              "id": "n_my42orpg35y6z75hh",
+              "pitch": 46,
+              "startBeat": 40,
+              "durationBeats": 3.08,
+              "velocity": 0.746
+            },
+            {
+              "id": "n_my42orpg36gzhkt0l",
+              "pitch": 45,
+              "startBeat": 44,
+              "durationBeats": 3.08,
+              "velocity": 0.7563
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trk_my42orpd33xtvujrt",
+      "name": "Lead",
+      "kind": "instrument",
+      "instrument": {
+        "device": "synth.subtractive",
+        "preset": "starter-core:preset_dust_pluck"
+      },
+      "inserts": [],
+      "sends": [],
+      "volume": 0.62,
+      "pan": 0.15,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "clip_my42orpg371e1ns3s",
+          "kind": "midi",
+          "startBeat": 0,
+          "lengthBeats": 48,
+          "notes": [
+            {
+              "id": "n_my42orpg353fz1xn2",
+              "pitch": 77,
+              "startBeat": 32,
+              "durationBeats": 1.02,
+              "velocity": 0.6976
+            },
+            {
+              "id": "n_my42orpg354dlb2jy",
+              "pitch": 72,
+              "startBeat": 33.5,
+              "durationBeats": 1.36,
+              "velocity": 0.7486
+            },
+            {
+              "id": "n_my42orpg35hv6jf3x",
+              "pitch": 76,
+              "startBeat": 36,
+              "durationBeats": 1.02,
+              "velocity": 0.7203
+            },
+            {
+              "id": "n_my42orpg35id2fq3a",
+              "pitch": 72,
+              "startBeat": 37.5,
+              "durationBeats": 1.36,
+              "velocity": 0.7136
+            },
+            {
+              "id": "n_my42orpg35zcyeqiv",
+              "pitch": 74,
+              "startBeat": 40,
+              "durationBeats": 1.02,
+              "velocity": 0.7719
+            },
+            {
+              "id": "n_my42orpg360nrkumg",
+              "pitch": 70,
+              "startBeat": 41.5,
+              "durationBeats": 1.36,
+              "velocity": 0.7759
+            },
+            {
+              "id": "n_my42orpg36hf3bvle",
+              "pitch": 74,
+              "startBeat": 44,
+              "durationBeats": 1.32,
+              "velocity": 0.7847
+            },
+            {
+              "id": "n_my42orpg36i5qg8ug",
+              "pitch": 65,
+              "startBeat": 45.5,
+              "durationBeats": 1.76,
+              "velocity": 0.7218
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "buses": [],
+  "sections": [
+    {
+      "id": "sec_my42orpg344f660y2",
+      "name": "intro",
+      "startBeat": 0,
+      "lengthBeats": 16
+    },
+    {
+      "id": "sec_my42orpg345kkk4lz",
+      "name": "verse",
+      "startBeat": 16,
+      "lengthBeats": 16
+    },
+    {
+      "id": "sec_my42orpg34659eir8",
+      "name": "chorus",
+      "startBeat": 32,
+      "lengthBeats": 16
+    }
+  ],
+  "automation": [],
+  "master": {
+    "volume": 0.85,
+    "inserts": []
+  },
+  "usedPacks": [
+    "starter-core"
+  ],
+  "version": 1,
+  "author": "Hublot_Cheung"
+}
